@@ -46,6 +46,7 @@ def _ansicht(f: "Form") -> Sicht:
 
     anfang, schluss = (f.e_N - f.l_K / 2.0) * mm, (f.e_N + f.l_K / 2.0) * mm
     s.flaeche(Rolle.TRAGEND, an_der_naht(anfang - GURT_NEBEN, schluss + GURT_NEBEN, -GURT))
+    s.vom_tragenden = len(s.teile)
     s.flaeche(Rolle.BLECH, [(x * mm, z * mm) for x, z in f.umriss])
     s.flaeche(Rolle.NAHT, an_der_naht(anfang, schluss, f.a * mm * math.sqrt(2.0)))
 

@@ -1105,7 +1105,7 @@ man aus- und einblenden kann; beim Ruhedruck sagt es, dass es keinen gibt.
 **Verbindungen:** zuerst wählt man, was verbunden wird, dann wie. Bis jetzt
 gibt es das Fahnenblech, die kurze Stirnplatte, den Winkelanschluss, den Stab
 an einem Knotenblech, den geschweissten Rahmenknoten, den Trägerstoss und den
-Stützenstoss mit Laschen (Stahl–Stahl), das
+Stützenstoss mit Laschen, dazu den Stahlknoten mit mehreren Anschlüssen an einer Stütze (Stahl–Stahl), das
 Schlitzblech mit Stabdübeln, die Bleche aussen mit Bolzen und die genagelten
 Lochbleche (Stahl–Holz), den
 Laschenstoss, die genagelten Laschen, die gekreuzten Hölzer, die Stütze auf der Schwelle, das
@@ -1143,8 +1143,8 @@ Der Rahmenknoten nach SIA 263:2013: ein Träger, mit Flanschen und Steg an den
 Flansch einer Stütze geschweisst, für Moment, Querkraft und Normalkraft. Die
 Stütze läuft durch oder endet über dem Träger; Rippen und Stegbleche sind
 wählbar. Nachgewiesen sind die Kraft der Flansche in der Stütze, ihr Schubfeld
-und alle Nähte. Wie weit sich der Knoten verdreht, ist nicht gerechnet, und ein
-zweiter Träger auf der anderen Seite der Stütze fehlt noch.
+und alle Nähte. Wie weit sich der Knoten verdreht, ist nicht gerechnet; einen
+zweiten Träger auf der anderen Seite der Stütze rechnet der Stahlknoten.
 
 Der Trägerstoss nach SIA 263:2013: zwei Stücke desselben I-Profils, mit Laschen
 an beiden Flanschen und am Steg zusammengeschraubt. Moment und Normalkraft
@@ -1281,6 +1281,14 @@ je für glatte und für raue Flächen. Nachgewiesen sind die Tiefe, der Verguss,
 liegenden Ringe, die Biegung der Wand davor, die Strebe in den Längswänden und die
 senkrechten Stäbe. Die Kräfte sind nach Leonhardt und Mönnig; was der Beton und der
 Stahl tragen, nach SIA 262:2025.
+
+Der Stahlknoten nach SIA 263:2013: mehrere Verbindungen des Projekts an derselben
+Stütze, links, rechts, vorn und hinten, jede auf ihrer Höhe. Jede weist sich bei sich
+nach; der Knoten bringt ihre Kräfte in der Stütze zusammen, je Kombination die mit
+demselben Namen. Nachgewiesen sind die Stütze über und unter jedem Anschluss unter N
+und M, der Schub in ihrem Steg, auch im Schubfeld zwischen den Flanschen biegesteifer
+Träger auf beiden Seiten, und der Steg, wo vorn und hinten etwas an ihm sitzt. Fehlt
+einem Anschluss die Kombination, bleibt der Knoten offen und sagt, welche.
 
 Das ausgeklinkte Auflager nach SIA 262:2025: ein Träger liegt nur mit einer Nase
 auf, dem Stück über seiner Ausklinkung. In ihr trägt eine schräge Strebe die

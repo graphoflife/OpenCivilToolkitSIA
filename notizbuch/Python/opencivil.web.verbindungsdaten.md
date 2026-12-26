@@ -1,5 +1,5 @@
 ---
-erzeugt: 52c28e3a5279
+erzeugt: 1f5618cb2ffd
 art: modul
 tags: [modul]
 ---
@@ -29,10 +29,10 @@ Eine Verbindung, die nicht rechnet: nur die Meldungen, warum.
 ### trotzdem
 
 ```python
-def trotzdem(eintrag: VerbindungEintrag) -> Dict[str, Any]
+def trotzdem(eintrag: VerbindungEintrag, form: Any=None) -> Dict[str, Any]
 ```
 
-Das Bild aus den eingegebenen Zahlen – keines, wo ein Profil nicht geht.
+Das Bild dessen, was schon gebaut ist, sonst aus den eingegebenen Zahlen – keines, wo ein Profil nicht geht.
 
 ### situation
 
@@ -120,6 +120,7 @@ die Hilfe.
 - [[opencivil.verbindungen.arten.schwelle]]
 - [[opencivil.verbindungen.arten.schwellebeton]]
 - [[opencivil.verbindungen.arten.stahlauflager]]
+- [[opencivil.verbindungen.arten.stahlknoten]]
 - [[opencivil.verbindungen.arten.stirnplatte]]
 - [[opencivil.verbindungen.arten.stuetzenfuss]]
 - [[opencivil.verbindungen.arten.stuetzenstoss]]
@@ -142,6 +143,7 @@ die Hilfe.
 - [[opencivil.verbindungen.mittel.schraube]]
 - [[opencivil.verbindungen.mittel.stabduebel]]
 - [[opencivil.verbindungen.mittel.vollgewinde]]
+- [[opencivil.verbindungen.stuetzenknoten]]
 - [[opencivil.web.anzeige]]
 
 ## Gebraucht von

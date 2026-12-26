@@ -214,4 +214,28 @@ SAETZE: Dict[str, str] = {
     "Wie die Flächen der Stütze und des Köchers sind":
         "Comment sont les faces [Stütze:du] et [Köcher:du]",
     "{h} × {b}, {t} tief": "{h} × {b}, {t} de profondeur",
+    "Am Knoten": "[Knoten:Au]",
+    "Anschluss vom Knoten nehmen – die Verbindung bleibt im Projekt":
+        "Retirer le raccord [Knoten:du] – l’assemblage reste dans le [Projekt:sg]",
+    "Anschluss {n}": "Raccord {n}",
+    "Anschlüsse": "Raccords",
+    "Anschlüsse an der Stütze": "Raccords sur [Stütze:le]",
+    "Eine Verbindung aus diesem Projekt, die an einer Stütze sitzt":
+        "Un assemblage de ce [Projekt:sg] qui se trouve sur [Stütze:un]",
+    "Noch kein Anschluss: Träger und Streben, die an dieser Stütze sitzen, hier dazunehmen.":
+        (
+            "Pas encore de raccord : ajouter ici [Träger:les] et les diagonales qui se trouvent "
+            "sur cette [Stütze:sg]."),
+    (
+        "Noch keine Verbindung an einer Stütze: zuerst etwa ein Fahnenblech oder einen "
+        "Rahmenknoten anlegen."):
+        (
+            "Pas encore d’assemblage sur [Stütze:un] : créer d’abord par exemple [Fahnenblech:un] "
+            "ou [Rahmenknoten:un]."),
+    "Ob die Stütze über dem Knoten weitergeht": "Si [Stütze:le] continue au-dessus [Knoten:du]",
+    "Wie hoch ihre Achse sitzt, nach oben positiv":
+        "À quelle hauteur se trouve son [Achse:sg], positif vers le haut",
+    "Wo sie an der Stütze sitzt": "Où il se trouve sur [Stütze:le]",
+    "{n} {n:Anschluss|Anschlüsse}": "{n} {n:raccord|raccords}",
+    "{stuetze}, {n} {n:Anschluss|Anschlüsse}": "{stuetze}, {n} {n:raccord|raccords}",
 }

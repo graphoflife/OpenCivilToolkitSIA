@@ -90,13 +90,18 @@ class ProjektFehler(Exception):
     eine Schicht, eine Wahl -- auch eine neue, wo es die gewählte nicht mehr
     gibt. Seit 2026-12-03 sagt es jede Regel (Benutzer: «Rot für alle
     Widersprüche»); bis dahin nur einige.
+
+    ``form``: was gebaut war, als es nicht aufging -- ein Bild zeigt es, auch
+    wo nichts rechnet, etwa zwei Anschlüsse, die sich überdecken.
     """
 
-    def __init__(self, grund: str, *, wo: str = "", falsch: bool = False) -> None:
+    def __init__(self, grund: str, *, wo: str = "", falsch: bool = False,
+                 form: Any = None) -> None:
         self.wo = ort_aus(wo)
         super().__init__(gemeldet(self.wo, grund))
         self.grund = grund
         self.falsch = falsch
+        self.form = form
 
     def grund_bei(self, wo: str) -> str:
         """

@@ -1,5 +1,5 @@
 ---
-erzeugt: 5594cfe4ae9a
+erzeugt: bec979a40903
 art: formel
 tags: [formel]
 normstelle: ["SIA 263:2013, 4.1.1, (1); 4.1.3", "SIA 264:2014, 4.1.3, (1); 4.1.5"]
@@ -46,11 +46,13 @@ $$
 
 - [[Anteil des Stegs am Moment eines Rahmenknotens]]
 - [[Biegewiderstand der Flansche eines I-Profils]]
+- [[Biegewiderstand einer Stütze am Knoten]]
 - [[Knickspannung einer Lasche]]
 - [[Kontakt in einem Stoss]]
 - [[Krafteinleitung im Flansch eines Trägers]]
 - [[Krafteinleitung mit Rippen]]
 - [[Krafteinleitung ohne Rippen]]
+- [[Normalkraftwiderstand einer Stütze am Knoten]]
 - [[Plastischer Biegewiderstand eines Blechs]]
 - [[Wirksamer Überstand eines Blechs]]
 - [[Wirksamer Überstand von Flansch und Lagerplatte]]

@@ -1,5 +1,5 @@
 ---
-erzeugt: 9f742d7ef410
+erzeugt: 8c5698d687e4
 art: modul
 tags: [modul]
 ---
@@ -65,8 +65,8 @@ Was die Prozedur einer Verbindung findet – ohne `bausteine`, wo die Masse nich
 - `form: Any`
 - `meldungen: List[str] = field(default_factory=list)` – Warum sie nicht rechnet.
 - `hinweise: List[str] = field(default_factory=list)`
-- `bausteine: Union[Auflager, Bausteine, Fuss, Fuge, Koecher, Stabwerk, Stoss, None] = None`
-- `wirkungen: Dict[str, Union[Auflagerkraefte, Wirkung, Fusswirkung, Einspannwirkung, Fugenwirkung, Stabkraefte, Stosskraefte, Plattenkraefte, Koecherkraefte]] = field(default_factory=dict)` – Je Kennung einer Kombination, was sie bewirkt.
+- `bausteine: Union[Auflager, Bausteine, Fuss, Fuge, Knotenbausteine, Koecher, Stabwerk, Stoss, None] = None`
+- `wirkungen: Dict[str, Union[Auflagerkraefte, Wirkung, Fusswirkung, Einspannwirkung, Fugenwirkung, Stabkraefte, Stosskraefte, Plattenkraefte, Koecherkraefte, Knotenwirkung]] = field(default_factory=dict)` – Je Kennung einer Kombination, was sie bewirkt.
 - `je_blech: float = 1.0` – Welcher Teil der Kräfte im am stärksten belasteten Blech wirkt – eins, wo es nur eines gibt.
 - `biegt_den_steg: bool = False` – Ob das Gelenk so liegt, dass die Naht ein Moment in den Steg bringen muss.
 
@@ -108,6 +108,7 @@ ihrem Namen.
 - `MASSE: ClassVar[Tuple[str, ...]] = ()` – Welche Masse über der Nachweistabelle stehen.
 - `KRAEFTE: ClassVar[Tuple[Kraftspalte, ...]] = ()` – Die Spalten der Krafttabelle neben dem Namen der Kombination.
 - `NIMMT: ClassVar[Tuple[str, ...]] = ('V', 'N')` – Welche der Schnittgrössen V, N und M sie überträgt – eine andere steht rot da.
+- `AM_KNOTEN: ClassVar[bool] = False` – Ob sie an einer Stütze aus Stahl sitzen kann, wie ein Stahlknoten sie zusammenfasst ([[opencivil.verbindungen.bauteil#Verbindung.am_knoten|am_knoten]]).
 - `STOSSARTIG: ClassVar[bool] = False` – Ob eine Kombination stossartig sein kann: nur beim Holz ändert es etwas.
 
 #### Verbindung.baustoffe
@@ -178,6 +179,14 @@ def form_schreiben(self, b: Verbindungsbefund, e: Eingaben, p: Protokoll, w: Zwi
 
 Was die Form rechnet, und wovon sie ausgeht.
 
+#### Verbindung.am_knoten
+
+```python
+def am_knoten(self, b: Verbindungsbefund) -> Optional[Knotenanschluss]
+```
+
+Wie sie an einer Stütze zieht ([[opencivil.verbindungen.stuetzenknoten|.stuetzenknoten]]) – `None`, wo sie an keiner sitzt.
+
 #### Verbindung.nachweise
 
 ```python
@@ -213,9 +222,11 @@ Die Nachweise dieser Verbindung, in der Folge ihrer Herleitung.
 - [[opencivil.verbindungen.nachweise]]
 - [[opencivil.verbindungen.stabwerk]]
 - [[opencivil.verbindungen.stoss]]
+- [[opencivil.verbindungen.stuetzenknoten]]
 
 ## Gebraucht von
 
+- [[opencivil.projekt.aufbau.stahlknoten]]
 - [[opencivil.projekt.aufbau.verbindung]]
 - [[opencivil.projekt.verbindung]]
 - [[opencivil.verbindungen.arten]]
@@ -242,6 +253,7 @@ Die Nachweise dieser Verbindung, in der Folge ihrer Herleitung.
 - [[opencivil.verbindungen.arten.schwelle]]
 - [[opencivil.verbindungen.arten.schwellebeton]]
 - [[opencivil.verbindungen.arten.stahlauflager]]
+- [[opencivil.verbindungen.arten.stahlknoten]]
 - [[opencivil.verbindungen.arten.stirnplatte]]
 - [[opencivil.verbindungen.arten.stuetzenfuss]]
 - [[opencivil.verbindungen.arten.stuetzenstoss]]

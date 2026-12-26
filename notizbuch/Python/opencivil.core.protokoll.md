@@ -1,5 +1,5 @@
 ---
-erzeugt: 9a97997468df
+erzeugt: 1c960eac655f
 art: modul
 tags: [modul]
 ---
@@ -816,6 +816,7 @@ so von selbst übersetzt an. Der deutsche bleibt erreichbar
 - [[opencivil.verbindungen.arten.schwelle]]
 - [[opencivil.verbindungen.arten.schwellebeton]]
 - [[opencivil.verbindungen.arten.stahlauflager]]
+- [[opencivil.verbindungen.arten.stahlknoten]]
 - [[opencivil.verbindungen.arten.stirnplatte]]
 - [[opencivil.verbindungen.arten.stuetzenfuss]]
 - [[opencivil.verbindungen.arten.traegerende]]
@@ -846,6 +847,7 @@ so von selbst übersetzt an. Der deutsche bleibt erreichbar
 - [[opencivil.verbindungen.nachweise_koecher]]
 - [[opencivil.verbindungen.nachweise_nagel]]
 - [[opencivil.verbindungen.nachweise_stabwerk]]
+- [[opencivil.verbindungen.nachweise_stahlknoten]]
 - [[opencivil.verbindungen.nachweise_stoss]]
 - [[opencivil.verbindungen.nachweise_versatz]]
 - [[opencivil.verbindungen.nachweise_vollgewinde]]

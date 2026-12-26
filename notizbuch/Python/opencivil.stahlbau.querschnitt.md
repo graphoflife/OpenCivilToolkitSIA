@@ -1,5 +1,5 @@
 ---
-erzeugt: 37d5e51ff305
+erzeugt: 72ea3eaa282b
 art: modul
 tags: [modul]
 ---
@@ -411,6 +411,7 @@ def _elastisch_gedrueckt(blech: Blech, linie: Linie) -> Tuple[Optional[float], b
 - [[opencivil.nachweis.qa_verbund_werte]]
 - [[opencivil.stahlbau.stabilitaet]]
 - [[opencivil.stahlbau.widerstand]]
+- [[opencivil.verbindungen.stuetzenknoten]]
 - [[opencivil.verbund.querschnitt]]
 - [[opencivil.verbund.stuetze]]
 - [[opencivil.verbund.widerstand]]

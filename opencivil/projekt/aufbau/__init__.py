@@ -62,7 +62,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from types import MappingProxyType
-from typing import TYPE_CHECKING, Any, Callable, Dict, List, Mapping, Optional, Tuple
+from typing import TYPE_CHECKING, Any, Callable, Dict, List, Mapping, Optional, Sequence, Tuple
 
 from opencivil.core.rechenwerk import Rechenwerk
 from opencivil.core.sprache import T
@@ -173,7 +173,9 @@ def aufbauen(projekt: "Projekt", *, schnell: bool = False,
     sandboxen = {e.kennung: e for e in projekt.bauteile() if projekt.ist_sandbox(e.kennung)}
     faengt = ProjektFehler if schnell else Exception
     for art in BAUTEILE:
-        for eintrag in getattr(projekt, art.liste):
+        eintraege = getattr(projekt, art.liste)
+        reihe = _worauf_sie_zeigen_zuerst(eintraege)
+        for eintrag in reihe:
             wo = ort_von(eintrag)
             try:
                 if eintrag.kennung in gescheitert:
@@ -182,6 +184,10 @@ def aufbauen(projekt: "Projekt", *, schnell: bool = False,
                 aufbau.teile[eintrag.kennung] = art.bauen(art, eintrag, aufbau)
             except faengt as fehler:
                 aufbau.unfertig(art.liste, eintrag, wo, abbruch(fehler), raum=_raum(art, eintrag))
+        if any(a is not b for a, b in zip(reihe, eintraege)):
+            # Wieder in der Folge des Projekts: so steht es im Bericht.
+            for kennung in [e.kennung for e in eintraege if e.kennung in aufbau.teile]:
+                aufbau.teile[kennung] = aufbau.teile.pop(kennung)
     # Der zweite Gang: was erst geht, wenn alle gebaut sind -- die Nachweise
     # einer Analyse, deren Lastfaelle aus einem Balkensystem kommen.
     for art in BAUTEILE:
@@ -206,6 +212,24 @@ def aufbauen(projekt: "Projekt", *, schnell: bool = False,
            for r in (_raum(art, e), *_gebundene_raeume(e, aufbau))])}
     aufbau.warnungen.sort(key=lambda w: folge.get(w.raum, len(folge)))
     return aufbau
+
+
+def _worauf_sie_zeigen_zuerst(eintraege: Sequence[Any]) -> List[Any]:
+    """
+    Die Einträge einer Liste, jeder nach denen derselben Liste, auf die er
+    zeigt -- ein Stahlknoten nach seinen Verbindungen --, sonst in ihrer Folge.
+    """
+    alle, heraus = {e.kennung: e for e in eintraege}, {}
+
+    def dazu(e: Any, unterwegs: Tuple[str, ...]) -> None:
+        for k in e.bezuege():
+            if k in alle and k not in heraus and k not in unterwegs:
+                dazu(alle[k], (*unterwegs, k))
+        heraus.setdefault(e.kennung, e)
+
+    for eintrag in eintraege:
+        dazu(eintrag, (eintrag.kennung,))
+    return list(heraus.values())
 
 
 def _raum(art: "Bauteilart", eintrag: Any) -> str:
@@ -255,6 +279,12 @@ def _vorab_pruefen(eintrag: Any, wo: str, aufbau: Aufbau, sandboxen: Dict[str, A
                 if isinstance(sandbox, (BalkensystemEintrag, Balkensystem3dEintrag)):
                     raise ProjektFehler(
                         T("die Kräfte kommen aus dem Balkensystem «{sandbox.name}» der Sandbox. Es "
+                          "beginnt nach jedem Laden der Seite neu, und hier rechnete es dann still "
+                          "mit anderem – eine Kopie davon nehmen (⧉) und die wählen.",
+                          sandbox=sandbox), wo=wo, falsch=True)
+                if isinstance(sandbox, VerbindungEintrag):
+                    raise ProjektFehler(
+                        T("am Knoten sitzt die Verbindung «{sandbox.name}» der Sandbox. Sie "
                           "beginnt nach jedem Laden der Seite neu, und hier rechnete es dann still "
                           "mit anderem – eine Kopie davon nehmen (⧉) und die wählen.",
                           sandbox=sandbox), wo=wo, falsch=True)

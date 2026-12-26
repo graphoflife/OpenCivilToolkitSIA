@@ -1,5 +1,5 @@
 ---
-erzeugt: 5f8077492fd0
+erzeugt: 8618d5ddddb7
 art: modul
 tags: [modul]
 ---
@@ -392,6 +392,7 @@ def beschreibung(self) -> str
 - [[opencivil.pfahl.steifigkeit]]
 - [[opencivil.pfahl.uebersicht]]
 - [[opencivil.projekt.aufbau.kern]]
+- [[opencivil.projekt.aufbau.stahlknoten]]
 - [[opencivil.projekt.aufbau.systemkombinationen]]
 - [[opencivil.projekt.fallnamen]]
 - [[opencivil.querschnitt.analyse]]
@@ -440,6 +441,7 @@ def beschreibung(self) -> str
 - [[opencivil.verbindungen.nachweise_koecher]]
 - [[opencivil.verbindungen.nachweise_nagel]]
 - [[opencivil.verbindungen.nachweise_stabwerk]]
+- [[opencivil.verbindungen.nachweise_stahlknoten]]
 - [[opencivil.verbindungen.nachweise_stoss]]
 - [[opencivil.verbindungen.nachweise_versatz]]
 - [[opencivil.verbindungen.nachweise_vollgewinde]]

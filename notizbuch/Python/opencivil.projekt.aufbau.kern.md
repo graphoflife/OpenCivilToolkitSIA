@@ -1,5 +1,5 @@
 ---
-erzeugt: 55572daa1acb
+erzeugt: 70a83c9148f5
 art: modul
 tags: [modul]
 ---
@@ -419,6 +419,7 @@ widerspricht sich ([[opencivil.projekt.meldung#ProjektFehler|ProjektFehler]]).
 - `grund: str`
 - `falsch: bool = False`
 - `eintrag: Any = None` – Der Eintrag selbst – was er zeigt, auch ohne zu rechnen, liest die Zeichnung aus ihm.
+- `form: Any = None` – Was schon gebaut war ([[opencivil.projekt.meldung#ProjektFehler|form]]).
 
 #### Unfertiges.meldung
 
@@ -813,6 +814,7 @@ Feldes; `mehr` fuer die Analyse.
 - [[opencivil.projekt.aufbau.querschnittsanalyse]]
 - [[opencivil.projekt.aufbau.schnee_wind]]
 - [[opencivil.projekt.aufbau.setzung]]
+- [[opencivil.projekt.aufbau.stahlknoten]]
 - [[opencivil.projekt.aufbau.stuetzmauer]]
 - [[opencivil.projekt.aufbau.systemkombinationen]]
 - [[opencivil.projekt.aufbau.verbindung]]

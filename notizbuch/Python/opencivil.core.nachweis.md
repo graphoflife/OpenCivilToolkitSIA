@@ -1,5 +1,5 @@
 ---
-erzeugt: c05c266d0fe2
+erzeugt: f640807267b3
 art: modul
 tags: [modul]
 ---
@@ -735,6 +735,7 @@ Das Urteil eines Teils: sein Grad, sein Name, Ausgang und Begruendung.
 - [[opencivil.pfahl.quer]]
 - [[opencivil.projekt.aufbau.aus_system]]
 - [[opencivil.projekt.aufbau.kern]]
+- [[opencivil.projekt.aufbau.stahlknoten]]
 - [[opencivil.projekt.aufbau.von_stabenden]]
 - [[opencivil.stuetzmauer.baugrund]]
 - [[opencivil.stuetzmauer.beton]]
@@ -755,6 +756,7 @@ Das Urteil eines Teils: sein Grad, sein Name, Ausgang und Begruendung.
 - [[opencivil.verbindungen.nachweise_koecher]]
 - [[opencivil.verbindungen.nachweise_nagel]]
 - [[opencivil.verbindungen.nachweise_stabwerk]]
+- [[opencivil.verbindungen.nachweise_stahlknoten]]
 - [[opencivil.verbindungen.nachweise_stoss]]
 - [[opencivil.verbindungen.nachweise_versatz]]
 - [[opencivil.verbindungen.nachweise_vollgewinde]]

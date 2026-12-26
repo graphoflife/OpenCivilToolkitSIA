@@ -1,5 +1,5 @@
 ---
-erzeugt: 5d0149976787
+erzeugt: 2510a1b77da0
 art: modul
 tags: [modul]
 ---
@@ -55,6 +55,14 @@ def regeln_der_art(self, eintrag: 'VerbindungEintrag', wo: str) -> Iterator[Proj
 ```
 
 Was am ganzen Eintrag nur für diese Art gilt – ohne eigene Regel nichts.
+
+#### Artteil.bezuege
+
+```python
+def bezuege(self) -> List[str]
+```
+
+Die anderen Verbindungen, auf die ihre Masse zeigen – nur bei einem Knoten.
 
 #### Artteil.laengs_des_stegs
 

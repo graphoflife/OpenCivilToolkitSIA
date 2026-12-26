@@ -1,6 +1,6 @@
 # Beispiel
 
-966 calcoli eseguiti, 1134 valori determinati.
+969 calcoli eseguiti, 1136 valori determinati.
 
 ## Sviluppo
 
@@ -16777,6 +16777,191 @@ $$
 \alpha_{Zv,\text{GZT}} = \frac{Z_{Rd}}{Z_v} = \frac{401.6\,\mathrm{kN}}{226.4\,\mathrm{kN}} = 1.77 \quad \Rightarrow \quad \text{soddisfatto}
 $$
 
+### Nodo in acciaio: Pilastro con due travi
+
+#### Forma
+
+Un pilastro HEA 200 con 2 attacchi.
+
+**Che cosa si trova sul pilastro**
+
+| Attacco | Lato | $z\ [\mathrm{mm}]$ |
+| :--- | :--- | ---: |
+| Trave collegata rigidamente al pilastro | Destra | $0$ |
+| Trave su pilastro | Sinistra | $0$ |
+
+**Area di taglio del pilastro** *(SIA 263:2013, 5.1.4.1, (41a))*
+
+$$
+A_{v,z} = 1808\,\mathrm{mm}^{2}
+$$
+
+**Ciò che l’anima del pilastro porta a taglio** *(SIA 263:2013, 5.1.4.1)*
+
+$$
+V_{S,Rd} = \frac{\tau_z \cdot A_{v,z}}{\gamma_{M1}} = \frac{205\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1808\,\mathrm{mm}^{2}}{1.05} = 353\,\mathrm{kN}
+$$
+
+> **Ipotesi:** N, V e M del pilastro valgono subito sopra l’attacco più alto, e ogni attacco porta le forze della sua combinazione con lo stesso nome.
+
+> **Ipotesi:** Una trave senza momento preme sul pilastro accanto al suo asse: lo inflette con la sua forza di taglio per la distanza fino alla sua cerniera.
+
+> **Ipotesi:** Le forze di una trave valgono sulla faccia del pilastro. Un sistema di travi le indica nel suo asse: il momento nel pilastro si scosta allora da quello del sistema; la differenza è la forza di taglio per questa distanza.
+
+> **Ipotesi:** Una trave con attacco rigido trasmette il suo momento come coppia di forze nelle sue ali. Tra di esse conta solo il taglio nell’anima; il momento è verificato sopra e sotto.
+
+#### Non verificato
+
+Gli attacchi stessi: ognuno è verificato nel proprio collegamento.
+
+L’instabilità flessionale del pilastro: qui contano solo le sue sezioni al nodo.
+
+Fatica, terremoto e incendio.
+
+### Pilastro al nodo
+
+#### Pilastro al nodo – GZT
+
+**Ciò che gli attacchi introducono nel pilastro: H orizzontale, F verticale verso l’alto, più il momento attorno al suo asse**
+
+| Attacco | $z\ [\mathrm{mm}]$ | $H\ [\mathrm{kN}]$ | $F\ [\mathrm{kN}]$ | $s \cdot F + C\ [\mathrm{kNm}]$ |
+| :--- | ---: | ---: | ---: | ---: |
+| Trave collegata rigidamente al pilastro | $145$ | $207.4$ | $0.0$ | $0.0$ |
+| Trave collegata rigidamente al pilastro | $-145$ | $-207.4$ | $0.0$ | $0.0$ |
+| Trave collegata rigidamente al pilastro | $0$ | $0.0$ | $-80.0$ | $-7.6$ |
+| Trave su pilastro | $0$ | $0.0$ | $-100.0$ | $14.5$ |
+
+**Equilibrio dall’alto in basso: F\_i verticale verso l’alto, H\_i orizzontale verso destra, s\_i dall’asse del pilastro** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+N_u = N_o + \sum F_i \qquad V_u = V_o + \sum H_i \qquad M_u = M_o + \sum \left(s_i \cdot F_i + C_i\right) - V \cdot \Delta z
+$$
+
+**Il pilastro dall’alto in basso**
+
+| Posizione | $N\ [\mathrm{kN}]$ | $V\ [\mathrm{kN}]$ | $M\ [\mathrm{kNm}]$ |
+| :--- | ---: | ---: | ---: |
+| z = 145 mm, subito sopra | $-250.0$ | $0.0$ | $0.0$ |
+| z = 145 mm, nel pannello d’anima | $-250.0$ | $207.4$ | $0.0$ |
+| z = 0 mm, nel pannello d’anima | $-250.0$ | $207.4$ | $-30.0$ |
+| z = 0 mm, nel pannello d’anima | $-430.0$ | $207.4$ | $-23.1$ |
+| z = -145 mm, nel pannello d’anima | $-430.0$ | $207.4$ | $-53.1$ |
+| z = -145 mm, subito sotto | $-430.0$ | $0.0$ | $-53.1$ |
+
+È determinante la posizione z = -145 mm, subito sotto.
+
+**Lamiere del pilastro**
+
+| Lamiera | Tabella | $c/t$ | $\alpha$ | $\psi$ | $\text{Limiti}\ 1 / 2 / 3$ | Classe |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: |
+| HEA 200: Ala superiore, a sinistra | 5b | $78.8/10.0 = 7.9$ | $0.00$ | $–$ | $– / – / –$ | $1$ |
+| HEA 200: Ala superiore, a destra | 5b | $78.8/10.0 = 7.9$ | $0.00$ | $–$ | $– / – / –$ | $1$ |
+| HEA 200: Ala inferiore, a sinistra | 5b | $78.8/10.0 = 7.9$ | $1.00$ | $1.00$ | $7.3 / 8.1 / 11.4$ | $2$ |
+| HEA 200: Ala inferiore, a destra | 5b | $78.8/10.0 = 7.9$ | $1.00$ | $1.00$ | $7.3 / 8.1 / 11.4$ | $2$ |
+| HEA 200: Anima | 5a | $134.0/6.5 = 20.6$ | $1.00$ | $-0.39$ | $26.8 / 30.9 / 63.1$ | $1$ |
+
+**Classe della sezione – determinante: HEA 200: Ala inferiore, a sinistra** *(SIA 263:2013, 4.3.1.3; tabelle 5a e 5b)*
+
+$$
+\mathrm{QK} = 2
+$$
+
+**Resistenza allo sforzo normale** *(SIA 263:2013, 5.1.2.1, (38))*
+
+$$
+N_{Rd} = A \cdot f_{yd} = 5386\,\mathrm{mm}^{2} \cdot 338\,\mathrm{N}/\mathrm{mm}^{2} = 1821\,\mathrm{kN}
+$$
+
+**Resistenza alla flessione attorno all’asse forte** *(SIA 263:2013, 5.1.3)*
+
+$$
+M_{y,Rd} = W_{pl,y} \cdot f_{yd} = 430\,\mathrm{cm}^{3} \cdot 338\,\mathrm{N}/\mathrm{mm}^{2} = 145.3\,\mathrm{kNm}
+$$
+
+**Grado di sfruttamento dovuto al solo N** *(SIA 263:2013, 5.1.6.2, (45))*
+
+$$
+n = \frac{N_{Ed}}{N_{Rd}} = \frac{430\,\mathrm{kN}}{1821\,\mathrm{kN}} = 0.236
+$$
+
+**Coefficiente ricavato da a, la quota dell’anima nell’area** *(SIA 263:2013, 5.1.6.2, (45))*
+
+$$
+\xi = \frac{1}{1 - 0.5 \cdot a} = \frac{1}{1 - 0.5 \cdot 0.257} = 1.148
+$$
+
+**Resistenza alla flessione in presenza di N** *(SIA 263:2013, 5.1.6.2, (45))*
+
+$$
+\begin{aligned}
+  M_{y,N,Rd} &= \min\left[M_{y,Rd} \cdot \xi \cdot \left(1 - n\right);\ M_{y,Rd}\right] \\
+  &= \min\left[145.3\,\mathrm{kNm} \cdot 1.148 \cdot \left(1 - 0.236\right);\ 145.3\,\mathrm{kNm}\right] \\
+  &= 127.4\,\mathrm{kNm}
+\end{aligned}
+$$
+
+**Azione rispetto alla resistenza del pilastro**
+
+$$
+M_{y,Ed} = 53.1\,\mathrm{kNm} \quad \le \quad M_{y,N,Rd} = 127.4\,\mathrm{kNm}
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{M-N,\text{GZT}} = \frac{M_{y,N,Rd}}{M_{y,Ed}} = \frac{127.4\,\mathrm{kNm}}{53.1\,\mathrm{kNm}} = 2.40 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
+### Taglio nel pilastro
+
+#### Taglio nel pilastro – GZT
+
+**Ciò che gli attacchi introducono nel pilastro: H orizzontale, F verticale verso l’alto, più il momento attorno al suo asse**
+
+| Attacco | $z\ [\mathrm{mm}]$ | $H\ [\mathrm{kN}]$ | $F\ [\mathrm{kN}]$ | $s \cdot F + C\ [\mathrm{kNm}]$ |
+| :--- | ---: | ---: | ---: | ---: |
+| Trave collegata rigidamente al pilastro | $145$ | $207.4$ | $0.0$ | $0.0$ |
+| Trave collegata rigidamente al pilastro | $-145$ | $-207.4$ | $0.0$ | $0.0$ |
+| Trave collegata rigidamente al pilastro | $0$ | $0.0$ | $-80.0$ | $-7.6$ |
+| Trave su pilastro | $0$ | $0.0$ | $-100.0$ | $14.5$ |
+
+**Equilibrio dall’alto in basso: F\_i verticale verso l’alto, H\_i orizzontale verso destra, s\_i dall’asse del pilastro** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+N_u = N_o + \sum F_i \qquad V_u = V_o + \sum H_i \qquad M_u = M_o + \sum \left(s_i \cdot F_i + C_i\right) - V \cdot \Delta z
+$$
+
+**Il pilastro dall’alto in basso**
+
+| Posizione | $N\ [\mathrm{kN}]$ | $V\ [\mathrm{kN}]$ | $M\ [\mathrm{kNm}]$ |
+| :--- | ---: | ---: | ---: |
+| z = 145 mm, subito sopra | $-250.0$ | $0.0$ | $0.0$ |
+| z = 145 mm, nel pannello d’anima | $-250.0$ | $207.4$ | $0.0$ |
+| z = 0 mm, nel pannello d’anima | $-250.0$ | $207.4$ | $-30.0$ |
+| z = 0 mm, nel pannello d’anima | $-430.0$ | $207.4$ | $-23.1$ |
+| z = -145 mm, nel pannello d’anima | $-430.0$ | $207.4$ | $-53.1$ |
+| z = -145 mm, subito sotto | $-430.0$ | $0.0$ | $-53.1$ |
+
+È determinante la posizione z = 145 mm, nel pannello d’anima.
+
+**Ciò che l’anima del pilastro porta a taglio** *(SIA 263:2013, 5.1.4.1)*
+
+$$
+V_{S,Rd} = 353\,\mathrm{kN}
+$$
+
+**Taglio contro resistenza**
+
+$$
+V_{Ed} = 207.4\,\mathrm{kN} \quad \le \quad V_{S,Rd} = 353\,\mathrm{kN}
+$$
+
+**Grado di conformità**
+
+$$
+\alpha_{V,\text{GZT}} = \frac{V_{S,Rd}}{V_{Ed}} = \frac{353\,\mathrm{kN}}{207.4\,\mathrm{kN}} = 1.70 \quad \Rightarrow \quad \text{soddisfatto}
+$$
+
 ### Rottura del terreno di fondazione: Fundament Stütze
 
 **Angolo di attrito interno, caratteristico, «Ghiaia sabbiosa»**
@@ -24737,6 +24922,12 @@ $$
 b_t = \min\left[m_1;\ \frac{p}{2}\right] + \min\left[m_1;\ \frac{h_B - p}{2}\right]
 $$
 
+**Ciò che l’anima del pilastro porta a taglio** *(SIA 263:2013, 5.1.4.1)*
+
+$$
+V_{S,Rd} = \frac{\tau_z \cdot A_{v,z}}{\gamma_{M1}}
+$$
+
 ### Taglio dei bulloni
 
 **Componente lungo l’asta, da N e M** *(SIA 263:2013, 6.6.3.1)*
@@ -26151,6 +26342,44 @@ $$
 
 $$
 Z_{Rd} = A_s \cdot f_{yd}
+$$
+
+### Pilastro al nodo
+
+**Equilibrio dall’alto in basso: F\_i verticale verso l’alto, H\_i orizzontale verso destra, s\_i dall’asse del pilastro** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+N_u = N_o + \sum F_i \qquad V_u = V_o + \sum H_i \qquad M_u = M_o + \sum \left(s_i \cdot F_i + C_i\right) - V \cdot \Delta z
+$$
+
+**Resistenza allo sforzo normale** *(SIA 263:2013, 5.1.2.1, (38))*
+
+$$
+N_{Rd} = A \cdot f_{yd}
+$$
+
+**Resistenza alla flessione attorno all’asse forte** *(SIA 263:2013, 5.1.3)*
+
+$$
+M_{y,Rd} = W_{pl,y} \cdot f_{yd}
+$$
+
+**Grado di sfruttamento dovuto al solo N** *(SIA 263:2013, 5.1.6.2, (45))*
+
+$$
+n = \frac{N_{Ed}}{N_{Rd}}
+$$
+
+**Coefficiente ricavato da a, la quota dell’anima nell’area** *(SIA 263:2013, 5.1.6.2, (45))*
+
+$$
+\xi = \frac{1}{1 - 0.5 \cdot a}
+$$
+
+**Resistenza alla flessione in presenza di N** *(SIA 263:2013, 5.1.6.2, (45))*
+
+$$
+M_{y,N,Rd} = \min\left[M_{y,Rd} \cdot \xi \cdot \left(1 - n\right);\ M_{y,Rd}\right]
 $$
 
 ### Fondazione
@@ -27984,6 +28213,25 @@ $$
 | Puntone nelle pareti longitudinali | GZT | $D_{Rd} = 1343.3\,\mathrm{kN}$ | $D_{Ed} = 355.7\,\mathrm{kN}$ | $3.78$ |
 | Barre verticali del bicchiere | GZT | $Z_{Rd} = 401.6\,\mathrm{kN}$ | $Z_v = 226.4\,\mathrm{kN}$ | $1.77$ |
 
+### Pilastro con due travi
+
+**Dati del collegamento**
+
+$$
+
+$$
+
+**Che cosa agisce dove**
+
+| Combinazione | N in alto [kN] | N in basso [kN] | V in basso [kN] | M in basso [kNm] | Taglio massimo nell’anima [kN] |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| GZT | $-250.0$ | $-430.0$ | $0.0$ | $-53.1$ | $207.4$ |
+
+| Verifica | Designazione | Resistenza | Azione | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Pilastro al nodo | GZT | $M_{y,N,Rd} = 127.4\,\mathrm{kNm}$ | $M_{y,Ed} = 53.1\,\mathrm{kNm}$ | $2.40$ |
+| Taglio nel pilastro | GZT | $V_{S,Rd} = 353.0\,\mathrm{kN}$ | $V_{Ed} = 207.4\,\mathrm{kN}$ | $1.70$ |
+
 ### Fundament Stütze
 
 **Dati della fondazione**
@@ -29269,6 +29517,8 @@ Tutte le verifiche eseguite sono soddisfatte.
 | Grado di conformità Forza di taglio al piede – GZT | $\alpha_{V,\text{GZT}}$ | $5.50$ |  | calcolato |
 | Spessore della piastra di base | $t$ | $25$ | mm | Valore predefinito |
 | Spessore del giunto di malta | $t_m$ | $30$ | mm | Valore predefinito |
+| Grado di conformità Pilastro al nodo – GZT | $\alpha_{M-N,\text{GZT}}$ | $2.40$ |  | calcolato |
+| Grado di conformità Taglio nel pilastro – GZT | $\alpha_{V,\text{GZT}}$ | $1.70$ |  | calcolato |
 | Spessore della saldatura d’angolo, su ogni lato della lamiera | $a$ | $6$ | mm | Valore predefinito |
 | Distanza dal bordo nella lamiera in alto e in basso | $e_1$ | $40$ | mm | Valore predefinito |
 | Distanza nella lamiera fino alla sua estremità | $e_2$ | $40$ | mm | Valore predefinito |

@@ -1,5 +1,5 @@
 ---
-erzeugt: 3a8529d70ca8
+erzeugt: 8a6fea22f7f2
 art: modul
 tags: [modul]
 ---
@@ -233,6 +233,7 @@ Ein Träger mit kurzer Stirnplatte – `stoffe` je Rolle: `traeger`, `blech`, `t
 - `WAS = T('Kurze Stirnplatte')`
 - `VORGABEN = (*VORGABEN_SCHRAUBEN, *VORGABEN_PLATTE, *traegerende.VORGABEN)`
 - `FORM = Form`
+- `AM_KNOTEN = True`
 - `WAHLEN = ('anschluss', 'traeger', 'tragend', 'groesse', 'klasse', 'fuge', 'abs…`
 - `NACHWEISE = (pruefungen.Abscheren, pruefungen.Lochleibung, pruefungen.Lochriss, p…`
 - `MASSE = ('t', 'a', 'w', 'p_1', 'e_1', 'e_2')`
@@ -252,6 +253,14 @@ Ein Träger mit kurzer Stirnplatte – `stoffe` je Rolle: `traeger`, `blech`, `t
 ```python
 def fuellen(self, b: Verbindungsbefund, e: Eingaben) -> None
 ```
+
+#### Stirnplatte.am_knoten
+
+```python
+def am_knoten(self, b: Verbindungsbefund) -> Optional[Knotenanschluss]
+```
+
+V greift an der Platte an, wo das Gelenk liegt.
 
 #### Stirnplatte.nachweise
 
@@ -306,6 +315,7 @@ Was auffällt, ohne ein Nachweis zu sein: ob der Anschluss weich ist, und die Na
 - [[opencivil.verbindungen.mittel.schraube]]
 - [[opencivil.verbindungen.nachweise]]
 - [[opencivil.verbindungen.raumbild]]
+- [[opencivil.verbindungen.stuetzenknoten]]
 - [[opencivil.verbindungen.zeichnung]]
 
 ## Gebraucht von

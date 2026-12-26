@@ -314,6 +314,12 @@ def beispiel() -> Projekt:
     # Eine Hallenstütze im Köcher: grün; am knappsten ist, wie tief sie steckt.
     projekt.verbindung(T("Stütze im Köcher"), art="koecher").kombination("GZT", V=30.0, N=-600.0, M=150.0)
 
+    # Und die HEA 200 mit beiden Trägern: rechts der biegesteife, links der am
+    # Fahnenblech -- grün; am knappsten ist der Schub in ihrem Steg.
+    projekt.verbindung(T("Stütze mit zwei Trägern"), art="stahlknoten", stahlknoten={"anschluesse": [
+        {"verbindung": rahmen.kennung, "seite": "rechts"}, {"verbindung": knoten.kennung, "seite": "links"},
+    ]}).kombination("GZT", V=0.0, N=-250.0)
+
     # Und das Haus im Erdbeben: vier Geschosse auf einem Kern aus vier
     # getrennten Wänden 5000 × 250 mm, zwei in x an den Längsseiten, zwei
     # in y an den Stirnseiten, gezeichnet wie im Grundriss, jede an beiden

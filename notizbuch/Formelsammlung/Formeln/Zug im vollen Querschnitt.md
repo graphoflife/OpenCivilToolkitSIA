@@ -1,5 +1,5 @@
 ---
-erzeugt: e295c7b7f225
+erzeugt: cd00cd0846b4
 art: formel
 tags: [formel]
 normstelle: "SIA 263:2013, 5.1.2.1, (38)"
@@ -31,7 +31,7 @@ $$
 
 ## Im Code
 
-- [[opencivil.verbindungen.nachweise#Lochriss._riss|Lochriss._riss]]
+- [[opencivil.verbindungen.nachweise#Lochriss.riss|Lochriss.riss]]
 
 ## Themen
 

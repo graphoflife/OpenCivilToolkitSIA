@@ -1,5 +1,5 @@
 ---
-erzeugt: 25de6599aac3
+erzeugt: cd24564f7de3
 art: formel
 tags: [formel]
 ---
@@ -40,11 +40,12 @@ $$
 
 ## Im Code
 
-- [[opencivil.verbindungen.nachweise#Lochriss._riss|Lochriss._riss]]
+- [[opencivil.verbindungen.nachweise#Lochriss.riss|Lochriss.riss]]
 
 ## Themen
 
 - [[Riss durch die Löcher]]
+- [[Steg von beiden Seiten]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 

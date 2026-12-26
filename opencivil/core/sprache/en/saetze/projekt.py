@@ -2923,4 +2923,68 @@ SAETZE: Dict[str, str] = {
     "Wind ohne Last": "[Wind:Sg] without [Last:sg]",
     "Zu dünne Wände": "[Wand:Pl] too thin",
     "Zu knapper Köcher": "[Köcher:Sg] too tight",
+    "Anschluss": "Attachment",
+    "Höhe z": "Height z",
+    "Kreuzung mit fünf Anschlüssen": "Crossing with five attachments",
+    "Noch ohne Verbindung": "Still without a connection",
+    "Querträger, vorn und hinten": "Cross [Träger:sg], front and back",
+    "Riegel am Stützenkopf": "[Balken:Sg] at the head of the [Stütze:sg]",
+    "Riegel, beidseits": "[Balken:Sg], both sides",
+    "Stahlknoten": "Steel joint",
+    "Strebe unter dem Riegel": "Brace below the [Balken:sg]",
+    "Stütze mit zwei Trägern": "[Stütze:Sg] with two [Träger:pl]",
+    "Stützenkopf mit Strebe": "Head of [Stütze:a] with a brace",
+    "Zu dünne Stütze": "[Stütze:Sg] too slender",
+    "Zugstab am Stützenkopf": "Tension [Stab:sg] at the head of the [Stütze:sg]",
+    "Zwei am selben Ort": "Two in the same place",
+    (
+        "am Knoten sitzt die Verbindung «{sandbox.name}» der Sandbox. Sie beginnt nach jedem Laden"
+        " der Seite neu, und hier rechnete es dann still mit anderem – eine Kopie davon nehmen (⧉)"
+        " und die wählen."):
+        (
+            "the connection “{sandbox.name}” of the sandbox sits at the joint. It starts afresh "
+            "each time the page is loaded, and here it would then silently calculate with "
+            "something else – take a copy of it (⧉) and select that."),
+    "bei Anschluss {n} ist noch keine Verbindung gewählt":
+        "no connection selected yet for attachment {n}",
+    (
+        "die Stütze endet am Knoten, über ihm wirkt nichts – die Kombination «{name}» ausschalten "
+        "oder entfernen: gerechnet werden die der Anschlüsse"):
+        (
+            "the [Stütze:sg] ends at the joint, nothing acts above it – switch off or remove the "
+            "combination “{name}”: those of the attachments are used"),
+    "die Verbindung von Anschluss {n} fehlt – eine andere wählen":
+        "the connection of attachment {n} is missing – select another one",
+    (
+        "die Verbindung «{name}» hat keine Kombination «{kombination}» – am Knoten wirken alle mit"
+        " demselben Namen zusammen"):
+        (
+            "the connection “{name}” has no combination “{kombination}” – at the joint, all with "
+            "the same name act together"),
+    (
+        "die Verbindung «{name}» nimmt «{kombination}» von mehreren Stabenden – für den Knoten "
+        "braucht sie genau eines"):
+        (
+            "the connection “{name}” takes “{kombination}” from several [Stab:sg] ends – for the "
+            "joint it needs exactly one"),
+    "die Verbindung «{name}» rechnet nicht – warum, steht bei ihr":
+        "the connection “{name}” does not calculate – it says why there",
+    "noch kein Anschluss": "no attachment yet",
+    "{name} ({seite})": "{name} ({seite})",
+    "«{name}» hat noch {n} {n:Kombination|Kombinationen}, die der Knoten nicht rechnet: {namen}.":
+        (
+            "“{name}” has {n} more {n:combination|combinations} that the joint does not use: "
+            "{namen}."),
+    "«{name}» rechnet mit einem anderen Stahl der Stütze als der Knoten – denselben wählen":
+        (
+            "“{name}” assumes a different steel for the [Stütze:sg] than the joint – select the "
+            "same one"),
+    "«{name}» rechnet mit einer Stütze {dort}, der Knoten mit einer {hier} – dieselbe wählen":
+        "“{name}” assumes [Stütze:a] {dort}, the joint one {hier} – select the same one",
+    (
+        "«{name}» sitzt an keiner Stütze aus Stahl – an einen Knoten geht ein Fahnenblech, eine "
+        "kurze Stirnplatte, ein Winkelanschluss, ein Stab an Knotenblech oder ein Rahmenknoten"):
+        (
+            "“{name}” does not sit on a steel [Stütze:sg] – a joint takes [Fahnenblech:a], a short"
+            " [Stirnplatte:sg], angle cleats, [Stab:a] on [Knotenblech:a] or [Rahmenknoten:a]"),
 }

@@ -350,6 +350,26 @@ export const ZEICHEN = {
     pfade: ['M2 3h19v8h-7v9H2z', 'M7.5 5.5v12 M10.5 5.5v12', 'M14 16h8v6h-8z'],
     flaechen: ['M15.8 12h4v3h-4z'],
   },
+  // Eine Stütze mit Trägern von beiden Seiten und einer Strebe.
+  'vb-art-stahlknoten': {
+    pfade: ['M9.5 1.5v21 M14.5 1.5v21', 'M1.5 7h8 M1.5 12h8', 'M14.5 7h8 M14.5 12h8', 'M14.5 21.5l7-6'],
+  },
+  'vb-anschluesse': {
+    pfade: ['M9.5 1.5v21 M14.5 1.5v21', 'M1.5 9h8 M1.5 14h8', 'M14.5 9h8 M14.5 14h8'],
+  },
+  // Von oben auf die Stütze geschaut, der Anschluss auf seiner Seite.
+  'vb-seite-links': {
+    pfade: ['M10 6v12 M18 6v12 M10 12h8', 'M2 12h8'],
+  },
+  'vb-seite-rechts': {
+    pfade: ['M6 6v12 M14 6v12 M6 12h8', 'M14 12h8'],
+  },
+  'vb-seite-vorn': {
+    pfade: ['M7 3v12 M17 3v12 M7 9h10', 'M12 9v13'],
+  },
+  'vb-seite-hinten': {
+    pfade: ['M7 9v12 M17 9v12 M7 15h10', 'M12 15V2'],
+  },
   // Eine Stütze, die in ihrem Köcher steckt.
   'vb-art-koecher': {
     pfade: ['M9 2h6v14H9z', 'M3 8h4v10h10V8h4v14H3z'],

@@ -1,6 +1,6 @@
 # Beispiel
 
-966 calculations carried out, 1134 values determined.
+969 calculations carried out, 1136 values determined.
 
 ## Derivation
 
@@ -16777,6 +16777,191 @@ $$
 \alpha_{Zv,\text{GZT}} = \frac{Z_{Rd}}{Z_v} = \frac{401.6\,\mathrm{kN}}{226.4\,\mathrm{kN}} = 1.77 \quad \Rightarrow \quad \text{satisfied}
 $$
 
+### Steel joint: Column with two girders
+
+#### Shape
+
+A column HEA 200 with 2 attachments.
+
+**What sits on the column**
+
+| Attachment | Side | $z\ [\mathrm{mm}]$ |
+| :--- | :--- | ---: |
+| Girder rigidly joined to column | Right | $0$ |
+| Girder on column | Left | $0$ |
+
+**Shear area of the column** *(SIA 263:2013, 5.1.4.1, (41a))*
+
+$$
+A_{v,z} = 1808\,\mathrm{mm}^{2}
+$$
+
+**What the web of the column carries in shear** *(SIA 263:2013, 5.1.4.1)*
+
+$$
+V_{S,Rd} = \frac{\tau_z \cdot A_{v,z}}{\gamma_{M1}} = \frac{205\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1808\,\mathrm{mm}^{2}}{1.05} = 353\,\mathrm{kN}
+$$
+
+> **Assumption:** N, V and M of the column apply just above the topmost attachment, and each attachment brings the forces of its combination with the same name.
+
+> **Assumption:** A girder without moment presses on the column beside its axis: it bends it with its shear force times the distance to its hinge.
+
+> **Assumption:** The forces of a girder apply at the face of the column. A beam system gives them on its axis: the moment in the column then differs from the system by the shear force times this distance.
+
+> **Assumption:** A rigidly connected girder passes on its moment as a couple in its flanges. Between them only the shear in the web counts; the moment is checked above and below.
+
+#### Not verified
+
+The attachments themselves: each is checked at its own connection.
+
+The flexural buckling of the column: only its cross-sections at the joint count here.
+
+Fatigue, earthquake and fire.
+
+### Column at the joint
+
+#### Column at the joint – GZT
+
+**What the attachments bring into the column: H horizontal, F vertical upwards, plus the moment about its axis**
+
+| Attachment | $z\ [\mathrm{mm}]$ | $H\ [\mathrm{kN}]$ | $F\ [\mathrm{kN}]$ | $s \cdot F + C\ [\mathrm{kNm}]$ |
+| :--- | ---: | ---: | ---: | ---: |
+| Girder rigidly joined to column | $145$ | $207.4$ | $0.0$ | $0.0$ |
+| Girder rigidly joined to column | $-145$ | $-207.4$ | $0.0$ | $0.0$ |
+| Girder rigidly joined to column | $0$ | $0.0$ | $-80.0$ | $-7.6$ |
+| Girder on column | $0$ | $0.0$ | $-100.0$ | $14.5$ |
+
+**Equilibrium from top to bottom: F\_i vertical upwards, H\_i horizontal to the right, s\_i from the axis of the column** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+N_u = N_o + \sum F_i \qquad V_u = V_o + \sum H_i \qquad M_u = M_o + \sum \left(s_i \cdot F_i + C_i\right) - V \cdot \Delta z
+$$
+
+**The column from top to bottom**
+
+| Location | $N\ [\mathrm{kN}]$ | $V\ [\mathrm{kN}]$ | $M\ [\mathrm{kNm}]$ |
+| :--- | ---: | ---: | ---: |
+| z = 145 mm, just above | $-250.0$ | $0.0$ | $0.0$ |
+| z = 145 mm, in the web panel | $-250.0$ | $207.4$ | $0.0$ |
+| z = 0 mm, in the web panel | $-250.0$ | $207.4$ | $-30.0$ |
+| z = 0 mm, in the web panel | $-430.0$ | $207.4$ | $-23.1$ |
+| z = -145 mm, in the web panel | $-430.0$ | $207.4$ | $-53.1$ |
+| z = -145 mm, just below | $-430.0$ | $0.0$ | $-53.1$ |
+
+The cut at z = -145 mm, just below governs.
+
+**Plates of the column**
+
+| Plate | Table | $c/t$ | $\alpha$ | $\psi$ | $\text{Limits}\ 1 / 2 / 3$ | Class |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: |
+| HEA 200: Top flange, left | 5b | $78.8/10.0 = 7.9$ | $0.00$ | $–$ | $– / – / –$ | $1$ |
+| HEA 200: Top flange, right | 5b | $78.8/10.0 = 7.9$ | $0.00$ | $–$ | $– / – / –$ | $1$ |
+| HEA 200: Bottom flange, left | 5b | $78.8/10.0 = 7.9$ | $1.00$ | $1.00$ | $7.3 / 8.1 / 11.4$ | $2$ |
+| HEA 200: Bottom flange, right | 5b | $78.8/10.0 = 7.9$ | $1.00$ | $1.00$ | $7.3 / 8.1 / 11.4$ | $2$ |
+| HEA 200: Web | 5a | $134.0/6.5 = 20.6$ | $1.00$ | $-0.39$ | $26.8 / 30.9 / 63.1$ | $1$ |
+
+**Cross-section class – governing: HEA 200: Bottom flange, left** *(SIA 263:2013, 4.3.1.3; tables 5a and 5b)*
+
+$$
+\mathrm{QK} = 2
+$$
+
+**Axial resistance** *(SIA 263:2013, 5.1.2.1, (38))*
+
+$$
+N_{Rd} = A \cdot f_{yd} = 5386\,\mathrm{mm}^{2} \cdot 338\,\mathrm{N}/\mathrm{mm}^{2} = 1821\,\mathrm{kN}
+$$
+
+**Bending resistance about the strong axis** *(SIA 263:2013, 5.1.3)*
+
+$$
+M_{y,Rd} = W_{pl,y} \cdot f_{yd} = 430\,\mathrm{cm}^{3} \cdot 338\,\mathrm{N}/\mathrm{mm}^{2} = 145.3\,\mathrm{kNm}
+$$
+
+**Utilisation by N alone** *(SIA 263:2013, 5.1.6.2, (45))*
+
+$$
+n = \frac{N_{Ed}}{N_{Rd}} = \frac{430\,\mathrm{kN}}{1821\,\mathrm{kN}} = 0.236
+$$
+
+**Coefficient from a, the share of the web in the area** *(SIA 263:2013, 5.1.6.2, (45))*
+
+$$
+\xi = \frac{1}{1 - 0.5 \cdot a} = \frac{1}{1 - 0.5 \cdot 0.257} = 1.148
+$$
+
+**Bending resistance alongside N** *(SIA 263:2013, 5.1.6.2, (45))*
+
+$$
+\begin{aligned}
+  M_{y,N,Rd} &= \min\left[M_{y,Rd} \cdot \xi \cdot \left(1 - n\right);\ M_{y,Rd}\right] \\
+  &= \min\left[145.3\,\mathrm{kNm} \cdot 1.148 \cdot \left(1 - 0.236\right);\ 145.3\,\mathrm{kNm}\right] \\
+  &= 127.4\,\mathrm{kNm}
+\end{aligned}
+$$
+
+**Action against resistance of the column**
+
+$$
+M_{y,Ed} = 53.1\,\mathrm{kNm} \quad \le \quad M_{y,N,Rd} = 127.4\,\mathrm{kNm}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{M-N,\text{GZT}} = \frac{M_{y,N,Rd}}{M_{y,Ed}} = \frac{127.4\,\mathrm{kNm}}{53.1\,\mathrm{kNm}} = 2.40 \quad \Rightarrow \quad \text{satisfied}
+$$
+
+### Shear in the column
+
+#### Shear in the column – GZT
+
+**What the attachments bring into the column: H horizontal, F vertical upwards, plus the moment about its axis**
+
+| Attachment | $z\ [\mathrm{mm}]$ | $H\ [\mathrm{kN}]$ | $F\ [\mathrm{kN}]$ | $s \cdot F + C\ [\mathrm{kNm}]$ |
+| :--- | ---: | ---: | ---: | ---: |
+| Girder rigidly joined to column | $145$ | $207.4$ | $0.0$ | $0.0$ |
+| Girder rigidly joined to column | $-145$ | $-207.4$ | $0.0$ | $0.0$ |
+| Girder rigidly joined to column | $0$ | $0.0$ | $-80.0$ | $-7.6$ |
+| Girder on column | $0$ | $0.0$ | $-100.0$ | $14.5$ |
+
+**Equilibrium from top to bottom: F\_i vertical upwards, H\_i horizontal to the right, s\_i from the axis of the column** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+N_u = N_o + \sum F_i \qquad V_u = V_o + \sum H_i \qquad M_u = M_o + \sum \left(s_i \cdot F_i + C_i\right) - V \cdot \Delta z
+$$
+
+**The column from top to bottom**
+
+| Location | $N\ [\mathrm{kN}]$ | $V\ [\mathrm{kN}]$ | $M\ [\mathrm{kNm}]$ |
+| :--- | ---: | ---: | ---: |
+| z = 145 mm, just above | $-250.0$ | $0.0$ | $0.0$ |
+| z = 145 mm, in the web panel | $-250.0$ | $207.4$ | $0.0$ |
+| z = 0 mm, in the web panel | $-250.0$ | $207.4$ | $-30.0$ |
+| z = 0 mm, in the web panel | $-430.0$ | $207.4$ | $-23.1$ |
+| z = -145 mm, in the web panel | $-430.0$ | $207.4$ | $-53.1$ |
+| z = -145 mm, just below | $-430.0$ | $0.0$ | $-53.1$ |
+
+The cut at z = 145 mm, in the web panel governs.
+
+**What the web of the column carries in shear** *(SIA 263:2013, 5.1.4.1)*
+
+$$
+V_{S,Rd} = 353\,\mathrm{kN}
+$$
+
+**Shear against resistance**
+
+$$
+V_{Ed} = 207.4\,\mathrm{kN} \quad \le \quad V_{S,Rd} = 353\,\mathrm{kN}
+$$
+
+**Degree of compliance**
+
+$$
+\alpha_{V,\text{GZT}} = \frac{V_{S,Rd}}{V_{Ed}} = \frac{353\,\mathrm{kN}}{207.4\,\mathrm{kN}} = 1.70 \quad \Rightarrow \quad \text{satisfied}
+$$
+
 ### Bearing capacity failure: Fundament Stütze
 
 **Angle of internal friction, characteristic, “Gravel, sandy”**
@@ -24737,6 +24922,12 @@ $$
 b_t = \min\left[m_1;\ \frac{p}{2}\right] + \min\left[m_1;\ \frac{h_B - p}{2}\right]
 $$
 
+**What the web of the column carries in shear** *(SIA 263:2013, 5.1.4.1)*
+
+$$
+V_{S,Rd} = \frac{\tau_z \cdot A_{v,z}}{\gamma_{M1}}
+$$
+
 ### Shearing of the bolts
 
 **Component along the member, from N and M** *(SIA 263:2013, 6.6.3.1)*
@@ -26151,6 +26342,44 @@ $$
 
 $$
 Z_{Rd} = A_s \cdot f_{yd}
+$$
+
+### Column at the joint
+
+**Equilibrium from top to bottom: F\_i vertical upwards, H\_i horizontal to the right, s\_i from the axis of the column** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+N_u = N_o + \sum F_i \qquad V_u = V_o + \sum H_i \qquad M_u = M_o + \sum \left(s_i \cdot F_i + C_i\right) - V \cdot \Delta z
+$$
+
+**Axial resistance** *(SIA 263:2013, 5.1.2.1, (38))*
+
+$$
+N_{Rd} = A \cdot f_{yd}
+$$
+
+**Bending resistance about the strong axis** *(SIA 263:2013, 5.1.3)*
+
+$$
+M_{y,Rd} = W_{pl,y} \cdot f_{yd}
+$$
+
+**Utilisation by N alone** *(SIA 263:2013, 5.1.6.2, (45))*
+
+$$
+n = \frac{N_{Ed}}{N_{Rd}}
+$$
+
+**Coefficient from a, the share of the web in the area** *(SIA 263:2013, 5.1.6.2, (45))*
+
+$$
+\xi = \frac{1}{1 - 0.5 \cdot a}
+$$
+
+**Bending resistance alongside N** *(SIA 263:2013, 5.1.6.2, (45))*
+
+$$
+M_{y,N,Rd} = \min\left[M_{y,Rd} \cdot \xi \cdot \left(1 - n\right);\ M_{y,Rd}\right]
 $$
 
 ### Foundation
@@ -27984,6 +28213,25 @@ $$
 | Strut in the longitudinal walls | GZT | $D_{Rd} = 1343.3\,\mathrm{kN}$ | $D_{Ed} = 355.7\,\mathrm{kN}$ | $3.78$ |
 | Vertical bars of the socket | GZT | $Z_{Rd} = 401.6\,\mathrm{kN}$ | $Z_v = 226.4\,\mathrm{kN}$ | $1.77$ |
 
+### Column with two girders
+
+**Data for the connection**
+
+$$
+
+$$
+
+**What acts where**
+
+| Combination | N at the top [kN] | N at the bottom [kN] | V at the bottom [kN] | M at the bottom [kNm] | Largest shear in the web [kN] |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| GZT | $-250.0$ | $-430.0$ | $0.0$ | $-53.1$ | $207.4$ |
+
+| Verification | Designation | Resistance | Action | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Column at the joint | GZT | $M_{y,N,Rd} = 127.4\,\mathrm{kNm}$ | $M_{y,Ed} = 53.1\,\mathrm{kNm}$ | $2.40$ |
+| Shear in the column | GZT | $V_{S,Rd} = 353.0\,\mathrm{kN}$ | $V_{Ed} = 207.4\,\mathrm{kN}$ | $1.70$ |
+
 ### Fundament Stütze
 
 **Foundation data**
@@ -29269,6 +29517,8 @@ All verifications performed are satisfied.
 | Degree of compliance Shear force at the base – GZT | $\alpha_{V,\text{GZT}}$ | $5.50$ |  | calculated |
 | Thickness of the base plate | $t$ | $25$ | mm | Default |
 | Thickness of the mortar joint | $t_m$ | $30$ | mm | Default |
+| Degree of compliance Column at the joint – GZT | $\alpha_{M-N,\text{GZT}}$ | $2.40$ |  | calculated |
+| Degree of compliance Shear in the column – GZT | $\alpha_{V,\text{GZT}}$ | $1.70$ |  | calculated |
 | Throat thickness of the fillet weld, on each side of the plate | $a$ | $6$ | mm | Default |
 | Edge distance in the plate at top and bottom | $e_1$ | $40$ | mm | Default |
 | Edge distance in the plate to its end | $e_2$ | $40$ | mm | Default |

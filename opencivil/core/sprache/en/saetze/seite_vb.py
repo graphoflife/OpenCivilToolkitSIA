@@ -219,4 +219,26 @@ SAETZE: Dict[str, str] = {
     "Wie die Flächen der Stütze und des Köchers sind":
         "What the faces of the [Stütze:sg] and of the [Köcher:sg] are like",
     "{h} × {b}, {t} tief": "{h} × {b}, {t} deep",
+    "Am Knoten": "At the joint",
+    "Anschluss vom Knoten nehmen – die Verbindung bleibt im Projekt":
+        "Take the attachment off the joint – the connection stays in the [Projekt:sg]",
+    "Anschluss {n}": "Attachment {n}",
+    "Anschlüsse": "Attachments",
+    "Anschlüsse an der Stütze": "Attachments on the [Stütze:sg]",
+    "Eine Verbindung aus diesem Projekt, die an einer Stütze sitzt":
+        "A connection from this [Projekt:sg] that sits on [Stütze:a]",
+    "Noch kein Anschluss: Träger und Streben, die an dieser Stütze sitzen, hier dazunehmen.":
+        "No attachment yet: add the [Träger:pl] and braces that sit on this [Stütze:sg] here.",
+    (
+        "Noch keine Verbindung an einer Stütze: zuerst etwa ein Fahnenblech oder einen "
+        "Rahmenknoten anlegen."):
+        (
+            "No connection on [Stütze:a] yet: first create for instance [Fahnenblech:a] or "
+            "[Rahmenknoten:a]."),
+    "Ob die Stütze über dem Knoten weitergeht": "Whether the [Stütze:sg] continues above the joint",
+    "Wie hoch ihre Achse sitzt, nach oben positiv":
+        "How high its [Achse:sg] sits, positive upwards",
+    "Wo sie an der Stütze sitzt": "Where it sits on the [Stütze:sg]",
+    "{n} {n:Anschluss|Anschlüsse}": "{n} {n:attachment|attachments}",
+    "{stuetze}, {n} {n:Anschluss|Anschlüsse}": "{stuetze}, {n} {n:attachment|attachments}",
 }

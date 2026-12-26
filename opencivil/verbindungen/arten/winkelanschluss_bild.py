@@ -46,6 +46,7 @@ def _ansicht(f: "Form") -> Sicht:
     oben = (f.ende.h / 2.0 - f.oben) * mm
     unten, x = oben - f.h_W * mm, f.w_1 * mm
     tragendes_von_der_seite(s, f.anschluss, f.tragend, f.ende)
+    s.vom_tragenden = len(s.teile)
     traeger_von_der_seite(s, f.ende, g, ende)
     s.rechteck(Rolle.BLECH, (0.0, f.b_1 * mm), (unten, oben))
     s.linie(Rolle.KANTE, (f.t * mm, unten), (f.t * mm, oben))

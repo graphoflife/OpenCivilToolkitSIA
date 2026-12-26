@@ -202,7 +202,7 @@ class Aufbau:
         name = getattr(eintrag, "anzeigename", eintrag.name)
         grund = fehler.grund_bei(wo)
         self.unfertige[eintrag.kennung] = Unfertiges(liste, name, wo, grund, fehler.falsch,
-                                                       eintrag)
+                                                       eintrag, fehler.form)
         self.warnen(raum, T("{wo}: {grund} → nichts zu rechnen.", wo=wo, grund=grund))
 
     def ohne_nachweis(self, teil: "Bauteil", wo: str, grund: str) -> None:
@@ -474,6 +474,9 @@ class Unfertiges:
     falsch: bool = False
     eintrag: Any = None
     """Der Eintrag selbst -- was er zeigt, auch ohne zu rechnen, liest die Zeichnung aus ihm."""
+
+    form: Any = None
+    """Was schon gebaut war (:attr:`~opencivil.projekt.meldung.ProjektFehler.form`)."""
 
     @property
     def meldung(self) -> str:

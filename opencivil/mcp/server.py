@@ -54,7 +54,9 @@ Balkensystem: von_stabenden nennt das System und die Stäbe, an deren Anfang (an
 (enden) sie sitzt. Ihre Masse stehen unter dem Namen ihrer art; ein Stab an einem Knotenblech \
 trägt nur N. Was eine Verbindung nicht prüft, sagt ihre Herleitung unter «Nicht geprüft»; \
 ein Nachweis, für den die Norm keine Formel gibt, ist nicht erfüllt, sondern offen, mit seinem \
-Grund.
+Grund. Ein stahlknoten fasst Verbindungen an derselben Stütze zusammen: seine anschluesse nennen \
+je die Kennung einer Verbindung, ihre seite und ihre Höhe z; seine Kombinationen gelten in der \
+Stütze über ihm und finden die der Anschlüsse am gleichen Namen.
 
 In Balkensystem, Decke und Mauerwerk sagt jeder Lastfall mit einwirkung, was er ist; mit \
 automatisch = true bilden sich daraus alle Kombinationen nach SIA 260. Sie stehen nicht unter \

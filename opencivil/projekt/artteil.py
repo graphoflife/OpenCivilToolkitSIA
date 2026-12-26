@@ -10,7 +10,7 @@ die mehrere Arten teilen: ein Profil braucht einen Steg (:func:`nur_i_profile`).
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any, Dict, Iterable, Iterator, Tuple
+from typing import TYPE_CHECKING, Any, Dict, Iterable, Iterator, List, Tuple
 
 from opencivil.core.sprache import T, ohne_punkt
 from opencivil.projekt.eintraege import Beschreibung
@@ -50,6 +50,10 @@ class Artteil(Beschreibung):
     def regeln_der_art(self, eintrag: "VerbindungEintrag", wo: str) -> Iterator[ProjektFehler]:
         """Was am ganzen Eintrag nur für diese Art gilt -- ohne eigene Regel nichts."""
         return iter(())
+
+    def bezuege(self) -> List[str]:
+        """Die anderen Verbindungen, auf die ihre Masse zeigen -- nur bei einem Knoten."""
+        return []
 
     def laengs_des_stegs(self) -> bool:
         """Ob ihr V längs des Stegs wirkt -- sonst längs der Flansche."""

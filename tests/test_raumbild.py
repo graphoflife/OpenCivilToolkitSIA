@@ -37,9 +37,10 @@ class TestRaumbild(unittest.TestCase):
 
     def test_jede_art_steht_im_raum(self):
         self.assertEqual({art for art, *_ in self.formen}, set(Verbindungsart))
-        for _, name, form in self.formen:
+        for art, name, form in self.formen:
             with self.subTest(name):
-                self.assertGreater(len(form.raumbild().als_liste()), 1)
+                # Die Anschlüsse eines Knotens kennt nur der Aufbau: sein ganzes Bild prüft test_stahlknoten.
+                self.assertGreaterEqual(len(form.raumbild().als_liste()), 1 if art is Verbindungsart.STAHLKNOTEN else 2)
 
     def test_die_koerper_sind_so_gross_wie_die_ansicht(self):
         """Was die Ansicht zeigt, reicht im Raum gleich hoch und mindestens so weit nach links und rechts."""

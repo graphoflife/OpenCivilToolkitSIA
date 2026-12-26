@@ -35,8 +35,8 @@ def verbindungen(p: Projekt) -> None:
     genagelten Lochbleche (:func:`_lochbleche`), die Stützenfüsse
     (:func:`_stuetzenfuesse`), die eingespannten (:func:`_einspannungen`), die
     Träger auf Beton (:func:`_stahlauflager`), die Konsolen (:func:`_konsolen`), die
-    ausgeklinkten Auflager (:func:`_betonauflager`), die Ankerplatten (:func:`_ankerplatten`)
-    und die Köcher (:func:`_koecher`).
+    ausgeklinkten Auflager (:func:`_betonauflager`), die Ankerplatten (:func:`_ankerplatten`), die
+    Köcher (:func:`_koecher`) und die Stahlknoten (:func:`_stahlknoten`).
     """
     haupt = p.verbindung(T("Nebenträger am Hauptträger"), traeger="IPE 360", tragend="IPE 500",
                          fahnenblech={"anschluss": "traegersteg", "gelenk": "naht", "t": 12.0,
@@ -96,6 +96,7 @@ def verbindungen(p: Projekt) -> None:
     _betonauflager(p)
     _ankerplatten(p)
     _koecher(p)
+    _stahlknoten(p)
 
 
 def _stirnplatten(p: Projekt) -> None:
@@ -718,3 +719,49 @@ def _koecher(p: Projekt) -> None:
         T("Volle Last"), V=60.0, N=-300.0, M=180.0)
     p.verbindung(T("Zu dünne Wände"), art="koecher", koecher={"d_w": 100.0}).kombination(
         T("Volle Last"), V=30.0, N=-600.0, M=150.0)
+
+
+def _stahlknoten(p: Projekt) -> None:
+    """
+    Eine Stütze, die weitergeht: links und rechts derselbe biegesteife Träger, vorn und
+    hinten derselbe an einer Stirnplatte, mit denselben Schrauben, und darunter vorn eine
+    Strebe. Eine, die am Knoten endet, mit einem Träger und einer Strebe. Eine zu dünne. Einer, in dem
+    sich zwei überdecken, und einer, dem ein Anschluss fehlt.
+    """
+    rahmen = p.verbindung(T("Riegel, beidseits"), art="rahmenknoten", tragend="HEB 240", rahmenknoten={
+        "rippen": "beide", "b_R": 110.0, "t_R": 12.0})
+    platte = p.verbindung(T("Querträger, vorn und hinten"), art="stirnplatte", traeger="IPE 160", tragend="HEB 240",
+                          stirnplatte={"anschluss": "stuetzensteg", "schrauben": {
+                              "groesse": "M12", "reihen": 2, "abstaende": "eigene", "w": 80.0, "p_1": 50.0, "e_1": 30.0,
+                              "e_2": 25.0}})
+    strebe = p.verbindung(T("Strebe unter dem Riegel"), art="knotenblech")
+    for name, r, q, s in ((T("Volle Last"), (90.0, 0.0, -80.0), (30.0, 0.0), 60.0),
+                          (T("Mit Wind"), (60.0, -20.0, 50.0), (20.0, 0.0), -30.0)):
+        rahmen.kombination(name, V=r[0], N=r[1], M=r[2])
+        platte.kombination(name, V=q[0], N=q[1])
+        strebe.kombination(name, V=0.0, N=s)
+    kreuzung = p.verbindung(T("Kreuzung mit fünf Anschlüssen"), art="stahlknoten", tragend="HEB 240", stahlknoten={
+        "anschluesse": [{"verbindung": rahmen.kennung, "seite": "links"},
+                        {"verbindung": rahmen.kennung, "seite": "rechts"},
+                        {"verbindung": platte.kennung, "seite": "vorn"},
+                        {"verbindung": platte.kennung, "seite": "hinten"},
+                        {"verbindung": strebe.kennung, "seite": "vorn", "z": -420.0}]})
+    kreuzung.kombination(T("Volle Last"), V=0.0, N=-900.0)
+    kreuzung.kombination(T("Mit Wind"), V=25.0, N=-600.0, M=30.0)
+
+    ecke = p.verbindung(T("Riegel am Stützenkopf"), art="rahmenknoten", rahmenknoten={"stuetzenende": "endet"})
+    ecke.kombination(T("Volle Last"), V=60.0, M=-45.0)
+    zug = p.verbindung(T("Zugstab am Stützenkopf"), art="knotenblech")
+    zug.kombination(T("Volle Last"), V=0.0, N=80.0)
+    p.verbindung(T("Stützenkopf mit Strebe"), art="stahlknoten", stahlknoten={
+        "stuetzenende": "endet", "anschluesse": [{"verbindung": ecke.kennung, "seite": "rechts"},
+                                                 {"verbindung": zug.kennung, "seite": "links", "z": -40.0}]})
+
+    einer = [{"verbindung": ecke.kennung, "seite": "rechts"}]
+    p.verbindung(T("Zu dünne Stütze"), art="stahlknoten", stahlknoten={"anschluesse": einer}).kombination(
+        T("Volle Last"), V=60.0, N=-1700.0, M=40.0)
+    p.verbindung(T("Zwei am selben Ort"), art="stahlknoten", stahlknoten={
+        "anschluesse": [*einer, {"verbindung": zug.kennung, "seite": "rechts", "z": 200.0}]}).kombination(
+        T("Volle Last"), V=0.0, N=-100.0)
+    p.verbindung(T("Noch ohne Verbindung"), art="stahlknoten", stahlknoten={
+        "anschluesse": [*einer, {"seite": "links"}]}).kombination(T("Volle Last"), V=0.0, N=-100.0)

@@ -58,6 +58,7 @@ from opencivil.verbindungen.mittel.schraube import (
     lochleibung,
 )
 from opencivil.verbindungen.raumbild import Raumbild
+from opencivil.verbindungen.stuetzenknoten import Knotenanschluss
 from opencivil.verbindungen.zeichnung import Sicht
 
 REFERENZ_HEBEL = "SIA 263:2013, 6.6.3.1"
@@ -352,6 +353,7 @@ class Fahnenblech(Verbindung):
     WAS = T("Fahnenblech")
     VORGABEN = (*VORGABEN_SCHRAUBEN, *VORGABEN_BLECH, *traegerende.VORGABEN)
     FORM = Form
+    AM_KNOTEN = True
     WAHLEN = ("anschluss", "traeger", "tragend", "groesse", "klasse", "fuge", "spalten",
               "abstaende", "lage", "ausklinkung")
     NACHWEISE = pruefungen.NACHWEISE
@@ -381,6 +383,15 @@ class Fahnenblech(Verbindung):
         b.bausteine = b.form.bausteine()
         b.wirkungen = {k.kennung: b.form.wirkung(k, self.gelenk) for k in self.kombinationen}
         b.hinweise = hinweise(b.form, e)
+
+    def am_knoten(self, b: Verbindungsbefund) -> Optional[Knotenanschluss]:
+        """V greift dort an, wo das Gelenk am weitesten weg liegen kann."""
+        f: Form = b.form
+        if self.anschluss is Anschluss.TRAEGERSTEG:
+            return None
+        mitte, halb = f.versatz, f.h_p / 2.0
+        return Knotenanschluss(self.anschluss.am_steg, min(-f.h / 2.0, mitte - halb), max(f.h / 2.0, mitte + halb),
+                               hebel=0.0 if self.gelenk is Gelenk.NAHT else f.z, blech=(mitte - halb, mitte + halb))
 
     def nachweise(self) -> List[pruefungen.Verbindungsnachweis]:
         """Den Steg des tragenden Bauteils und den Rest des Trägers nur, wo es sie gibt."""

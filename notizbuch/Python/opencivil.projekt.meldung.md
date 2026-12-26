@@ -1,5 +1,5 @@
 ---
-erzeugt: bfeced98e783
+erzeugt: e51c63bb273e
 art: modul
 tags: [modul]
 ---
@@ -97,6 +97,9 @@ ohne Platz. Es fehlt nur etwas, wo man ergänzt: ein Name, eine Zahl,
 eine Schicht, eine Wahl – auch eine neue, wo es die gewählte nicht mehr
 gibt. Seit 2026-12-03 sagt es jede Regel (Benutzer: «Rot für alle
 Widersprüche»); bis dahin nur einige.
+
+`form`: was gebaut war, als es nicht aufging – ein Bild zeigt es, auch
+wo nichts rechnet, etwa zwei Anschlüsse, die sich überdecken.
 
 #### ProjektFehler.grund_bei
 
@@ -290,6 +293,7 @@ def _benannt(bezeichnung: str, name: Any, kennung: Any) -> Optional[str]
 - [[opencivil.projekt.aufbau.querschnittsanalyse]]
 - [[opencivil.projekt.aufbau.schnee_wind]]
 - [[opencivil.projekt.aufbau.setzung]]
+- [[opencivil.projekt.aufbau.stahlknoten]]
 - [[opencivil.projekt.aufbau.stuetzmauer]]
 - [[opencivil.projekt.aufbau.verbindung]]
 - [[opencivil.projekt.aufbau.von_stabenden]]

@@ -9,6 +9,9 @@ Kombination (:func:`bauen`). Passen die Masse nicht zusammen -- ein Blech
 höher als der Steg, ein Abstand unter dem kleinsten --, rechnet sie nicht,
 rot, mit den Sätzen des Kerns.
 
+Ein Stahlknoten fasst andere Verbindungen des Projekts zusammen: seine Teile und
+Kombinationen kommen aus ihnen (:mod:`.stahlknoten`).
+
 Neben den Kombinationen von Hand stehen die aus einem Balkensystem
 (:mod:`.von_stabenden`); ihre Herleitung steht vor den Nachweisen, und jeder
 Nachweis zeigt von ihnen die massgebende.
@@ -28,12 +31,14 @@ from opencivil.verbindungen import (
     nachweise_fuss as am_fuss, nachweise_holz as am_holz, nachweise_holzfuss as am_holzfuss,
     nachweise_knoten as am_knoten, nachweise_ankerplatte as an_ankerplatte,
     nachweise_ausklinkung as an_ausklinkung, nachweise_koecher as am_koecher, nachweise_stabwerk as am_stabwerk,
+    nachweise_stahlknoten as an_der_stuetze,
     nachweise_stoss as am_stoss, nachweise_versatz as am_versatz, nachweise_vollgewinde as am_gewinde,
 )
-from opencivil.verbindungen.arten import ARTEN
+from opencivil.verbindungen.arten import ARTEN, Verbindungsart
 from opencivil.verbindungen.bauteil import Verbindungsbefund
 
 from opencivil.projekt.aufbau.kern import Aufbau, Bauteil, material_von, ohne_kombination
+from opencivil.projekt.aufbau.stahlknoten import knotenteile
 from opencivil.projekt.aufbau.von_stabenden import von_stabenden
 
 if TYPE_CHECKING:
@@ -41,14 +46,15 @@ if TYPE_CHECKING:
 
 #: Die Felder der Nachweise aller Arten, in der Folge der Herleitung: zuerst
 #: die Verbindungsmittel, dann das Holz, dann der Stahl, der Stoss, der Rahmenknoten, der Stützenfuss,
-#: der Träger auf Beton, die Ankerplatte, die Fuge im Beton, die Konsole, das ausgeklinkte Auflager und der Köcher.
+#: der Träger auf Beton, die Ankerplatte, die Fuge im Beton, die Konsole, das ausgeklinkte Auflager, der Köcher
+#: und die Stütze an einem Knoten mit mehreren Anschlüssen.
 FELDER = tuple(f"verbindung_{k.FELD}" for k in (
     am_blech.Abscheren, am_formteil.Formteiltrag, *am_holz.NACHWEISE, *am_druck.NACHWEISE, *am_versatz.NACHWEISE,
     *am_gewinde.NACHWEISE[:3], *am_holzfuss.NACHWEISE,
     *am_blech.NACHWEISE[1:], am_blech.Stirnkraft, *am_stoss.EIGENE, *am_knoten.NACHWEISE,
     am_fuss.Fussdruck, *am_anker.NACHWEISE[:3],
     *am_fuss.NACHWEISE[1:], *am_auflager.NACHWEISE, *an_ankerplatte.EIGENE, *am_beton.NACHWEISE,
-    *am_stabwerk.NACHWEISE, *an_ausklinkung.EIGENE, *am_koecher.NACHWEISE))
+    *am_stabwerk.NACHWEISE, *an_ausklinkung.EIGENE, *am_koecher.NACHWEISE, *an_der_stuetze.NACHWEISE))
 
 #: Je Materialfeld des Eintrags die Rolle des Stoffs im Kern und wie ihn die Maske nennt.
 STOFFE = {"stahl_traeger": ("traeger", T("Stahl des Trägers")),
@@ -70,16 +76,20 @@ def bauen(art: "Bauteilart", eintrag: VerbindungEintrag, aufbau: Aufbau) -> Baut
     if von is not None:
         eintrag = von.eingesetzt(eintrag)
     kombinationen = [k.fuer_den_kern() for k in eintrag.kombinationen if k.aktiv]
+    wahlen, knoten = eintrag.wahlen(), None
+    if eintrag.art is Verbindungsart.STAHLKNOTEN:
+        knoten = knotenteile(eintrag, aufbau, von, wo)
+        kombinationen, wahlen = list(knoten.kombinationen), {**wahlen, "glieder": knoten.glieder}
     verbindung = ARTEN[eintrag.art](
         name=eintrag.name, kennung=eintrag.kennung, praefix=f"{art.raum}.{eintrag.kennung}",
         stoffe={rolle: material_von(aufbau.baustoffe, eintrag, feld, wo, heisst)
                 for feld, (rolle, heisst) in STOFFE.items() if wirkt(eintrag, feld)},
-        kombinationen=kombinationen, vorgaben=eintrag.kernvorgaben(), **eintrag.wahlen())
+        kombinationen=kombinationen, vorgaben=eintrag.kernvorgaben(), **wahlen)
     verbindung.ins_rechenwerk(aufbau.werk)
     teil = Bauteil(selbst, art, verbindung)
     befund: Verbindungsbefund = aufbau.befund_im_aufbau(teil)
     if not befund.bereit:
-        raise ProjektFehler(ohne_punkt(verbunden(befund.meldungen)), wo=wo, falsch=True)
+        raise ProjektFehler(ohne_punkt(verbunden(befund.meldungen)), wo=wo, falsch=True, form=befund.form)
     teil.hinweise = list(befund.hinweise)
     if von is not None:
         teil.aus_system, teil.sammlung = von, von.sammlung()
@@ -87,6 +97,12 @@ def bauen(art: "Bauteilart", eintrag: VerbindungEintrag, aufbau: Aufbau) -> Baut
         aufbau.werk.registriere(herleitung)
         teil.vorab.append(herleitung.id)
         teil.hinweise = [*von.hinweise, *teil.hinweise]
+    if knoten is not None:
+        teil.hinweise = [*knoten.hinweise, *teil.hinweise]
+        teil.sammlung = teil.sammlung or knoten.sammlung
+        if knoten.offen:
+            aufbau.ohne_nachweis(teil, wo, knoten.offen)
+            return teil
     if not kombinationen:
         aufbau.ohne_nachweis(teil, wo, ohne_kombination(eintrag.kombinationen))
         return teil

@@ -47,6 +47,7 @@ from opencivil.verbindungen.bauteil import Kraftspalte, Verbindung, Verbindungsb
 from opencivil.verbindungen.knoten import Flanschnaht, Knoten, Rippe, Stegbleche, Stelle
 from opencivil.verbindungen.mittel import kehlnaht, krafteinleitung
 from opencivil.verbindungen.raumbild import Raumbild
+from opencivil.verbindungen.stuetzenknoten import Knotenanschluss
 from opencivil.verbindungen.zeichnung import Sicht
 
 #: Wie schlank ein Stegblech höchstens ist: so beult es unter Schub in keiner Sorte
@@ -276,6 +277,7 @@ class Rahmenknoten(Verbindung):
     WAS = T("Rahmenknoten")
     VORGABEN = VORGABEN
     FORM = Form
+    AM_KNOTEN = True
     WAHLEN = ("traeger", "tragend", "stuetzenende", "flanschnaht", "rippen", "verstaerkung")
     NACHWEISE = pruefungen.NACHWEISE
     MASSE = ("a_f", "a", "t_R", "b_R", "t_S", "b_S")
@@ -363,6 +365,13 @@ class Rahmenknoten(Verbindung):
             flanschnaht=None if f.a_f is None else Flanschnaht(
                 min(oben.b_f, unten.b_f), f.am_traeger("t_w"), f.am_traeger("r")),
             rippe=rippe, bleche=bleche)
+
+    def am_knoten(self, b: Verbindungsbefund) -> Optional[Knotenanschluss]:
+        """Sein Moment geht als Kräftepaar durch die Flansche: dazwischen liegt das Schubfeld."""
+        f, k = b.form, b.bausteine
+        halb = f.am_traeger("h") / 2.0
+        return Knotenanschluss(False, -halb, halb, z=k.z, V_bleche=k.bleche.V if k.bleche else 0.0,
+                               endet=f.c_o is not None)
 
     def nachweise(self) -> List[pruefungen.Verbindungsnachweis]:
         """Ohne die Nähte von Teilen, die es nicht gibt, und die, die keinen Nachweis brauchen."""

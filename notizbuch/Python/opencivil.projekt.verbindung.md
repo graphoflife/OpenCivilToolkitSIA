@@ -1,5 +1,5 @@
 ---
-erzeugt: ab009b4b409a
+erzeugt: 7ddfe8c311f4
 art: modul
 tags: [modul]
 ---
@@ -49,6 +49,7 @@ von 220 × 12 mm, V in 60 mm Abstand, weit weg von jedem Rand.
 Eine Stütze 400 × 400, 950 mm tief in einem Köcher mit glatten Flächen, Wänden von
 250 mm und 75 mm Verguss mit f_ck = 30 N/mm²; oben und unten je vier Ringe ⌀14, auf jeder
 Seite sechs senkrechte ⌀14.
+Ein Stahlknoten beginnt ohne Anschluss, an einer Stütze, die weitergeht.
 
 ## Inhalt
 
@@ -405,6 +406,7 @@ Eine Verbindung – siehe Dateikopf.
 - `rahmenknoten: RahmenknotenEintrag = teil(RahmenknotenEintrag, heisst=T('Rahmenknoten'))`
 - `traegerstoss: TraegerstossEintrag = teil(TraegerstossEintrag, heisst=T('Trägerstoss'))`
 - `stuetzenstoss: StuetzenstossEintrag = teil(StuetzenstossEintrag, heisst=T('Stützenstoss'))`
+- `stahlknoten: StahlknotenEintrag = teil(StahlknotenEintrag, heisst=T('Stahlknoten'))`
 - `schlitzblech: SchlitzblechEintrag = teil(SchlitzblechEintrag, heisst=T('Schlitzblech'))`
 - `aussenbleche: AussenblecheEintrag = teil(AussenblecheEintrag, heisst=T('Bleche aussen'))`
 - `lochblech: LochblechEintrag = teil(LochblechEintrag, heisst=T('Lochbleche'))`
@@ -437,6 +439,8 @@ Eine Verbindung – siehe Dateikopf.
 ```python
 def bezuege(self) -> List[str]
 ```
+
+Das Balkensystem, dessen Kräfte sie nimmt, und die Verbindungen, die ein Knoten zusammenfasst.
 
 #### VerbindungEintrag.artteil
 
@@ -550,6 +554,7 @@ Eine Kombination: `V` und `N` in kN, Zug positiv, `M` in kNm.
 - [[opencivil.projekt]]
 - [[opencivil.projekt.artteil]]
 - [[opencivil.projekt.aufbau]]
+- [[opencivil.projekt.aufbau.stahlknoten]]
 - [[opencivil.projekt.aufbau.verbindung]]
 - [[opencivil.projekt.aufbau.von_stabenden]]
 - [[opencivil.projekt.baukasten]]

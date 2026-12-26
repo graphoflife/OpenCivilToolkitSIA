@@ -1,5 +1,5 @@
 ---
-erzeugt: 2489033369fc
+erzeugt: c40b5371b410
 art: modul
 tags: [modul]
 ---
@@ -61,7 +61,7 @@ rechnet – eine Verbindung, deren Abstände zu klein sind, zeigt welche.
 - `daten: Callable[[Aufbau, str, Loesung], Dict[str, Any]]`
 - `leer: Callable[[Meldungen], Dict[str, Any]] = _nur_meldungen`
 - `im_fall: Optional[Fallbilder] = None`
-- `trotzdem: Optional[Callable[[Any], Dict[str, Any]]] = None`
+- `trotzdem: Optional[Callable[[Any, Any], Dict[str, Any]]] = None`
 
 ### _leer
 

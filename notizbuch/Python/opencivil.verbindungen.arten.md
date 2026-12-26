@@ -1,5 +1,5 @@
 ---
-erzeugt: 29f211fb8ca3
+erzeugt: 0f99f150a5a9
 art: modul
 tags: [modul]
 ---
@@ -66,6 +66,8 @@ wie. Gespeichert ist nur die Art; sie kennt ihre Paarung.
 - [[opencivil.verbindungen.arten.schwellebeton]] – eine Schwelle aus Holz auf Beton.
 - [[opencivil.verbindungen.arten.stahlauflager]] – ein Stahlträger liegt mit seinem Ende auf Beton.
 - [[opencivil.verbindungen.arten.stahlauflager_bild]] – Ansicht und Grundriss eines Stahlträgers auf Beton.
+- [[opencivil.verbindungen.arten.stahlknoten]] – mehrere Anschlüsse an einer Stütze aus Stahl.
+- [[opencivil.verbindungen.arten.stahlknoten_bild]] – Ansichten eines Knotens mit mehreren Anschlüssen.
 - [[opencivil.verbindungen.arten.stirnplatte]] – ein Träger mit einer kurzen Stirnplatte.
 - [[opencivil.verbindungen.arten.stirnplatte_bild]] – Ansicht und Schnitt einer kurzen Stirnplatte.
 - [[opencivil.verbindungen.arten.stuetzenfuss]] – eine Stahlstütze auf Beton.
@@ -117,6 +119,7 @@ Womit verbunden wird.
 - `RAHMENKNOTEN = ('rahmenknoten', beschriftung(T('Rahmenknoten')), T('Biegesteif: Flan…`
 - `TRAEGERSTOSS = ('traegerstoss', beschriftung(T('Trägerstoss')), T('Biegesteif: zwei …`
 - `STUETZENSTOSS = ('stuetzenstoss', beschriftung(T('Stützenstoss')), T('Zwei Stücke der…`
+- `STAHLKNOTEN = ('stahlknoten', beschriftung(T('Stahlknoten')), T('Mehrere Anschlüsse…`
 - `SCHLITZBLECH = ('schlitzblech', beschriftung(T('Schlitzblech')), T('Ein bis vier Ble…`
 - `AUSSENBLECHE = ('aussenbleche', beschriftung(T('Bleche aussen')), T('Zwei Bleche aus…`
 - `LOCHBLECH = ('lochblech', beschriftung(T('Lochbleche')), T('Zwei dünne Lochbleche…`
@@ -180,6 +183,7 @@ def paarung(self) -> Paarung
 - [[opencivil.verbindungen.arten.schwelle]]
 - [[opencivil.verbindungen.arten.schwellebeton]]
 - [[opencivil.verbindungen.arten.stahlauflager]]
+- [[opencivil.verbindungen.arten.stahlknoten]]
 - [[opencivil.verbindungen.arten.stirnplatte]]
 - [[opencivil.verbindungen.arten.stuetzenfuss]]
 - [[opencivil.verbindungen.arten.stuetzenstoss]]

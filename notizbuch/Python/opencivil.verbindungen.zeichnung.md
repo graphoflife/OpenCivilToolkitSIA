@@ -1,5 +1,5 @@
 ---
-erzeugt: beb67996ef9f
+erzeugt: 41479b75df97
 art: modul
 tags: [modul]
 ---
@@ -89,6 +89,7 @@ Eine Ansicht oder ein Schnitt; was zuerst kommt, liegt zuunterst.
 - `titel: str`
 - `teile: List[Dict[str, Any]] = field(default_factory=list)`
 - `masse: List[Mass] = field(default_factory=list)`
+- `vom_tragenden: int = 0` – Wie viele der ersten Teile das tragende Bauteil sind – an einem Knoten zeichnet sie nur einer.
 
 #### Sicht.flaeche
 
@@ -177,6 +178,8 @@ Für die Oberfläche, mit dem Rahmen um alle Teile.
 - [[opencivil.verbindungen.arten.schwellebeton]]
 - [[opencivil.verbindungen.arten.stahlauflager]]
 - [[opencivil.verbindungen.arten.stahlauflager_bild]]
+- [[opencivil.verbindungen.arten.stahlknoten]]
+- [[opencivil.verbindungen.arten.stahlknoten_bild]]
 - [[opencivil.verbindungen.arten.stirnplatte]]
 - [[opencivil.verbindungen.arten.stirnplatte_bild]]
 - [[opencivil.verbindungen.arten.stuetzenfuss]]

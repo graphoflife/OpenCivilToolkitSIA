@@ -28,7 +28,7 @@
 \date{\today}
 \begin{document}
 \maketitle
-966 Berechnungen ausgeführt, 1134 Werte bestimmt.
+969 Berechnungen ausgeführt, 1136 Werte bestimmt.
 
 \section{Herleitung}
 \subsection{Beton: C30/37}
@@ -12977,6 +12977,168 @@ Z_v = 226.4\,\mathrm{kN} \quad \le \quad Z_{Rd} = 401.6\,\mathrm{kN}
 \begin{equation*}
 \alpha_{Zv,\text{GZT}} = \frac{Z_{Rd}}{Z_v} = \frac{401.6\,\mathrm{kN}}{226.4\,\mathrm{kN}} = 1.77 \quad \Rightarrow \quad \text{erfüllt}
 \end{equation*}
+\subsection{Stahlknoten: Stütze mit zwei Trägern}
+\subsubsection{Form}
+Eine Stütze HEA 200 mit 2 Anschlüssen.
+
+\noindent\textbf{Was an der Stütze sitzt}
+\begin{longtable}{llr}
+\hline
+Anschluss & Seite & $z\ [\mathrm{mm}]$ \\
+\hline
+\endhead
+Träger biegesteif an Stütze & Rechts & $0$ \\
+Träger an Stütze & Links & $0$ \\
+\hline
+\end{longtable}
+\noindent\textbf{Schubfläche der Stütze} \hfill \normref{SIA 263:2013, 5.1.4.1, (41a)}
+\begin{equation*}
+A_{v,z} = 1808\,\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Was der Steg der Stütze auf Schub trägt} \hfill \normref{SIA 263:2013, 5.1.4.1}
+\begin{equation*}
+V_{S,Rd} = \frac{\tau_z \cdot A_{v,z}}{\gamma_{M1}} = \frac{205\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1808\,\mathrm{mm}^{2}}{1.05} = 353\,\mathrm{kN}
+\end{equation*}
+\hinweis{Annahme}{N, V und M der Stütze gelten gleich über dem obersten Anschluss, und jeder Anschluss bringt die Kräfte seiner Kombination mit demselben Namen.}
+\hinweis{Annahme}{Ein Träger ohne Moment drückt neben der Achse der Stütze auf sie: mit seiner Querkraft mal dem Abstand bis zu seinem Gelenk biegt er sie.}
+\hinweis{Annahme}{Die Kräfte eines Trägers gelten an der Fläche der Stütze. Ein Balkensystem nennt sie in ihrer Achse: das Moment in der Stütze weicht dann um die Querkraft mal diesen Abstand vom System ab.}
+\hinweis{Annahme}{Ein biegesteifer Träger gibt sein Moment als Kräftepaar in seinen Flanschen ab. Zwischen ihnen zählt nur der Schub im Steg; das Moment ist darüber und darunter geführt.}
+\subsubsection{Nicht geprüft}
+Die Anschlüsse selbst: jeder weist sich bei sich nach.
+
+Das Knicken der Stütze: hier zählen nur ihre Querschnitte am Knoten.
+
+Ermüdung, Erdbeben und Brand.
+
+\subsection{Stütze am Knoten}
+\subsubsection{Stütze am Knoten – GZT}
+\noindent\textbf{Was die Anschlüsse in die Stütze bringen: H waagrecht, F lotrecht nach oben, dazu das Moment um ihre Achse}
+\begin{longtable}{lrrrr}
+\hline
+Anschluss & $z\ [\mathrm{mm}]$ & $H\ [\mathrm{kN}]$ & $F\ [\mathrm{kN}]$ & $s \cdot F + C\ [\mathrm{kNm}]$ \\
+\hline
+\endhead
+Träger biegesteif an Stütze & $145$ & $207.4$ & $0.0$ & $0.0$ \\
+Träger biegesteif an Stütze & $-145$ & $-207.4$ & $0.0$ & $0.0$ \\
+Träger biegesteif an Stütze & $0$ & $0.0$ & $-80.0$ & $-7.6$ \\
+Träger an Stütze & $0$ & $0.0$ & $-100.0$ & $14.5$ \\
+\hline
+\end{longtable}
+\noindent\textbf{Gleichgewicht von oben nach unten: F\_i lotrecht nach oben, H\_i waagrecht nach rechts, s\_i ab der Achse der Stütze} \hfill \normref{SIA 263:2013, 6.6.3.1}
+\begin{equation*}
+N_u = N_o + \sum F_i \qquad V_u = V_o + \sum H_i \qquad M_u = M_o + \sum \left(s_i \cdot F_i + C_i\right) - V \cdot \Delta z
+\end{equation*}
+\noindent\textbf{Die Stütze von oben nach unten}
+\begin{longtable}{lrrr}
+\hline
+Ort & $N\ [\mathrm{kN}]$ & $V\ [\mathrm{kN}]$ & $M\ [\mathrm{kNm}]$ \\
+\hline
+\endhead
+z = 145 mm, gleich darüber & $-250.0$ & $0.0$ & $0.0$ \\
+z = 145 mm, im Schubfeld & $-250.0$ & $207.4$ & $0.0$ \\
+z = 0 mm, im Schubfeld & $-250.0$ & $207.4$ & $-30.0$ \\
+z = 0 mm, im Schubfeld & $-430.0$ & $207.4$ & $-23.1$ \\
+z = -145 mm, im Schubfeld & $-430.0$ & $207.4$ & $-53.1$ \\
+z = -145 mm, gleich darunter & $-430.0$ & $0.0$ & $-53.1$ \\
+\hline
+\end{longtable}
+Massgebend ist der Schnitt z = -145 mm, gleich darunter.
+
+\noindent\textbf{Bleche der Stütze}
+\begin{longtable}{llrrrrr}
+\hline
+Blech & Tabelle & $c/t$ & $\alpha$ & $\psi$ & $\text{Grenzen}\ 1 / 2 / 3$ & Klasse \\
+\hline
+\endhead
+HEA 200: Flansch oben, links & 5b & $78.8/10.0 = 7.9$ & $0.00$ & $–$ & $– / – / –$ & $1$ \\
+HEA 200: Flansch oben, rechts & 5b & $78.8/10.0 = 7.9$ & $0.00$ & $–$ & $– / – / –$ & $1$ \\
+HEA 200: Flansch unten, links & 5b & $78.8/10.0 = 7.9$ & $1.00$ & $1.00$ & $7.3 / 8.1 / 11.4$ & $2$ \\
+HEA 200: Flansch unten, rechts & 5b & $78.8/10.0 = 7.9$ & $1.00$ & $1.00$ & $7.3 / 8.1 / 11.4$ & $2$ \\
+HEA 200: Steg & 5a & $134.0/6.5 = 20.6$ & $1.00$ & $-0.39$ & $26.8 / 30.9 / 63.1$ & $1$ \\
+\hline
+\end{longtable}
+\noindent\textbf{Querschnittsklasse – massgebend HEA 200: Flansch unten, links} \hfill \normref{SIA 263:2013, 4.3.1.3; Tabellen 5a und 5b}
+\begin{equation*}
+\mathrm{QK} = 2
+\end{equation*}
+\noindent\textbf{Normalkraftwiderstand} \hfill \normref{SIA 263:2013, 5.1.2.1, (38)}
+\begin{equation*}
+N_{Rd} = A \cdot f_{yd} = 5386\,\mathrm{mm}^{2} \cdot 338\,\mathrm{N}/\mathrm{mm}^{2} = 1821\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Biegewiderstand um die starke Achse} \hfill \normref{SIA 263:2013, 5.1.3}
+\begin{equation*}
+M_{y,Rd} = W_{pl,y} \cdot f_{yd} = 430\,\mathrm{cm}^{3} \cdot 338\,\mathrm{N}/\mathrm{mm}^{2} = 145.3\,\mathrm{kNm}
+\end{equation*}
+\noindent\textbf{Ausnützung durch N allein} \hfill \normref{SIA 263:2013, 5.1.6.2, (45)}
+\begin{equation*}
+n = \frac{N_{Ed}}{N_{Rd}} = \frac{430\,\mathrm{kN}}{1821\,\mathrm{kN}} = 0.236
+\end{equation*}
+\noindent\textbf{Beiwert aus a, dem Anteil des Stegs an der Fläche} \hfill \normref{SIA 263:2013, 5.1.6.2, (45)}
+\begin{equation*}
+\xi = \frac{1}{1 - 0.5 \cdot a} = \frac{1}{1 - 0.5 \cdot 0.257} = 1.148
+\end{equation*}
+\noindent\textbf{Biegewiderstand neben N} \hfill \normref{SIA 263:2013, 5.1.6.2, (45)}
+\begin{equation*}
+\begin{aligned}
+  M_{y,N,Rd} &= \min\left[M_{y,Rd} \cdot \xi \cdot \left(1 - n\right);\ M_{y,Rd}\right] \\
+  &= \min\left[145.3\,\mathrm{kNm} \cdot 1.148 \cdot \left(1 - 0.236\right);\ 145.3\,\mathrm{kNm}\right] \\
+  &= 127.4\,\mathrm{kNm}
+\end{aligned}
+\end{equation*}
+\noindent\textbf{Einwirkung gegen Widerstand der Stütze}
+\begin{equation*}
+M_{y,Ed} = 53.1\,\mathrm{kNm} \quad \le \quad M_{y,N,Rd} = 127.4\,\mathrm{kNm}
+\end{equation*}
+\noindent\textbf{Erfüllungsgrad}
+\begin{equation*}
+\alpha_{M-N,\text{GZT}} = \frac{M_{y,N,Rd}}{M_{y,Ed}} = \frac{127.4\,\mathrm{kNm}}{53.1\,\mathrm{kNm}} = 2.40 \quad \Rightarrow \quad \text{erfüllt}
+\end{equation*}
+\subsection{Schub in der Stütze}
+\subsubsection{Schub in der Stütze – GZT}
+\noindent\textbf{Was die Anschlüsse in die Stütze bringen: H waagrecht, F lotrecht nach oben, dazu das Moment um ihre Achse}
+\begin{longtable}{lrrrr}
+\hline
+Anschluss & $z\ [\mathrm{mm}]$ & $H\ [\mathrm{kN}]$ & $F\ [\mathrm{kN}]$ & $s \cdot F + C\ [\mathrm{kNm}]$ \\
+\hline
+\endhead
+Träger biegesteif an Stütze & $145$ & $207.4$ & $0.0$ & $0.0$ \\
+Träger biegesteif an Stütze & $-145$ & $-207.4$ & $0.0$ & $0.0$ \\
+Träger biegesteif an Stütze & $0$ & $0.0$ & $-80.0$ & $-7.6$ \\
+Träger an Stütze & $0$ & $0.0$ & $-100.0$ & $14.5$ \\
+\hline
+\end{longtable}
+\noindent\textbf{Gleichgewicht von oben nach unten: F\_i lotrecht nach oben, H\_i waagrecht nach rechts, s\_i ab der Achse der Stütze} \hfill \normref{SIA 263:2013, 6.6.3.1}
+\begin{equation*}
+N_u = N_o + \sum F_i \qquad V_u = V_o + \sum H_i \qquad M_u = M_o + \sum \left(s_i \cdot F_i + C_i\right) - V \cdot \Delta z
+\end{equation*}
+\noindent\textbf{Die Stütze von oben nach unten}
+\begin{longtable}{lrrr}
+\hline
+Ort & $N\ [\mathrm{kN}]$ & $V\ [\mathrm{kN}]$ & $M\ [\mathrm{kNm}]$ \\
+\hline
+\endhead
+z = 145 mm, gleich darüber & $-250.0$ & $0.0$ & $0.0$ \\
+z = 145 mm, im Schubfeld & $-250.0$ & $207.4$ & $0.0$ \\
+z = 0 mm, im Schubfeld & $-250.0$ & $207.4$ & $-30.0$ \\
+z = 0 mm, im Schubfeld & $-430.0$ & $207.4$ & $-23.1$ \\
+z = -145 mm, im Schubfeld & $-430.0$ & $207.4$ & $-53.1$ \\
+z = -145 mm, gleich darunter & $-430.0$ & $0.0$ & $-53.1$ \\
+\hline
+\end{longtable}
+Massgebend ist der Schnitt z = 145 mm, im Schubfeld.
+
+\noindent\textbf{Was der Steg der Stütze auf Schub trägt} \hfill \normref{SIA 263:2013, 5.1.4.1}
+\begin{equation*}
+V_{S,Rd} = 353\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Schub gegen Schubwiderstand}
+\begin{equation*}
+V_{Ed} = 207.4\,\mathrm{kN} \quad \le \quad V_{S,Rd} = 353\,\mathrm{kN}
+\end{equation*}
+\noindent\textbf{Erfüllungsgrad}
+\begin{equation*}
+\alpha_{V,\text{GZT}} = \frac{V_{S,Rd}}{V_{Ed}} = \frac{353\,\mathrm{kN}}{207.4\,\mathrm{kN}} = 1.70 \quad \Rightarrow \quad \text{erfüllt}
+\end{equation*}
 \subsection{Grundbruch: Fundament Stütze}
 \noindent\textbf{Reibungswinkel, charakteristisch, «Kies, sandig»}
 \begin{equation*}
@@ -18821,6 +18983,10 @@ r_c = \min\left[\frac{h_P}{2};\ \frac{h_B}{2} + c\right]
 \begin{equation*}
 b_t = \min\left[m_1;\ \frac{p}{2}\right] + \min\left[m_1;\ \frac{h_B - p}{2}\right]
 \end{equation*}
+\noindent\textbf{Was der Steg der Stütze auf Schub trägt} \hfill \normref{SIA 263:2013, 5.1.4.1}
+\begin{equation*}
+V_{S,Rd} = \frac{\tau_z \cdot A_{v,z}}{\gamma_{M1}}
+\end{equation*}
 \subsection{Abscheren der Schrauben}
 \noindent\textbf{Anteil längs des Stabs, aus N und M} \hfill \normref{SIA 263:2013, 6.6.3.1}
 \begin{equation*}
@@ -19745,6 +19911,31 @@ Z_v = H_o \cdot \tan\alpha
 \noindent\textbf{Was die Stäbe halten}
 \begin{equation*}
 Z_{Rd} = A_s \cdot f_{yd}
+\end{equation*}
+\subsection{Stütze am Knoten}
+\noindent\textbf{Gleichgewicht von oben nach unten: F\_i lotrecht nach oben, H\_i waagrecht nach rechts, s\_i ab der Achse der Stütze} \hfill \normref{SIA 263:2013, 6.6.3.1}
+\begin{equation*}
+N_u = N_o + \sum F_i \qquad V_u = V_o + \sum H_i \qquad M_u = M_o + \sum \left(s_i \cdot F_i + C_i\right) - V \cdot \Delta z
+\end{equation*}
+\noindent\textbf{Normalkraftwiderstand} \hfill \normref{SIA 263:2013, 5.1.2.1, (38)}
+\begin{equation*}
+N_{Rd} = A \cdot f_{yd}
+\end{equation*}
+\noindent\textbf{Biegewiderstand um die starke Achse} \hfill \normref{SIA 263:2013, 5.1.3}
+\begin{equation*}
+M_{y,Rd} = W_{pl,y} \cdot f_{yd}
+\end{equation*}
+\noindent\textbf{Ausnützung durch N allein} \hfill \normref{SIA 263:2013, 5.1.6.2, (45)}
+\begin{equation*}
+n = \frac{N_{Ed}}{N_{Rd}}
+\end{equation*}
+\noindent\textbf{Beiwert aus a, dem Anteil des Stegs an der Fläche} \hfill \normref{SIA 263:2013, 5.1.6.2, (45)}
+\begin{equation*}
+\xi = \frac{1}{1 - 0.5 \cdot a}
+\end{equation*}
+\noindent\textbf{Biegewiderstand neben N} \hfill \normref{SIA 263:2013, 5.1.6.2, (45)}
+\begin{equation*}
+M_{y,N,Rd} = \min\left[M_{y,Rd} \cdot \xi \cdot \left(1 - n\right);\ M_{y,Rd}\right]
 \end{equation*}
 \subsection{Fundament}
 \noindent\textbf{Reibungswinkel, Bemessungswert} \hfill \normref{SIA 267:2013, 5.3.2.1, (5)}
@@ -21345,6 +21536,29 @@ Strebe in den Längswänden & GZT & $D_{Rd} = 1343.3\,\mathrm{kN}$ & $D_{Ed} = 3
 Senkrechte Stäbe des Köchers & GZT & $Z_{Rd} = 401.6\,\mathrm{kN}$ & $Z_v = 226.4\,\mathrm{kN}$ & $1.77$ \\
 \hline
 \end{xltabular}
+\subsection{Stütze mit zwei Trägern}
+\noindent\textbf{Angaben zur Verbindung}
+\begin{equation*}
+
+\end{equation*}
+\noindent\textbf{Was wo wirkt}
+\begin{longtable}{lrrrrr}
+\hline
+Kombination & N oben [kN] & N unten [kN] & V unten [kN] & M unten [kNm] & Grösster Schub im Steg [kN] \\
+\hline
+\endhead
+GZT & $-250.0$ & $-430.0$ & $0.0$ & $-53.1$ & $207.4$ \\
+\hline
+\end{longtable}
+\begin{xltabular}{\linewidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}Xrrr}
+\hline
+Nachweis & Bezeichnung & Widerstand & Einwirkung & $\alpha_{eff}$ \\
+\hline
+\endhead
+Stütze am Knoten & GZT & $M_{y,N,Rd} = 127.4\,\mathrm{kNm}$ & $M_{y,Ed} = 53.1\,\mathrm{kNm}$ & $2.40$ \\
+Schub in der Stütze & GZT & $V_{S,Rd} = 353.0\,\mathrm{kN}$ & $V_{Ed} = 207.4\,\mathrm{kN}$ & $1.70$ \\
+\hline
+\end{xltabular}
 \subsection{Fundament Stütze}
 \noindent\textbf{Angaben zum Fundament}
 \begin{equation*}
@@ -22672,6 +22886,8 @@ Erfüllungsgrad Kehlnähte am Fuss – GZT & $\alpha_{Fw,\text{GZT}}$ & $1.52$ &
 Erfüllungsgrad Querkraft am Fuss – GZT & $\alpha_{V,\text{GZT}}$ & $5.50$ &  & berechnet \\
 Dicke der Fussplatte & $t$ & $25$ & mm & Vorgabe \\
 Dicke der Mörtelfuge & $t_m$ & $30$ & mm & Vorgabe \\
+Erfüllungsgrad Stütze am Knoten – GZT & $\alpha_{M-N,\text{GZT}}$ & $2.40$ &  & berechnet \\
+Erfüllungsgrad Schub in der Stütze – GZT & $\alpha_{V,\text{GZT}}$ & $1.70$ &  & berechnet \\
 Dicke der Kehlnaht, auf jeder Seite des Blechs & $a$ & $6$ & mm & Vorgabe \\
 Randabstand im Blech oben und unten & $e_1$ & $40$ & mm & Vorgabe \\
 Randabstand im Blech zu seinem Ende & $e_2$ & $40$ & mm & Vorgabe \\

@@ -1,5 +1,5 @@
 ---
-erzeugt: 9947adf20f53
+erzeugt: 9b74c75fee2d
 art: modul
 tags: [modul]
 ---
@@ -241,11 +241,11 @@ def _schwaechster(self, e: Eingaben, p: Protokoll, w: Zwischenwerte, s: Schraube
 
 Der kleinste Widerstand der Risse in einer Richtung.
 
-#### Lochriss._riss
+#### Lochriss.riss
 
 ```python
 @staticmethod
-def _riss(e: Eingaben, p: Protokoll, w: Zwischenwerte, s: Schraube, blech: Lochblech, r: Riss) -> Wert
+def riss(e: Eingaben, p: Protokoll, w: Zwischenwerte, s: Schraube, blech: Lochblech, r: Riss) -> Wert
 ```
 
 Der Widerstand entlang eines Risses, mit seinen Flächen.
@@ -417,6 +417,7 @@ def fall(self, e, p, w, b, wirkung) -> Fallausgang
 - [[opencivil.verbindungen.arten.knotenblech]]
 - [[opencivil.verbindungen.arten.lochblech]]
 - [[opencivil.verbindungen.arten.schlitzblech]]
+- [[opencivil.verbindungen.arten.stahlknoten]]
 - [[opencivil.verbindungen.arten.stirnplatte]]
 - [[opencivil.verbindungen.arten.winkelanschluss]]
 - [[opencivil.verbindungen.arten.winkelverbinder]]
@@ -435,6 +436,7 @@ def fall(self, e, p, w, b, wirkung) -> Fallausgang
 - [[opencivil.verbindungen.nachweise_koecher]]
 - [[opencivil.verbindungen.nachweise_nagel]]
 - [[opencivil.verbindungen.nachweise_stabwerk]]
+- [[opencivil.verbindungen.nachweise_stahlknoten]]
 - [[opencivil.verbindungen.nachweise_stoss]]
 - [[opencivil.verbindungen.nachweise_versatz]]
 - [[opencivil.verbindungen.nachweise_vollgewinde]]
@@ -442,9 +444,9 @@ def fall(self, e, p, w, b, wirkung) -> Fallausgang
 ## Formeln aus diesem Modul
 
 - [[Ausnützung, linear zusammengezählt]] · `summe`
-- [[Ausreissen eines Blocks]] · `Lochriss._riss`
+- [[Ausreissen eines Blocks]] · `Lochriss.riss`
 - [[Biegung im Nettoquerschnitt]] · `Lochriss._lochreihe`
-- [[Bruttofläche einer Scherlinie]] · `Lochriss._riss`
+- [[Bruttofläche einer Scherlinie]] · `Lochriss.riss`
 - [[Fläche an der Ausklinkung]] · `Ausklinkung.fall`
 - [[Fläche eines Stegs]] · `Ausklinkung.fall`
 - [[Kraft einer Schraube]] · `Abscheren._gruppe`
@@ -453,12 +455,12 @@ def fall(self, e, p, w, b, wirkung) -> Fallausgang
 - [[Moment an der Ausklinkung]] · `Ausklinkung.fall`
 - [[Naht unter N und M, je Länge]] · `Kehlnaht.fall`
 - [[Naht unter V, je Länge]] · `Kehlnaht.fall`
-- [[Nettofläche einer Risslinie]] · `Lochriss._riss`
+- [[Nettofläche einer Risslinie]] · `Lochriss.riss`
 - [[Normalspannung an der Ausklinkung]] · `Ausklinkung.fall`
 - [[Normalspannung im Rechteck]] · `Blechspannung._schnitt`
 - [[Resultierende in einer Kehlnaht]] · `Kehlnaht.fall`
 - [[Schraubenkraft, elastisch verteilt]] · `schraubenkraft_schreiben`
-- [[Schub im Nettoquerschnitt]] · `Lochriss._riss`
+- [[Schub im Nettoquerschnitt]] · `Lochriss.riss`
 - [[Schub im Steg am Blech]] · `Stegschub.fall`
 - [[Schubspannung im Rechteck]] · `Ausklinkung.fall`
 - [[Schubspannung im Rechteck]] · `Blechspannung._schnitt`
@@ -469,5 +471,5 @@ def fall(self, e, p, w, b, wirkung) -> Fallausgang
 - [[Widerstandsmoment eines Stegs]] · `Ausklinkung.fall`
 - [[Wirksame Dicke eines Lochblechs]] · `Blechspannung._schnitt`
 - [[Zug im Nettoquerschnitt]] · `Lochriss._lochreihe`
-- [[Zug im Nettoquerschnitt]] · `Lochriss._riss`
-- [[Zug im vollen Querschnitt]] · `Lochriss._riss`
+- [[Zug im Nettoquerschnitt]] · `Lochriss.riss`
+- [[Zug im vollen Querschnitt]] · `Lochriss.riss`

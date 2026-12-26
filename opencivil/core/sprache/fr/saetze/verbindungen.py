@@ -5348,4 +5348,179 @@ SAETZE: Dict[str, str] = {
             " côté : dans la [Wand:sg] transversale et ses coins"),
     "Überdeckung der Ringe, aussen und oben":
         "[Betonüberdeckung:Sg] des anneaux, à l’extérieur et en haut",
+    "Am Steg der Stütze, vom Betrachter weg":
+        "À [Steg:le] [Stütze:du], du côté opposé à l’observateur",
+    "Am Steg der Stütze, zum Betrachter hin": "À [Steg:le] [Stütze:du], du côté de l’observateur",
+    "Am linken Flansch der Stütze": "À [Flansch:le] gauche [Stütze:du]",
+    "Am rechten Flansch der Stütze": "À [Flansch:le] droite [Stütze:du]",
+    "Ansicht auf den Flansch der Stütze": "[Ansicht:Sg] sur [Flansch:le] [Stütze:du]",
+    "Ansicht auf den Steg der Stütze": "[Ansicht:Sg] sur [Steg:le] [Stütze:du]",
+    "Ausnützung durch N allein": "Taux d’utilisation dû à N seul",
+    "Beiwert aus a, dem Anteil des Stegs an der Fläche":
+        "Coefficient tiré de a, la part [Steg:du] dans l’aire",
+    "Biegewiderstand neben N": "[Biegewiderstand:Sg] en présence de N",
+    "Biegewiderstand um die schwache Achse": "[Biegewiderstand:Sg] autour de [Achse:le] faible",
+    "Biegewiderstand um die starke Achse": "[Biegewiderstand:Sg] autour de [Achse:le] fort",
+    "Bleche der Stütze": "[Blech:Pl] [Stütze:du]",
+    "Das Knicken der Stütze: hier zählen nur ihre Querschnitte am Knoten.":
+        "[Knicken:Le] [Stütze:du] : seules comptent ici ses [Querschnitt:pl] [Knoten:au].",
+    "Der Steg mit den Stegblechen im Schubfeld":
+        "[Steg:Le] avec [Stegblech:les] dans [Schubfeld:le]",
+    (
+        "Die Stütze endet hier, «{name}» rechnet aber mit einer, die über ihm weitergeht: dort "
+        "«Stütze endet» wählen."):
+        (
+            "[Stütze:Le] s’arrête ici, mais « {name} » en suppose une qui continue au-dessus : y "
+            "choisir « [Stütze:Sg] arrêtée »."),
+    "Die Stütze von oben nach unten": "[Stütze:Le] de haut en bas",
+    (
+        "Ein Träger ohne Moment drückt neben der Achse der Stütze auf sie: mit seiner Querkraft "
+        "mal dem Abstand bis zu seinem Gelenk biegt er sie."):
+        (
+            "[Träger:Un] sans [Moment:sg] appuie sur [Stütze:le] à côté de son [Achse:sg] : elle "
+            "la fléchit avec son [Querkraft:sg] multiplié par la distance jusqu’à son [Gelenk:sg]."),
+    (
+        "Ein biegesteifer Träger gibt sein Moment als Kräftepaar in seinen Flanschen ab. Zwischen "
+        "ihnen zählt nur der Schub im Steg; das Moment ist darüber und darunter geführt."):
+        (
+            "[Träger:Un] à raccord rigide transmet son [Moment:sg] sous forme de couple dans ses "
+            "[Flansch:pl]. Entre elles, seul compte [Schub:le] dans [Steg:le] ; [Moment:le] est "
+            "vérifié au-dessus et au-dessous."),
+    "Eine Stütze {stuetze} mit {n} {n:Anschluss|Anschlüssen}.":
+        "[Stütze:Un] {stuetze} avec {n} {n:raccord|raccords}.",
+    "Einwirkung gegen Widerstand der Stütze": "[Einwirkung:Sg] face à [Widerstand:le] [Stütze:du]",
+    (
+        "Gleichgewicht von oben nach unten: F_i lotrecht nach oben, H_i waagrecht nach rechts, s_i"
+        " ab der Achse der Stütze"):
+        (
+            "[Gleichgewicht:Sg] de haut en bas : F_i vertical vers le haut, H_i horizontal vers la"
+            " droite, s_i depuis [Achse:le] [Stütze:du]"),
+    "Grösster Schub im Steg [kN]": "[Schub:Sg] maximal dans [Steg:le] [kN]",
+    "Hinten": "À l’arrière",
+    "Lochleibung im Steg der Stütze": "[Lochleibung:Sg] dans [Steg:le] [Stütze:du]",
+    "M unten [kNm]": "M en bas [kNm]",
+    "N oben [kN]": "N en haut [kN]",
+    "N unten [kN]": "N en bas [kN]",
+    "V unten [kN]": "V en bas [kN]",
+    (
+        "Mehrere Anschlüsse an derselben Stütze, von links, rechts, vorn und hinten: ihre Kräfte "
+        "zusammen in der Stütze"):
+        (
+            "Plusieurs raccords sur la même [Stütze:sg], de gauche, de droite, de l’avant et de "
+            "l’arrière : leurs forces ensemble dans [Stütze:le]"),
+    "N und M zusammen, linear": "N et M ensemble, linéairement",
+    (
+        "N, V und M der Stütze gelten gleich über dem obersten Anschluss, und jeder Anschluss "
+        "bringt die Kräfte seiner Kombination mit demselben Namen."):
+        (
+            "N, V et M [Stütze:du] s’appliquent juste au-dessus du raccord le plus haut, et chaque"
+            " raccord apporte les forces de sa combinaison du même nom."),
+    "Neben der Querkraft in den Flanschen": "En présence [Querkraft:du] dans [Flansch:les]",
+    "Neben der Querkraft: die Flansche ganz, der Steg nur zum Teil":
+        "En présence [Querkraft:du] : [Flansch:les] entièrement, [Steg:le] en partie seulement",
+    "Schub im Steg links und rechts neben dem kürzeren Blech":
+        "[Schub:Sg] dans [Steg:le] à gauche et à droite [Blech:du] la plus courte",
+    "Schub in der Stütze": "[Schub:Sg] dans [Stütze:le]",
+    "Steg von beiden Seiten": "[Steg:Sg] des deux côtés",
+    "Was an der Stütze sitzt": "Ce qui se trouve sur [Stütze:le]",
+    "Was der Steg der Stütze auf Schub trägt": "Ce que [Steg:le] [Stütze:du] porte [Schub:au]",
+    "Was die Flansche der Stütze auf Schub tragen":
+        "Ce que [Flansch:les] [Stütze:du] portent [Schub:au]",
+    (
+        "Was die Anschlüsse in die Stütze bringen: H waagrecht, F lotrecht nach oben, dazu das "
+        "Moment um ihre Achse"):
+        (
+            "Ce que les raccords introduisent dans [Stütze:le] : H horizontal, F vertical vers le "
+            "haut, plus [Moment:le] autour de son [Achse:sg]"),
+    "Wie eine Strebe den Flansch oder den Steg der Stütze am Knotenblech örtlich biegt.":
+        (
+            "La manière dont une diagonale fléchit localement [Flansch:le] ou [Steg:le] "
+            "[Stütze:du] [Knotenblech:au]."),
+    "Zweimal dieselbe": "Deux fois le même",
+    "dasselbe wie in den Verbindungen, die an ihr sitzen, und derselbe Stahl":
+        "le même que dans les assemblages qui s’y trouvent, et le même acier",
+    (
+        "den Anfang der Stütze über dem Knoten wählen, von unten nach oben gezeichnet: dann "
+        "stimmen die Vorzeichen"):
+        (
+            "choisir le début [Stütze:du] au-dessus [Knoten:du], dessinée de bas en haut : les "
+            "signes sont alors justes"),
+    (
+        "die Kräfte der Anschlüsse kommen aus ihrer Kombination mit demselben Namen. Aus einem "
+        "Balkensystem zählt der Name, den sie dort hat"):
+        (
+            "les forces des raccords viennent de leur combinaison du même nom. Pour "
+            "[Balkensystem:un], c’est le nom qu’elle y porte qui compte"),
+    "geht: etwa derselbe Träger links und rechts":
+        "est possible : par exemple la même [Träger:sg] à gauche et à droite",
+    "je Kombination, was in der Stütze gleich über dem obersten Anschluss wirkt":
+        "par combinaison, ce qui agit dans [Stütze:le] juste au-dessus du raccord le plus haut",
+    "mit Zug am rechten Flansch positiv": "positif avec traction dans [Flansch:le] droite",
+    "nach rechts positiv": "positif vers la droite",
+    (
+        "wie in der Ansicht auf den Steg der Stütze: links und rechts sind ihre Flansche, vorn und"
+        " hinten ihr Steg"):
+        (
+            "comme dans [Ansicht:le] sur [Steg:le] [Stütze:du] : à gauche et à droite ses "
+            "[Flansch:pl], à l’avant et à l’arrière son [Steg:sg]"),
+    (
+        "wo die Achse des Trägers sitzt, bei einer Strebe ihre Systemlinie an der Stütze. Null "
+        "ist, wo man will"):
+        (
+            "où se trouve [Achse:le] [Träger:du], pour une diagonale sa [Systemlinie:sg] à "
+            "[Stütze:le]. Le zéro est où l’on veut"),
+    "z = {z:.0f} mm, gleich darunter": "z = {z:.0f} mm, juste au-dessous",
+    "z = {z:.0f} mm, gleich darüber": "z = {z:.0f} mm, juste au-dessus",
+    "z = {z:.0f} mm, im Schubfeld": "z = {z:.0f} mm, dans [Schubfeld:le]",
+    "{einer} und {anderer}": "{einer} et {anderer}",
+    "{name}, am Steg": "{name}, à [Steg:le]",
+    "{name}: was der Steg von beiden Seiten bekommt":
+        "{name} : ce que [Steg:le] reçoit des deux côtés",
+    (
+        "«{einer}» und «{anderer}» sitzen am selben Stück Steg, aber nicht mit denselben "
+        "Schrauben. Was der Steg dann von beiden Seiten trägt, ist nicht geprüft."):
+        (
+            "« {einer} » et « {anderer} » se trouvent sur le même morceau d’[Steg:sg], mais pas "
+            "avec les mêmes [Schraube:pl]. Ce que [Steg:le] porte alors des deux côtés n’est pas "
+            "vérifié."),
+    (
+        "«{einer}» und «{anderer}» überdecken sich auf derselben Seite: sie brauchen mindestens "
+        "{um:.0f} mm mehr Abstand in der Höhe."):
+        (
+            "« {einer} » et « {anderer} » se chevauchent du même côté : il leur faut au moins "
+            "{um:.0f} mm de plus en hauteur."),
+    "«{name}» ist ein Anschluss am Flansch der Stütze: er sitzt links oder rechts.":
+        "« {name} » se raccorde à [Flansch:le] [Stütze:du] : sa place est à gauche ou à droite.",
+    "«{name}» ist ein Anschluss am Steg der Stütze: er sitzt vorn oder hinten.":
+        "« {name} » se raccorde à [Steg:le] [Stütze:du] : sa place est à l’avant ou à l’arrière.",
+    "über dem Knoten ist dann nichts, und die Kombinationen sind die der Anschlüsse":
+        "il n’y a alors rien au-dessus [Knoten:du], et les combinaisons sont celles des raccords",
+    "Die Anschlüsse selbst: jeder weist sich bei sich nach.":
+        "Les raccords eux-mêmes : chacun est vérifié dans son propre assemblage.",
+    (
+        "Verbindungen aus diesem Projekt: Fahnenblech, kurze Stirnplatte, Winkelanschluss, Stab an"
+        " Knotenblech oder Rahmenknoten. Jede weist sich bei sich nach"):
+        (
+            "Assemblages de ce [Projekt:sg] : [Fahnenblech:sg], [Stirnplatte:sg] courte, "
+            "[Winkelprofil:pl] à l’[Steg:sg], [Stab:sg] sur [Knotenblech:sg] ou [Rahmenknoten:sg]."
+            " Chacun est vérifié pour lui-même"),
+    "Neben der Querkraft, im selben Verhältnis wie plastisch":
+        "En présence [Querkraft:du], dans la même proportion que dans le cas plastique",
+    (
+        "Die Kräfte eines Trägers gelten an der Fläche der Stütze. Ein Balkensystem nennt sie in "
+        "ihrer Achse: das Moment in der Stütze weicht dann um die Querkraft mal diesen Abstand vom"
+        " System ab."):
+        (
+            "Les forces d’[Träger:un] s’appliquent à la face [Stütze:du]. [Balkensystem:Un] les "
+            "donne dans son [Achse:sg] : [Moment:le] dans [Stütze:le] s’écarte alors de celui du "
+            "système, l’écart valant [Querkraft:le] multiplié par cette distance."),
+    (
+        "Die Stütze ist hier Klasse 4: ihr Blech beult, bevor es fliesst. Das rechnet die App "
+        "«Querschnittsanalyse», dieser Nachweis nicht."):
+        (
+            "[Stütze:Le] est ici de [Sorte:sg] 4 : [Beulen:le] de sa [Blech:sg] précède la "
+            "plastification. L’app « [Querschnittsanalyse:Sg] » le calcule, pas [Nachweis:le] ici."),
+    "Massgebend ist der Schnitt {ort}.": "Position déterminante : {ort}.",
+    "{name}: was eine Schraube von beiden Seiten auf den Steg drückt":
+        "{name} : force d’[Schraube:un] sur [Steg:le], des deux côtés",
 }

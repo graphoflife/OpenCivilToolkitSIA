@@ -81,6 +81,8 @@ class Sicht:
     titel: str
     teile: List[Dict[str, Any]] = field(default_factory=list)
     masse: List[Mass] = field(default_factory=list)
+    vom_tragenden: int = 0
+    """Wie viele der ersten Teile das tragende Bauteil sind -- an einem Knoten zeichnet sie nur einer."""
 
     def flaeche(self, rolle: Rolle, punkte: Sequence[Punkt]) -> None:
         self.teile.append({"rolle": rolle.value, "flaeche": [list(p) for p in punkte]})
@@ -101,7 +103,7 @@ class Sicht:
                     **({"kreis": t["kreis"][::-1]} if "kreis" in t else {})}
 
         return Sicht(self.titel, [teil(t) for t in self.teile],
-                     [replace(m, lotrecht=not m.lotrecht) for m in self.masse])
+                     [replace(m, lotrecht=not m.lotrecht) for m in self.masse], self.vom_tragenden)
 
     def als_dict(self) -> Dict[str, Any]:
         """Für die Oberfläche, mit dem Rahmen um alle Teile."""

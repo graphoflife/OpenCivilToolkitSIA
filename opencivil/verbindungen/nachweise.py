@@ -326,11 +326,11 @@ class Lochriss(Verbindungsnachweis):
     def _schwaechster(self, e: Eingaben, p: Protokoll, w: Zwischenwerte, s: Schraube,
                       blech: Lochblech, quer: bool) -> Wert:
         """Der kleinste Widerstand der Risse in einer Richtung."""
-        return min((self._riss(e, p, w, s, blech, r) for r in blech.risse if r.quer is quer),
+        return min((self.riss(e, p, w, s, blech, r) for r in blech.risse if r.quer is quer),
                    key=lambda r: r.groesse.si)
 
     @staticmethod
-    def _riss(e: Eingaben, p: Protokoll, w: Zwischenwerte, s: Schraube, blech: Lochblech,
+    def riss(e: Eingaben, p: Protokoll, w: Zwischenwerte, s: Schraube, blech: Lochblech,
               r: Riss) -> Wert:
         """Der Widerstand entlang eines Risses, mit seinen Flächen."""
         i = f"{blech.index},{r.kurz}"

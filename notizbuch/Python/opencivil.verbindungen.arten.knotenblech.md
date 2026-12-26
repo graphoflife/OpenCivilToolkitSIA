@@ -1,5 +1,5 @@
 ---
-erzeugt: 9caad6efc5cf
+erzeugt: aaafe82cc840
 art: modul
 tags: [modul]
 ---
@@ -320,6 +320,7 @@ Ein Stab an einem Knotenblech – `stoffe` je Rolle: `stab`, `blech`, `tragend`.
 - `WAS = T('Stab an Knotenblech')`
 - `VORGABEN = (*VORGABEN_SCHRAUBEN, *VORGABEN_BLECH)`
 - `FORM = Form`
+- `AM_KNOTEN = True`
 - `WAHLEN = ('stabform', 'winkel', 'schenkel', 'stabzahl', 'linie', 'groesse', 'k…`
 - `NACHWEISE = (pruefungen.Abscheren, pruefungen.Lochleibung, pruefungen.Lochriss, p…`
 - `MASSE = ('anzahl', 't', 'a', 'l_K', 'alpha', 'p_1', 'e_1')`
@@ -340,6 +341,14 @@ Ein Stab an einem Knotenblech – `stoffe` je Rolle: `stab`, `blech`, `tragend`.
 ```python
 def fuellen(self, b: Verbindungsbefund, e: Eingaben) -> None
 ```
+
+#### Knotenblech.am_knoten
+
+```python
+def am_knoten(self, b: Verbindungsbefund) -> Optional[Knotenanschluss]
+```
+
+N wirkt längs des Stabs durch den Punkt, wo seine Systemlinie die Naht trifft.
 
 #### Knotenblech.form_schreiben
 
@@ -376,6 +385,7 @@ Wo die Kraft liegt, wie breit das Blech trägt, und was an der Naht ankommt.
 - [[opencivil.verbindungen.mittel.schraube]]
 - [[opencivil.verbindungen.nachweise]]
 - [[opencivil.verbindungen.raumbild]]
+- [[opencivil.verbindungen.stuetzenknoten]]
 - [[opencivil.verbindungen.zeichnung]]
 
 ## Gebraucht von

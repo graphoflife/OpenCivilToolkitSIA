@@ -1,5 +1,5 @@
 ---
-erzeugt: 885bfa57a5b3
+erzeugt: 8f85edf8d7dd
 art: modul
 tags: [modul]
 ---
@@ -193,6 +193,7 @@ Die mitwirkenden Breiten der Bleche in Klasse 4, als Tabelle mit ihren Formeln.
 - [[opencivil.nachweis.qa_verbund]]
 - [[opencivil.nachweis.qa_verbund_kennzahlen]]
 - [[opencivil.nachweis.qa_verbund_werte]]
+- [[opencivil.verbindungen.nachweise_stahlknoten]]
 
 ## Formeln aus diesem Modul
 

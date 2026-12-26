@@ -328,6 +328,10 @@
    "herleitung": 0,
    "oberflaeche": 0
   },
+  "claude felder knotenplatz": {
+   "herleitung": 0,
+   "oberflaeche": 0
+  },
   "claude felder koecher": {
    "herleitung": 0,
    "oberflaeche": 0
@@ -637,6 +641,10 @@
    "oberflaeche": 0
   },
   "claude felder stahlauflager": {
+   "herleitung": 0,
+   "oberflaeche": 0
+  },
+  "claude felder stahlknoten": {
    "herleitung": 0,
    "oberflaeche": 0
   },

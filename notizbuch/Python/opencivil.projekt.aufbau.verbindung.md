@@ -1,5 +1,5 @@
 ---
-erzeugt: 4d3a14836c17
+erzeugt: 3dfc33f1c47e
 art: modul
 tags: [modul]
 ---
@@ -15,6 +15,9 @@ Verbindung des Kerns, je nach ihrer Art
 Kombination ([[opencivil.projekt.aufbau.verbindung#bauen|bauen]]). Passen die Masse nicht zusammen – ein Blech
 höher als der Steg, ein Abstand unter dem kleinsten –, rechnet sie nicht,
 rot, mit den Sätzen des Kerns.
+
+Ein Stahlknoten fasst andere Verbindungen des Projekts zusammen: seine Teile und
+Kombinationen kommen aus ihnen ([[opencivil.projekt.aufbau.stahlknoten|.stahlknoten]]).
 
 Neben den Kombinationen von Hand stehen die aus einem Balkensystem
 ([[opencivil.projekt.aufbau.von_stabenden|.von_stabenden]]); ihre Herleitung steht vor den Nachweisen, und jeder
@@ -33,7 +36,7 @@ Die Verbindung des Kerns und ihre Nachweise – siehe Dateikopf.
 
 ## Konstanten
 
-- `FELDER = tuple((f'verbindung_{k.FELD}' for k in (am_blech.Abscheren, am_formte…` – Die Felder der Nachweise aller Arten, in der Folge der Herleitung: zuerst die Verbindungsmittel, dann das Holz, dann der Stahl, der Stoss, der Rahmenknoten, der Stützenfuss, der Träger auf Beton, die Ankerplatte, die Fuge im Beton, die Konsole, das ausgeklinkte Auflager und der Köcher.
+- `FELDER = tuple((f'verbindung_{k.FELD}' for k in (am_blech.Abscheren, am_formte…` – Die Felder der Nachweise aller Arten, in der Folge der Herleitung: zuerst die Verbindungsmittel, dann das Holz, dann der Stahl, der Stoss, der Rahmenknoten, der Stützenfuss, der Träger auf Beton, die Ankerplatte, die Fuge im Beton, die Konsole, das ausgeklinkte Auflager, der Köcher und die Stütze an einem Knoten mit mehreren Anschlüssen.
 - `STOFFE = {'stahl_traeger': ('traeger', T('Stahl des Trägers')), 'stahl_tragend…` – Je Materialfeld des Eintrags die Rolle des Stoffs im Kern und wie ihn die Maske nennt.
 
 ## Braucht
@@ -41,6 +44,7 @@ Die Verbindung des Kerns und ihre Nachweise – siehe Dateikopf.
 - [[opencivil.core.sprache]]
 - [[opencivil.projekt.aufbau]]
 - [[opencivil.projekt.aufbau.kern]]
+- [[opencivil.projekt.aufbau.stahlknoten]]
 - [[opencivil.projekt.aufbau.von_stabenden]]
 - [[opencivil.projekt.materialfelder]]
 - [[opencivil.projekt.meldung]]
@@ -61,6 +65,7 @@ Die Verbindung des Kerns und ihre Nachweise – siehe Dateikopf.
 - [[opencivil.verbindungen.nachweise_knoten]]
 - [[opencivil.verbindungen.nachweise_koecher]]
 - [[opencivil.verbindungen.nachweise_stabwerk]]
+- [[opencivil.verbindungen.nachweise_stahlknoten]]
 - [[opencivil.verbindungen.nachweise_stoss]]
 - [[opencivil.verbindungen.nachweise_versatz]]
 - [[opencivil.verbindungen.nachweise_vollgewinde]]

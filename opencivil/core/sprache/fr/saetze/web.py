@@ -724,4 +724,6 @@ SAETZE: Dict[str, str] = {
         (
             "En haut, [Stütze:le] appuie contre [Wand:le] sur une hauteur de {h} ; en bas, la "
             "force passe dans la [Platte:sg] au pied : les deux sont distantes de {z}."),
+    "Unter dem Knoten wirkt in der Stütze {N}, zwischen den Anschlüssen höchstens {V}.":
+        "Sous [Knoten:le], {N} agit dans [Stütze:le] ; entre les raccords, au plus {V}.",
 }

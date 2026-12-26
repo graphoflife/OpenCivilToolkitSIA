@@ -1,5 +1,5 @@
 ---
-erzeugt: ffee3f9d5e2b
+erzeugt: f24ceb3fa0ed
 art: formel
 tags: [formel]
 ---
@@ -147,6 +147,8 @@ $$
 - [[Biegung der Querwand]]
 - [[Strebe in den Längswänden]]
 - [[Senkrechte Stäbe des Köchers]]
+- [[Stütze am Knoten]]
+- [[Schub in der Stütze]]
 - [[Grundbruch]]
 - [[Gleiten]]
 - [[Setzung]]
@@ -185,6 +187,7 @@ $$
 - [[Träger an der Ausklinkung]]
 - [[Nähte der Rippen]]
 - [[Naht der Stegbleche]]
+- [[Steg von beiden Seiten]]
 - [[Mauerwerk]]
 - [[Obere Bewehrung]]
 - [[Örtliche Pressung]]

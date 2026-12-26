@@ -248,8 +248,8 @@ Je App zuerst ein Plan, den der Benutzer freigibt (2026-12-22).
       Teil 6, Beton, ist fertig (2026-12-25): der eingespannte Stützenfuss,
       die Betonierfuge, der Bewehrungsanschluss, die Holzstütze und die
       Schwelle auf Beton. Von Teil 7 steht der geschweisste
-      Rahmenknoten (2026-12-25); später noch schräge Rippen im Schubfeld, ein
-      Träger auf beiden Seiten und die Drehfeder. Der Trägerstoss mit Laschen steht
+      Rahmenknoten (2026-12-25); später noch schräge Rippen im Schubfeld und
+      die Drehfeder; einen Träger auf beiden Seiten rechnet der Stahlknoten. Der Trägerstoss mit Laschen steht
       auch, ebenso der Stützenstoss; später noch gleitfeste, vorgespannte
       Schrauben. Die biegesteife Stirnplatte wartet auf SN EN 1993-1-8. Von Teil 8
       stehen die schrägen Vollgewindeschrauben, die genagelten Lochbleche, die
@@ -258,6 +258,13 @@ Je App zuerst ein Plan, den der Benutzer freigibt (2026-12-22).
       fertig: der Träger auf Beton, die Konsole, das ausgeklinkte Auflager, die
       Ankerplatte und der Köcher. Es bleibt 10, Rohrknoten und Seltenes. Zum Stützenfuss gehören
       später noch Rohre als Stütze und als Knagge.
+
+- [ ] **Komplexere Stahlknoten, ohne finite Elemente** (Benutzer, 2026-12-25: «Mache
+      alles, was ohne FEM möglich ist»). Die erste Stufe steht: mehrere Anschlüsse an
+      einer Stütze. Es fehlen mehr Bauteile – Rohre mit Schlitz und Knotenblech,
+      Rippen, die Fussplatte mit Streben – und der freie Baukasten aus Stäben, Blechen,
+      Schnitten, Nähten und Schrauben. Nachgewiesen wird nur, wo der Weg der Kraft
+      eindeutig ist; sonst steht «nicht geprüft».
 
 - [ ] **Normen, die nur der Benutzer beschaffen kann:** SIA 265:2021 (auch
       für die heutigen Holzwerte), SN EN 1993-1-8 (biegesteife

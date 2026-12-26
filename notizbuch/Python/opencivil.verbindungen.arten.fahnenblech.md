@@ -1,5 +1,5 @@
 ---
-erzeugt: a03fc37a582c
+erzeugt: fd0955c040d0
 art: modul
 tags: [modul]
 ---
@@ -284,6 +284,7 @@ Ein Träger an einem Fahnenblech – `stoffe` je Rolle: `traeger`, `blech`, `tra
 - `WAS = T('Fahnenblech')`
 - `VORGABEN = (*VORGABEN_SCHRAUBEN, *VORGABEN_BLECH, *traegerende.VORGABEN)`
 - `FORM = Form`
+- `AM_KNOTEN = True`
 - `WAHLEN = ('anschluss', 'traeger', 'tragend', 'groesse', 'klasse', 'fuge', 'spa…`
 - `NACHWEISE = pruefungen.NACHWEISE`
 - `MASSE = ('t', 'a', 'g', 'e_T', 'p_1', 'e_1')`
@@ -305,6 +306,14 @@ Ein Träger an einem Fahnenblech – `stoffe` je Rolle: `traeger`, `blech`, `tra
 ```python
 def fuellen(self, b: Verbindungsbefund, e: Eingaben) -> None
 ```
+
+#### Fahnenblech.am_knoten
+
+```python
+def am_knoten(self, b: Verbindungsbefund) -> Optional[Knotenanschluss]
+```
+
+V greift dort an, wo das Gelenk am weitesten weg liegen kann.
 
 #### Fahnenblech.nachweise
 
@@ -358,6 +367,7 @@ kann, und ob die Naht zu den Blechen passt.
 - [[opencivil.verbindungen.mittel.schraube]]
 - [[opencivil.verbindungen.nachweise]]
 - [[opencivil.verbindungen.raumbild]]
+- [[opencivil.verbindungen.stuetzenknoten]]
 - [[opencivil.verbindungen.zeichnung]]
 
 ## Gebraucht von

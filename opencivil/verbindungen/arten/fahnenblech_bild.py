@@ -98,6 +98,7 @@ def _ansicht(f: "Form") -> Sicht:
             s.linie(Rolle.KANTE, (x, -hoch), (x, hoch))
 
     # Der Träger, dann davor das Blech mit seiner Naht und den Schrauben.
+    s.vom_tragenden = len(s.teile)
     traeger_von_der_seite(s, f.ende, g, ende)
     s.rechteck(Rolle.BLECH, (0.0, f.b_p * mm), (unten, oben))
     s.rechteck(Rolle.NAHT, (0.0, f.a * mm * math.sqrt(2.0)), (unten, oben))

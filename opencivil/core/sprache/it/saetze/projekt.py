@@ -2920,4 +2920,69 @@ SAETZE: Dict[str, str] = {
     "Zu dünne Wände": "[Wand:Pl] troppo sottili",
     "Zu knapper Köcher": "[Köcher:Sg] troppo scarso",
     "Festigkeit des Vergusses f_ck,m": "[Druckfestigkeit:Sg] della sigillatura f_ck,m",
+    "Anschluss": "Attacco",
+    "Höhe z": "Altezza z",
+    "Kreuzung mit fünf Anschlüssen": "Incrocio con cinque attacchi",
+    "Noch ohne Verbindung": "Ancora senza collegamento",
+    "Querträger, vorn und hinten": "[Träger:Sg] trasversale, davanti e dietro",
+    "Riegel am Stützenkopf": "Traverso in testa [Stütze:al]",
+    "Riegel, beidseits": "Traverso, da entrambi i lati",
+    "Stahlknoten": "[Knoten:Sg] in acciaio",
+    "Strebe unter dem Riegel": "Diagonale sotto il traverso",
+    "Stütze mit zwei Trägern": "[Stütze:Sg] con due [Träger:pl]",
+    "Stützenkopf mit Strebe": "Testa di [Stütze:un] con diagonale",
+    "Zu dünne Stütze": "[Stütze:Sg] troppo sottile",
+    "Zugstab am Stützenkopf": "[Stab:Sg] tesa in testa [Stütze:al]",
+    "Zwei am selben Ort": "Due nello stesso punto",
+    (
+        "am Knoten sitzt die Verbindung «{sandbox.name}» der Sandbox. Sie beginnt nach jedem Laden"
+        " der Seite neu, und hier rechnete es dann still mit anderem – eine Kopie davon nehmen (⧉)"
+        " und die wählen."):
+        (
+            "[Knoten:al] si trova il collegamento «{sandbox.name}» della sandbox. Ricomincia da "
+            "capo a ogni caricamento della pagina, e qui si calcolerebbe allora in silenzio con "
+            "altro – prenderne una copia (⧉) e scegliere quella."),
+    "bei Anschluss {n} ist noch keine Verbindung gewählt":
+        "per l’attacco {n} non è ancora scelto alcun collegamento",
+    (
+        "die Stütze endet am Knoten, über ihm wirkt nichts – die Kombination «{name}» ausschalten "
+        "oder entfernen: gerechnet werden die der Anschlüsse"):
+        (
+            "[Stütze:il] termina [Knoten:al], sopra non agisce nulla – disattivare o eliminare la "
+            "combinazione «{name}»: valgono quelle degli attacchi"),
+    "die Verbindung von Anschluss {n} fehlt – eine andere wählen":
+        "il collegamento dell’attacco {n} manca – sceglierne un altro",
+    (
+        "die Verbindung «{name}» hat keine Kombination «{kombination}» – am Knoten wirken alle mit"
+        " demselben Namen zusammen"):
+        (
+            "il collegamento «{name}» non ha la combinazione «{kombination}» – [Knoten:al] "
+            "agiscono insieme tutte quelle con lo stesso nome"),
+    "die Verbindung «{name}» rechnet nicht – warum, steht bei ihr":
+        "il collegamento «{name}» non si calcola – il motivo è indicato lì",
+    "noch kein Anschluss": "ancora nessun attacco",
+    "{name} ({seite})": "{name} ({seite})",
+    "«{name}» hat noch {n} {n:Kombination|Kombinationen}, die der Knoten nicht rechnet: {namen}.":
+        (
+            "«{name}» ha ancora {n} {n:combinazione|combinazioni} che [Knoten:il] non calcola: "
+            "{namen}."),
+    "«{name}» rechnet mit einem anderen Stahl der Stütze als der Knoten – denselben wählen":
+        (
+            "«{name}» presuppone per [Stütze:il] un acciaio diverso da quello [Knoten:del] – "
+            "scegliere lo stesso"),
+    "«{name}» rechnet mit einer Stütze {dort}, der Knoten mit einer {hier} – dieselbe wählen":
+        "«{name}» presuppone [Stütze:un] {dort}, [Knoten:il] uno {hier} – scegliere lo stesso",
+    (
+        "«{name}» sitzt an keiner Stütze aus Stahl – an einen Knoten geht ein Fahnenblech, eine "
+        "kurze Stirnplatte, ein Winkelanschluss, ein Stab an Knotenblech oder ein Rahmenknoten"):
+        (
+            "«{name}» non si trova su [Stütze:un] in acciaio – [Knoten:un] accetta "
+            "[Fahnenblech:un], una [Stirnplatte:sg] corta, squadrette, [Stab:un] su "
+            "[Knotenblech:sg] o [Rahmenknoten:un]"),
+    (
+        "die Verbindung «{name}» nimmt «{kombination}» von mehreren Stabenden – für den Knoten "
+        "braucht sie genau eines"):
+        (
+            "il collegamento «{name}» prende «{kombination}» da più estremità – per [Knoten:il] ne"
+            " serve esattamente una"),
 }

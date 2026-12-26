@@ -1246,4 +1246,36 @@ HILFE: Dict[str, Dict[str, dict]] = {
             ],
         },
     },
+    "stahlknoten": {
+        "stuetze": {
+            "zeilen": [
+                [T("Profil"), T("dasselbe wie in den Verbindungen, die an ihr sitzen, und derselbe Stahl")],
+                [T("Stütze endet"), T("über dem Knoten ist dann nichts, und die Kombinationen sind die der "
+                                      "Anschlüsse")],
+            ],
+        },
+        "anschluesse": {
+            "zeilen": [
+                [T("Was"), T("Verbindungen aus diesem Projekt: Fahnenblech, kurze Stirnplatte, Winkelanschluss, Stab "
+                             "an Knotenblech oder Rahmenknoten. Jede weist sich bei sich nach")],
+                [T("Seite"), T("wie in der Ansicht auf den Steg der Stütze: links und rechts sind ihre Flansche, vorn "
+                               "und hinten ihr Steg")],
+                [T("Höhe z"), T("wo die Achse des Trägers sitzt, bei einer Strebe ihre Systemlinie an der Stütze. "
+                                "Null ist, wo man will")],
+                [T("Zweimal dieselbe"), T("geht: etwa derselbe Träger links und rechts")],
+            ],
+        },
+        "kombinationen": {
+            "zeilen": [
+                [T("Was"), T("je Kombination, was in der Stütze gleich über dem obersten Anschluss wirkt")],
+                [T("Name"), T("die Kräfte der Anschlüsse kommen aus ihrer Kombination mit demselben Namen. Aus einem "
+                              "Balkensystem zählt der Name, den sie dort hat")],
+                ["V", T("nach rechts positiv")],
+                ["N", T("Druck negativ")],
+                ["M", T("mit Zug am rechten Flansch positiv")],
+                [T("Aus dem Balkensystem"), T("den Anfang der Stütze über dem Knoten wählen, von unten nach oben "
+                                              "gezeichnet: dann stimmen die Vorzeichen")],
+            ],
+        },
+    },
 }

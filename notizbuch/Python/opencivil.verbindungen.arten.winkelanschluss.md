@@ -1,5 +1,5 @@
 ---
-erzeugt: 21bf52438e9c
+erzeugt: 6422337e71e6
 art: modul
 tags: [modul]
 ---
@@ -289,6 +289,7 @@ Ein Träger an Winkeln – `stoffe` je Rolle: `traeger`, `blech` (die Winkel), `
 - `WAS = T('Winkelanschluss')`
 - `VORGABEN = (*VORGABEN_SCHRAUBEN, *VORGABEN_WINKEL, *traegerende.VORGABEN)`
 - `FORM = Form`
+- `AM_KNOTEN = True`
 - `WAHLEN = ('anschluss', 'traeger', 'tragend', 'winkel', 'schenkel', 'winkelzahl…`
 - `NACHWEISE = (pruefungen.Abscheren, pruefungen.Lochleibung, pruefungen.Lochriss, p…`
 - `MASSE = ('reihen', 'p_1', 'e_1', 'w_1', 'w_2', 'g')`
@@ -311,6 +312,14 @@ Ein Träger an Winkeln – `stoffe` je Rolle: `traeger`, `blech` (die Winkel), `
 ```python
 def fuellen(self, b: Verbindungsbefund, e: Eingaben) -> None
 ```
+
+#### Winkelanschluss.am_knoten
+
+```python
+def am_knoten(self, b: Verbindungsbefund) -> Optional[Knotenanschluss]
+```
+
+V greift an der Fläche der Stütze an: die Schrauben am Trägersteg tragen das Moment bis dorthin.
 
 #### Winkelanschluss.nachweise
 
@@ -356,6 +365,7 @@ Wie lang die Winkel sind, ihre Randabstände und die Hebelarme der Schrauben.
 - [[opencivil.verbindungen.mittel.schraube]]
 - [[opencivil.verbindungen.nachweise]]
 - [[opencivil.verbindungen.raumbild]]
+- [[opencivil.verbindungen.stuetzenknoten]]
 - [[opencivil.verbindungen.zeichnung]]
 
 ## Gebraucht von

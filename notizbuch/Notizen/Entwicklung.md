@@ -7,6 +7,29 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-25 · Verbindungen – der Stahlknoten, erste Stufe
+
+Neu unter «Stahl–Stahl»: mehrere Anschlüsse an derselben Stütze. Beispiel: eine HEB 240
+mit einem Riegel IPE 300 links und rechts und zwei Querträgern am Steg. Bei voller Last
+heben sich die Riegel auf (2.08), unter Wind drehen beide im gleichen Sinn, und ihr
+Schub zählt im Steg zusammen. Der Knoten zeigt auf Verbindungen, die es schon gibt;
+ihre Schrauben und Nähte weisen sie weiter bei sich nach.
+
+Warum so gebaut:
+
+- **Kein zweiter Satz Kräfte.** Der Knoten nimmt die Kombinationen der Anschlüsse mit
+  demselben Namen. Fehlt einer, bleibt er offen und sagt, welche: sonst fiele eine Kraft
+  still weg.
+- **Unten wird gerechnet, nicht eingegeben.** So kann nichts verlorengehen; ein Test
+  vergleicht mit einem Rahmen im Balkensystem.
+- **Jede Art sagt selbst, wie sie an der Stütze zieht.** Der Knoten kennt keine Art;
+  eine neue kommt dazu, ohne dass sich an ihm etwas ändert.
+- **Überdecken sich zwei Anschlüsse,** ist der Knoten rot und zeigt trotzdem sein Bild:
+  darin sieht man, was zu verschieben ist.
+- **Datenfassung 47:** dazu kommt die Art. Alte Dateien rechnen gleich.
+
+---
+
 ## 2026-12-25 · Verbindungen, neunter Teil e) – Köcher
 
 Neu unter «Beton–Beton»: eine vorgefertigte Stütze, in einem Köcher vergossen.

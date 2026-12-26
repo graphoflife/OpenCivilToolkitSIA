@@ -2954,4 +2954,67 @@ SAETZE: Dict[str, str] = {
     "Zu dünne Wände": "[Wand:Pl] trop minces",
     "Zu knapper Köcher": "[Köcher:Sg] trop juste",
     "Festigkeit des Vergusses f_ck,m": "[Druckfestigkeit:Sg] du scellement f_ck,m",
+    "Anschluss": "Raccord",
+    "Höhe z": "Hauteur z",
+    "Kreuzung mit fünf Anschlüssen": "Croisement avec cinq raccords",
+    "Noch ohne Verbindung": "Encore sans assemblage",
+    "Querträger, vorn und hinten": "[Träger:Sg] transversale, à l’avant et à l’arrière",
+    "Riegel am Stützenkopf": "Traverse en tête de [Stütze:sg]",
+    "Riegel, beidseits": "Traverse, des deux côtés",
+    "Stahlknoten": "[Knoten:Sg] en acier",
+    "Strebe unter dem Riegel": "Diagonale sous la traverse",
+    "Stütze mit zwei Trägern": "[Stütze:Sg] avec deux [Träger:pl]",
+    "Stützenkopf mit Strebe": "Tête de [Stütze:sg] avec diagonale",
+    "Zu dünne Stütze": "[Stütze:Sg] trop mince",
+    "Zugstab am Stützenkopf": "[Stab:Sg] tendue en tête de [Stütze:sg]",
+    "Zwei am selben Ort": "Deux au même endroit",
+    (
+        "am Knoten sitzt die Verbindung «{sandbox.name}» der Sandbox. Sie beginnt nach jedem Laden"
+        " der Seite neu, und hier rechnete es dann still mit anderem – eine Kopie davon nehmen (⧉)"
+        " und die wählen."):
+        (
+            "l’assemblage « {sandbox.name} » de la sandbox se trouve [Knoten:au]. Il recommence à "
+            "neuf à chaque chargement de la page, et ici, on calculerait alors sans bruit avec "
+            "autre chose – en prendre une copie (⧉) et choisir celle-ci."),
+    "bei Anschluss {n} ist noch keine Verbindung gewählt":
+        "pour le raccord {n}, aucun assemblage n’est encore choisi",
+    (
+        "die Stütze endet am Knoten, über ihm wirkt nichts – die Kombination «{name}» ausschalten "
+        "oder entfernen: gerechnet werden die der Anschlüsse"):
+        (
+            "[Stütze:le] s’arrête [Knoten:au], rien n’agit au-dessus – désactiver ou supprimer la "
+            "combinaison « {name} » : ce sont celles des raccords qui comptent"),
+    "die Verbindung von Anschluss {n} fehlt – eine andere wählen":
+        "l’assemblage du raccord {n} manque – en choisir un autre",
+    (
+        "die Verbindung «{name}» hat keine Kombination «{kombination}» – am Knoten wirken alle mit"
+        " demselben Namen zusammen"):
+        (
+            "l’assemblage « {name} » n’a pas de combinaison « {kombination} » – [Knoten:au], "
+            "toutes celles du même nom agissent ensemble"),
+    (
+        "die Verbindung «{name}» nimmt «{kombination}» von mehreren Stabenden – für den Knoten "
+        "braucht sie genau eines"):
+        (
+            "l’assemblage « {name} » prend « {kombination} » à plusieurs extrémités [Stab:de] – "
+            "pour [Knoten:le], il lui en faut exactement une"),
+    "die Verbindung «{name}» rechnet nicht – warum, steht bei ihr":
+        "l’assemblage « {name} » ne se calcule pas – la raison y est indiquée",
+    "noch kein Anschluss": "pas encore de raccord",
+    "{name} ({seite})": "{name} ({seite})",
+    "«{name}» hat noch {n} {n:Kombination|Kombinationen}, die der Knoten nicht rechnet: {namen}.":
+        (
+            "« {name} » a encore {n} {n:combinaison|combinaisons} que [Knoten:le] ne calcule pas :"
+            " {namen}."),
+    "«{name}» rechnet mit einem anderen Stahl der Stütze als der Knoten – denselben wählen":
+        "« {name} » suppose un autre acier pour [Stütze:le] que [Knoten:le] – choisir le même",
+    "«{name}» rechnet mit einer Stütze {dort}, der Knoten mit einer {hier} – dieselbe wählen":
+        "« {name} » suppose [Stütze:un] {dort}, [Knoten:le] une {hier} – choisir la même",
+    (
+        "«{name}» sitzt an keiner Stütze aus Stahl – an einen Knoten geht ein Fahnenblech, eine "
+        "kurze Stirnplatte, ein Winkelanschluss, ein Stab an Knotenblech oder ein Rahmenknoten"):
+        (
+            "« {name} » ne se trouve pas sur une [Stütze:sg] en acier – [Knoten:un] accepte "
+            "[Fahnenblech:un], une [Stirnplatte:sg] courte, des [Winkelprofil:pl], [Stab:un] sur "
+            "[Knotenblech:sg] ou [Rahmenknoten:un]"),
 }

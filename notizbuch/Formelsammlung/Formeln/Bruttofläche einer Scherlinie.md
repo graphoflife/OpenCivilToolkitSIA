@@ -1,5 +1,5 @@
 ---
-erzeugt: 3b160326be2f
+erzeugt: 241c122a0805
 art: formel
 tags: [formel]
 ---
@@ -33,7 +33,7 @@ $$
 
 ## Im Code
 
-- [[opencivil.verbindungen.nachweise#Lochriss._riss|Lochriss._riss]]
+- [[opencivil.verbindungen.nachweise#Lochriss.riss|Lochriss.riss]]
 
 ## Themen
 

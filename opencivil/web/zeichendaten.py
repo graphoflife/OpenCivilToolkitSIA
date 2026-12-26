@@ -81,7 +81,7 @@ class Zeichnung:
     daten: Callable[[Aufbau, str, Loesung], Dict[str, Any]]
     leer: Callable[[Meldungen], Dict[str, Any]] = _nur_meldungen
     im_fall: Optional[Fallbilder] = None
-    trotzdem: Optional[Callable[[Any], Dict[str, Any]]] = None
+    trotzdem: Optional[Callable[[Any, Any], Dict[str, Any]]] = None
 
 
 def _leer(uebersicht: Callable[[None], Dict[str, Any]]) -> Callable[[Meldungen], Dict[str, Any]]:
@@ -268,4 +268,4 @@ def unfertig(fehlt: Unfertiges) -> Dict[str, Any]:
     zeichnung_der_art = ZEICHNUNGEN[art.name]
     trotzdem = zeichnung_der_art.trotzdem
     return {**zeichnung_der_art.leer([meldung.als_dict()]),
-            **(trotzdem(fehlt.eintrag) if trotzdem else {})}
+            **(trotzdem(fehlt.eintrag, fehlt.form) if trotzdem else {})}

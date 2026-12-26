@@ -1,5 +1,5 @@
 ---
-erzeugt: 5c079978793c
+erzeugt: c87a62c56937
 art: modul
 tags: [modul]
 ---
@@ -176,4 +176,5 @@ diesem Anteil, das Loch mit dem negativen; beim Vollstahl der ganze Umriss.
 - [[opencivil.nachweis.qa_stahl_kennzahlen]]
 - [[opencivil.stahlbau.widerstand]]
 - [[opencivil.verbindungen.arten.rahmenknoten]]
+- [[opencivil.verbindungen.arten.stahlknoten]]
 - [[opencivil.verbindungen.knoten]]

@@ -1,5 +1,5 @@
 ---
-erzeugt: cb5ea177aafd
+erzeugt: 1c466f08e8ac
 art: modul
 tags: [modul]
 ---
@@ -164,6 +164,7 @@ einmal.
 - [[opencivil.verbindungen.mittel.schraube]]
 - [[opencivil.verbindungen.mittel.stabduebel]]
 - [[opencivil.verbindungen.mittel.vollgewinde]]
+- [[opencivil.verbindungen.stuetzenknoten]]
 - [[opencivil.verbund.blechdecke]]
 - [[opencivil.verbund.duebel]]
 - [[opencivil.web.analytischdaten]]

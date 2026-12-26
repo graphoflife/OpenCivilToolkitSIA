@@ -1,5 +1,5 @@
 ---
-erzeugt: 9d86d73d7015
+erzeugt: d8619eeab4e1
 art: modul
 tags: [modul]
 ---
@@ -92,6 +92,7 @@ in einer Datei von ueber tausend Zeilen.
 - [[opencivil.projekt.aufbau.querschnittsanalyse]] – ein gezeichneter Querschnitt wird Rechnung.
 - [[opencivil.projekt.aufbau.schnee_wind]] – ein Gebäude mit Schnee und Wind wird Rechnung.
 - [[opencivil.projekt.aufbau.setzung]] – eine Setzungsberechnung wird Rechnung.
+- [[opencivil.projekt.aufbau.stahlknoten]] – die Verbindungen an einem Stahlknoten, schon gebaut.
 - [[opencivil.projekt.aufbau.stuetzmauer]] – eine Stützmauer wird Rechnung.
 - [[opencivil.projekt.aufbau.systemkombinationen]] – die Kombinationen eines Balkensystems für ein anderes Bauteil.
 - [[opencivil.projekt.aufbau.verbindung]] – eine Verbindung wird Rechnung.
@@ -134,6 +135,15 @@ Bricht schon das Bauen ab, haelt auch das nur dieses Bauteil an
 ([[opencivil.projekt.meldung#abbruch|abbruch]]) – ausser im schnellen
 Aufbau: die Bewehrungssuche soll einen Fehler des Programms nicht fuer
 ein Nein halten.
+
+### _worauf_sie_zeigen_zuerst
+
+```python
+def _worauf_sie_zeigen_zuerst(eintraege: Sequence[Any]) -> List[Any]
+```
+
+Die Einträge einer Liste, jeder nach denen derselben Liste, auf die er
+zeigt – ein Stahlknoten nach seinen Verbindungen –, sonst in ihrer Folge.
 
 ### _raum
 

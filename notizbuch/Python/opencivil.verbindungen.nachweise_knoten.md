@@ -1,5 +1,5 @@
 ---
-erzeugt: c86cd0833ce1
+erzeugt: 2b77330ccf9c
 art: modul
 tags: [modul]
 ---
@@ -215,6 +215,7 @@ def am_knoten(self, e, p, w, k, s) -> Fallausgang
 
 - [[opencivil.projekt.aufbau.verbindung]]
 - [[opencivil.verbindungen.arten.rahmenknoten]]
+- [[opencivil.verbindungen.nachweise_stahlknoten]]
 
 ## Formeln aus diesem Modul
 

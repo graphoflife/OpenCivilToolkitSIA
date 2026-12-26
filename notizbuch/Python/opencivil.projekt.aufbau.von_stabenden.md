@@ -1,5 +1,5 @@
 ---
-erzeugt: e8bd3bda2c3c
+erzeugt: d5273db97b27
 art: modul
 tags: [modul]
 ---
@@ -86,6 +86,14 @@ Die Namen der Kombinationen, die keine der äussersten sind.
 def herleitung(self, id: str, **angaben: Any) -> Stabendenherleitung
 ```
 
+### sammlung_aus
+
+```python
+def sammlung_aus(namen: FrozenSet[str]) -> Sammlung
+```
+
+Die Kombinationen `namen` kommen aus einem Balkensystem: gezeigt wird die massgebende.
+
 ### von_stabenden
 
 ```python
@@ -140,4 +148,5 @@ Je Stab ein Satz, der im System ein anderes Stahlprofil hat als hier.
 
 ## Gebraucht von
 
+- [[opencivil.projekt.aufbau.stahlknoten]]
 - [[opencivil.projekt.aufbau.verbindung]]

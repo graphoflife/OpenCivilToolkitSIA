@@ -497,6 +497,18 @@
       "bereich": "Verbindungen"
     },
     {
+      "name": "Stütze am Knoten",
+      "pfad": "Formelsammlung/Themen/Stütze am Knoten.md",
+      "art": "thema",
+      "bereich": "Verbindungen"
+    },
+    {
+      "name": "Schub in der Stütze",
+      "pfad": "Formelsammlung/Themen/Schub in der Stütze.md",
+      "art": "thema",
+      "bereich": ""
+    },
+    {
       "name": "Fundament",
       "pfad": "Formelsammlung/Themen/Fundament.md",
       "art": "thema",
@@ -799,6 +811,12 @@
     {
       "name": "Naht der Stegbleche",
       "pfad": "Formelsammlung/Themen/Naht der Stegbleche.md",
+      "art": "thema",
+      "bereich": "Verbindungen"
+    },
+    {
+      "name": "Steg von beiden Seiten",
+      "pfad": "Formelsammlung/Themen/Steg von beiden Seiten.md",
       "art": "thema",
       "bereich": "Verbindungen"
     },
@@ -1629,6 +1647,17 @@
       ]
     },
     {
+      "name": "Beiwert für Biegung mit Normalkraft",
+      "pfad": "Formelsammlung/Formeln/Beiwert für Biegung mit Normalkraft.md",
+      "art": "formel",
+      "zeichen": [
+        "\\xi"
+      ],
+      "themen": [
+        "Stütze am Knoten"
+      ]
+    },
+    {
       "name": "Beiwert für den Querkraftwiderstand",
       "pfad": "Formelsammlung/Formeln/Beiwert für den Querkraftwiderstand.md",
       "art": "formel",
@@ -2409,6 +2438,17 @@
       ]
     },
     {
+      "name": "Bezogene Normalkraft einer Stütze am Knoten",
+      "pfad": "Formelsammlung/Formeln/Bezogene Normalkraft einer Stütze am Knoten.md",
+      "art": "formel",
+      "zeichen": [
+        "n"
+      ],
+      "themen": [
+        "Stütze am Knoten"
+      ]
+    },
+    {
       "name": "Bezogene Schlankheit einer Lasche",
       "pfad": "Formelsammlung/Formeln/Bezogene Schlankheit einer Lasche.md",
       "art": "formel",
@@ -2669,6 +2709,28 @@
       ],
       "themen": [
         "Holz im Anschluss"
+      ]
+    },
+    {
+      "name": "Biegewiderstand einer Stütze am Knoten",
+      "pfad": "Formelsammlung/Formeln/Biegewiderstand einer Stütze am Knoten.md",
+      "art": "formel",
+      "zeichen": [
+        "M_{y,Rd}"
+      ],
+      "themen": [
+        "Stütze am Knoten"
+      ]
+    },
+    {
+      "name": "Biegewiderstand einer Stütze neben einer Normalkraft",
+      "pfad": "Formelsammlung/Formeln/Biegewiderstand einer Stütze neben einer Normalkraft.md",
+      "art": "formel",
+      "zeichen": [
+        "M_{y,N,Rd}"
+      ],
+      "themen": [
+        "Stütze am Knoten"
       ]
     },
     {
@@ -3987,6 +4049,8 @@
         "Biegung der Querwand",
         "Strebe in den Längswänden",
         "Senkrechte Stäbe des Köchers",
+        "Stütze am Knoten",
+        "Schub in der Stütze",
         "Grundbruch",
         "Gleiten",
         "Setzung",
@@ -4025,6 +4089,7 @@
         "Träger an der Ausklinkung",
         "Nähte der Rippen",
         "Naht der Stegbleche",
+        "Steg von beiden Seiten",
         "Mauerwerk",
         "Obere Bewehrung",
         "Örtliche Pressung",
@@ -5083,6 +5148,16 @@
       "zeichen": [],
       "themen": [
         "Knicken"
+      ]
+    },
+    {
+      "name": "Gleichgewicht an einem Stahlknoten",
+      "pfad": "Formelsammlung/Formeln/Gleichgewicht an einem Stahlknoten.md",
+      "art": "formel",
+      "zeichen": [],
+      "themen": [
+        "Stütze am Knoten",
+        "Schub in der Stütze"
       ]
     },
     {
@@ -6950,6 +7025,17 @@
       ]
     },
     {
+      "name": "Lochleibungskraft von beiden Seiten",
+      "pfad": "Formelsammlung/Formeln/Lochleibungskraft von beiden Seiten.md",
+      "art": "formel",
+      "zeichen": [
+        "F_{1,Ed}"
+      ],
+      "themen": [
+        "Steg von beiden Seiten"
+      ]
+    },
+    {
       "name": "Lochleibungswiderstand",
       "pfad": "Formelsammlung/Formeln/Lochleibungswiderstand.md",
       "art": "formel",
@@ -6979,7 +7065,8 @@
         "F_{b,Rd,p,x}"
       ],
       "themen": [
-        "Lochleibung"
+        "Lochleibung",
+        "Steg von beiden Seiten"
       ]
     },
     {
@@ -7689,7 +7776,8 @@
         "A_{v,w,v}"
       ],
       "themen": [
-        "Riss durch die Löcher"
+        "Riss durch die Löcher",
+        "Steg von beiden Seiten"
       ]
     },
     {
@@ -7794,6 +7882,17 @@
       ]
     },
     {
+      "name": "Normalkraft und Biegung einer Stütze am Knoten, linear",
+      "pfad": "Formelsammlung/Formeln/Normalkraft und Biegung einer Stütze am Knoten, linear.md",
+      "art": "formel",
+      "zeichen": [
+        "\\eta"
+      ],
+      "themen": [
+        "Stütze am Knoten"
+      ]
+    },
+    {
       "name": "Normalkraftniveau eines Pfeilers",
       "pfad": "Formelsammlung/Formeln/Normalkraftniveau eines Pfeilers.md",
       "art": "formel",
@@ -7802,6 +7901,17 @@
       ],
       "themen": [
         "Mauerwerk"
+      ]
+    },
+    {
+      "name": "Normalkraftwiderstand einer Stütze am Knoten",
+      "pfad": "Formelsammlung/Formeln/Normalkraftwiderstand einer Stütze am Knoten.md",
+      "art": "formel",
+      "zeichen": [
+        "N_{Rd}"
+      ],
+      "themen": [
+        "Stütze am Knoten"
       ]
     },
     {
@@ -8225,6 +8335,17 @@
       ],
       "themen": [
         "Durchstanzen"
+      ]
+    },
+    {
+      "name": "Querkraft im Steg von beiden Seiten",
+      "pfad": "Formelsammlung/Formeln/Querkraft im Steg von beiden Seiten.md",
+      "art": "formel",
+      "zeichen": [
+        "V_{1,Ed}"
+      ],
+      "themen": [
+        "Steg von beiden Seiten"
       ]
     },
     {
@@ -9370,7 +9491,8 @@
         "V_{Rd,w,v}"
       ],
       "themen": [
-        "Riss durch die Löcher"
+        "Riss durch die Löcher",
+        "Steg von beiden Seiten"
       ]
     },
     {
@@ -9601,6 +9723,17 @@
       ],
       "themen": [
         "Schub in der Fuge"
+      ]
+    },
+    {
+      "name": "Schubwiderstand einer Stütze am Knoten",
+      "pfad": "Formelsammlung/Formeln/Schubwiderstand einer Stütze am Knoten.md",
+      "art": "formel",
+      "zeichen": [
+        "V_{S,Rd}"
+      ],
+      "themen": [
+        "Verbindungen"
       ]
     },
     {
@@ -19119,6 +19252,7 @@
         "Artteil.traeger_der_vorgaben",
         "Artteil.wahlen",
         "Artteil.regeln_der_art",
+        "Artteil.bezuege",
         "Artteil.laengs_des_stegs",
         "Artteil.profil_des_stabs"
       ]
@@ -19130,6 +19264,7 @@
       "kurz": "aus der Beschreibung ein Rechenwerk.",
       "stichworte": [
         "aufbauen",
+        "_worauf_sie_zeigen_zuerst",
         "_raum",
         "_gebundene_raeume",
         "_vorab_pruefen",
@@ -19503,6 +19638,23 @@
       ]
     },
     {
+      "name": "opencivil.projekt.aufbau.stahlknoten",
+      "pfad": "Python/opencivil.projekt.aufbau.stahlknoten.md",
+      "art": "modul",
+      "kurz": "die Verbindungen an einem Stahlknoten, schon gebaut.",
+      "stichworte": [
+        "Knotenteile",
+        "_Platz",
+        "_Platz.glied",
+        "knotenteile",
+        "_platz",
+        "_fehlt",
+        "_nichts_darueber",
+        "_unklar",
+        "_uebrige"
+      ]
+    },
+    {
       "name": "opencivil.projekt.aufbau.stuetzmauer",
       "pfad": "Python/opencivil.projekt.aufbau.stuetzmauer.md",
       "art": "modul",
@@ -19551,6 +19703,7 @@
         "VonStabenden.aeusserste",
         "VonStabenden.verborgen",
         "VonStabenden.herleitung",
+        "sammlung_aus",
         "von_stabenden",
         "_querkraft",
         "_alles_getragen",
@@ -19854,7 +20007,8 @@
         "_konsolen",
         "_betonauflager",
         "_ankerplatten",
-        "_koecher"
+        "_koecher",
+        "_stahlknoten"
       ]
     },
     {
@@ -20011,6 +20165,7 @@
         "betonauflager",
         "ankerplatte",
         "koecher",
+        "stahlknoten",
         "angegebene_datenfassung",
         "datenfassung_von",
         "hochbringen"
@@ -21010,7 +21165,14 @@
         "StuetzenstossEintrag",
         "StuetzenstossEintrag.wahlen",
         "StuetzenstossEintrag.regeln_der_art",
-        "StuetzenstossEintrag.profil_des_stabs"
+        "StuetzenstossEintrag.profil_des_stabs",
+        "KnotenplatzEintrag",
+        "StahlknotenEintrag",
+        "StahlknotenEintrag.traeger_der_vorgaben",
+        "StahlknotenEintrag.wahlen",
+        "StahlknotenEintrag.regeln_der_art",
+        "StahlknotenEintrag.bezuege",
+        "StahlknotenEintrag.profil_des_stabs"
       ]
     },
     {
@@ -23409,6 +23571,7 @@
         "Form.wirkung",
         "Fahnenblech",
         "Fahnenblech.fuellen",
+        "Fahnenblech.am_knoten",
         "Fahnenblech.nachweise",
         "Fahnenblech.form_schreiben",
         "hinweise"
@@ -23741,6 +23904,7 @@
         "_abstand",
         "Knotenblech",
         "Knotenblech.fuellen",
+        "Knotenblech.am_knoten",
         "Knotenblech.form_schreiben"
       ]
     },
@@ -23996,6 +24160,7 @@
         "Rahmenknoten.fuellen",
         "Rahmenknoten.stelle",
         "Rahmenknoten.knoten",
+        "Rahmenknoten.am_knoten",
         "Rahmenknoten.nachweise",
         "Rahmenknoten.form_schreiben",
         "Rahmenknoten._stelle_schreiben",
@@ -24108,6 +24273,48 @@
       ]
     },
     {
+      "name": "opencivil.verbindungen.arten.stahlknoten",
+      "pfad": "Python/opencivil.verbindungen.arten.stahlknoten.md",
+      "art": "modul",
+      "kurz": "mehrere Anschlüsse an einer Stütze aus Stahl.",
+      "stichworte": [
+        "Glied",
+        "Glied.unten",
+        "Glied.oben",
+        "Glied.beruehrt",
+        "Form",
+        "Form.aus",
+        "Form.pruefen",
+        "Form.nicht_geprueft",
+        "Form.flaeche",
+        "Form.angriffe",
+        "Form.felder",
+        "Form.paare",
+        "Form.stegpaar",
+        "Form.zeichnung",
+        "Form.raumbild",
+        "Stahlknoten",
+        "Stahlknoten.bezuege",
+        "Stahlknoten._schub",
+        "Stahlknoten.fuellen",
+        "Stahlknoten._am_steg",
+        "Stahlknoten.nachweise",
+        "Stahlknoten.form_schreiben"
+      ]
+    },
+    {
+      "name": "opencivil.verbindungen.arten.stahlknoten_bild",
+      "pfad": "Python/opencivil.verbindungen.arten.stahlknoten_bild.md",
+      "art": "modul",
+      "kurz": "Ansichten eines Knotens mit mehreren Anschlüssen.",
+      "stichworte": [
+        "_hoehen",
+        "_am_platz",
+        "bild",
+        "raum"
+      ]
+    },
+    {
       "name": "opencivil.verbindungen.arten.stirnplatte",
       "pfad": "Python/opencivil.verbindungen.arten.stirnplatte.md",
       "art": "modul",
@@ -24136,6 +24343,7 @@
         "Form.wirkung",
         "Stirnplatte",
         "Stirnplatte.fuellen",
+        "Stirnplatte.am_knoten",
         "Stirnplatte.nachweise",
         "Stirnplatte.form_schreiben",
         "hinweise"
@@ -24329,6 +24537,7 @@
         "Form.wirkung",
         "Winkelanschluss",
         "Winkelanschluss.fuellen",
+        "Winkelanschluss.am_knoten",
         "Winkelanschluss.nachweise",
         "Winkelanschluss.form_schreiben"
       ]
@@ -24436,6 +24645,7 @@
         "Verbindung.fuellen",
         "Verbindung._schreiben",
         "Verbindung.form_schreiben",
+        "Verbindung.am_knoten",
         "Verbindung.nachweise"
       ]
     },
@@ -25009,7 +25219,7 @@
         "Lochriss.fall",
         "Lochriss._gruppe",
         "Lochriss._schwaechster",
-        "Lochriss._riss",
+        "Lochriss.riss",
         "Lochriss._lochreihe",
         "vergleichsspannung",
         "Blechspannung",
@@ -25331,6 +25541,29 @@
       ]
     },
     {
+      "name": "opencivil.verbindungen.nachweise_stahlknoten",
+      "pfad": "Python/opencivil.verbindungen.nachweise_stahlknoten.md",
+      "art": "modul",
+      "kurz": "die Nachweise einer Stütze an einem Knoten (SIA 263:2013).",
+      "stichworte": [
+        "ort",
+        "verlauf_schreiben",
+        "Stuetzennachweis",
+        "Stuetzennachweis.fall",
+        "Stuetzennachweis.am_knoten",
+        "Knotenstuetze",
+        "Knotenstuetze.am_knoten",
+        "Knotenstuetze._neben_querkraft",
+        "Knotenstuetze._mit_normalkraft",
+        "Stuetzenschub",
+        "Stuetzenschub.am_knoten",
+        "Stegbeidseits",
+        "Stegbeidseits.am_knoten",
+        "Stegbeidseits._gelocht",
+        "Stegbeidseits._geschweisst"
+      ]
+    },
+    {
       "name": "opencivil.verbindungen.nachweise_stoss",
       "pfad": "Python/opencivil.verbindungen.nachweise_stoss.md",
       "art": "modul",
@@ -25445,6 +25678,46 @@
         "Stoss.im_flansch",
         "Stoss.wirkung",
         "Stoss.lagen"
+      ]
+    },
+    {
+      "name": "opencivil.verbindungen.stuetzenknoten",
+      "pfad": "Python/opencivil.verbindungen.stuetzenknoten.md",
+      "art": "modul",
+      "kurz": "eine Stütze aus Stahl unter allem, was an einem Knoten an ihr hängt.",
+      "stichworte": [
+        "Angriff",
+        "Schubfeld",
+        "Knotenanschluss",
+        "Knotenanschluss.angriffe",
+        "Seite",
+        "Seite.am_steg",
+        "Seite.richtung",
+        "Schnitt",
+        "verlauf",
+        "_feld",
+        "Ausgenuetzt",
+        "Ausgenuetzt.n",
+        "Ausgenuetzt.eta",
+        "Stuetze",
+        "Stuetze.aus",
+        "Stuetze.A",
+        "Stuetze.a",
+        "Stuetze.xi",
+        "Stuetze.M_flansche",
+        "Stuetze.M_steg",
+        "Stuetze.schub",
+        "Stuetze.ausgenuetzt",
+        "Lochreihe",
+        "Lochreihe.passt_zu",
+        "Stegpaar",
+        "Knotenbausteine",
+        "Knotenwirkung",
+        "Knotenwirkung.ausserhalb",
+        "Knotenwirkung.oben",
+        "Knotenwirkung.unten",
+        "Knotenwirkung.V",
+        "Knotenwirkung.M"
       ]
     },
     {

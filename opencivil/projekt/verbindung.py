@@ -40,6 +40,7 @@ von 220 × 12 mm, V in 60 mm Abstand, weit weg von jedem Rand.
 Eine Stütze 400 × 400, 950 mm tief in einem Köcher mit glatten Flächen, Wänden von
 250 mm und 75 mm Verguss mit f_ck = 30 N/mm²; oben und unten je vier Ringe ⌀14, auf jeder
 Seite sechs senkrechte ⌀14.
+Ein Stahlknoten beginnt ohne Anschluss, an einer Stütze, die weitergeht.
 """
 
 from __future__ import annotations
@@ -69,7 +70,7 @@ from opencivil.projekt.verbindung_holz import (
     SchwelleEintrag, VersatzEintrag, VollgewindeEintrag, WinkelverbinderEintrag,
 )
 from opencivil.projekt.verbindung_stahl import (
-    RahmenknotenEintrag, StuetzenstossEintrag, TraegerstossEintrag,
+    RahmenknotenEintrag, StahlknotenEintrag, StuetzenstossEintrag, TraegerstossEintrag,
 )
 from opencivil.stahlprofile.tabelle import profil
 from opencivil.stahlprofile.winkel import winkel
@@ -389,10 +390,12 @@ class VerbindungEintrag(BauteilEintrag):
 
     stahl_tragend: str = materialfeld("baustahl", wirkt=wenn(
         "art", Verbindungsart.FAHNENBLECH, Verbindungsart.STIRNPLATTE,
-        Verbindungsart.WINKELANSCHLUSS, Verbindungsart.KNOTENBLECH, Verbindungsart.RAHMENKNOTEN))
+        Verbindungsart.WINKELANSCHLUSS, Verbindungsart.KNOTENBLECH, Verbindungsart.RAHMENKNOTEN,
+        Verbindungsart.STAHLKNOTEN))
     stahl_blech: str = materialfeld("baustahl", wirkt=Wenn((
         {"art": tuple(a for a in Verbindungsart if a.paarung not in (Paarung.HOLZ_HOLZ, Paarung.BETON_BETON)
-                      and a not in (Verbindungsart.SCHWELLE_BETON, Verbindungsart.RAHMENKNOTEN))},
+                      and a not in (Verbindungsart.SCHWELLE_BETON, Verbindungsart.RAHMENKNOTEN,
+                                     Verbindungsart.STAHLKNOTEN))},
         {"art": (Verbindungsart.RAHMENKNOTEN,), "rahmenknoten/rippen": (Rippenwahl.BEIDE,)},
         {"art": (Verbindungsart.RAHMENKNOTEN,),
          "rahmenknoten/verstaerkung": (Verstaerkung.EIN_BLECH, Verstaerkung.ZWEI_BLECHE)})))
@@ -425,6 +428,7 @@ class VerbindungEintrag(BauteilEintrag):
     rahmenknoten: RahmenknotenEintrag = teil(RahmenknotenEintrag, heisst=T("Rahmenknoten"))
     traegerstoss: TraegerstossEintrag = teil(TraegerstossEintrag, heisst=T("Trägerstoss"))
     stuetzenstoss: StuetzenstossEintrag = teil(StuetzenstossEintrag, heisst=T("Stützenstoss"))
+    stahlknoten: StahlknotenEintrag = teil(StahlknotenEintrag, heisst=T("Stahlknoten"))
     schlitzblech: SchlitzblechEintrag = teil(SchlitzblechEintrag, heisst=T("Schlitzblech"))
     aussenbleche: AussenblecheEintrag = teil(AussenblecheEintrag, heisst=T("Bleche aussen"))
     lochblech: LochblechEintrag = teil(LochblechEintrag, heisst=T("Lochbleche"))
@@ -458,7 +462,8 @@ class VerbindungEintrag(BauteilEintrag):
     von_stabenden: VonStabendenEintrag = teil(VonStabendenEintrag, heisst=T("Aus dem Balkensystem"))
 
     def bezuege(self) -> List[str]:
-        return self.von_stabenden.bezuege()
+        """Das Balkensystem, dessen Kräfte sie nimmt, und die Verbindungen, die ein Knoten zusammenfasst."""
+        return [*self.von_stabenden.bezuege(), *self.artteil.bezuege()]
 
     @property
     def artteil(self) -> Artteil:

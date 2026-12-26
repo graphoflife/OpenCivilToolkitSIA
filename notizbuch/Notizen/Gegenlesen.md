@@ -447,6 +447,12 @@ Sprache liegt als Vorlage in `tests/schnappschuss/beispiel.{en,fr,it}.md`.
       con testa; «Ausbruch» breakout, arrachement, distacco; «ausgenützt» utilised,
       utilisé, sfruttato; zwei Reihen it due serie
 
+- [ ] Fürs Gegenlesen, aus dem Stahlknoten: «Anschluss» en attachment, fr raccord, it
+      attacco, im Unterschied zur «Verbindung» connection, assemblage, collegamento;
+      «Stahlknoten» steel joint, nœud en acier, nodo in acciaio; «Strebe» brace,
+      diagonale; «Riegel» beam, traverse, traverso; «Winkelanschluss» angle cleats,
+      cornières à l’âme, squadrette
+
 - [ ] Fürs Gegenlesen, aus dem Köcher: «Köcher» socket, encuvement, bicchiere;
       «Verguss» grout, mortier de scellement, getto di sigillatura; «Ringe» hoops,
       cadres horizontaux, staffe orizzontali; «rau» keyed, à clés, scabro

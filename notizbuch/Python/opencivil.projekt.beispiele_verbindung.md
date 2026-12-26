@@ -1,5 +1,5 @@
 ---
-erzeugt: e96791286361
+erzeugt: cfc450f3ba16
 art: modul
 tags: [modul]
 ---
@@ -41,8 +41,8 @@ Laschenstösse ([[opencivil.projekt.beispiele_verbindung#_laschenstoesse|_lasche
 genagelten Lochbleche ([[opencivil.projekt.beispiele_verbindung#_lochbleche|_lochbleche]]), die Stützenfüsse
 ([[opencivil.projekt.beispiele_verbindung#_stuetzenfuesse|_stuetzenfuesse]]), die eingespannten ([[opencivil.projekt.beispiele_verbindung#_einspannungen|_einspannungen]]), die
 Träger auf Beton ([[opencivil.projekt.beispiele_verbindung#_stahlauflager|_stahlauflager]]), die Konsolen ([[opencivil.projekt.beispiele_verbindung#_konsolen|_konsolen]]), die
-ausgeklinkten Auflager ([[opencivil.projekt.beispiele_verbindung#_betonauflager|_betonauflager]]), die Ankerplatten ([[opencivil.projekt.beispiele_verbindung#_ankerplatten|_ankerplatten]])
-und die Köcher ([[opencivil.projekt.beispiele_verbindung#_koecher|_koecher]]).
+ausgeklinkten Auflager ([[opencivil.projekt.beispiele_verbindung#_betonauflager|_betonauflager]]), die Ankerplatten ([[opencivil.projekt.beispiele_verbindung#_ankerplatten|_ankerplatten]]), die
+Köcher ([[opencivil.projekt.beispiele_verbindung#_koecher|_koecher]]) und die Stahlknoten ([[opencivil.projekt.beispiele_verbindung#_stahlknoten|_stahlknoten]]).
 
 ### _stirnplatten
 
@@ -331,6 +331,17 @@ def _koecher(p: Projekt) -> None
 Einer mit rauer Schalung, unter allem, was vorkommt, auch einer Stütze, die nach oben
 zieht. Einer, in dem die Stütze zu wenig tief steckt und die Wände zu schwach sind. Und
 einer, in dessen Wänden die Stäbe keinen Platz haben.
+
+### _stahlknoten
+
+```python
+def _stahlknoten(p: Projekt) -> None
+```
+
+Eine Stütze, die weitergeht: links und rechts derselbe biegesteife Träger, vorn und
+hinten derselbe an einer Stirnplatte, mit denselben Schrauben, und darunter vorn eine
+Strebe. Eine, die am Knoten endet, mit einem Träger und einer Strebe. Eine zu dünne. Einer, in dem
+sich zwei überdecken, und einer, dem ein Anschluss fehlt.
 
 
 ## Braucht

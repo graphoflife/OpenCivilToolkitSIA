@@ -66,6 +66,7 @@ from opencivil.verbindungen.mittel.schraube import (
     TABELLE_17, Festigkeitsklasse, Scherfuge, Schraube, Schraubengroesse, klemmhinweis,
 )
 from opencivil.verbindungen.raumbild import Raumbild
+from opencivil.verbindungen.stuetzenknoten import Knotenanschluss, Lochreihe
 from opencivil.verbindungen.zeichnung import Sicht
 
 
@@ -354,6 +355,7 @@ class Winkelanschluss(Verbindung):
     WAS = T("Winkelanschluss")
     VORGABEN = (*VORGABEN_SCHRAUBEN, *VORGABEN_WINKEL, *traegerende.VORGABEN)
     FORM = Form
+    AM_KNOTEN = True
     WAHLEN = ("anschluss", "traeger", "tragend", "winkel", "schenkel", "winkelzahl", "groesse",
               "klasse", "fuge", "abstaende", "lage", "ausklinkung")
     NACHWEISE = (pruefungen.Abscheren, pruefungen.Lochleibung, pruefungen.Lochriss,
@@ -388,6 +390,18 @@ class Winkelanschluss(Verbindung):
         b.wirkungen = {k.kennung: f.wirkung(k) for k in self.kombinationen}
         dicke = max(f.ende.t_w + f.anzahl * f.t, f.t + f.anschluss.dicke(f.tragend))
         b.hinweise = klemmhinweis(f.schraube, dicke)
+
+    def am_knoten(self, b: Verbindungsbefund) -> Optional[Knotenanschluss]:
+        """V greift an der Fläche der Stütze an: die Schrauben am Trägersteg tragen das Moment bis dorthin."""
+        f: Form = b.form
+        if self.anschluss is Auflage.TRAEGERSTEG:
+            return None
+        mitte, halb, h = f.versatz, f.h_W / 2.0, f.ende.h / 2.0
+        reihe = Lochreihe(f.schraube, f.bild, f.anzahl, f.w, mitte + f.bild.hoehe / 2.0,
+                          b.bausteine.gruppen[1].bleche[-1],
+                          lambda V, N, M: Schnittkraefte(0.0, V / f.anzahl, abs(V) / f.anzahl * f.z_2))
+        return Knotenanschluss(self.anschluss.am_steg, min(-h, mitte - halb), max(h, mitte + halb),
+                               schrauben=reihe if self.anschluss.am_steg else None)
 
     def nachweise(self) -> List[pruefungen.Verbindungsnachweis]:
         """Die Normalkraft nur, wo eine Kombination eine hat, den Rest des Trägers nur ausgeklinkt."""

@@ -3,14 +3,15 @@ opencivil/projekt/verbindung_stahl.py -- biegesteife Stahlverbindungen, wie die 
 
 VERANTWORTUNG:
 Die Masse des geschweissten Rahmenknotens und des Stosses mit Laschen, je als
-speicherbare Datenklasse (:class:`~opencivil.projekt.artteil.Artteil`). Träger, Stütze und ihre Stähle
+speicherbare Datenklasse (:class:`~opencivil.projekt.artteil.Artteil`), und die Anschlüsse
+eines Knotens. Träger, Stütze und ihre Stähle
 stehen am Eintrag (:mod:`opencivil.projekt.verbindung`).
 """
 
 from __future__ import annotations
 
-from dataclasses import dataclass
-from typing import TYPE_CHECKING, Any, Dict, Iterator, Tuple
+from dataclasses import dataclass, field
+from typing import TYPE_CHECKING, Any, Dict, Iterator, List, Tuple
 
 from opencivil.core.einheiten import EINHEITSLOS, MM, N_PRO_MM2
 from opencivil.core.sprache import T
@@ -24,6 +25,7 @@ from opencivil.verbindungen.arten import (
 )
 from opencivil.verbindungen.arten.fahnenblech import Abstandswahl
 from opencivil.verbindungen.mittel.schraube import Festigkeitsklasse, Scherfuge, Schraubengroesse
+from opencivil.verbindungen.stuetzenknoten import Seite
 
 if TYPE_CHECKING:
     from opencivil.projekt.verbindung import VerbindungEintrag
@@ -140,3 +142,41 @@ class StuetzenstossEintrag(TraegerstossEintrag):
 
     def profil_des_stabs(self, eintrag: "VerbindungEintrag") -> str:
         return self.stuetze
+
+
+@dataclass
+class KnotenplatzEintrag(Beschreibung):
+    """Eine Verbindung des Projekts an ihrem Platz an der Stütze."""
+
+    IM_ORT = T("Anschluss")
+
+    verbindung: str = ""
+    """Die Kennung einer Verbindung, die an einer Stütze sitzt; leer: noch keine."""
+
+    seite: Seite = Seite.RECHTS
+    z: float = bereich(0.0, heisst=T("Höhe z"), einheit=MM)
+    """Wo ihre Achse sitzt, bei einer Strebe ihre Systemlinie -- ab einem Punkt nach Wahl, nach oben positiv."""
+
+
+@dataclass
+class StahlknotenEintrag(Artteil):
+    """Was an der Stütze hängt -- sie selbst steht am Eintrag, unter ``tragend``."""
+
+    stuetzenende: am_knoten.Stuetzenende = am_knoten.Stuetzenende.DURCH
+    anschluesse: List[KnotenplatzEintrag] = field(default_factory=list)
+
+    def traeger_der_vorgaben(self) -> Tuple[Beschreibung, ...]:
+        return ()
+
+    def wahlen(self, eintrag: "VerbindungEintrag") -> Dict[str, Any]:
+        """Die Glieder kommen erst im Aufbau dazu: sie sind andere Verbindungen."""
+        return {"tragend": profil(eintrag.tragend), "oben": self.stuetzenende, "glieder": ()}
+
+    def regeln_der_art(self, eintrag: "VerbindungEintrag", wo: str) -> Iterator[ProjektFehler]:
+        return nur_i_profile((eintrag.tragend,), wo)
+
+    def bezuege(self) -> List[str]:
+        return [a.verbindung for a in self.anschluesse if a.verbindung]
+
+    def profil_des_stabs(self, eintrag: "VerbindungEintrag") -> str:
+        return eintrag.tragend

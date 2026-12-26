@@ -1,5 +1,5 @@
 ---
-erzeugt: c5456285529f
+erzeugt: 9fc391ef41b4
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -351,6 +351,7 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
       - [[opencivil.projekt.aufbau.querschnittsanalyse]] – ein gezeichneter Querschnitt wird Rechnung.
       - [[opencivil.projekt.aufbau.schnee_wind]] – ein Gebäude mit Schnee und Wind wird Rechnung.
       - [[opencivil.projekt.aufbau.setzung]] – eine Setzungsberechnung wird Rechnung.
+      - [[opencivil.projekt.aufbau.stahlknoten]] – die Verbindungen an einem Stahlknoten, schon gebaut.
       - [[opencivil.projekt.aufbau.stuetzmauer]] – eine Stützmauer wird Rechnung.
       - [[opencivil.projekt.aufbau.systemkombinationen]] – die Kombinationen eines Balkensystems für ein anderes Bauteil.
       - [[opencivil.projekt.aufbau.verbindung]] – eine Verbindung wird Rechnung.
@@ -552,6 +553,8 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
       - [[opencivil.verbindungen.arten.schwellebeton]] – eine Schwelle aus Holz auf Beton.
       - [[opencivil.verbindungen.arten.stahlauflager]] – ein Stahlträger liegt mit seinem Ende auf Beton.
       - [[opencivil.verbindungen.arten.stahlauflager_bild]] – Ansicht und Grundriss eines Stahlträgers auf Beton.
+      - [[opencivil.verbindungen.arten.stahlknoten]] – mehrere Anschlüsse an einer Stütze aus Stahl.
+      - [[opencivil.verbindungen.arten.stahlknoten_bild]] – Ansichten eines Knotens mit mehreren Anschlüssen.
       - [[opencivil.verbindungen.arten.stirnplatte]] – ein Träger mit einer kurzen Stirnplatte.
       - [[opencivil.verbindungen.arten.stirnplatte_bild]] – Ansicht und Schnitt einer kurzen Stirnplatte.
       - [[opencivil.verbindungen.arten.stuetzenfuss]] – eine Stahlstütze auf Beton.
@@ -605,12 +608,14 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
     - [[opencivil.verbindungen.nachweise_koecher]] – die Nachweise eines Köchers (SIA 262:2025).
     - [[opencivil.verbindungen.nachweise_nagel]] – die Nachweise am genagelten Holz (SIA 265:2012, 6.4).
     - [[opencivil.verbindungen.nachweise_stabwerk]] – die Nachweise einer kurzen Konsole aus Beton (SIA 262:2025).
+    - [[opencivil.verbindungen.nachweise_stahlknoten]] – die Nachweise einer Stütze an einem Knoten (SIA 263:2013).
     - [[opencivil.verbindungen.nachweise_stoss]] – was ein Stoss mit Laschen neben Schrauben und Löchern braucht.
     - [[opencivil.verbindungen.nachweise_versatz]] – die Nachweise eines Versatzes (SIA 265:2012, 6.9.2).
     - [[opencivil.verbindungen.nachweise_vollgewinde]] – die Nachweise an schrägen Vollgewindeschrauben.
     - [[opencivil.verbindungen.raumbild]] – woraus die drehbare Ansicht einer Verbindung besteht.
     - [[opencivil.verbindungen.stabwerk]] – eine Last nahe an einem Rand: eine schräge Strebe und ein Zugband.
     - [[opencivil.verbindungen.stoss]] – woraus der Stoss eines I-Profils mit Laschen für seine Nachweise besteht.
+    - [[opencivil.verbindungen.stuetzenknoten]] – eine Stütze aus Stahl unter allem, was an einem Knoten an ihr hängt.
     - [[opencivil.verbindungen.uebersicht]] – was über der Nachweistabelle einer Verbindung steht.
     - [[opencivil.verbindungen.zeichnung]] – woraus das Bild einer Verbindung besteht.
 - [[opencivil.verbund]] – Verbundbau nach SIA 264:2014.

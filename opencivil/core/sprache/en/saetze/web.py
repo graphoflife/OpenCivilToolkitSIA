@@ -715,4 +715,6 @@ SAETZE: Dict[str, str] = {
         (
             "At the top, the [Stütze:sg] presses against the [Wand:sg] over a height of {h}; at "
             "the bottom, the force goes into the [Platte:sg] at its foot: the two are {z} apart."),
+    "Unter dem Knoten wirkt in der Stütze {N}, zwischen den Anschlüssen höchstens {V}.":
+        "Below the joint, {N} acts in the [Stütze:sg]; between the attachments at most {V}.",
 }

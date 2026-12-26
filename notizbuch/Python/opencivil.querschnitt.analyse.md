@@ -1,5 +1,5 @@
 ---
-erzeugt: 300998b8579e
+erzeugt: 92a3089d2f10
 art: modul
 tags: [modul]
 ---
@@ -485,6 +485,7 @@ Jede Ecke eines Polygons mit Material – fuer das Rissmoment, in mm.
 - [[opencivil.spannungsanalyse.rissfrei]]
 - [[opencivil.spannungsanalyse.schnitt]]
 - [[opencivil.stahlbau.querschnitt]]
+- [[opencivil.verbindungen.stuetzenknoten]]
 - [[opencivil.verbund.querschnitt]]
 
 ## Formeln aus diesem Modul

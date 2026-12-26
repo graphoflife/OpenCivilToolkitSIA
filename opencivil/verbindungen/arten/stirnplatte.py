@@ -55,6 +55,7 @@ from opencivil.verbindungen.mittel.schraube import (
     TABELLE_17, Festigkeitsklasse, Scherfuge, Schraube, Schraubengroesse,
 )
 from opencivil.verbindungen.raumbild import Raumbild
+from opencivil.verbindungen.stuetzenknoten import Knotenanschluss, Lochreihe
 from opencivil.verbindungen.zeichnung import Sicht
 
 #: Das halbe Eckmass einer Mutter, als Teil des Schraubendurchmessers.
@@ -300,6 +301,7 @@ class Stirnplatte(Verbindung):
     WAS = T("Kurze Stirnplatte")
     VORGABEN = (*VORGABEN_SCHRAUBEN, *VORGABEN_PLATTE, *traegerende.VORGABEN)
     FORM = Form
+    AM_KNOTEN = True
     WAHLEN = ("anschluss", "traeger", "tragend", "groesse", "klasse", "fuge", "abstaende", "lage",
               "ausklinkung")
     NACHWEISE = (pruefungen.Abscheren, pruefungen.Lochleibung, pruefungen.Lochriss,
@@ -327,6 +329,17 @@ class Stirnplatte(Verbindung):
         b.bausteine = b.form.bausteine()
         b.wirkungen = {k.kennung: b.form.wirkung(k) for k in self.kombinationen}
         b.hinweise = hinweise(b.form, e)
+
+    def am_knoten(self, b: Verbindungsbefund) -> Optional[Knotenanschluss]:
+        """V greift an der Platte an, wo das Gelenk liegt."""
+        f: Form = b.form
+        if self.anschluss is Auflage.TRAEGERSTEG:
+            return None
+        mitte, halb = f.versatz, f.h_p / 2.0
+        reihe = Lochreihe(f.schraube, f.bild, 1, f.w, mitte + f.bild.hoehe / 2.0, b.bausteine.gruppen[0].bleche[-1],
+                          lambda V, N, M: Schnittkraefte(0.0, V, 0.0))
+        return Knotenanschluss(self.anschluss.am_steg, min(-f.h / 2.0, mitte - halb), max(f.h / 2.0, mitte + halb),
+                               hebel=f.t, schrauben=reihe if self.anschluss.am_steg else None)
 
     def nachweise(self) -> List[pruefungen.Verbindungsnachweis]:
         """

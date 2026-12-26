@@ -214,4 +214,28 @@ SAETZE: Dict[str, str] = {
     "Wie die Flächen der Stütze und des Köchers sind":
         "Come sono le facce [Stütze:del] e [Köcher:del]",
     "{h} × {b}, {t} tief": "{h} × {b}, profondo {t}",
+    "Am Knoten": "[Knoten:Al]",
+    "Anschluss vom Knoten nehmen – die Verbindung bleibt im Projekt":
+        "Togliere l’attacco [Knoten:dal] – il collegamento resta nel [Projekt:sg]",
+    "Anschluss {n}": "Attacco {n}",
+    "Anschlüsse": "Attacchi",
+    "Anschlüsse an der Stütze": "Attacchi [Stütze:sul]",
+    "Eine Verbindung aus diesem Projekt, die an einer Stütze sitzt":
+        "Un collegamento di questo [Projekt:sg] che si trova su [Stütze:un]",
+    "Noch kein Anschluss: Träger und Streben, die an dieser Stütze sitzen, hier dazunehmen.":
+        (
+            "Ancora nessun attacco: aggiungere qui [Träger:i] e le diagonali che si trovano su "
+            "questo [Stütze:sg]."),
+    (
+        "Noch keine Verbindung an einer Stütze: zuerst etwa ein Fahnenblech oder einen "
+        "Rahmenknoten anlegen."):
+        (
+            "Ancora nessun collegamento su [Stütze:un]: creare prima per esempio [Fahnenblech:un] "
+            "o [Rahmenknoten:un]."),
+    "Ob die Stütze über dem Knoten weitergeht": "Se [Stütze:il] continua sopra [Knoten:il]",
+    "Wie hoch ihre Achse sitzt, nach oben positiv":
+        "A che altezza si trova il suo [Achse:sg], positivo verso l’alto",
+    "Wo sie an der Stütze sitzt": "Dove si trova [Stütze:sul]",
+    "{n} {n:Anschluss|Anschlüsse}": "{n} {n:attacco|attacchi}",
+    "{stuetze}, {n} {n:Anschluss|Anschlüsse}": "{stuetze}, {n} {n:attacco|attacchi}",
 }

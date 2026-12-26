@@ -1,5 +1,5 @@
 ---
-erzeugt: 30faa98b2b73
+erzeugt: 471c768f7537
 art: modul
 tags: [modul]
 ---
@@ -10,7 +10,8 @@ tags: [modul]
 ## VERANTWORTUNG
 
 Die Masse des geschweissten Rahmenknotens und des Stosses mit Laschen, je als
-speicherbare Datenklasse ([[opencivil.projekt.artteil#Artteil|Artteil]]). Träger, Stütze und ihre Stähle
+speicherbare Datenklasse ([[opencivil.projekt.artteil#Artteil|Artteil]]), und die Anschlüsse
+eines Knotens. Träger, Stütze und ihre Stähle
 stehen am Eintrag ([[opencivil.projekt.verbindung]]).
 
 ## Inhalt
@@ -161,6 +162,64 @@ def regeln_der_art(self, eintrag: 'VerbindungEintrag', wo: str) -> Iterator[Proj
 def profil_des_stabs(self, eintrag: 'VerbindungEintrag') -> str
 ```
 
+### KnotenplatzEintrag
+
+```python
+@dataclass
+class KnotenplatzEintrag(Beschreibung)
+```
+
+Eine Verbindung des Projekts an ihrem Platz an der Stütze.
+
+- `IM_ORT = T('Anschluss')`
+- `verbindung: str = ''` – Die Kennung einer Verbindung, die an einer Stütze sitzt; leer: noch keine.
+- `seite: Seite = Seite.RECHTS`
+- `z: float = bereich(0.0, heisst=T('Höhe z'), einheit=MM)` – Wo ihre Achse sitzt, bei einer Strebe ihre Systemlinie – ab einem Punkt nach Wahl, nach oben positiv.
+
+### StahlknotenEintrag
+
+```python
+@dataclass
+class StahlknotenEintrag(Artteil)
+```
+
+Was an der Stütze hängt – sie selbst steht am Eintrag, unter `tragend`.
+
+- `stuetzenende: am_knoten.Stuetzenende = am_knoten.Stuetzenende.DURCH`
+- `anschluesse: List[KnotenplatzEintrag] = field(default_factory=list)`
+
+#### StahlknotenEintrag.traeger_der_vorgaben
+
+```python
+def traeger_der_vorgaben(self) -> Tuple[Beschreibung, ...]
+```
+
+#### StahlknotenEintrag.wahlen
+
+```python
+def wahlen(self, eintrag: 'VerbindungEintrag') -> Dict[str, Any]
+```
+
+Die Glieder kommen erst im Aufbau dazu: sie sind andere Verbindungen.
+
+#### StahlknotenEintrag.regeln_der_art
+
+```python
+def regeln_der_art(self, eintrag: 'VerbindungEintrag', wo: str) -> Iterator[ProjektFehler]
+```
+
+#### StahlknotenEintrag.bezuege
+
+```python
+def bezuege(self) -> List[str]
+```
+
+#### StahlknotenEintrag.profil_des_stabs
+
+```python
+def profil_des_stabs(self, eintrag: 'VerbindungEintrag') -> str
+```
+
 
 ## Braucht
 
@@ -177,7 +236,9 @@ def profil_des_stabs(self, eintrag: 'VerbindungEintrag') -> str
 - [[opencivil.verbindungen.arten.rahmenknoten]]
 - [[opencivil.verbindungen.arten.stuetzenstoss]]
 - [[opencivil.verbindungen.mittel.schraube]]
+- [[opencivil.verbindungen.stuetzenknoten]]
 
 ## Gebraucht von
 
+- [[opencivil.projekt.aufbau.stahlknoten]]
 - [[opencivil.projekt.verbindung]]

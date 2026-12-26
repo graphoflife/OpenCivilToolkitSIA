@@ -1,5 +1,5 @@
 ---
-erzeugt: cc5e65bee073
+erzeugt: ff69db56cfb8
 art: modul
 tags: [modul]
 ---
@@ -204,6 +204,7 @@ Ein geschweisster Rahmenknoten – `stoffe`: `traeger`, `tragend` und, für Ripp
 - `WAS = T('Rahmenknoten')`
 - `VORGABEN = VORGABEN`
 - `FORM = Form`
+- `AM_KNOTEN = True`
 - `WAHLEN = ('traeger', 'tragend', 'stuetzenende', 'flanschnaht', 'rippen', 'vers…`
 - `NACHWEISE = pruefungen.NACHWEISE`
 - `MASSE = ('a_f', 'a', 't_R', 'b_R', 't_S', 'b_S')`
@@ -244,6 +245,14 @@ weitergeht und `vom_ende` ab seiner Achse aufhört.
 ```python
 def knoten(self, f: Form, e: Eingaben) -> Knoten
 ```
+
+#### Rahmenknoten.am_knoten
+
+```python
+def am_knoten(self, b: Verbindungsbefund) -> Optional[Knotenanschluss]
+```
+
+Sein Moment geht als Kräftepaar durch die Flansche: dazwischen liegt das Schubfeld.
 
 #### Rahmenknoten.nachweise
 
@@ -322,14 +331,17 @@ Die Fläche eines I-Profils mit seinen Ausrundungen, mm².
 - [[opencivil.verbindungen.mittel.krafteinleitung]]
 - [[opencivil.verbindungen.nachweise_knoten]]
 - [[opencivil.verbindungen.raumbild]]
+- [[opencivil.verbindungen.stuetzenknoten]]
 - [[opencivil.verbindungen.zeichnung]]
 
 ## Gebraucht von
 
+- [[opencivil.projekt.aufbau.stahlknoten]]
 - [[opencivil.projekt.verbindung]]
 - [[opencivil.projekt.verbindung_stahl]]
 - [[opencivil.verbindungen.arten]]
 - [[opencivil.verbindungen.arten.rahmenknoten_bild]]
+- [[opencivil.verbindungen.arten.stahlknoten]]
 - [[opencivil.web.verbindungsdaten]]
 
 ## Formeln aus diesem Modul

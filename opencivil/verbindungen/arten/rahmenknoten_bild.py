@@ -53,6 +53,7 @@ def _ansicht(f: "Form") -> Sicht:
     s.rechteck(Rolle.TRAGEND, (-t["h"], 0.0), (unten, oben))
     for x in (-t["h"] + t["t_f"], -t["t_f"]):
         s.linie(Rolle.KANTE, (x, unten), (x, oben))
+    s.vom_tragenden = len(s.teile)
     if f.n_S:
         mitte, b = -t["h"] / 2.0, f.b_S * mm / 2.0
         s.rechteck(Rolle.BLECH, (mitte - b, mitte + b),

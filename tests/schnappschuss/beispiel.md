@@ -1,6 +1,6 @@
 # Beispiel
 
-966 Berechnungen ausgeführt, 1134 Werte bestimmt.
+969 Berechnungen ausgeführt, 1136 Werte bestimmt.
 
 ## Herleitung
 
@@ -16777,6 +16777,191 @@ $$
 \alpha_{Zv,\text{GZT}} = \frac{Z_{Rd}}{Z_v} = \frac{401.6\,\mathrm{kN}}{226.4\,\mathrm{kN}} = 1.77 \quad \Rightarrow \quad \text{erfüllt}
 $$
 
+### Stahlknoten: Stütze mit zwei Trägern
+
+#### Form
+
+Eine Stütze HEA 200 mit 2 Anschlüssen.
+
+**Was an der Stütze sitzt**
+
+| Anschluss | Seite | $z\ [\mathrm{mm}]$ |
+| :--- | :--- | ---: |
+| Träger biegesteif an Stütze | Rechts | $0$ |
+| Träger an Stütze | Links | $0$ |
+
+**Schubfläche der Stütze** *(SIA 263:2013, 5.1.4.1, (41a))*
+
+$$
+A_{v,z} = 1808\,\mathrm{mm}^{2}
+$$
+
+**Was der Steg der Stütze auf Schub trägt** *(SIA 263:2013, 5.1.4.1)*
+
+$$
+V_{S,Rd} = \frac{\tau_z \cdot A_{v,z}}{\gamma_{M1}} = \frac{205\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1808\,\mathrm{mm}^{2}}{1.05} = 353\,\mathrm{kN}
+$$
+
+> **Annahme:** N, V und M der Stütze gelten gleich über dem obersten Anschluss, und jeder Anschluss bringt die Kräfte seiner Kombination mit demselben Namen.
+
+> **Annahme:** Ein Träger ohne Moment drückt neben der Achse der Stütze auf sie: mit seiner Querkraft mal dem Abstand bis zu seinem Gelenk biegt er sie.
+
+> **Annahme:** Die Kräfte eines Trägers gelten an der Fläche der Stütze. Ein Balkensystem nennt sie in ihrer Achse: das Moment in der Stütze weicht dann um die Querkraft mal diesen Abstand vom System ab.
+
+> **Annahme:** Ein biegesteifer Träger gibt sein Moment als Kräftepaar in seinen Flanschen ab. Zwischen ihnen zählt nur der Schub im Steg; das Moment ist darüber und darunter geführt.
+
+#### Nicht geprüft
+
+Die Anschlüsse selbst: jeder weist sich bei sich nach.
+
+Das Knicken der Stütze: hier zählen nur ihre Querschnitte am Knoten.
+
+Ermüdung, Erdbeben und Brand.
+
+### Stütze am Knoten
+
+#### Stütze am Knoten – GZT
+
+**Was die Anschlüsse in die Stütze bringen: H waagrecht, F lotrecht nach oben, dazu das Moment um ihre Achse**
+
+| Anschluss | $z\ [\mathrm{mm}]$ | $H\ [\mathrm{kN}]$ | $F\ [\mathrm{kN}]$ | $s \cdot F + C\ [\mathrm{kNm}]$ |
+| :--- | ---: | ---: | ---: | ---: |
+| Träger biegesteif an Stütze | $145$ | $207.4$ | $0.0$ | $0.0$ |
+| Träger biegesteif an Stütze | $-145$ | $-207.4$ | $0.0$ | $0.0$ |
+| Träger biegesteif an Stütze | $0$ | $0.0$ | $-80.0$ | $-7.6$ |
+| Träger an Stütze | $0$ | $0.0$ | $-100.0$ | $14.5$ |
+
+**Gleichgewicht von oben nach unten: F\_i lotrecht nach oben, H\_i waagrecht nach rechts, s\_i ab der Achse der Stütze** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+N_u = N_o + \sum F_i \qquad V_u = V_o + \sum H_i \qquad M_u = M_o + \sum \left(s_i \cdot F_i + C_i\right) - V \cdot \Delta z
+$$
+
+**Die Stütze von oben nach unten**
+
+| Ort | $N\ [\mathrm{kN}]$ | $V\ [\mathrm{kN}]$ | $M\ [\mathrm{kNm}]$ |
+| :--- | ---: | ---: | ---: |
+| z = 145 mm, gleich darüber | $-250.0$ | $0.0$ | $0.0$ |
+| z = 145 mm, im Schubfeld | $-250.0$ | $207.4$ | $0.0$ |
+| z = 0 mm, im Schubfeld | $-250.0$ | $207.4$ | $-30.0$ |
+| z = 0 mm, im Schubfeld | $-430.0$ | $207.4$ | $-23.1$ |
+| z = -145 mm, im Schubfeld | $-430.0$ | $207.4$ | $-53.1$ |
+| z = -145 mm, gleich darunter | $-430.0$ | $0.0$ | $-53.1$ |
+
+Massgebend ist der Schnitt z = -145 mm, gleich darunter.
+
+**Bleche der Stütze**
+
+| Blech | Tabelle | $c/t$ | $\alpha$ | $\psi$ | $\text{Grenzen}\ 1 / 2 / 3$ | Klasse |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: |
+| HEA 200: Flansch oben, links | 5b | $78.8/10.0 = 7.9$ | $0.00$ | $–$ | $– / – / –$ | $1$ |
+| HEA 200: Flansch oben, rechts | 5b | $78.8/10.0 = 7.9$ | $0.00$ | $–$ | $– / – / –$ | $1$ |
+| HEA 200: Flansch unten, links | 5b | $78.8/10.0 = 7.9$ | $1.00$ | $1.00$ | $7.3 / 8.1 / 11.4$ | $2$ |
+| HEA 200: Flansch unten, rechts | 5b | $78.8/10.0 = 7.9$ | $1.00$ | $1.00$ | $7.3 / 8.1 / 11.4$ | $2$ |
+| HEA 200: Steg | 5a | $134.0/6.5 = 20.6$ | $1.00$ | $-0.39$ | $26.8 / 30.9 / 63.1$ | $1$ |
+
+**Querschnittsklasse – massgebend HEA 200: Flansch unten, links** *(SIA 263:2013, 4.3.1.3; Tabellen 5a und 5b)*
+
+$$
+\mathrm{QK} = 2
+$$
+
+**Normalkraftwiderstand** *(SIA 263:2013, 5.1.2.1, (38))*
+
+$$
+N_{Rd} = A \cdot f_{yd} = 5386\,\mathrm{mm}^{2} \cdot 338\,\mathrm{N}/\mathrm{mm}^{2} = 1821\,\mathrm{kN}
+$$
+
+**Biegewiderstand um die starke Achse** *(SIA 263:2013, 5.1.3)*
+
+$$
+M_{y,Rd} = W_{pl,y} \cdot f_{yd} = 430\,\mathrm{cm}^{3} \cdot 338\,\mathrm{N}/\mathrm{mm}^{2} = 145.3\,\mathrm{kNm}
+$$
+
+**Ausnützung durch N allein** *(SIA 263:2013, 5.1.6.2, (45))*
+
+$$
+n = \frac{N_{Ed}}{N_{Rd}} = \frac{430\,\mathrm{kN}}{1821\,\mathrm{kN}} = 0.236
+$$
+
+**Beiwert aus a, dem Anteil des Stegs an der Fläche** *(SIA 263:2013, 5.1.6.2, (45))*
+
+$$
+\xi = \frac{1}{1 - 0.5 \cdot a} = \frac{1}{1 - 0.5 \cdot 0.257} = 1.148
+$$
+
+**Biegewiderstand neben N** *(SIA 263:2013, 5.1.6.2, (45))*
+
+$$
+\begin{aligned}
+  M_{y,N,Rd} &= \min\left[M_{y,Rd} \cdot \xi \cdot \left(1 - n\right);\ M_{y,Rd}\right] \\
+  &= \min\left[145.3\,\mathrm{kNm} \cdot 1.148 \cdot \left(1 - 0.236\right);\ 145.3\,\mathrm{kNm}\right] \\
+  &= 127.4\,\mathrm{kNm}
+\end{aligned}
+$$
+
+**Einwirkung gegen Widerstand der Stütze**
+
+$$
+M_{y,Ed} = 53.1\,\mathrm{kNm} \quad \le \quad M_{y,N,Rd} = 127.4\,\mathrm{kNm}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{M-N,\text{GZT}} = \frac{M_{y,N,Rd}}{M_{y,Ed}} = \frac{127.4\,\mathrm{kNm}}{53.1\,\mathrm{kNm}} = 2.40 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+### Schub in der Stütze
+
+#### Schub in der Stütze – GZT
+
+**Was die Anschlüsse in die Stütze bringen: H waagrecht, F lotrecht nach oben, dazu das Moment um ihre Achse**
+
+| Anschluss | $z\ [\mathrm{mm}]$ | $H\ [\mathrm{kN}]$ | $F\ [\mathrm{kN}]$ | $s \cdot F + C\ [\mathrm{kNm}]$ |
+| :--- | ---: | ---: | ---: | ---: |
+| Träger biegesteif an Stütze | $145$ | $207.4$ | $0.0$ | $0.0$ |
+| Träger biegesteif an Stütze | $-145$ | $-207.4$ | $0.0$ | $0.0$ |
+| Träger biegesteif an Stütze | $0$ | $0.0$ | $-80.0$ | $-7.6$ |
+| Träger an Stütze | $0$ | $0.0$ | $-100.0$ | $14.5$ |
+
+**Gleichgewicht von oben nach unten: F\_i lotrecht nach oben, H\_i waagrecht nach rechts, s\_i ab der Achse der Stütze** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+N_u = N_o + \sum F_i \qquad V_u = V_o + \sum H_i \qquad M_u = M_o + \sum \left(s_i \cdot F_i + C_i\right) - V \cdot \Delta z
+$$
+
+**Die Stütze von oben nach unten**
+
+| Ort | $N\ [\mathrm{kN}]$ | $V\ [\mathrm{kN}]$ | $M\ [\mathrm{kNm}]$ |
+| :--- | ---: | ---: | ---: |
+| z = 145 mm, gleich darüber | $-250.0$ | $0.0$ | $0.0$ |
+| z = 145 mm, im Schubfeld | $-250.0$ | $207.4$ | $0.0$ |
+| z = 0 mm, im Schubfeld | $-250.0$ | $207.4$ | $-30.0$ |
+| z = 0 mm, im Schubfeld | $-430.0$ | $207.4$ | $-23.1$ |
+| z = -145 mm, im Schubfeld | $-430.0$ | $207.4$ | $-53.1$ |
+| z = -145 mm, gleich darunter | $-430.0$ | $0.0$ | $-53.1$ |
+
+Massgebend ist der Schnitt z = 145 mm, im Schubfeld.
+
+**Was der Steg der Stütze auf Schub trägt** *(SIA 263:2013, 5.1.4.1)*
+
+$$
+V_{S,Rd} = 353\,\mathrm{kN}
+$$
+
+**Schub gegen Schubwiderstand**
+
+$$
+V_{Ed} = 207.4\,\mathrm{kN} \quad \le \quad V_{S,Rd} = 353\,\mathrm{kN}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{V,\text{GZT}} = \frac{V_{S,Rd}}{V_{Ed}} = \frac{353\,\mathrm{kN}}{207.4\,\mathrm{kN}} = 1.70 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
 ### Grundbruch: Fundament Stütze
 
 **Reibungswinkel, charakteristisch, «Kies, sandig»**
@@ -24737,6 +24922,12 @@ $$
 b_t = \min\left[m_1;\ \frac{p}{2}\right] + \min\left[m_1;\ \frac{h_B - p}{2}\right]
 $$
 
+**Was der Steg der Stütze auf Schub trägt** *(SIA 263:2013, 5.1.4.1)*
+
+$$
+V_{S,Rd} = \frac{\tau_z \cdot A_{v,z}}{\gamma_{M1}}
+$$
+
 ### Abscheren der Schrauben
 
 **Anteil längs des Stabs, aus N und M** *(SIA 263:2013, 6.6.3.1)*
@@ -26151,6 +26342,44 @@ $$
 
 $$
 Z_{Rd} = A_s \cdot f_{yd}
+$$
+
+### Stütze am Knoten
+
+**Gleichgewicht von oben nach unten: F\_i lotrecht nach oben, H\_i waagrecht nach rechts, s\_i ab der Achse der Stütze** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+N_u = N_o + \sum F_i \qquad V_u = V_o + \sum H_i \qquad M_u = M_o + \sum \left(s_i \cdot F_i + C_i\right) - V \cdot \Delta z
+$$
+
+**Normalkraftwiderstand** *(SIA 263:2013, 5.1.2.1, (38))*
+
+$$
+N_{Rd} = A \cdot f_{yd}
+$$
+
+**Biegewiderstand um die starke Achse** *(SIA 263:2013, 5.1.3)*
+
+$$
+M_{y,Rd} = W_{pl,y} \cdot f_{yd}
+$$
+
+**Ausnützung durch N allein** *(SIA 263:2013, 5.1.6.2, (45))*
+
+$$
+n = \frac{N_{Ed}}{N_{Rd}}
+$$
+
+**Beiwert aus a, dem Anteil des Stegs an der Fläche** *(SIA 263:2013, 5.1.6.2, (45))*
+
+$$
+\xi = \frac{1}{1 - 0.5 \cdot a}
+$$
+
+**Biegewiderstand neben N** *(SIA 263:2013, 5.1.6.2, (45))*
+
+$$
+M_{y,N,Rd} = \min\left[M_{y,Rd} \cdot \xi \cdot \left(1 - n\right);\ M_{y,Rd}\right]
 $$
 
 ### Fundament
@@ -27984,6 +28213,25 @@ $$
 | Strebe in den Längswänden | GZT | $D_{Rd} = 1343.3\,\mathrm{kN}$ | $D_{Ed} = 355.7\,\mathrm{kN}$ | $3.78$ |
 | Senkrechte Stäbe des Köchers | GZT | $Z_{Rd} = 401.6\,\mathrm{kN}$ | $Z_v = 226.4\,\mathrm{kN}$ | $1.77$ |
 
+### Stütze mit zwei Trägern
+
+**Angaben zur Verbindung**
+
+$$
+
+$$
+
+**Was wo wirkt**
+
+| Kombination | N oben [kN] | N unten [kN] | V unten [kN] | M unten [kNm] | Grösster Schub im Steg [kN] |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| GZT | $-250.0$ | $-430.0$ | $0.0$ | $-53.1$ | $207.4$ |
+
+| Nachweis | Bezeichnung | Widerstand | Einwirkung | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Stütze am Knoten | GZT | $M_{y,N,Rd} = 127.4\,\mathrm{kNm}$ | $M_{y,Ed} = 53.1\,\mathrm{kNm}$ | $2.40$ |
+| Schub in der Stütze | GZT | $V_{S,Rd} = 353.0\,\mathrm{kN}$ | $V_{Ed} = 207.4\,\mathrm{kN}$ | $1.70$ |
+
 ### Fundament Stütze
 
 **Angaben zum Fundament**
@@ -29269,6 +29517,8 @@ Alle geführten Nachweise sind erfüllt.
 | Erfüllungsgrad Querkraft am Fuss – GZT | $\alpha_{V,\text{GZT}}$ | $5.50$ |  | berechnet |
 | Dicke der Fussplatte | $t$ | $25$ | mm | Vorgabe |
 | Dicke der Mörtelfuge | $t_m$ | $30$ | mm | Vorgabe |
+| Erfüllungsgrad Stütze am Knoten – GZT | $\alpha_{M-N,\text{GZT}}$ | $2.40$ |  | berechnet |
+| Erfüllungsgrad Schub in der Stütze – GZT | $\alpha_{V,\text{GZT}}$ | $1.70$ |  | berechnet |
 | Dicke der Kehlnaht, auf jeder Seite des Blechs | $a$ | $6$ | mm | Vorgabe |
 | Randabstand im Blech oben und unten | $e_1$ | $40$ | mm | Vorgabe |
 | Randabstand im Blech zu seinem Ende | $e_2$ | $40$ | mm | Vorgabe |

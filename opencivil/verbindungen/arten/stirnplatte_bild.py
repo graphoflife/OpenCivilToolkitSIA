@@ -70,6 +70,7 @@ def _ansicht(f: "Form") -> Sicht:
     unten = oben - f.h_p * mm
 
     tragendes_von_der_seite(s, f.anschluss, f.tragend, f.ende)
+    s.vom_tragenden = len(s.teile)
     traeger_von_der_seite(s, f.ende, t, ende)
     s.rechteck(Rolle.BLECH, (0.0, t), (unten, oben))
     s.rechteck(Rolle.NAHT, (t, t + f.a * mm * math.sqrt(2.0)), (unten, oben))

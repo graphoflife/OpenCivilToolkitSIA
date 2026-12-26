@@ -62,6 +62,7 @@ from opencivil.verbindungen.mittel.schraube import (
     TABELLE_17, Festigkeitsklasse, Scherfuge, Schraube, Schraubengroesse, klemmhinweis,
 )
 from opencivil.verbindungen.raumbild import Raumbild
+from opencivil.verbindungen.stuetzenknoten import Knotenanschluss
 from opencivil.verbindungen.zeichnung import Punkt, Sicht
 
 #: Unter diesem Winkel breitet sich die Kraft im Knotenblech aus -- siehe Dateikopf.
@@ -412,6 +413,7 @@ class Knotenblech(Verbindung):
     WAS = T("Stab an Knotenblech")
     VORGABEN = (*VORGABEN_SCHRAUBEN, *VORGABEN_BLECH)
     FORM = Form
+    AM_KNOTEN = True
     WAHLEN = ("stabform", "winkel", "schenkel", "stabzahl", "linie", "groesse", "klasse", "fuge",
               "abstaende")
     NACHWEISE = (pruefungen.Abscheren, pruefungen.Lochleibung, pruefungen.Lochriss,
@@ -443,6 +445,12 @@ class Knotenblech(Verbindung):
         b.wirkungen = {k.kennung: f.wirkung(k) for k in self.kombinationen}
         b.hinweise = kehlnaht.hinweise(f.a, f.t, f.t)
         b.hinweise += klemmhinweis(f.schraube, f.t + f.stabzahl * f.t_s)
+
+    def am_knoten(self, b: Verbindungsbefund) -> Optional[Knotenanschluss]:
+        """N wirkt längs des Stabs durch den Punkt, wo seine Systemlinie die Naht trifft."""
+        f: Form = b.form
+        blech = (f.e_N - f.l_K / 2.0, f.e_N + f.l_K / 2.0)
+        return Knotenanschluss(None, *blech, richtung=(math.sin(f.alpha), math.cos(f.alpha)), blech=blech)
 
     def form_schreiben(self, b: Verbindungsbefund, e: Eingaben, p: Protokoll,
                        w: Zwischenwerte) -> None:

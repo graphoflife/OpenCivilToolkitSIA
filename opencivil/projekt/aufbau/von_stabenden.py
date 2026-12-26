@@ -26,7 +26,7 @@ stimmt (Plan vom 2026-12-22).
 from __future__ import annotations
 
 from dataclasses import dataclass, field, replace
-from typing import Any, List, Optional, Sequence, Tuple
+from typing import Any, FrozenSet, List, Optional, Sequence, Tuple
 
 from opencivil.core.einheiten import fest
 from opencivil.core.nachweis import Sammlung
@@ -76,9 +76,7 @@ class VonStabenden:
 
     def sammlung(self) -> Sammlung:
         """Alle, die aus dem System kommen: jeder Nachweis zeigt nur die massgebende."""
-        return Sammlung(frozenset(name for name, _ in self.kraefte), lambda n: T(
-            "Massgebend von {n} Kombinationen aus dem Balkensystem: gerechnet sind alle, "
-            "hergeleitet ist nur diese.", n=n))
+        return sammlung_aus(frozenset(name for name, _ in self.kraefte))
 
     def aeusserste(self) -> List[Tuple[str, Endkraefte]]:
         return aeusserste(self.kraefte)
@@ -90,6 +88,13 @@ class VonStabenden:
     def herleitung(self, id: str, **angaben: Any) -> Stabendenherleitung:
         return Stabendenherleitung(id, system=self.system, kraefte=self.kraefte,
                                    nimmt=self.nimmt, hinweise=self.hinweise, **angaben)
+
+
+def sammlung_aus(namen: FrozenSet[str]) -> Sammlung:
+    """Die Kombinationen ``namen`` kommen aus einem Balkensystem: gezeigt wird die massgebende."""
+    return Sammlung(namen, lambda n: T(
+        "Massgebend von {n} Kombinationen aus dem Balkensystem: gerechnet sind alle, "
+        "hergeleitet ist nur diese.", n=n))
 
 
 def von_stabenden(eintrag: VerbindungEintrag, aufbau: Aufbau, wo: str) -> Optional[VonStabenden]:

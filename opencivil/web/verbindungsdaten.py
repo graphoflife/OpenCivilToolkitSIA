@@ -57,6 +57,7 @@ from opencivil.verbindungen.arten.vollgewinde import Vollgewindeanschluss
 from opencivil.verbindungen.arten.winkelverbinder import Winkelverbinder, Winkelzahl
 from opencivil.verbindungen.arten.schwellebeton import SchwelleAufBeton
 from opencivil.verbindungen.arten.stahlauflager import Stahlauflager
+from opencivil.verbindungen.arten.stahlknoten import Stahlknoten
 from opencivil.verbindungen.arten.stirnplatte import Stirnplatte
 from opencivil.verbindungen.arten.stuetzenfuss import Stuetzenfuss
 from opencivil.verbindungen.arten.traegerende import Ausklinkung
@@ -75,6 +76,7 @@ from opencivil.verbindungen.mittel.kopfbolzen import Betonzustand
 from opencivil.verbindungen.mittel.schraube import Festigkeitsklasse, Scherfuge, Schraubengroesse
 from opencivil.verbindungen.mittel.stabduebel import Bolzengroesse, Stabduebelgroesse
 from opencivil.verbindungen.mittel.vollgewinde import Gewindegroesse
+from opencivil.verbindungen.stuetzenknoten import Seite
 from opencivil.web.anzeige import si, zahlformel, zeile
 
 
@@ -84,9 +86,9 @@ def leer(meldungen: List[Dict[str, Any]]) -> Dict[str, Any]:
             "aus_system": None}
 
 
-def trotzdem(eintrag: VerbindungEintrag) -> Dict[str, Any]:
-    """Das Bild aus den eingegebenen Zahlen -- keines, wo ein Profil nicht geht."""
-    return {} if any(eintrag.regeln("")) else _bild(eintrag.form())
+def trotzdem(eintrag: VerbindungEintrag, form: Any = None) -> Dict[str, Any]:
+    """Das Bild dessen, was schon gebaut ist, sonst aus den eingegebenen Zahlen -- keines, wo ein Profil nicht geht."""
+    return {} if any(eintrag.regeln("")) else _bild(form or eintrag.form())
 
 
 def _bild(form: Any) -> Dict[str, Any]:
@@ -372,6 +374,15 @@ def _am_koecher(verbindung: Any, befund: Verbindungsbefund) -> List[list]:
                     "Platte: die zwei liegen {z} auseinander.", **masse))]
 
 
+def _an_der_stuetze(verbindung: Any, befund: Verbindungsbefund) -> List[list]:
+    wirkungen = [befund.wirkungen[k.kennung] for k in verbindung.kombinationen]
+    if not wirkungen:
+        return []
+    N, V = min(w.unten.N for w in wirkungen), max(abs(w.V) for w in wirkungen)
+    return [zeile(T("Unter dem Knoten wirkt in der Stütze {N}, zwischen den Anschlüssen höchstens {V}.",
+                    N=zahlformel("N", N, KN, 0), V=zahlformel("V", V, KN, 0)))]
+
+
 def _an_der_konsole(verbindung: Any, befund: Verbindungsbefund) -> List[list]:
     s = befund.bausteine
     return [zeile(T("In der Ansicht zeigt die Linie, wie die Last in die Stütze geht; oben hält sie das Zugband mit "
@@ -389,6 +400,7 @@ def _am_ausgeklinkten_ende(verbindung: Any, befund: Verbindungsbefund) -> List[l
 _LEGENDEN: Dict[type, Callable[[Any, Verbindungsbefund], List[list]]] = {
     Fahnenblech: _an_schrauben, Stirnplatte: _an_der_platte,
     Winkelanschluss: _an_winkeln, Knotenblech: _am_knoten, Rahmenknoten: _am_rahmen,
+    Stahlknoten: _an_der_stuetze,
     Traegerstoss: _am_laschenstoss,
     Stuetzenstoss: _am_stuetzenstoss,
     Schlitzblech: _am_holz, Aussenbleche: _am_holz, Genagelt: _an_naegeln, Laschenstoss: _am_stoss, Nagelstoss: _am_nagelstoss,
@@ -474,6 +486,8 @@ def katalog() -> Dict[str, Any]:
         "fugenflaechen": stellungen(Fugenflaeche),
         "stablagen": stellungen(Stablage, bild="vb-lage"),
         "stabenden": stellungen(Stabende, bild="vb-stabende"),
+        "seiten": stellungen(Seite, bild="vb-seite"),
+        "am_knoten": [a.value for a, klasse in ARTEN.items() if klasse.AM_KNOTEN],
         "nimmt": {a.value: list(klasse.NIMMT) for a, klasse in ARTEN.items()},
         "stossartig": [a.value for a, klasse in ARTEN.items() if klasse.STOSSARTIG],
         "hilfe": HILFE,

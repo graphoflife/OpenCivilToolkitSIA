@@ -1,5 +1,5 @@
 ---
-erzeugt: 3af56f738119
+erzeugt: 50a853acdd25
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -62,7 +62,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 
 **Verbindungen**
 
-- [[Verbindungen]] · 88
+- [[Verbindungen]] · 89
 - [[Abscheren der Schrauben]] · 8
 - [[Lochleibung]] · 7
 - [[Riss durch die Löcher]] · 10
@@ -120,16 +120,19 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Biegung der Querwand]] · 8
 - [[Strebe in den Längswänden]] · 8
 - [[Senkrechte Stäbe des Köchers]] · 7
+- [[Stütze am Knoten]] · 8
 - [[Steg am Blech]] · 2
 - [[Träger an der Ausklinkung]] · 11
 - [[Nähte der Rippen]] · 6
 - [[Naht der Stegbleche]] · 6
+- [[Steg von beiden Seiten]] · 6
 
 **Weitere**
 
 - [[Kehlnaht am Steg]] · 6
 - [[Zug und Knicken der Schrauben]] · 1
 - [[Steg über dem Auflager]] · 1
+- [[Schub in der Stütze]] · 2
 - [[Pfahl]] · 1
 
 **Grundbruch**
@@ -278,6 +281,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Beiwert der Tiefe einer Stütze im Köcher]] · $k_t$
 - [[Beiwert des aktiven Erddrucks nach Coulomb]]
 - [[Beiwert des Erdwiderstands nach Coulomb]]
+- [[Beiwert für Biegung mit Normalkraft]] · $\xi$
 - [[Beiwert für den Querkraftwiderstand]] · $k_d^{+}$
 - [[Beiwert für die Dicke]] · $k_t$
 - [[Beiwert k_e]] · $k_e$
@@ -347,6 +351,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Bezogene Ausmitte einer Stütze im Köcher]] · $\epsilon$
 - [[Bezogene Druckzonenhöhe]] · $\left(x/d\right)^{+}$
 - [[Bezogene Druckzonenhöhe bei reiner Biegung]] · $x/d$
+- [[Bezogene Normalkraft einer Stütze am Knoten]] · $n$
 - [[Bezogene Schlankheit einer Lasche]] · $\bar\lambda_{L}$
 - [[Bezogene Schlankheit einer Verbundstütze]] · $\bar{\lambda}_{z}$
 - [[Bezogene Schlankheit eines Rippenpaars]] · $\bar\lambda_{K,o}$
@@ -371,6 +376,8 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Biegewiderstand des Brettschichtholzes]] · $M_{y,Rd}$
 - [[Biegewiderstand einer Fuge]] · $M_{Rd}$
 - [[Biegewiderstand einer Lasche quer]] · $M_{q,Rd}$
+- [[Biegewiderstand einer Stütze am Knoten]] · $M_{y,Rd}$
+- [[Biegewiderstand einer Stütze neben einer Normalkraft]] · $M_{y,N,Rd}$
 - [[Biegewiderstand eines Holzquerschnitts]] · $M_{z,Rd}$
 - [[Biegewiderstand eines Rahmenknotens]] · $M_{Rd}$
 - [[Biegewiderstand eines Restquerschnitts aus Holz]] · $M_{Rd}$
@@ -580,6 +587,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Gewicht je Fläche]] · $g_m$
 - [[Gewollte Ausmitte]] · $e_{1d}$
 - [[Gewollte Ausmitte und Ausmitte 2. Ordnung – allgemein]]
+- [[Gleichgewicht an einem Stahlknoten]]
 - [[Gleichgewicht der verformten Wand – Ausmitte der Last und Auslenkung w]]
 - [[Gleichmässiger Druck, ohne Bewehrung]] · $N_{Rd}^{-}$
 - [[Gleichungssystem der Steifigkeitsmethode]]
@@ -748,6 +756,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Lochleibungsfestigkeit ohne Vorbohrung]] · $f_{h,k}$
 - [[Lochleibungsfestigkeit quer zur Faser]] · $f_{h,2,90,k}$
 - [[Lochleibungsfestigkeit schräg zur Faser]] · $f_{h,2,\alpha,k}$
+- [[Lochleibungskraft von beiden Seiten]] · $F_{1,Ed}$
 - [[Lochleibungswiderstand]] · $F_{b,Rd,w,x}$
 - [[Lochleibungswiderstand bei kleinem Lochabstand]] · $F_{b,Rd,w,z}$
 - [[Lochleibungswiderstand, obere Grenze]] · $F_{b,Rd,p,x}$
@@ -824,7 +833,9 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Normalkraft je Länge einer Naht ringsum]] · $q_{N,Ed}$
 - [[Normalkraft mit der Längszugkraft aus der Querkraft]] · $N_V$
 - [[Normalkraft mit der Längszugkraft der Bügel]] · $N_{Ed,V}$
+- [[Normalkraft und Biegung einer Stütze am Knoten, linear]] · $\eta$
 - [[Normalkraftniveau eines Pfeilers]] · $n_d$
+- [[Normalkraftwiderstand einer Stütze am Knoten]] · $N_{Rd}$
 - [[Normalkraftwiderstand eines Pfeilers aus Mauerwerk]] · $N_{xRd}$
 - [[Normalkraftwiderstand eines Restquerschnitts aus Holz]] · $N_{Rd}$
 - [[Normalkraftwiderstand eines Stahlquerschnitts]] · $N_{Rd}^{+}$
@@ -862,6 +873,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Querkraft durch den Schnitt in der Platte]] · $V_{d,red}$
 - [[Querkraft eines Kontaktstosses]] · $V_{Q}$
 - [[Querkraft für die Durchstanzbewehrung]] · $V_{d,s}$
+- [[Querkraft im Steg von beiden Seiten]] · $V_{1,Ed}$
 - [[Querkraft je Länge einer Naht]] · $q_{V,Ed}$
 - [[Querkraft über die Federn der Wände]]
 - [[Querkraft und Zug an einem Produkt]] · $n$
@@ -986,6 +998,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Schubwiderstand an einer Ausklinkung]] · $V_{Rd}$
 - [[Schubwiderstand des Stegs eines I-Profils]] · $V_{K,Rd}$
 - [[Schubwiderstand einer Fuge mit Stäben]] · $V_{Rd}$
+- [[Schubwiderstand einer Stütze am Knoten]] · $V_{S,Rd}$
 - [[Schubwiderstand eines Kopfbolzendübels]] · $P_{Rd}$
 - [[Schubwiderstand eines Kopfbolzendübels – Betonstauchung]] · $P_{Rd,c}$
 - [[Schubwiderstand eines Kopfbolzendübels – Versagen des Dübels]] · $P_{Rd,s}$
@@ -1239,7 +1252,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 
 ## Normstelle fehlt noch
 
-301 von 1029 Formeln haben im Code keine Normstelle – meist Geometrie oder Mechanik ohne Normbezug, oder eine Festlegung nach Vorgabe. Wo eine Norm oder das Buch die Formel regelt, wird die Stelle dort nachgeschlagen und im Code eingetragen, an der genannten Stelle – von dort kommt sie in Bericht und Notizbuch.
+301 von 1039 Formeln haben im Code keine Normstelle – meist Geometrie oder Mechanik ohne Normbezug, oder eine Festlegung nach Vorgabe. Wo eine Norm oder das Buch die Formel regelt, wird die Stelle dort nachgeschlagen und im Code eingetragen, an der genannten Stelle – von dort kommt sie in Bericht und Notizbuch.
 
 - [[Abstand bis zum Rand]] · [[opencivil.fundament.durchstanzen#_psi_schreiben|_psi_schreiben]]
 - [[Abstand der Auflagerkraft zur Ausklinkung]] · [[opencivil.verbindungen.nachweise_druck#Kerbschub|Kerbschub._k_red]]
@@ -1283,7 +1296,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Breite der Sohle einer Winkelstützmauer]] · [[opencivil.stuetzmauer.herleitung#breite_schreiben|breite_schreiben]]
 - [[Breite des Blocks an Nägeln]] · [[opencivil.verbindungen.nachweise_nagel#GenageltesHolz._block|GenageltesHolz._block]]
 - [[Breite einer Stirnplatte]] · [[opencivil.verbindungen.arten.stirnplatte#Stirnplatte.form_schreiben|Stirnplatte.form_schreiben]]
-- [[Bruttofläche einer Scherlinie]] · [[opencivil.verbindungen.nachweise#Lochriss._riss|Lochriss._riss]]
+- [[Bruttofläche einer Scherlinie]] · [[opencivil.verbindungen.nachweise#Lochriss.riss|Lochriss.riss]]
 - [[Bügelquerschnitt je Länge einer Schubwand (n Schnitte)]] · [[opencivil.querschnitt.analyse#Querschnittsanalyse|Querschnittsanalyse._waende_protokollieren]]
 - [[Dehnsteifigkeit]] · [[opencivil.stabwerk.rechnung#_modul_mal_kennwert|_modul_mal_kennwert]]
 - [[Dehnsteifigkeit des Pfahls]] · [[opencivil.pfahl.steifigkeit#Pfahlsteifigkeit._querschnitt|Pfahlsteifigkeit._querschnitt]]
@@ -1418,7 +1431,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Naht unter V, je Länge]] · [[opencivil.verbindungen.nachweise#Kehlnaht.fall|Kehlnaht.fall]]
 - [[Nähte am Steg eines I-Profils]] · [[opencivil.verbindungen.arten.stuetzenfuss#Stuetzenfuss|Stuetzenfuss._naht_schreiben]]
 - [[Nähte an beiden Flanschen eines I-Profils]] · [[opencivil.verbindungen.arten.stuetzenfuss#Stuetzenfuss|Stuetzenfuss._naht_schreiben]]
-- [[Nettofläche einer Risslinie]] · [[opencivil.verbindungen.nachweise#Lochriss._riss|Lochriss._riss]]
+- [[Nettofläche einer Risslinie]] · [[opencivil.verbindungen.nachweise#Lochriss.riss|Lochriss.riss]]
 - [[Nettofläche eines Flanschs]] · [[opencivil.verbindungen.nachweise_stoss#Flanschzug.fall|Flanschzug.fall]]
 - [[Normalkraft an der Sohle]] · [[opencivil.fundament.herleitung|_fall_schreiben]]
 - [[Normalkraft eines Pfeilers in halber Höhe]] · [[opencivil.mauerwerk.nachweise#normalkraft_in_halber_hoehe|normalkraft_in_halber_hoehe]]

@@ -22,7 +22,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from typing import (
-    Any, Callable, ClassVar, Dict, List, Mapping, NamedTuple, Sequence, Tuple, Union,
+    Any, Callable, ClassVar, Dict, List, Mapping, NamedTuple, Optional, Sequence, Tuple, Union,
 )
 
 from opencivil.core.berechnung import Ausfuehrung, Eingabebezug, Eingaben
@@ -44,6 +44,7 @@ from opencivil.verbindungen.nachweise import Verbindungsnachweis
 from opencivil.verbindungen.koecher import Koecher, Koecherkraefte
 from opencivil.verbindungen.stabwerk import Stabkraefte, Stabwerk
 from opencivil.verbindungen.stoss import Stoss, Stosskraefte
+from opencivil.verbindungen.stuetzenknoten import Knotenanschluss, Knotenbausteine, Knotenwirkung
 
 #: Unter welchem Thema ihre Herleitung in der Formelsammlung steht.
 THEMA = T("Verbindungen", zusammenhang="stahlbau")
@@ -83,9 +84,11 @@ class Verbindungsbefund:
     """Warum sie nicht rechnet."""
 
     hinweise: List[str] = field(default_factory=list)
-    bausteine: Union[Auflager, Bausteine, Fuss, Fuge, Koecher, Stabwerk, Stoss, None] = None
+    bausteine: Union[Auflager, Bausteine, Fuss, Fuge, Knotenbausteine, Koecher, Stabwerk, Stoss,
+                     None] = None
     wirkungen: Dict[str, Union[Auflagerkraefte, Wirkung, Fusswirkung, Einspannwirkung, Fugenwirkung,
-                               Stabkraefte, Stosskraefte, Plattenkraefte, Koecherkraefte]] = field(default_factory=dict)
+                               Stabkraefte, Stosskraefte, Plattenkraefte, Koecherkraefte,
+                               Knotenwirkung]] = field(default_factory=dict)
     """Je Kennung einer Kombination, was sie bewirkt."""
 
     je_blech: float = 1.0
@@ -137,6 +140,9 @@ class Verbindung(Rechenobjekt):
 
     NIMMT: ClassVar[Tuple[str, ...]] = ("V", "N")
     """Welche der Schnittgrössen V, N und M sie überträgt -- eine andere steht rot da."""
+
+    AM_KNOTEN: ClassVar[bool] = False
+    """Ob sie an einer Stütze aus Stahl sitzen kann, wie ein Stahlknoten sie zusammenfasst (:meth:`am_knoten`)."""
 
     STOSSARTIG: ClassVar[bool] = False
     """Ob eine Kombination stossartig sein kann: nur beim Holz ändert es etwas."""
@@ -213,6 +219,10 @@ class Verbindung(Rechenobjekt):
                        w: Zwischenwerte) -> None:
         """Was die Form rechnet, und wovon sie ausgeht."""
         raise NotImplementedError
+
+    def am_knoten(self, b: Verbindungsbefund) -> Optional[Knotenanschluss]:
+        """Wie sie an einer Stütze zieht (:mod:`.stuetzenknoten`) -- ``None``, wo sie an keiner sitzt."""
+        return None
 
     def nachweise(self) -> List[Verbindungsnachweis]:
         """Die Nachweise dieser Verbindung, in der Folge ihrer Herleitung."""

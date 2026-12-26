@@ -1,5 +1,5 @@
 ---
-erzeugt: 3035133d594f
+erzeugt: 26d81533ed9b
 art: formel
 tags: [formel]
 normstelle: "SIA 263:2013, Tabelle 16, (76)"
@@ -41,6 +41,7 @@ $$
 ## Themen
 
 - [[Lochleibung]]
+- [[Steg von beiden Seiten]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 

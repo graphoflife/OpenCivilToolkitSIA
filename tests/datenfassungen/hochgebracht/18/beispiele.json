@@ -1,5 +1,5 @@
 {
-  "datenfassung": 46,
+  "datenfassung": 47,
   "projekte": [
     {
       "name": "OCT Projekt",
@@ -2549,6 +2549,10 @@
             "stuetze": "HEB 200",
             "druckweg": "kontakt"
           },
+          "stahlknoten": {
+            "stuetzenende": "durch",
+            "anschluesse": []
+          },
           "schlitzblech": {
             "b": 160.0,
             "h": 240.0,
@@ -3204,6 +3208,10 @@
             "t_S": 8.0,
             "stuetze": "HEB 200",
             "druckweg": "kontakt"
+          },
+          "stahlknoten": {
+            "stuetzenende": "durch",
+            "anschluesse": []
           },
           "schlitzblech": {
             "b": 160.0,
@@ -15111,6 +15119,10 @@
             "stuetze": "HEB 200",
             "druckweg": "kontakt"
           },
+          "stahlknoten": {
+            "stuetzenende": "durch",
+            "anschluesse": []
+          },
           "schlitzblech": {
             "b": 160.0,
             "h": 240.0,
@@ -15775,6 +15787,10 @@
             "stuetze": "HEB 200",
             "druckweg": "kontakt"
           },
+          "stahlknoten": {
+            "stuetzenende": "durch",
+            "anschluesse": []
+          },
           "schlitzblech": {
             "b": 160.0,
             "h": 240.0,
@@ -16430,6 +16446,10 @@
             "t_S": 8.0,
             "stuetze": "HEB 200",
             "druckweg": "kontakt"
+          },
+          "stahlknoten": {
+            "stuetzenende": "durch",
+            "anschluesse": []
           },
           "schlitzblech": {
             "b": 160.0,
@@ -17087,6 +17107,10 @@
             "stuetze": "HEB 200",
             "druckweg": "kontakt"
           },
+          "stahlknoten": {
+            "stuetzenende": "durch",
+            "anschluesse": []
+          },
           "schlitzblech": {
             "b": 160.0,
             "h": 240.0,
@@ -17742,6 +17766,10 @@
             "t_S": 8.0,
             "stuetze": "HEB 200",
             "druckweg": "kontakt"
+          },
+          "stahlknoten": {
+            "stuetzenende": "durch",
+            "anschluesse": []
           },
           "schlitzblech": {
             "b": 160.0,

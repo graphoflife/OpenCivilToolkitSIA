@@ -1,5 +1,5 @@
 ---
-erzeugt: fef7782e8406
+erzeugt: 4a36d28cdca0
 art: modul
 tags: [modul]
 ---
@@ -425,3 +425,4 @@ Wie die Stifte im Holz stehen, sonst die Schrauben der ersten Gruppe.
 - [[opencivil.verbindungen.nachweise_holz]]
 - [[opencivil.verbindungen.nachweise_nagel]]
 - [[opencivil.verbindungen.stoss]]
+- [[opencivil.verbindungen.stuetzenknoten]]

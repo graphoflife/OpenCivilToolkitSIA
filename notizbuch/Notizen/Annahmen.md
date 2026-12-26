@@ -2106,8 +2106,25 @@ sie hier heraus. Was zu entscheiden ist, steht in [[TODO]].
     Kontakt nur N, mittig und auf der ganzen Fläche mit f_y/γ_M1.
   - **Quer zum Steg** halten die Laschen der Flansche die 2.5 %, je zur Hälfte;
     in der Ebene des Stegs die am Steg, zusammen mit V gilt der grössere Wert.
+- Der Stahlknoten, mehrere Anschlüsse an einer Stütze, nach Vorgabe, nicht
+  nachgeschlagen – je prüfen:
+  - **Reines Gleichgewicht:** N, V und M gelten gleich über dem obersten Anschluss,
+    unten kommt heraus, was die Stütze braucht.
+  - **Zusammen wirkt, was gleich heisst:** je Kombination die mit demselben Namen.
+  - **Die Kräfte eines Trägers** gelten an der Fläche der Stütze, seine Querkraft
+    erst am Gelenk seiner Verbindung. Ein Balkensystem kennt diesen Weg nicht; das
+    Moment in der Stütze weicht dann vom System ab.
+  - **Im Schubfeld** zählt nur der Schub. Das Moment ist gleich über und unter den
+    Flanschen des Trägers geführt.
+  - **In Klasse 3** nimmt eine Querkraft über der Hälfte im selben Verhältnis vom
+    Moment weg wie plastisch. Um die schwache Achse nimmt sie den Anteil (V/V_Rd)².
+  - **Steg von beiden Seiten:** zwei Kräfte am selben Stück Steg zählen zusammen,
+    auch wenn sie verschieden gerichtet sind. Mit Schrauben geht es nur, wo vorn
+    und hinten dieselben sitzen; sonst bleibt der Nachweis offen.
+- **Beim Stahlknoten nicht gerechnet** sind das Knicken der Stütze und wie eine
+  Strebe am Knotenblech den Flansch oder den Steg örtlich biegt.
 - **Beim Rahmenknoten nicht gerechnet** sind seine Verdrehung, ein Träger auf der
-  anderen Seite der Stütze und das Zusammenwirken von Schubfeld und
+  anderen Seite der Stütze (das rechnet der Stahlknoten) und das Zusammenwirken von Schubfeld und
   Krafteinleitung im selben Steg; sind beide über die Hälfte ausgenützt, sagt es
   ein Hinweis.
 - **Beim gelenkigen Stützenfuss offen** bleiben Zug und ein Moment, das der Druck nicht

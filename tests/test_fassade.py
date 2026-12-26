@@ -238,7 +238,7 @@ class TestRechnen(unittest.TestCase):
         self.assertEqual(sorted(web),
                          ["a1", "a2", "g1", "g2", "g3", "h2", "j1", "j10", "j11", "j12", "j13", "j14", "j15",
                           "j16", "j17", "j18", "j19", "j2", "j20", "j21", "j22", "j23", "j24", "j25", "j26",
-                          "j27", "j28", "j29", "j3", "j4",
+                          "j27", "j28", "j29", "j3", "j30", "j4",
                           "j5", "j6", "j7", "j8", "j9", "k1", "k2", "q1", "q2", "t1", "v1", "w1", "w2",
                           "w3", "z1", "z2"])
         namen = {b.kennung: b.name for b in aufbau.bauteile()}

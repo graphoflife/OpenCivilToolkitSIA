@@ -1,6 +1,6 @@
 # Beispiel
 
-966 calculs effectués, 1134 valeurs déterminées.
+969 calculs effectués, 1136 valeurs déterminées.
 
 ## Développement
 
@@ -16777,6 +16777,191 @@ $$
 \alpha_{Zv,\text{GZT}} = \frac{Z_{Rd}}{Z_v} = \frac{401.6\,\mathrm{kN}}{226.4\,\mathrm{kN}} = 1.77 \quad \Rightarrow \quad \text{satisfait}
 $$
 
+### Nœud en acier : Colonne avec deux poutres
+
+#### Forme
+
+Une colonne HEA 200 avec 2 raccords.
+
+**Ce qui se trouve sur la colonne**
+
+| Raccord | Côté | $z\ [\mathrm{mm}]$ |
+| :--- | :--- | ---: |
+| Poutre rigidement assemblée à la colonne | Droite | $0$ |
+| Poutre sur colonne | Gauche | $0$ |
+
+**Aire de cisaillement de la colonne** *(SIA 263:2013, 5.1.4.1, (41a))*
+
+$$
+A_{v,z} = 1808\,\mathrm{mm}^{2}
+$$
+
+**Ce que l’âme de la colonne porte au cisaillement** *(SIA 263:2013, 5.1.4.1)*
+
+$$
+V_{S,Rd} = \frac{\tau_z \cdot A_{v,z}}{\gamma_{M1}} = \frac{205\,\mathrm{N}/\mathrm{mm}^{2} \cdot 1808\,\mathrm{mm}^{2}}{1.05} = 353\,\mathrm{kN}
+$$
+
+> **Hypothèse:** N, V et M de la colonne s’appliquent juste au-dessus du raccord le plus haut, et chaque raccord apporte les forces de sa combinaison du même nom.
+
+> **Hypothèse:** Une poutre sans moment appuie sur la colonne à côté de son axe : elle la fléchit avec son effort tranchant multiplié par la distance jusqu’à son articulation.
+
+> **Hypothèse:** Les forces d’une poutre s’appliquent à la face de la colonne. Un système de poutres les donne dans son axe : le moment dans la colonne s’écarte alors de celui du système, l’écart valant l’effort tranchant multiplié par cette distance.
+
+> **Hypothèse:** Une poutre à raccord rigide transmet son moment sous forme de couple dans ses ailes. Entre elles, seul compte le cisaillement dans l’âme ; le moment est vérifié au-dessus et au-dessous.
+
+#### Non vérifié
+
+Les raccords eux-mêmes : chacun est vérifié dans son propre assemblage.
+
+Le flambage de la colonne : seules comptent ici ses sections au nœud.
+
+Fatigue, séisme et incendie.
+
+### Colonne au nœud
+
+#### Colonne au nœud – GZT
+
+**Ce que les raccords introduisent dans la colonne : H horizontal, F vertical vers le haut, plus le moment autour de son axe**
+
+| Raccord | $z\ [\mathrm{mm}]$ | $H\ [\mathrm{kN}]$ | $F\ [\mathrm{kN}]$ | $s \cdot F + C\ [\mathrm{kNm}]$ |
+| :--- | ---: | ---: | ---: | ---: |
+| Poutre rigidement assemblée à la colonne | $145$ | $207.4$ | $0.0$ | $0.0$ |
+| Poutre rigidement assemblée à la colonne | $-145$ | $-207.4$ | $0.0$ | $0.0$ |
+| Poutre rigidement assemblée à la colonne | $0$ | $0.0$ | $-80.0$ | $-7.6$ |
+| Poutre sur colonne | $0$ | $0.0$ | $-100.0$ | $14.5$ |
+
+**Équilibre de haut en bas : F\_i vertical vers le haut, H\_i horizontal vers la droite, s\_i depuis l’axe de la colonne** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+N_u = N_o + \sum F_i \qquad V_u = V_o + \sum H_i \qquad M_u = M_o + \sum \left(s_i \cdot F_i + C_i\right) - V \cdot \Delta z
+$$
+
+**La colonne de haut en bas**
+
+| Emplacement | $N\ [\mathrm{kN}]$ | $V\ [\mathrm{kN}]$ | $M\ [\mathrm{kNm}]$ |
+| :--- | ---: | ---: | ---: |
+| z = 145 mm, juste au-dessus | $-250.0$ | $0.0$ | $0.0$ |
+| z = 145 mm, dans le panneau d’âme | $-250.0$ | $207.4$ | $0.0$ |
+| z = 0 mm, dans le panneau d’âme | $-250.0$ | $207.4$ | $-30.0$ |
+| z = 0 mm, dans le panneau d’âme | $-430.0$ | $207.4$ | $-23.1$ |
+| z = -145 mm, dans le panneau d’âme | $-430.0$ | $207.4$ | $-53.1$ |
+| z = -145 mm, juste au-dessous | $-430.0$ | $0.0$ | $-53.1$ |
+
+Position déterminante : z = -145 mm, juste au-dessous.
+
+**Tôles de la colonne**
+
+| Tôle | Tableau | $c/t$ | $\alpha$ | $\psi$ | $\text{Limites}\ 1 / 2 / 3$ | Classe |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: |
+| HEA 200 : Aile supérieure, à gauche | 5b | $78.8/10.0 = 7.9$ | $0.00$ | $–$ | $– / – / –$ | $1$ |
+| HEA 200 : Aile supérieure, à droite | 5b | $78.8/10.0 = 7.9$ | $0.00$ | $–$ | $– / – / –$ | $1$ |
+| HEA 200 : Aile inférieure, à gauche | 5b | $78.8/10.0 = 7.9$ | $1.00$ | $1.00$ | $7.3 / 8.1 / 11.4$ | $2$ |
+| HEA 200 : Aile inférieure, à droite | 5b | $78.8/10.0 = 7.9$ | $1.00$ | $1.00$ | $7.3 / 8.1 / 11.4$ | $2$ |
+| HEA 200 : Âme | 5a | $134.0/6.5 = 20.6$ | $1.00$ | $-0.39$ | $26.8 / 30.9 / 63.1$ | $1$ |
+
+**Classe de section – déterminant : HEA 200 : Aile inférieure, à gauche** *(SIA 263:2013, 4.3.1.3; tableaux 5a et 5b)*
+
+$$
+\mathrm{QK} = 2
+$$
+
+**Résistance à l’effort normal** *(SIA 263:2013, 5.1.2.1, (38))*
+
+$$
+N_{Rd} = A \cdot f_{yd} = 5386\,\mathrm{mm}^{2} \cdot 338\,\mathrm{N}/\mathrm{mm}^{2} = 1821\,\mathrm{kN}
+$$
+
+**Résistance à la flexion autour de l’axe fort** *(SIA 263:2013, 5.1.3)*
+
+$$
+M_{y,Rd} = W_{pl,y} \cdot f_{yd} = 430\,\mathrm{cm}^{3} \cdot 338\,\mathrm{N}/\mathrm{mm}^{2} = 145.3\,\mathrm{kNm}
+$$
+
+**Taux d’utilisation dû à N seul** *(SIA 263:2013, 5.1.6.2, (45))*
+
+$$
+n = \frac{N_{Ed}}{N_{Rd}} = \frac{430\,\mathrm{kN}}{1821\,\mathrm{kN}} = 0.236
+$$
+
+**Coefficient tiré de a, la part de l’âme dans l’aire** *(SIA 263:2013, 5.1.6.2, (45))*
+
+$$
+\xi = \frac{1}{1 - 0.5 \cdot a} = \frac{1}{1 - 0.5 \cdot 0.257} = 1.148
+$$
+
+**Résistance à la flexion en présence de N** *(SIA 263:2013, 5.1.6.2, (45))*
+
+$$
+\begin{aligned}
+  M_{y,N,Rd} &= \min\left[M_{y,Rd} \cdot \xi \cdot \left(1 - n\right);\ M_{y,Rd}\right] \\
+  &= \min\left[145.3\,\mathrm{kNm} \cdot 1.148 \cdot \left(1 - 0.236\right);\ 145.3\,\mathrm{kNm}\right] \\
+  &= 127.4\,\mathrm{kNm}
+\end{aligned}
+$$
+
+**Action face à la résistance de la colonne**
+
+$$
+M_{y,Ed} = 53.1\,\mathrm{kNm} \quad \le \quad M_{y,N,Rd} = 127.4\,\mathrm{kNm}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{M-N,\text{GZT}} = \frac{M_{y,N,Rd}}{M_{y,Ed}} = \frac{127.4\,\mathrm{kNm}}{53.1\,\mathrm{kNm}} = 2.40 \quad \Rightarrow \quad \text{satisfait}
+$$
+
+### Cisaillement dans la colonne
+
+#### Cisaillement dans la colonne – GZT
+
+**Ce que les raccords introduisent dans la colonne : H horizontal, F vertical vers le haut, plus le moment autour de son axe**
+
+| Raccord | $z\ [\mathrm{mm}]$ | $H\ [\mathrm{kN}]$ | $F\ [\mathrm{kN}]$ | $s \cdot F + C\ [\mathrm{kNm}]$ |
+| :--- | ---: | ---: | ---: | ---: |
+| Poutre rigidement assemblée à la colonne | $145$ | $207.4$ | $0.0$ | $0.0$ |
+| Poutre rigidement assemblée à la colonne | $-145$ | $-207.4$ | $0.0$ | $0.0$ |
+| Poutre rigidement assemblée à la colonne | $0$ | $0.0$ | $-80.0$ | $-7.6$ |
+| Poutre sur colonne | $0$ | $0.0$ | $-100.0$ | $14.5$ |
+
+**Équilibre de haut en bas : F\_i vertical vers le haut, H\_i horizontal vers la droite, s\_i depuis l’axe de la colonne** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+N_u = N_o + \sum F_i \qquad V_u = V_o + \sum H_i \qquad M_u = M_o + \sum \left(s_i \cdot F_i + C_i\right) - V \cdot \Delta z
+$$
+
+**La colonne de haut en bas**
+
+| Emplacement | $N\ [\mathrm{kN}]$ | $V\ [\mathrm{kN}]$ | $M\ [\mathrm{kNm}]$ |
+| :--- | ---: | ---: | ---: |
+| z = 145 mm, juste au-dessus | $-250.0$ | $0.0$ | $0.0$ |
+| z = 145 mm, dans le panneau d’âme | $-250.0$ | $207.4$ | $0.0$ |
+| z = 0 mm, dans le panneau d’âme | $-250.0$ | $207.4$ | $-30.0$ |
+| z = 0 mm, dans le panneau d’âme | $-430.0$ | $207.4$ | $-23.1$ |
+| z = -145 mm, dans le panneau d’âme | $-430.0$ | $207.4$ | $-53.1$ |
+| z = -145 mm, juste au-dessous | $-430.0$ | $0.0$ | $-53.1$ |
+
+Position déterminante : z = 145 mm, dans le panneau d’âme.
+
+**Ce que l’âme de la colonne porte au cisaillement** *(SIA 263:2013, 5.1.4.1)*
+
+$$
+V_{S,Rd} = 353\,\mathrm{kN}
+$$
+
+**Cisaillement contre résistance**
+
+$$
+V_{Ed} = 207.4\,\mathrm{kN} \quad \le \quad V_{S,Rd} = 353\,\mathrm{kN}
+$$
+
+**Degré de conformité**
+
+$$
+\alpha_{V,\text{GZT}} = \frac{V_{S,Rd}}{V_{Ed}} = \frac{353\,\mathrm{kN}}{207.4\,\mathrm{kN}} = 1.70 \quad \Rightarrow \quad \text{satisfait}
+$$
+
 ### Rupture du sol de fondation : Fundament Stütze
 
 **Angle de frottement interne, caractéristique, « Gravier sableux »**
@@ -24737,6 +24922,12 @@ $$
 b_t = \min\left[m_1;\ \frac{p}{2}\right] + \min\left[m_1;\ \frac{h_B - p}{2}\right]
 $$
 
+**Ce que l’âme de la colonne porte au cisaillement** *(SIA 263:2013, 5.1.4.1)*
+
+$$
+V_{S,Rd} = \frac{\tau_z \cdot A_{v,z}}{\gamma_{M1}}
+$$
+
 ### Cisaillement des boulons
 
 **Part le long de la barre, due à N et M** *(SIA 263:2013, 6.6.3.1)*
@@ -26151,6 +26342,44 @@ $$
 
 $$
 Z_{Rd} = A_s \cdot f_{yd}
+$$
+
+### Colonne au nœud
+
+**Équilibre de haut en bas : F\_i vertical vers le haut, H\_i horizontal vers la droite, s\_i depuis l’axe de la colonne** *(SIA 263:2013, 6.6.3.1)*
+
+$$
+N_u = N_o + \sum F_i \qquad V_u = V_o + \sum H_i \qquad M_u = M_o + \sum \left(s_i \cdot F_i + C_i\right) - V \cdot \Delta z
+$$
+
+**Résistance à l’effort normal** *(SIA 263:2013, 5.1.2.1, (38))*
+
+$$
+N_{Rd} = A \cdot f_{yd}
+$$
+
+**Résistance à la flexion autour de l’axe fort** *(SIA 263:2013, 5.1.3)*
+
+$$
+M_{y,Rd} = W_{pl,y} \cdot f_{yd}
+$$
+
+**Taux d’utilisation dû à N seul** *(SIA 263:2013, 5.1.6.2, (45))*
+
+$$
+n = \frac{N_{Ed}}{N_{Rd}}
+$$
+
+**Coefficient tiré de a, la part de l’âme dans l’aire** *(SIA 263:2013, 5.1.6.2, (45))*
+
+$$
+\xi = \frac{1}{1 - 0.5 \cdot a}
+$$
+
+**Résistance à la flexion en présence de N** *(SIA 263:2013, 5.1.6.2, (45))*
+
+$$
+M_{y,N,Rd} = \min\left[M_{y,Rd} \cdot \xi \cdot \left(1 - n\right);\ M_{y,Rd}\right]
 $$
 
 ### Fondation
@@ -27984,6 +28213,25 @@ $$
 | Bielle dans les parois longitudinales | GZT | $D_{Rd} = 1343.3\,\mathrm{kN}$ | $D_{Ed} = 355.7\,\mathrm{kN}$ | $3.78$ |
 | Barres verticales de l’encuvement | GZT | $Z_{Rd} = 401.6\,\mathrm{kN}$ | $Z_v = 226.4\,\mathrm{kN}$ | $1.77$ |
 
+### Colonne avec deux poutres
+
+**Données de l’assemblage**
+
+$$
+
+$$
+
+**Ce qui agit où**
+
+| Combinaison | N en haut [kN] | N en bas [kN] | V en bas [kN] | M en bas [kNm] | Cisaillement maximal dans l’âme [kN] |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| GZT | $-250.0$ | $-430.0$ | $0.0$ | $-53.1$ | $207.4$ |
+
+| Vérification | Désignation | Résistance | Action | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Colonne au nœud | GZT | $M_{y,N,Rd} = 127.4\,\mathrm{kNm}$ | $M_{y,Ed} = 53.1\,\mathrm{kNm}$ | $2.40$ |
+| Cisaillement dans la colonne | GZT | $V_{S,Rd} = 353.0\,\mathrm{kN}$ | $V_{Ed} = 207.4\,\mathrm{kN}$ | $1.70$ |
+
 ### Fundament Stütze
 
 **Données de la fondation**
@@ -29269,6 +29517,8 @@ Toutes les vérifications effectuées sont satisfaites.
 | Degré de conformité Effort tranchant au pied – GZT | $\alpha_{V,\text{GZT}}$ | $5.50$ |  | calculé |
 | Épaisseur de la plaque d’assise | $t$ | $25$ | mm | Valeur par défaut |
 | Épaisseur du joint de mortier | $t_m$ | $30$ | mm | Valeur par défaut |
+| Degré de conformité Colonne au nœud – GZT | $\alpha_{M-N,\text{GZT}}$ | $2.40$ |  | calculé |
+| Degré de conformité Cisaillement dans la colonne – GZT | $\alpha_{V,\text{GZT}}$ | $1.70$ |  | calculé |
 | Épaisseur de la soudure d’angle, de chaque côté de la tôle | $a$ | $6$ | mm | Valeur par défaut |
 | Distance au bord dans la tôle, en haut et en bas | $e_1$ | $40$ | mm | Valeur par défaut |
 | Distance dans la tôle jusqu’à son extrémité | $e_2$ | $40$ | mm | Valeur par défaut |

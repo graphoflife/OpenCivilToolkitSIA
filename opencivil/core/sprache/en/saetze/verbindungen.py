@@ -5391,4 +5391,182 @@ SAETZE: Dict[str, str] = {
             "are counted: in the transverse [Wand:sg] and its [Ecke:pl]"),
     "Überdeckung der Ringe, aussen und oben":
         "[Betonüberdeckung:Sg] of the hoops, outside and at the top",
+    "Am Steg der Stütze, vom Betrachter weg":
+        "At the [Steg:sg] of the [Stütze:sg], away from the viewer",
+    "Am Steg der Stütze, zum Betrachter hin":
+        "At the [Steg:sg] of the [Stütze:sg], towards the viewer",
+    "Am linken Flansch der Stütze": "At the left [Flansch:sg] of the [Stütze:sg]",
+    "Am rechten Flansch der Stütze": "At the right [Flansch:sg] of the [Stütze:sg]",
+    "Ansicht auf den Flansch der Stütze": "[Ansicht:Sg] of the [Flansch:sg] of the [Stütze:sg]",
+    "Ansicht auf den Steg der Stütze": "[Ansicht:Sg] of the [Steg:sg] of the [Stütze:sg]",
+    "Ausnützung durch N allein": "Utilisation by N alone",
+    "Beiwert aus a, dem Anteil des Stegs an der Fläche":
+        "Coefficient from a, the share of the [Steg:sg] in the area",
+    "Biegewiderstand neben N": "[Biegewiderstand:Sg] alongside N",
+    "Biegewiderstand um die schwache Achse": "[Biegewiderstand:Sg] about the weak [Achse:sg]",
+    "Biegewiderstand um die starke Achse": "[Biegewiderstand:Sg] about the strong [Achse:sg]",
+    "Bleche der Stütze": "[Blech:Pl] of the [Stütze:sg]",
+    "Das Knicken der Stütze: hier zählen nur ihre Querschnitte am Knoten.":
+        "The [Knicken:sg] of the [Stütze:sg]: only its [Querschnitt:pl] at the joint count here.",
+    "Der Steg mit den Stegblechen im Schubfeld":
+        "The [Steg:sg] with the [Stegblech:pl] in the [Schubfeld:sg]",
+    (
+        "Die Stütze endet hier, «{name}» rechnet aber mit einer, die über ihm weitergeht: dort "
+        "«Stütze endet» wählen."):
+        (
+            "The [Stütze:sg] ends here, but “{name}” assumes one that continues above it: select "
+            "“[Stütze:Sg] ends” there."),
+    "Die Stütze von oben nach unten": "The [Stütze:sg] from top to bottom",
+    (
+        "Ein Träger ohne Moment drückt neben der Achse der Stütze auf sie: mit seiner Querkraft "
+        "mal dem Abstand bis zu seinem Gelenk biegt er sie."):
+        (
+            "[Träger:A] without [Moment:sg] presses on the [Stütze:sg] beside its [Achse:sg]: it "
+            "bends it with its [Querkraft:sg] times the distance to its [Gelenk:sg]."),
+    (
+        "Ein biegesteifer Träger gibt sein Moment als Kräftepaar in seinen Flanschen ab. Zwischen "
+        "ihnen zählt nur der Schub im Steg; das Moment ist darüber und darunter geführt."):
+        (
+            "A rigidly connected [Träger:sg] passes on its [Moment:sg] as a couple in its "
+            "[Flansch:pl]. Between them only the [Schub:sg] in the [Steg:sg] counts; the "
+            "[Moment:sg] is checked above and below."),
+    "Eine Stütze {stuetze} mit {n} {n:Anschluss|Anschlüssen}.":
+        "[Stütze:A] {stuetze} with {n} {n:attachment|attachments}.",
+    "Einwirkung gegen Widerstand der Stütze":
+        "[Einwirkung:Sg] against [Widerstand:sg] of the [Stütze:sg]",
+    (
+        "Gleichgewicht von oben nach unten: F_i lotrecht nach oben, H_i waagrecht nach rechts, s_i"
+        " ab der Achse der Stütze"):
+        (
+            "[Gleichgewicht:Sg] from top to bottom: F_i vertical upwards, H_i horizontal to the "
+            "right, s_i from the [Achse:sg] of the [Stütze:sg]"),
+    "Grösster Schub im Steg [kN]": "Largest [Schub:sg] in the [Steg:sg] [kN]",
+    "Hinten": "Back",
+    "Lochleibung im Steg der Stütze": "[Lochleibung:Sg] in the [Steg:sg] of the [Stütze:sg]",
+    "M unten [kNm]": "M at the bottom [kNm]",
+    "N oben [kN]": "N at the top [kN]",
+    "N unten [kN]": "N at the bottom [kN]",
+    "V unten [kN]": "V at the bottom [kN]",
+    (
+        "Mehrere Anschlüsse an derselben Stütze, von links, rechts, vorn und hinten: ihre Kräfte "
+        "zusammen in der Stütze"):
+        (
+            "Several attachments on the same [Stütze:sg], from the left, right, front and back: "
+            "their forces together in the [Stütze:sg]"),
+    "N und M zusammen, linear": "N and M together, linear",
+    (
+        "N, V und M der Stütze gelten gleich über dem obersten Anschluss, und jeder Anschluss "
+        "bringt die Kräfte seiner Kombination mit demselben Namen."):
+        (
+            "N, V and M of the [Stütze:sg] apply just above the topmost attachment, and each "
+            "attachment brings the forces of its combination with the same name."),
+    "Neben der Querkraft in den Flanschen": "Alongside the [Querkraft:sg] in the [Flansch:pl]",
+    "Neben der Querkraft, im selben Verhältnis wie plastisch":
+        "Alongside the [Querkraft:sg], in the same ratio as in the plastic case",
+    "Neben der Querkraft: die Flansche ganz, der Steg nur zum Teil":
+        "Alongside the [Querkraft:sg]: the [Flansch:pl] in full, the [Steg:sg] only in part",
+    "Schub im Steg links und rechts neben dem kürzeren Blech":
+        "[Schub:Sg] in the [Steg:sg] to the left and right of the shorter [Blech:sg]",
+    "Schub in der Stütze": "[Schub:Sg] in the [Stütze:sg]",
+    "Steg von beiden Seiten": "[Steg:Sg] from both sides",
+    "Was an der Stütze sitzt": "What sits on the [Stütze:sg]",
+    "Was der Steg der Stütze auf Schub trägt":
+        "What the [Steg:sg] of the [Stütze:sg] carries in [Schub:sg]",
+    "Was die Flansche der Stütze auf Schub tragen":
+        "What the [Flansch:pl] of the [Stütze:sg] carry in [Schub:sg]",
+    (
+        "Was die Anschlüsse in die Stütze bringen: H waagrecht, F lotrecht nach oben, dazu das "
+        "Moment um ihre Achse"):
+        (
+            "What the attachments bring into the [Stütze:sg]: H horizontal, F vertical upwards, "
+            "plus the [Moment:sg] about its [Achse:sg]"),
+    "Wie eine Strebe den Flansch oder den Steg der Stütze am Knotenblech örtlich biegt.":
+        (
+            "How a brace locally bends the [Flansch:sg] or the [Steg:sg] of the [Stütze:sg] at the"
+            " [Knotenblech:sg]."),
+    "Zweimal dieselbe": "The same one twice",
+    "dasselbe wie in den Verbindungen, die an ihr sitzen, und derselbe Stahl":
+        "the same as in the connections that sit on it, and the same steel",
+    (
+        "den Anfang der Stütze über dem Knoten wählen, von unten nach oben gezeichnet: dann "
+        "stimmen die Vorzeichen"):
+        (
+            "select the start of the [Stütze:sg] above the joint, drawn from bottom to top: then "
+            "the signs are right"),
+    (
+        "die Kräfte der Anschlüsse kommen aus ihrer Kombination mit demselben Namen. Aus einem "
+        "Balkensystem zählt der Name, den sie dort hat"):
+        (
+            "the forces of the attachments come from their combination with the same name. From "
+            "[Balkensystem:a], the name it has there counts"),
+    "geht: etwa derselbe Träger links und rechts":
+        "is possible: for instance the same [Träger:sg] on the left and right",
+    "je Kombination, was in der Stütze gleich über dem obersten Anschluss wirkt":
+        "for each combination, what acts in the [Stütze:sg] just above the topmost attachment",
+    "mit Zug am rechten Flansch positiv": "positive with tension in the right [Flansch:sg]",
+    "nach rechts positiv": "positive to the right",
+    (
+        "wie in der Ansicht auf den Steg der Stütze: links und rechts sind ihre Flansche, vorn und"
+        " hinten ihr Steg"):
+        (
+            "as in the [Ansicht:sg] of the [Steg:sg] of the [Stütze:sg]: left and right are its "
+            "[Flansch:pl], front and back its [Steg:sg]"),
+    (
+        "wo die Achse des Trägers sitzt, bei einer Strebe ihre Systemlinie an der Stütze. Null "
+        "ist, wo man will"):
+        (
+            "where the [Achse:sg] of the [Träger:sg] sits, for a brace its [Systemlinie:sg] at the"
+            " [Stütze:sg]. Zero is wherever you like"),
+    "z = {z:.0f} mm, gleich darunter": "z = {z:.0f} mm, just below",
+    "z = {z:.0f} mm, gleich darüber": "z = {z:.0f} mm, just above",
+    "z = {z:.0f} mm, im Schubfeld": "z = {z:.0f} mm, in the [Schubfeld:sg]",
+    "{einer} und {anderer}": "{einer} and {anderer}",
+    "{name}, am Steg": "{name}, at the [Steg:sg]",
+    "{name}: was der Steg von beiden Seiten bekommt":
+        "{name}: what the [Steg:sg] receives from both sides",
+    (
+        "«{einer}» und «{anderer}» sitzen am selben Stück Steg, aber nicht mit denselben "
+        "Schrauben. Was der Steg dann von beiden Seiten trägt, ist nicht geprüft."):
+        (
+            "“{einer}” and “{anderer}” sit on the same piece of [Steg:sg], but not with the same "
+            "[Schraube:pl]. What the [Steg:sg] then carries from both sides is not checked."),
+    (
+        "«{einer}» und «{anderer}» überdecken sich auf derselben Seite: sie brauchen mindestens "
+        "{um:.0f} mm mehr Abstand in der Höhe."):
+        (
+            "“{einer}” and “{anderer}” overlap on the same side: they need at least {um:.0f} mm "
+            "more distance in height."),
+    "«{name}» ist ein Anschluss am Flansch der Stütze: er sitzt links oder rechts.":
+        "“{name}” attaches to the [Flansch:sg] of the [Stütze:sg]: it sits on the left or right.",
+    "«{name}» ist ein Anschluss am Steg der Stütze: er sitzt vorn oder hinten.":
+        "“{name}” attaches to the [Steg:sg] of the [Stütze:sg]: it sits at the front or back.",
+    "über dem Knoten ist dann nichts, und die Kombinationen sind die der Anschlüsse":
+        (
+            "there is then nothing above the joint, and the combinations are those of the "
+            "attachments"),
+    "Die Anschlüsse selbst: jeder weist sich bei sich nach.":
+        "The attachments themselves: each is checked at its own connection.",
+    (
+        "Verbindungen aus diesem Projekt: Fahnenblech, kurze Stirnplatte, Winkelanschluss, Stab an"
+        " Knotenblech oder Rahmenknoten. Jede weist sich bei sich nach"):
+        (
+            "Connections from this [Projekt:sg]: [Fahnenblech:sg], short [Stirnplatte:sg], angle "
+            "cleats, [Stab:sg] on [Knotenblech:a] or [Rahmenknoten:sg]. Each is checked on its own"),
+    (
+        "Die Kräfte eines Trägers gelten an der Fläche der Stütze. Ein Balkensystem nennt sie in "
+        "ihrer Achse: das Moment in der Stütze weicht dann um die Querkraft mal diesen Abstand vom"
+        " System ab."):
+        (
+            "The forces of [Träger:a] apply at the face of the [Stütze:sg]. [Balkensystem:A] gives"
+            " them on its [Achse:sg]: the [Moment:sg] in the [Stütze:sg] then differs from the "
+            "system by the [Querkraft:sg] times this distance."),
+    (
+        "Die Stütze ist hier Klasse 4: ihr Blech beult, bevor es fliesst. Das rechnet die App "
+        "«Querschnittsanalyse», dieser Nachweis nicht."):
+        (
+            "The [Stütze:sg] is class 4 here: its [Blech:sg] buckles before it yields. The app "
+            "“[Querschnittsanalyse:Sg]” covers that, this [Nachweis:sg] does not."),
+    "Massgebend ist der Schnitt {ort}.": "The cut at {ort} governs.",
+    "{name}: was eine Schraube von beiden Seiten auf den Steg drückt":
+        "{name}: what [Schraube:a] presses on the [Steg:sg] from both sides",
 }
