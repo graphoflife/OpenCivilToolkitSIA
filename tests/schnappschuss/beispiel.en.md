@@ -1,6 +1,6 @@
 # Beispiel
 
-988 calculations carried out, 1154 values determined.
+990 calculations carried out, 1156 values determined.
 
 ## Derivation
 
@@ -6793,6 +6793,12 @@ $$
 \alpha_{Fw,\text{GZT}} = \frac{F_{w,Rd}}{F_{Ed}} = \frac{979\,\mathrm{N}/\mathrm{mm}}{250\,\mathrm{N}/\mathrm{mm}} = 3.92 \quad \Rightarrow \quad \text{satisfied}
 $$
 
+### Flexural buckling of the gusset plate
+
+#### Flexural buckling of the gusset plate – GZT
+
+The plate is not in compression.
+
 ### Short end plate: Girder with end plate
 
 **Bolts one above the other, per side of the web**
@@ -11349,7 +11355,7 @@ $$
 \sigma_{L,Ed} = \frac{F_{D,Ed}}{t_{L} \cdot b_{L}} = \frac{203.2\,\mathrm{kN}}{12\,\mathrm{mm} \cdot 150\,\mathrm{mm}} = 112.9\,\mathrm{N}/\mathrm{mm}^{2}
 $$
 
-**Relative slenderness between the bolts** *(SIA 263:2013, 4.5.1.3, (7))*
+**Relative slenderness of the plate perpendicular to its plane** *(SIA 263:2013, 4.5.1.3, (7))*
 
 $$
 \bar\lambda_{L} = \frac{\sqrt{12} \cdot L_K}{\pi \cdot t_{L}} \cdot \sqrt{\frac{f_y}{E_a}} = \frac{\sqrt{12} \cdot 90\,\mathrm{mm}}{\pi \cdot 12\,\mathrm{mm}} \cdot \sqrt{\frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{210000\,\mathrm{N}/\mathrm{mm}^{2}}} = 0.34
@@ -11385,7 +11391,7 @@ $$
 \end{aligned}
 $$
 
-**Relative slenderness between the bolts** *(SIA 263:2013, 4.5.1.3, (7))*
+**Relative slenderness of the plate perpendicular to its plane** *(SIA 263:2013, 4.5.1.3, (7))*
 
 $$
 \bar\lambda_{S} = \frac{\sqrt{12} \cdot L_K}{\pi \cdot t_{S}} \cdot \sqrt{\frac{f_y}{E_a}} = \frac{\sqrt{12} \cdot 90\,\mathrm{mm}}{\pi \cdot 8\,\mathrm{mm}} \cdot \sqrt{\frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{210000\,\mathrm{N}/\mathrm{mm}^{2}}} = 0.51
@@ -12719,7 +12725,7 @@ $$
 \sigma_{L,Ed} = \frac{F_{D,Ed}}{t_{L} \cdot b_{L}} = \frac{126.1\,\mathrm{kN}}{12\,\mathrm{mm} \cdot 200\,\mathrm{mm}} = 52.5\,\mathrm{N}/\mathrm{mm}^{2}
 $$
 
-**Relative slenderness between the bolts** *(SIA 263:2013, 4.5.1.3, (7))*
+**Relative slenderness of the plate perpendicular to its plane** *(SIA 263:2013, 4.5.1.3, (7))*
 
 $$
 \bar\lambda_{L} = \frac{\sqrt{12} \cdot L_K}{\pi \cdot t_{L}} \cdot \sqrt{\frac{f_y}{E_a}} = \frac{\sqrt{12} \cdot 80\,\mathrm{mm}}{\pi \cdot 12\,\mathrm{mm}} \cdot \sqrt{\frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{210000\,\mathrm{N}/\mathrm{mm}^{2}}} = 0.302
@@ -12755,7 +12761,7 @@ $$
 \end{aligned}
 $$
 
-**Relative slenderness between the bolts** *(SIA 263:2013, 4.5.1.3, (7))*
+**Relative slenderness of the plate perpendicular to its plane** *(SIA 263:2013, 4.5.1.3, (7))*
 
 $$
 \bar\lambda_{S} = \frac{\sqrt{12} \cdot L_K}{\pi \cdot t_{S}} \cdot \sqrt{\frac{f_y}{E_a}} = \frac{\sqrt{12} \cdot 80\,\mathrm{mm}}{\pi \cdot 8\,\mathrm{mm}} \cdot \sqrt{\frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{210000\,\mathrm{N}/\mathrm{mm}^{2}}} = 0.453
@@ -12805,7 +12811,7 @@ $$
 \sigma_{L,Ed} = \frac{F_{D,Ed}}{t_{L} \cdot b_{L}} = \frac{51.7\,\mathrm{kN}}{12\,\mathrm{mm} \cdot 200\,\mathrm{mm}} = 21.6\,\mathrm{N}/\mathrm{mm}^{2}
 $$
 
-**Relative slenderness between the bolts** *(SIA 263:2013, 4.5.1.3, (7))*
+**Relative slenderness of the plate perpendicular to its plane** *(SIA 263:2013, 4.5.1.3, (7))*
 
 $$
 \bar\lambda_{L} = \frac{\sqrt{12} \cdot L_K}{\pi \cdot t_{L}} \cdot \sqrt{\frac{f_y}{E_a}} = \frac{\sqrt{12} \cdot 80\,\mathrm{mm}}{\pi \cdot 12\,\mathrm{mm}} \cdot \sqrt{\frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{210000\,\mathrm{N}/\mathrm{mm}^{2}}} = 0.302
@@ -12841,7 +12847,7 @@ $$
 \end{aligned}
 $$
 
-**Relative slenderness between the bolts** *(SIA 263:2013, 4.5.1.3, (7))*
+**Relative slenderness of the plate perpendicular to its plane** *(SIA 263:2013, 4.5.1.3, (7))*
 
 $$
 \bar\lambda_{S} = \frac{\sqrt{12} \cdot L_K}{\pi \cdot t_{S}} \cdot \sqrt{\frac{f_y}{E_a}} = \frac{\sqrt{12} \cdot 80\,\mathrm{mm}}{\pi \cdot 8\,\mathrm{mm}} \cdot \sqrt{\frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{210000\,\mathrm{N}/\mathrm{mm}^{2}}} = 0.453
@@ -17250,8 +17256,6 @@ The chord or the column at the weld.
 
 The flexural buckling of the member.
 
-Flexural buckling of the plate in compression.
-
 Fatigue, earthquake and fire.
 
 ### Welds at the tube
@@ -17483,6 +17487,12 @@ $$
 $$
 \alpha_{Fw,\text{GZT}} = \frac{F_{w,Rd}}{F_{Ed}} = \frac{1224\,\mathrm{N}/\mathrm{mm}}{471\,\mathrm{N}/\mathrm{mm}} = 2.60 \quad \Rightarrow \quad \text{satisfied}
 $$
+
+### Flexural buckling of the gusset plate
+
+#### Flexural buckling of the gusset plate – GZT
+
+The plate is not in compression.
 
 ### Bearing capacity failure: Fundament Stütze
 
@@ -26260,7 +26270,7 @@ $$
 \sigma_{L,Ed} = \frac{F_{D,Ed}}{t_{L} \cdot b_{L}}
 $$
 
-**Relative slenderness between the bolts** *(SIA 263:2013, 4.5.1.3, (7))*
+**Relative slenderness of the plate perpendicular to its plane** *(SIA 263:2013, 4.5.1.3, (7))*
 
 $$
 \bar\lambda_{L} = \frac{\sqrt{12} \cdot L_K}{\pi \cdot t_{L}} \cdot \sqrt{\frac{f_y}{E_a}}
@@ -28307,6 +28317,9 @@ $$
 | Tearing through the holes | GZT | $R_{Rd,s,b} = 280.4\,\mathrm{kN}$ | $N_{Ed} = 130.0\,\mathrm{kN}$ | $2.16$ |
 | Stress in the plate | GZT | $f_{yd} = 338\,\mathrm{N}/\mathrm{mm}^{2}$ | $\sigma_{v,Ed} = 94.2\,\mathrm{N}/\mathrm{mm}^{2}$ | $3.59$ |
 | Fillet weld | GZT | $F_{w,Rd} = 979\,\mathrm{N}/\mathrm{mm}$ | $F_{Ed} = 250\,\mathrm{N}/\mathrm{mm}$ | $3.92$ |
+| Flexural buckling of the gusset plate | GZT | – | – | – |
+
+> **Note:** Flexural buckling of the gusset plate – GZT: The plate is not in compression.
 
 ### Girder with end plate
 
@@ -28883,6 +28896,9 @@ $$
 | Block in the gusset plate | GZT | $R_{Rd,b} = 1070.3\,\mathrm{kN}$ | $N_{Ed} = 320.0\,\mathrm{kN}$ | $3.34$ |
 | Stress in the plate | GZT | $f_{yd} = 338\,\mathrm{N}/\mathrm{mm}^{2}$ | $\sigma_{v,Ed} = 166.7\,\mathrm{N}/\mathrm{mm}^{2}$ | $2.03$ |
 | Fillet weld | GZT | $F_{w,Rd} = 1224\,\mathrm{N}/\mathrm{mm}$ | $F_{Ed} = 471\,\mathrm{N}/\mathrm{mm}$ | $2.60$ |
+| Flexural buckling of the gusset plate | GZT | – | – | – |
+
+> **Note:** Flexural buckling of the gusset plate – GZT: The plate is not in compression.
 
 ### Fundament Stütze
 

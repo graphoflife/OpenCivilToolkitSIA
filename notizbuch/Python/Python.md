@@ -1,5 +1,5 @@
 ---
-erzeugt: 35d727307423
+erzeugt: 9a933fe2e1cf
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -584,6 +584,7 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
     - [[opencivil.verbindungen.koecher]] – eine Stütze, die in einem Köcher aus Beton steckt.
   - [[opencivil.verbindungen.mittel]] – die Verbindungsmittel: je Mittel seine Tabelle und was es trägt.
       - [[opencivil.verbindungen.mittel.anker]] – Anker im Beton, die eine Fussplatte auf Zug halten.
+      - [[opencivil.verbindungen.mittel.blechknicken]] – bei welcher Spannung ein gedrücktes Blech knickt.
       - [[opencivil.verbindungen.mittel.formteil]] – ein Blechformteil, dessen Widerstände im Datenblatt stehen.
       - [[opencivil.verbindungen.mittel.holz_an_holz]] – Stifte, die nur durch Holz gehen (SIA 265:2012).
       - [[opencivil.verbindungen.mittel.kehlnaht]] – was eine Kehlnaht trägt.
@@ -610,6 +611,7 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
     - [[opencivil.verbindungen.nachweise_holz]] – die Nachweise am Holz einer Verbindung (SIA 265:2012).
     - [[opencivil.verbindungen.nachweise_holzfuss]] – die Nachweise für ein Holz auf Beton (SIA 265:2012, SIA 262:2025).
     - [[opencivil.verbindungen.nachweise_knoten]] – die Nachweise eines geschweissten Rahmenknotens (SIA 263:2013, 6.6).
+    - [[opencivil.verbindungen.nachweise_knotenblech]] – ein Knotenblech unter Druck.
     - [[opencivil.verbindungen.nachweise_koecher]] – die Nachweise eines Köchers (SIA 262:2025).
     - [[opencivil.verbindungen.nachweise_nagel]] – die Nachweise am genagelten Holz (SIA 265:2012, 6.4).
     - [[opencivil.verbindungen.nachweise_rohr]] – was ein geschlitztes Rohr an seinem Blech trägt.

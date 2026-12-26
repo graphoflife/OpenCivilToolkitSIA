@@ -7,12 +7,13 @@ import math
 import unittest
 
 from opencivil.projekt import Projekt
+from opencivil.projekt.aufbau import aufbauen
 from opencivil.stahlprofile.winkel import WINKEL, winkel
 from tests.test_verbindung_app import gerechnet, masse, staende, unfertig, urteile, zeichnung
 
-ABSCHEREN, LOCH, RISS, BLECH, NAHT = (
+ABSCHEREN, LOCH, RISS, BLECH, KNICKEN, NAHT = (
     "Abscheren der Schrauben", "Lochleibung", "Riss durch die Löcher", "Spannung im Blech",
-    "Kehlnaht")
+    "Knicken des Knotenblechs", "Kehlnaht")
 
 
 def stab(N=100.0, stahl="S235", V=0.0, **knotenblech):
@@ -112,11 +113,24 @@ class TestVonHand(unittest.TestCase):
 
 class TestAufbau(unittest.TestCase):
 
-    def test_unter_druck_bleibt_das_knicken_offen(self):
+    def test_ein_stab_auf_einer_seite_biegt_das_gedrueckte_blech(self):
+        """Dafür gibt es hier keinen Nachweis: das Knicken bleibt offen, alles andere rechnet."""
         p, v = stab(N=-50.0)
         je = staende(gerechnet(p), v)
-        self.assertEqual(je[BLECH], "offen")
-        self.assertEqual(je[ABSCHEREN], "erfuellt")
+        self.assertEqual((je[KNICKEN], je[BLECH], je[ABSCHEREN]), ("offen", "erfuellt", "erfuellt"))
+        p, v = stab(N=50.0)
+        self.assertEqual(staende(gerechnet(p), v)[KNICKEN], "ohne")
+
+    def test_zwei_staebe_druecken_mittig(self):
+        """Der Streifen bis zur ersten Schraube, mit 1.2 seiner Länge als Knicklänge und der Kurve c."""
+        p, v = stab(N=-50.0, stabzahl="zwei")
+        aufbau = aufbauen(p)
+        f = aufbau.befund_im_aufbau(aufbau.teile[v.kennung]).form
+        lam = 1.2 * f.schrauben_x[0] * math.sqrt(12.0) / (math.pi * f.t) * math.sqrt(235.0 / 210000.0)
+        phi = 0.5 * (1.0 + 0.49 * (lam - 0.2) + lam ** 2)
+        R = f.t * f.b_eff * 235e6 / 1.05 / (phi + math.sqrt(phi ** 2 - lam ** 2))
+        self.assertGreater(lam, 0.3)
+        self.assertAlmostEqual(urteile(gerechnet(p), v)[KNICKEN], R / 50e3, delta=0.011)
 
     def test_eine_querkraft_steht_rot(self):
         """Sie fällt nicht still weg -- und «+ Kombination» legt eine mit N an."""

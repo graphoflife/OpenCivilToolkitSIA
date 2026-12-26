@@ -2455,13 +2455,6 @@ SAETZE: Dict[str, str] = {
             "its [Ecke:sg] already touches it: the connection does not compute and says how large "
             "the distance must be."),
     (
-        "Ein L 120 × 80 × 10, der kürzere Schenkel am Blech, 80 kN Druck. Ob das Blech ausknickt, "
-        "rechnet die App nicht: die Spannung im Blech bleibt grau."):
-        (
-            "An L 120 × 80 × 10, the shorter leg against the [Blech:sg], 80 kN of compression. The"
-            " app does not compute whether the [Blech:sg] buckles: the [Spannung:sg] in the "
-            "[Blech:sg] stays grey."),
-    (
         "Ein dicker Flachstahl an einem dicken Blech, mit dünnen Schrauben M12. Erfüllt, aber die "
         "Schrauben klemmen mehr als fünfmal ihren Durchmesser, und ein Hinweis sagt es."):
         (
@@ -3000,4 +2993,11 @@ SAETZE: Dict[str, str] = {
             "“{name}” does not sit on a steel [Stütze:sg] – a joint takes [Fahnenblech:a], a short"
             " [Stirnplatte:sg], angle cleats, [Stab:a] or [Rohr:a] on [Knotenblech:a] or "
             "[Rahmenknoten:a]"),
+    (
+        "Ein L 120 × 80 × 10, der kürzere Schenkel am Blech, 80 kN Druck. Er liegt nur auf einer "
+        "Seite und biegt das Blech quer: ob es knickt, rechnet die App dann nicht."):
+        (
+            "An L 120 × 80 × 10, the shorter leg against the [Blech:sg], 80 kN of compression. It "
+            "lies on one side only and bends the [Blech:sg] out of plane: the app then does not "
+            "compute whether it buckles."),
 }

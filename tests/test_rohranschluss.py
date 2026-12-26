@@ -12,8 +12,9 @@ from opencivil.verbindungen.arten.rohr_bild import _haelfte
 from opencivil.verbindungen.rohrschlitz import Rohrschlitz
 from tests.test_verbindung_app import gerechnet, staende, unfertig, urteile, zeichnung
 
-NAEHTE, ROHR, BLOCK, BLECH, NAHT = (
-    "Nähte am Rohr", "Rohr am Schlitz", "Block im Knotenblech", "Spannung im Blech", "Kehlnaht")
+NAEHTE, ROHR, BLOCK, BLECH, KNICKEN, NAHT = (
+    "Nähte am Rohr", "Rohr am Schlitz", "Block im Knotenblech", "Spannung im Blech", "Knicken des Knotenblechs",
+    "Kehlnaht")
 
 
 def rohr(N=100.0, V=0.0, **masse):
@@ -62,11 +63,19 @@ class TestVonHand(unittest.TestCase):
         self.zahlen({ROHR: 384.3}, rohr="ROR 114.3 x 5", g=90.0, l_K=360.0)
 
     def test_unter_druck(self):
-        """Am Schlitz 1733 · 235 / 1.05 = 387.9, ohne Schubverzug; das Knicken des Blechs bleibt offen."""
-        self.zahlen({NAEHTE: 408.4, ROHR: 387.9}, N=-100.0)
+        """
+        Am Schlitz 1733 · 235 / 1.05 = 387.9, ohne Schubverzug. Das Blech ist von der Naht bis zum Rohr 80 mm frei:
+        L_K = 96, λ = 96 · √12 / (π · 12) · √(235 / 210000) = 0.295, χ = 0.952, also 0.952 · 429.7 = 408.9.
+        """
+        self.zahlen({NAEHTE: 408.4, ROHR: 387.9, KNICKEN: 408.9}, N=-100.0)
         p, v = rohr(-100.0)
         je = staende(gerechnet(p), v)
-        self.assertEqual((je[BLOCK], je[BLECH]), ("ohne", "offen"))
+        self.assertEqual((je[BLOCK], je[BLECH], je[KNICKEN]), ("ohne", "erfuellt", "erfuellt"))
+
+    def test_ein_duennes_langes_blech_knickt(self):
+        """200 mm frei und 6 mm dick: λ = 240 · √12 / (π · 6) · 0.03345 = 1.475, χ = 0.323, b = 100 + 2 · 160 · tan 30°."""
+        self.zahlen({KNICKEN: 0.323 * 6.0 * 284.8 * 235.0 / 1.05e3}, t=6.0, g=200.0, b_K=260.0, l_K=700.0, N=-50.0)
+
 
     def test_die_wand_neben_kurzen_naehten(self):
         """Mit dickeren, kürzeren Nähten entscheidet sie: 4 · 100 · 5 · 135.7 / 1.05 = 258.4."""

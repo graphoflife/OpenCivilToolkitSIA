@@ -31,7 +31,7 @@ from opencivil.verbindungen import (
     nachweise_fuss as am_fuss, nachweise_holz as am_holz, nachweise_holzfuss as am_holzfuss,
     nachweise_knoten as am_knoten, nachweise_ankerplatte as an_ankerplatte, nachweise_rohr as am_rohr,
     nachweise_ausklinkung as an_ausklinkung, nachweise_koecher as am_koecher, nachweise_stabwerk as am_stabwerk,
-    nachweise_einleitung as am_flansch_und_steg,
+    nachweise_einleitung as am_flansch_und_steg, nachweise_knotenblech as am_knotenblech,
     nachweise_stahlknoten as an_der_stuetze,
     nachweise_stoss as am_stoss, nachweise_versatz as am_versatz, nachweise_vollgewinde as am_gewinde,
 )
@@ -52,7 +52,7 @@ if TYPE_CHECKING:
 FELDER = tuple(f"verbindung_{k.FELD}" for k in (
     am_blech.Abscheren, am_formteil.Formteiltrag, *am_holz.NACHWEISE, *am_druck.NACHWEISE, *am_versatz.NACHWEISE,
     *am_gewinde.NACHWEISE[:3], *am_holzfuss.NACHWEISE, *am_rohr.NACHWEISE,
-    *am_blech.NACHWEISE[1:], am_blech.Stirnkraft, *am_stoss.EIGENE, *am_knoten.NACHWEISE,
+    *am_blech.NACHWEISE[1:], am_knotenblech.Blechknicken, am_blech.Stirnkraft, *am_stoss.EIGENE, *am_knoten.NACHWEISE,
     am_fuss.Fussdruck, *am_anker.NACHWEISE[:3],
     *am_fuss.NACHWEISE[1:], *am_auflager.NACHWEISE, *an_ankerplatte.EIGENE, *am_beton.NACHWEISE,
     *am_stabwerk.NACHWEISE, *an_ausklinkung.EIGENE, *am_koecher.NACHWEISE, *an_der_stuetze.NACHWEISE,

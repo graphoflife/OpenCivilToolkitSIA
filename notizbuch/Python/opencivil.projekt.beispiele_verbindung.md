@@ -1,5 +1,5 @@
 ---
-erzeugt: b57cbaa08285
+erzeugt: a7a4a0f59c74
 art: modul
 tags: [modul]
 ---
@@ -351,7 +351,7 @@ def _rohre(p: Projekt) -> None
 ```
 
 Ein Rundrohr mit langen Nähten: am Schlitz trägt es voll; mit kürzeren nicht mehr. Ein Rechteckrohr
-mit der kürzeren Seite am Blech. Eines unter Druck: das Knicken des Blechs bleibt offen. Eines mit zu
+mit der kürzeren Seite am Blech. Eines unter Druck: auf 140 mm freiem Blech kann es knicken. Eines mit zu
 kurzen Nähten, das auch am Schlitz keinen Nachweis hat. Eines, das der Naht des Blechs zu nah kommt.
 
 

@@ -92,7 +92,7 @@ class TestProjektBeschreibung(unittest.TestCase):
         self.assertEqual(sorted(u.art for u in rahmen),
                          sorted(["Fb", "Fv", "Fw", "net", "sig"] * 8))
         verband = [u for u in laut if u.raum.startswith("verbindung.j5.")]
-        self.assertEqual(sorted(u.art for u in verband), ["Fb", "Fv", "Fw", "net", "sig"])
+        self.assertEqual(sorted(u.art for u in verband), ["Fb", "Fv", "Fw", "Kn", "net", "sig"])
         kopf = [u for u in laut if u.raum.startswith("verbindung.j6.")]
         self.assertEqual(sorted(u.art for u in kopf), ["Fb", "Fv", "Fw", "net", "sig"])
         winkel = [u for u in laut if u.raum.startswith("verbindung.j7.")]
@@ -138,7 +138,7 @@ class TestProjektBeschreibung(unittest.TestCase):
         beide = [u for u in laut if u.raum.startswith("verbindung.j30.")]
         self.assertEqual(sorted(u.art for u in beide), ["2F", "F", "M-N", "V"])
         rohr = [u for u in laut if u.raum.startswith("verbindung.j31.")]
-        self.assertEqual(sorted(u.art for u in rohr), ["Fw", "FwR", "NR", "bl", "sig"])
+        self.assertEqual(sorted(u.art for u in rohr), ["Fw", "FwR", "Kn", "NR", "bl", "sig"])
         self.assertEqual(len(laut), len(platte) + len(unterzug) + len(fundament) + len(setzung)
                          + len(pfahl) + len(haus) + len(mauer) + len(schwer) + len(knoten)
                          + len(zugstab) + len(fuss) + len(rahmen) + len(verband) + len(kopf) + len(winkel)

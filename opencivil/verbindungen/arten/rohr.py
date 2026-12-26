@@ -26,7 +26,7 @@ import math
 from dataclasses import dataclass
 from typing import Any, Callable, List, Mapping, Optional, Sequence
 
-from opencivil.core.berechnung import Eingaben
+from opencivil.core.berechnung import Eingabebezug, Eingaben
 from opencivil.core.einheiten import MM
 from opencivil.core.latex import Mathe
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
@@ -38,10 +38,11 @@ from opencivil.verbindungen import nachweise as pruefungen, nachweise_rohr as am
 from opencivil.verbindungen.arten import rohr_bild
 from opencivil.verbindungen.arten.blechform import AUSBREITUNG, Blechform, blechfelder
 from opencivil.verbindungen.arten.fahnenblech import TOLERANZ
-from opencivil.verbindungen.bausteine import Bausteine, Blechschnitt, Wirkung
+from opencivil.verbindungen.bausteine import Bausteine, Blechschnitt, Knickstreifen, Wirkung
 from opencivil.verbindungen.bauteil import Kraftspalte, Verbindung, Verbindungsbefund, Verbindungskombination
 from opencivil.verbindungen.gruppe import Schnittkraefte
 from opencivil.verbindungen.mittel import kehlnaht
+from opencivil.verbindungen.nachweise_knotenblech import Blechknicken
 from opencivil.verbindungen.raumbild import Raumbild
 from opencivil.verbindungen.rohrschlitz import Rohrschlitz
 from opencivil.verbindungen.stuetzenknoten import Knotenanschluss
@@ -161,7 +162,6 @@ class Form(Blechform):
         """Was diese Verbindung nicht prüft, je ein Satz."""
         return (T("Der Gurt oder die Stütze an der Naht."),
                 T("Das Knicken des Stabs."),
-                T("Das Knicken des Blechs unter Druck."),
                 T("Ermüdung, Erdbeben und Brand."))
 
     def zeichnung(self) -> List[Sicht]:
@@ -175,9 +175,9 @@ class Form(Blechform):
 
     def bausteine(self) -> Bausteine:
         return Bausteine(gruppen=(), schnitte=(
-            Blechschnitt("blech", self.t, self.b_eff, T("im Streifen am Anfang des Rohrs"), "b_{eff}"),
-            Blechschnitt("blech", self.t, self.l_K, T("an der Naht"), "l_K")),
-            naht=self.nahtpaar, rohr=self.schlitz)
+            Blechschnitt("blech", self.t, self.b_eff, T("im Streifen am Anfang des Rohrs"), "b_{eff}", knickt=False),
+            Blechschnitt("blech", self.t, self.l_K, T("an der Naht"), "l_K", knickt=False)),
+            naht=self.nahtpaar, rohr=self.schlitz, knickstreifen=Knickstreifen(self.t, self.b_eff, self.g))
 
     def wirkung(self, k: Verbindungskombination) -> Wirkung:
         """Was N in den Nähten am Rohr, im Streifen und an der Naht am Gurt bewirkt."""
@@ -193,7 +193,7 @@ class Rohranschluss(Verbindung):
     FORM = Form
     AM_KNOTEN = True
     WAHLEN = ("rohr", "seite")
-    NACHWEISE = (*am_rohr.NACHWEISE, pruefungen.Blechspannung, pruefungen.Kehlnaht)
+    NACHWEISE = (*am_rohr.NACHWEISE, pruefungen.Blechspannung, Blechknicken, pruefungen.Kehlnaht)
     MASSE = ("l_S", "a_R", "t", "a", "l_K", "alpha")
     KRAEFTE = (
         Kraftspalte(Mathe(r"N_{Ed}\ [\mathrm{kN}]"), lambda w: w.schrauben[0].N),
@@ -206,6 +206,10 @@ class Rohranschluss(Verbindung):
     # Die Wahlen (WAHLEN), wie die Grundlage sie setzt.
     rohr: Profil
     seite: Rohrseite
+
+    def bezuege(self) -> List[Eingabebezug]:
+        """Dazu der Elastizitätsmodul des Blechs, weil es knicken kann."""
+        return [*super().bezuege(), Eingabebezug("E_a_blech", self.stoffe["blech"].id_von("E_a"))]
 
     def fuellen(self, b: Verbindungsbefund, e: Eingaben) -> None:
         f: Form = b.form

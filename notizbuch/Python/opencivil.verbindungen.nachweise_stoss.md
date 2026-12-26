@@ -1,5 +1,5 @@
 ---
-erzeugt: df3d0212213f
+erzeugt: 796bb0d0bc18
 art: modul
 tags: [modul]
 ---
@@ -132,7 +132,7 @@ def fall(self, e, p, w, b, wirkung: Stosskraefte) -> Fallausgang
 - [[opencivil.core.protokoll]]
 - [[opencivil.core.sprache]]
 - [[opencivil.core.wert]]
-- [[opencivil.stahlbau.stabilitaet]]
+- [[opencivil.verbindungen.mittel.blechknicken]]
 - [[opencivil.verbindungen.nachweise]]
 - [[opencivil.verbindungen.stoss]]
 
@@ -144,11 +144,9 @@ def fall(self, e, p, w, b, wirkung: Stosskraefte) -> Fallausgang
 
 ## Formeln aus diesem Modul
 
-- [[Bezogene Schlankheit einer Lasche]] · `Laschendruck._knicken`
 - [[Druckspannung in den Laschen am Steg]] · `Laschendruck._am_steg`
 - [[Druckspannung in einer Lasche]] · `Laschendruck._am_flansch`
 - [[Flanschkraft in einem Stoss]] · `flanschkraft_schreiben`
-- [[Knickspannung einer Lasche]] · `Laschendruck._knicken`
 - [[Kontakt in einem Stoss]] · `Kontakt.fall`
 - [[Moment am äussersten Loch eines Stosses]] · `Flanschzug.fall`
 - [[Nettofläche eines Flanschs]] · `Flanschzug.fall`

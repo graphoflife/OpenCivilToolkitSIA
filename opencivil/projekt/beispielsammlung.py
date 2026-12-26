@@ -610,9 +610,9 @@ SAMMLUNG: Dict[str, Tuple[Beispiel, ...]] = {
               "zweimal abscheren, 450 kN Zug. Die Naht sitzt neben der Systemlinie und bekommt "
               "daraus ein Moment. Erfüllt."))),
         Beispiel(T("Winkel unter Druck"), PRUEF, (
-            T("Ein L 120 × 80 × 10, der kürzere Schenkel am Blech, 80 kN Druck. Ob das Blech "
-              "ausknickt, rechnet die App nicht: die Spannung im Blech bleibt grau.")),
-                 grau=("Spannung im Blech – Mit Wind",)),
+            T("Ein L 120 × 80 × 10, der kürzere Schenkel am Blech, 80 kN Druck. Er liegt nur auf "
+              "einer Seite und biegt das Blech quer: ob es knickt, rechnet die App dann nicht.")),
+                 grau=("Knicken des Knotenblechs – Mit Wind",)),
         Beispiel(T("Flachstahl am Knotenblech"), PRUEF, (
             T("Ein dicker Flachstahl an einem dicken Blech, mit dünnen Schrauben M12. Erfüllt, "
               "aber die Schrauben klemmen mehr als fünfmal ihren Durchmesser, und ein Hinweis "

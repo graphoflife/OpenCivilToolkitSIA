@@ -1,5 +1,5 @@
 ---
-erzeugt: 21fe00845b0e
+erzeugt: fa0a45c81b95
 art: formel
 tags: [formel]
 normstelle: ["SIA 263:2013, 4.1.1, (1); 4.1.3", "SIA 264:2014, 4.1.3, (1); 4.1.5"]
@@ -50,7 +50,7 @@ $$
 - [[Biegewiderstand der Flansche eines I-Profils]]
 - [[Biegewiderstand einer Stütze am Knoten]]
 - [[Fliessmoment eines Stegs]]
-- [[Knickspannung einer Lasche]]
+- [[Knickspannung eines Blechs]]
 - [[Kontakt in einem Stoss]]
 - [[Krafteinleitung im Flansch eines Trägers]]
 - [[Krafteinleitung mit Rippen]]

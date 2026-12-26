@@ -1,5 +1,5 @@
 ---
-erzeugt: 18b22ce6808d
+erzeugt: 23222bf4744e
 art: modul
 tags: [modul]
 ---
@@ -536,6 +536,7 @@ Setzt die Sprache einer Ausgabe, die keine nennt ([[opencivil.core.sprache#vorga
 - [[opencivil.verbindungen.holzfuss]]
 - [[opencivil.verbindungen.koecher]]
 - [[opencivil.verbindungen.mittel.anker]]
+- [[opencivil.verbindungen.mittel.blechknicken]]
 - [[opencivil.verbindungen.mittel.formteil]]
 - [[opencivil.verbindungen.mittel.holz_an_holz]]
 - [[opencivil.verbindungen.mittel.kehlnaht]]
@@ -560,6 +561,7 @@ Setzt die Sprache einer Ausgabe, die keine nennt ([[opencivil.core.sprache#vorga
 - [[opencivil.verbindungen.nachweise_holz]]
 - [[opencivil.verbindungen.nachweise_holzfuss]]
 - [[opencivil.verbindungen.nachweise_knoten]]
+- [[opencivil.verbindungen.nachweise_knotenblech]]
 - [[opencivil.verbindungen.nachweise_koecher]]
 - [[opencivil.verbindungen.nachweise_nagel]]
 - [[opencivil.verbindungen.nachweise_rohr]]

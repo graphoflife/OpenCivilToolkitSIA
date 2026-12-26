@@ -955,12 +955,6 @@ SAETZE: Dict[str, str] = {
         (
             "il corrente o [Stütze:il] a cui è saldata [Blech:il]. L’app non controlla "
             "l’[Bauteil:sg] stesso"),
-    (
-        "die Normalkraft, Zug ist positiv. Unter Druck prüft die App das Knicken von Stab und "
-        "Blech nicht und sagt es"):
-        (
-            "[Normalkraft:il], la trazione è positiva. In compressione l’app non controlla "
-            "[Knicken:il] [Stab:del] e [Blech:del], e lo dice"),
     "je Kombination die Bemessungswerte der Kraft im Stab":
         "per ogni combinazione, [Bemessungswert:i] della forza nell’[Stab:sg]",
     (
@@ -3092,7 +3086,6 @@ SAETZE: Dict[str, str] = {
             "aree così diverse la forza non si divide più a metà, come calcolato qui."),
     "Aussen und innen": "Esterno e interno",
     "Beide Flansche sind gedrückt.": "Entrambe [Flansch:i] sono compresse.",
-    "Bezogene Schlankheit zwischen den Schrauben": "[Schlankheit:Sg] relativa tra [Schraube:i]",
     (
         "Biegesteif: zwei Stücke desselben Trägers, mit Laschen an Flanschen und Steg "
         "zusammengeschraubt, für Moment, Querkraft und Normalkraft"):
@@ -3164,7 +3157,6 @@ SAETZE: Dict[str, str] = {
     "Druckspannung gegen Knickspannung":
         "[Spannung:Sg] di compressione contro [Spannung:sg] di [Knicken:sg]",
     "Druckspannung in der Lasche": "[Spannung:Sg] di compressione [Lasche:nel]",
-    "Druckspannung, bei der sie knickt": "[Spannung:Sg] di compressione alla quale si instabilizza",
     "Druckspannung: aussen und innen je die halbe Kraft":
         "[Spannung:Sg] di compressione: metà della forza all’esterno, metà all’interno",
     "Eine auf jeder Seite des Stegs, bis vor die Ausrundung":
@@ -5602,4 +5594,30 @@ SAETZE: Dict[str, str] = {
             "Collegamenti di questo [Projekt:sg]: [Fahnenblech:sg], [Stirnplatte:sg] corta, "
             "squadrette, [Stab:sg] o [Rohr:sg] su [Knotenblech:sg] o [Rahmenknoten:sg]. Ognuno è "
             "verificato per conto proprio"),
+    "Das Blech ist nicht gedrückt.": "[Blech:Il] non è compressa.",
+    "Druckspannung im Streifen am Anfang des Stabs":
+        "[Spannung:Sg] di compressione nella striscia all’inizio [Stab:del]",
+    "Druckspannung, bei der es knickt": "[Spannung:Sg] di compressione alla quale si instabilizza",
+    "Freies Blech zwischen der Naht und dem Stab, in seiner Achse":
+        "[Blech:Sg] libera tra [Naht:il] e [Stab:il], lungo il suo [Achse:sg]",
+    "Knicken des Knotenblechs": "[Knicken:Sg] [Knotenblech:del]",
+    "Knicklänge: das Ende des Stabs kann quer ausweichen":
+        "[Knicklänge:Sg]: l’estremità [Stab:del] può spostarsi lateralmente",
+    "Bezogene Schlankheit des Blechs quer zu seiner Ebene":
+        "[Schlankheit:Sg] relativa [Blech:del] nella direzione del suo spessore",
+    (
+        "Der Stab liegt nur auf einer Seite des Blechs und biegt es unter Druck quer – das ist "
+        "hier nicht geprüft. Mit einem Stab auf beiden Seiten geht der Nachweis."):
+        (
+            "[Stab:Il] sta su un solo lato [Blech:del] e in compressione la inflette fuori dalla "
+            "sua giacitura – qui non è verificato. Con [Stab:un] su entrambi i lati [Nachweis:il] "
+            "funziona."),
+    (
+        "die Normalkraft, Zug ist positiv. Unter Druck knickt vielleicht das Blech vor dem Stab: "
+        "das ist gerechnet, wo der Stab es beidseits fasst. Das Knicken des Stabs prüft die App "
+        "nicht"):
+        (
+            "[Normalkraft:il], positivo in trazione. In compressione [Blech:il] può "
+            "instabilizzarsi prima [Stab:del]: è calcolato dove [Stab:il] la tiene su entrambi i "
+            "lati. L’app non controlla [Knicken:il] [Stab:del]"),
 }

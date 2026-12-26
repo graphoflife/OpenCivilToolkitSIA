@@ -1,5 +1,5 @@
 ---
-erzeugt: b424a713db8c
+erzeugt: 0f29d700c2ba
 art: modul
 tags: [modul]
 ---
@@ -11,6 +11,7 @@ tags: [modul]
 ## Module
 
 - [[opencivil.verbindungen.mittel.anker]] – Anker im Beton, die eine Fussplatte auf Zug halten.
+- [[opencivil.verbindungen.mittel.blechknicken]] – bei welcher Spannung ein gedrücktes Blech knickt.
 - [[opencivil.verbindungen.mittel.formteil]] – ein Blechformteil, dessen Widerstände im Datenblatt stehen.
 - [[opencivil.verbindungen.mittel.holz_an_holz]] – Stifte, die nur durch Holz gehen (SIA 265:2012).
 - [[opencivil.verbindungen.mittel.kehlnaht]] – was eine Kehlnaht trägt.

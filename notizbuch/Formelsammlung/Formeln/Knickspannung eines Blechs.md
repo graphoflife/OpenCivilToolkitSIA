@@ -1,5 +1,5 @@
 ---
-erzeugt: a2d4d0517475
+erzeugt: 73a6b8fa7eaa
 art: formel
 tags: [formel]
 normstelle: "SIA 263:2013, 4.5.1.3, (7)"
@@ -7,7 +7,7 @@ normstelle: "SIA 263:2013, 4.5.1.3, (7)"
 > [!info] Normstelle
 > SIA 263:2013, 4.5.1.3, (7)
 
-*In der Herleitung: «Druckspannung, bei der sie knickt»*
+*In der Herleitung: «Druckspannung, bei der es knickt»*
 
 $$
 \sigma_{L,Rd} = \chi_{L} \cdot f_{yd}
@@ -30,11 +30,12 @@ $$
 
 ## Im Code
 
-- [[opencivil.verbindungen.nachweise_stoss#Laschendruck._knicken|Laschendruck._knicken]]
+- [[opencivil.verbindungen.mittel.blechknicken#knickspannung_schreiben|knickspannung_schreiben]]
 
 ## Themen
 
 - [[Druck in den Laschen]]
+- [[Knicken des Knotenblechs]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 
@@ -42,4 +43,4 @@ $$
 
 Wie bei einem Druckstab: die Streckgrenze mal die Abminderung χ, für ein
 Rechteck nach der Kurve c. Ab 10 mm Dicke bleibt χ bei üblichen Abständen über
-0.9; dünne Laschen über einer weiten Fuge verlieren mehr.
+0.9; dünne Bleche über einer weiten Lücke verlieren mehr.

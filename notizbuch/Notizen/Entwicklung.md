@@ -7,6 +7,25 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-26 · Verbindungen – das Knotenblech unter Druck
+
+Drückt eine Strebe auf ihr Knotenblech, kann das Blech davor ausknicken. Bisher stand
+die Spannung im Blech dann grau: «nicht geprüft». Jetzt rechnet die App es, wo der Stab
+das Blech beidseits fasst. Beispiel: ein Rohr mit 100 kN Druck an einem Blech von 12 mm,
+das 80 mm frei ist, trägt am Blech 409 kN. Mit 6 mm und 200 mm sind es noch 123 kN.
+
+- **Zwei Winkel oder ein geschlitztes Rohr** bekommen den Nachweis «Knicken des
+  Knotenblechs». Ein Winkel nur auf einer Seite biegt das Blech quer: dort bleibt genau
+  dieser Nachweis offen, und die Spannung im Blech ist gerechnet.
+- **Die Knicklänge ist das 1.2-Fache des freien Stücks.** Die SIA 263 nennt keine. Aus
+  drei Vorschlägen (0.7 und 0.5 aus Versuchen, 1.2 mit einem Stabende, das quer
+  ausweicht) ist es der vorsichtigste: ob das Ende gehalten ist, weiss die App nicht.
+- **Eine Regel für zwei Orte:** die gedrückte Lasche eines Stosses und das Knotenblech
+  rechnen jetzt mit derselben Knickspannung (`mittel/blechknicken.py`).
+- **Gespeichert wird nichts Neues,** die Datenfassung bleibt 48.
+
+---
+
 ## 2026-12-26 · Verbindungen – was ein Anschluss der Stütze örtlich antut
 
 Der Stahlknoten weist drei Dinge mehr nach. Beispiel: eine HEA 200 mit einem

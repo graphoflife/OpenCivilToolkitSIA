@@ -21,7 +21,6 @@ SI-Basis.
 
 from __future__ import annotations
 
-import math
 from typing import Tuple
 
 from opencivil.core.berechnung import Eingaben
@@ -29,7 +28,7 @@ from opencivil.core.nachweis import UNBESCHRAENKT, Fallausgang, Vergleich
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.sprache import T, satzanfang
 from opencivil.core.wert import Wert
-from opencivil.stahlbau.stabilitaet import ALPHA_K, LAMBDA_0_KNICKEN, abminderung
+from opencivil.verbindungen.mittel.blechknicken import knickspannung_schreiben
 from opencivil.verbindungen.nachweise import (
     NICHTS, OHNE, REFERENZ_FLIESSEN, REFERENZ_NETTOZUG, Abscheren, Ausnuetzung, Blechspannung, Lochleibung,
     Lochriss, Verbindungsnachweis, massgebend,
@@ -156,22 +155,9 @@ class Laschendruck(Verbindungsnachweis):
 
     def _knicken(self, e: Eingaben, p: Protokoll, w: Zwischenwerte, l: Druckblech, sigma: Wert) -> Vergleich:
         """Die Spannung gegen die, bei der die Lasche zwischen den Schrauben knickt."""
-        f_y, E, f_yd = e["f_y_blech"], e["E_a_blech"], e["f_yd_blech"]
-        t, _ = self._masse(w, l)
-        lam_si = l.L_K * math.sqrt(12.0) / (math.pi * l.t) * math.sqrt(f_y.groesse.si / E.groesse.si)
-        lam = w.zahl(f"lam_{l.kurz}", rf"\bar\lambda_{{{l.kurz}}}", lam_si)
-        p.formel(lam, r"\frac{\sqrt{12} \cdot @L}{\pi \cdot @t} \cdot \sqrt{\frac{@f}{@E}}",
-                 {"L": w.laenge("L_K", "L_K", l.L_K, stellen=0), "t": t, "f": f_y, "E": E},
-                 titel=T("Bezogene Schlankheit zwischen den Schrauben"), referenz="SIA 263:2013, 4.5.1.3, (7)",
-                 name="Bezogene Schlankheit einer Lasche")
-        chi = w.zahl(f"chi_{l.kurz}", rf"\chi_{{{l.kurz}}}",
-                     abminderung(lam_si, ALPHA_K["c"], LAMBDA_0_KNICKEN)[1])
-        p.wert(chi, titel=T("Abminderung nach der Knickspannungskurve c"),
-               referenz="SIA 263:2013, 4.5.1.4, (8); Tabelle 8")
-        sigma_Rd = w.spannung(f"sigma_{l.kurz}_Rd", rf"\sigma_{{{l.kurz},Rd}}", chi.groesse.si * f_yd.groesse.si,
-                              stellen=1)
-        p.formel(sigma_Rd, r"@x \cdot @f", {"x": chi, "f": f_yd}, titel=T("Druckspannung, bei der sie knickt"),
-                 referenz="SIA 263:2013, 4.5.1.3, (7)", name="Knickspannung einer Lasche")
+        sigma_Rd = knickspannung_schreiben(
+            p, w, L_K=w.laenge("L_K", "L_K", l.L_K, stellen=0), t=self._masse(w, l)[0], f_y=e["f_y_blech"],
+            E=e["E_a_blech"], f_yd=e["f_yd_blech"], kurz=l.kurz)
         v = Vergleich(sigma, sigma_Rd)
         v.bedingung(p, T("Druckspannung gegen Knickspannung"))
         return v

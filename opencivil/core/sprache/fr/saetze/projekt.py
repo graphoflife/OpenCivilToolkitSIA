@@ -2485,13 +2485,6 @@ SAETZE: Dict[str, str] = {
             "coin la touche déjà : l’assemblage ne se calcule pas et dit quelle doit être la "
             "distance."),
     (
-        "Ein L 120 × 80 × 10, der kürzere Schenkel am Blech, 80 kN Druck. Ob das Blech ausknickt, "
-        "rechnet die App nicht: die Spannung im Blech bleibt grau."):
-        (
-            "Un L 120 × 80 × 10, le côté le plus court contre [Blech:le], 80 kN de compression. "
-            "L’app ne calcule pas si [Blech:le] flambe : [Spannung:le] dans [Blech:le] reste "
-            "grise."),
-    (
         "Ein dicker Flachstahl an einem dicken Blech, mit dünnen Schrauben M12. Erfüllt, aber die "
         "Schrauben klemmen mehr als fünfmal ihren Durchmesser, und ein Hinweis sagt es."):
         (
@@ -3029,4 +3022,11 @@ SAETZE: Dict[str, str] = {
             "« {name} » ne se trouve pas sur une [Stütze:sg] en acier – [Knoten:un] accepte "
             "[Fahnenblech:un], une [Stirnplatte:sg] courte, des [Winkelprofil:pl], [Stab:un] ou "
             "[Rohr:un] sur [Knotenblech:sg] ou [Rahmenknoten:un]"),
+    (
+        "Ein L 120 × 80 × 10, der kürzere Schenkel am Blech, 80 kN Druck. Er liegt nur auf einer "
+        "Seite und biegt das Blech quer: ob es knickt, rechnet die App dann nicht."):
+        (
+            "Un L 120 × 80 × 10, le côté le plus court contre [Blech:le], 80 kN de compression. Il"
+            " n’est que d’un côté et fléchit [Blech:le] hors de son plan : l’app ne calcule alors "
+            "pas si elle flambe."),
 }

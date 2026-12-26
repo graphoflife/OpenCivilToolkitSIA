@@ -1,5 +1,5 @@
 ---
-erzeugt: d009b98828b7
+erzeugt: eee212b7faa9
 art: modul
 tags: [modul]
 ---
@@ -47,6 +47,7 @@ Baustein, nie die Art.
 - [[opencivil.verbindungen.nachweise_holz]] – die Nachweise am Holz einer Verbindung (SIA 265:2012).
 - [[opencivil.verbindungen.nachweise_holzfuss]] – die Nachweise für ein Holz auf Beton (SIA 265:2012, SIA 262:2025).
 - [[opencivil.verbindungen.nachweise_knoten]] – die Nachweise eines geschweissten Rahmenknotens (SIA 263:2013, 6.6).
+- [[opencivil.verbindungen.nachweise_knotenblech]] – ein Knotenblech unter Druck.
 - [[opencivil.verbindungen.nachweise_koecher]] – die Nachweise eines Köchers (SIA 262:2025).
 - [[opencivil.verbindungen.nachweise_nagel]] – die Nachweise am genagelten Holz (SIA 265:2012, 6.4).
 - [[opencivil.verbindungen.nachweise_rohr]] – was ein geschlitztes Rohr an seinem Blech trägt.

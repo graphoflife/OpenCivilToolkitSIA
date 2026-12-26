@@ -920,12 +920,6 @@ SAETZE: Dict[str, str] = {
             "the line of the [Stab:sg] in the [Fachwerk:sg]. On the [Schwerachse:sg], the "
             "[Schraube:pl] get [Moment:a] as well, because they sit beside it: that is the safe "
             "side. On the [Schraube:pl], the [Stab:sg] gets it"),
-    (
-        "die Normalkraft, Zug ist positiv. Unter Druck prüft die App das Knicken von Stab und "
-        "Blech nicht und sagt es"):
-        (
-            "the [Normalkraft:sg], tension is positive. Under compression the app does not check "
-            "the [Knicken:sg] of the [Stab:sg] and the [Blech:sg], and says so"),
     "ein Block reisst aus dem Schenkel": "a block tears out of the leg",
     "im Streifen hinter den Schrauben": "in the strip behind the [Schraube:pl]",
     "liegt die Mitte der Naht neben der Systemlinie, bekommt die Naht ein Moment":
@@ -3184,8 +3178,6 @@ SAETZE: Dict[str, str] = {
             "areas so different the force no longer splits in half, as calculated here."),
     "Aussen und innen": "Outside and inside",
     "Beide Flansche sind gedrückt.": "Both [Flansch:pl] are in compression.",
-    "Bezogene Schlankheit zwischen den Schrauben":
-        "Relative [Schlankheit:sg] between the [Schraube:pl]",
     (
         "Biegesteif: zwei Stücke desselben Trägers, mit Laschen an Flanschen und Steg "
         "zusammengeschraubt, für Moment, Querkraft und Normalkraft"):
@@ -3268,7 +3260,6 @@ SAETZE: Dict[str, str] = {
     "Druckspannung gegen Knickspannung":
         "Compressive [Spannung:sg] against [Knicken:sg] [Spannung:sg]",
     "Druckspannung in der Lasche": "Compressive [Spannung:sg] in the [Lasche:sg]",
-    "Druckspannung, bei der sie knickt": "Compressive [Spannung:sg] at which it buckles",
     "Druckspannung: aussen und innen je die halbe Kraft":
         "Compressive [Spannung:sg]: half the force outside, half inside",
     "Eine auf jeder Seite des Stegs, bis vor die Ausrundung":
@@ -5735,4 +5726,30 @@ SAETZE: Dict[str, str] = {
             "Connections from this [Projekt:sg]: [Fahnenblech:sg], short [Stirnplatte:sg], angle "
             "cleats, [Stab:sg] or [Rohr:sg] on [Knotenblech:a] or [Rahmenknoten:sg]. Each is "
             "checked on its own"),
+    "Bezogene Schlankheit des Blechs quer zu seiner Ebene":
+        "Relative [Schlankheit:sg] of the [Blech:sg] perpendicular to its plane",
+    "Das Blech ist nicht gedrückt.": "The [Blech:sg] is not in compression.",
+    (
+        "Der Stab liegt nur auf einer Seite des Blechs und biegt es unter Druck quer – das ist "
+        "hier nicht geprüft. Mit einem Stab auf beiden Seiten geht der Nachweis."):
+        (
+            "The [Stab:sg] lies on one side of the [Blech:sg] only and bends it out of plane in "
+            "compression – this is not checked here. With [Stab:a] on both sides the [Nachweis:sg]"
+            " works."),
+    "Druckspannung im Streifen am Anfang des Stabs":
+        "Compressive [Spannung:sg] in the strip at the start of the [Stab:sg]",
+    "Druckspannung, bei der es knickt": "Compressive [Spannung:sg] at which it buckles",
+    "Freies Blech zwischen der Naht und dem Stab, in seiner Achse":
+        "Free [Blech:sg] between the [Naht:sg] and the [Stab:sg], along its [Achse:sg]",
+    "Knicken des Knotenblechs": "[Knicken:Sg] of the [Knotenblech:sg]",
+    "Knicklänge: das Ende des Stabs kann quer ausweichen":
+        "[Knicklänge:Sg]: the end of the [Stab:sg] can move sideways",
+    (
+        "die Normalkraft, Zug ist positiv. Unter Druck knickt vielleicht das Blech vor dem Stab: "
+        "das ist gerechnet, wo der Stab es beidseits fasst. Das Knicken des Stabs prüft die App "
+        "nicht"):
+        (
+            "the [Normalkraft:sg], tension is positive. In compression the [Blech:sg] may buckle "
+            "before the [Stab:sg]: this is computed where the [Stab:sg] holds it on both sides. "
+            "The app does not check [Knicken:sg] of the [Stab:sg]"),
 }

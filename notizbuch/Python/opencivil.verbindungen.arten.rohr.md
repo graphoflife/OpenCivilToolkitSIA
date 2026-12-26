@@ -1,5 +1,5 @@
 ---
-erzeugt: 4548760fba28
+erzeugt: 8c86333e340e
 art: modul
 tags: [modul]
 ---
@@ -188,12 +188,20 @@ Ein geschlitztes Rohr an einem Knotenblech – `stoffe` je Rolle: `stab`, `blech
 - `FORM = Form`
 - `AM_KNOTEN = True`
 - `WAHLEN = ('rohr', 'seite')`
-- `NACHWEISE = (*am_rohr.NACHWEISE, pruefungen.Blechspannung, pruefungen.Kehlnaht)`
+- `NACHWEISE = (*am_rohr.NACHWEISE, pruefungen.Blechspannung, Blechknicken, pruefung…`
 - `MASSE = ('l_S', 'a_R', 't', 'a', 'l_K', 'alpha')`
 - `KRAEFTE = (Kraftspalte(Mathe('N_{Ed}\\ [\\mathrm{kN}]'), lambda w: w.schrauben[…`
 - `NIMMT = ('N',)`
 - `rohr: Profil`
 - `seite: Rohrseite`
+
+#### Rohranschluss.bezuege
+
+```python
+def bezuege(self) -> List[Eingabebezug]
+```
+
+Dazu der Elastizitätsmodul des Blechs, weil es knicken kann.
 
 #### Rohranschluss.fuellen
 
@@ -239,6 +247,7 @@ Das Rohr, wie breit das Blech trägt, und was an der Naht ankommt.
 - [[opencivil.verbindungen.gruppe]]
 - [[opencivil.verbindungen.mittel.kehlnaht]]
 - [[opencivil.verbindungen.nachweise]]
+- [[opencivil.verbindungen.nachweise_knotenblech]]
 - [[opencivil.verbindungen.nachweise_rohr]]
 - [[opencivil.verbindungen.raumbild]]
 - [[opencivil.verbindungen.rohrschlitz]]

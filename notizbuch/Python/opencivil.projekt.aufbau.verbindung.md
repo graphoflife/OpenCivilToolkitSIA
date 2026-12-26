@@ -1,5 +1,5 @@
 ---
-erzeugt: c86411ae80cc
+erzeugt: db10dab2613e
 art: modul
 tags: [modul]
 ---
@@ -64,6 +64,7 @@ Die Verbindung des Kerns und ihre Nachweise – siehe Dateikopf.
 - [[opencivil.verbindungen.nachweise_holz]]
 - [[opencivil.verbindungen.nachweise_holzfuss]]
 - [[opencivil.verbindungen.nachweise_knoten]]
+- [[opencivil.verbindungen.nachweise_knotenblech]]
 - [[opencivil.verbindungen.nachweise_koecher]]
 - [[opencivil.verbindungen.nachweise_rohr]]
 - [[opencivil.verbindungen.nachweise_stabwerk]]

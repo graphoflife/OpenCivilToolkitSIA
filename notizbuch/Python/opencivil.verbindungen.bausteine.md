@@ -1,5 +1,5 @@
 ---
-erzeugt: 89ae0693ecb9
+erzeugt: c98b3612f403
 art: modul
 tags: [modul]
 ---
@@ -136,6 +136,20 @@ Ein voller Schnitt durch ein Blech, unter N, V und M in seiner Ebene.
 - `zeichen: str = 'h_p'` – Wie seine Höhe in der Herleitung heisst.
 - `knickt: bool = True` – Ob das Blech hier unter Druck ausknicken kann – nicht im Steg gleich neben einer Naht.
 - `loecher: Optional[Tuple[float, float]] = None` – Ein Lochblech: Durchmesser und Abstand seiner Löcher.
+
+### Knickstreifen
+
+```python
+@dataclass(frozen=True)
+class Knickstreifen
+```
+
+Was von einem Knotenblech unter Druck knicken kann.
+
+- `t: float`
+- `b: float` – Die Breite am Anfang des Stabs, auf die sich die Kraft ausbreitet.
+- `frei: float` – Von der Naht bis dorthin, wo der Stab das Blech hält, in seiner Achse.
+- `mittig: bool = True` – Ob der Stab das Blech beidseits fasst.
 
 ### Nahtpaar
 
@@ -386,6 +400,7 @@ Die Bausteine einer Verbindung – was es an ihr nicht gibt, ist `None`.
 - `stifte: Optional[Stiftanschluss] = None`
 - `rest: Optional[Restquerschnitt] = None`
 - `rohr: Optional[Rohrschlitz] = None`
+- `knickstreifen: Optional[Knickstreifen] = None`
 
 #### Bausteine.bild
 

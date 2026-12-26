@@ -34,7 +34,7 @@ from dataclasses import dataclass
 from types import SimpleNamespace
 from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence, Tuple
 
-from opencivil.core.berechnung import Eingaben
+from opencivil.core.berechnung import Eingabebezug, Eingaben
 from opencivil.core.einheiten import EINHEITSLOS, MM
 from opencivil.core.latex import Mathe
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
@@ -47,7 +47,7 @@ from opencivil.verbindungen.arten import knotenblech_bild
 from opencivil.verbindungen.arten.blechform import AUSBREITUNG, Blechform, blechfelder
 from opencivil.verbindungen.arten.fahnenblech import TOLERANZ, Abstandswahl
 from opencivil.verbindungen.bausteine import (
-    Bausteine, Blechschnitt, Linie, Lochblech, Riss, Schraubengruppe, Wirkung,
+    Bausteine, Blechschnitt, Knickstreifen, Linie, Lochblech, Riss, Schraubengruppe, Wirkung,
 )
 from opencivil.verbindungen.bauteil import (
     Kraftspalte, Verbindung, Verbindungsbefund, Verbindungskombination,
@@ -57,6 +57,7 @@ from opencivil.verbindungen.mittel import kehlnaht
 from opencivil.verbindungen.mittel.schraube import (
     TABELLE_17, Festigkeitsklasse, Scherfuge, Schraube, Schraubengroesse, klemmhinweis,
 )
+from opencivil.verbindungen.nachweise_knotenblech import Blechknicken
 from opencivil.verbindungen.raumbild import Raumbild
 from opencivil.verbindungen.stuetzenknoten import Knotenanschluss
 from opencivil.verbindungen.zeichnung import Punkt, Sicht
@@ -306,7 +307,7 @@ class Form(Blechform):
                       "sitzen."),))
         return (T("Der Gurt oder die Stütze an der Naht."),
                 T("Das Knicken des Stabs."), *biegung,
-                T("Das Knicken des Blechs unter Druck."),
+                *((T("Das Knicken des Blechs unter Druck."),) if self.stabzahl == 1 else ()),
                 *((T("Ob neben der Ausrundung des Winkels Platz für den Schlüssel ist."),)
                   if self.winkel else ()),
                 T("Ermüdung, Erdbeben und Brand."))
@@ -337,9 +338,10 @@ class Form(Blechform):
         return Bausteine(
             gruppen=(Schraubengruppe(self.schraube, self.bild, (stab, blech), fugen=self.stabzahl),),
             schnitte=(Blechschnitt("blech", self.t, self.b_eff,
-                                   T("im Streifen hinter den Schrauben"), "b_{eff}"),
-                      Blechschnitt("blech", self.t, self.l_K, T("an der Naht"), "l_K")),
-            naht=self.nahtpaar)
+                                   T("im Streifen hinter den Schrauben"), "b_{eff}", knickt=False),
+                      Blechschnitt("blech", self.t, self.l_K, T("an der Naht"), "l_K", knickt=False)),
+            naht=self.nahtpaar,
+            knickstreifen=Knickstreifen(self.t, self.b_eff, self.schrauben_x[0], mittig=self.stabzahl == 2))
 
     def wirkung(self, k: Verbindungskombination) -> Wirkung:
         """Was N in den Schrauben, im Streifen und an der Naht bewirkt."""
@@ -370,7 +372,7 @@ class Knotenblech(Verbindung):
     WAHLEN = ("stabform", "winkel", "schenkel", "stabzahl", "linie", "groesse", "klasse", "fuge",
               "abstaende")
     NACHWEISE = (pruefungen.Abscheren, pruefungen.Lochleibung, pruefungen.Lochriss,
-                 pruefungen.Blechspannung, pruefungen.Kehlnaht)
+                 pruefungen.Blechspannung, Blechknicken, pruefungen.Kehlnaht)
     MASSE = ("anzahl", "t", "a", "l_K", "alpha", "p_1", "e_1")
     KRAEFTE = (
         Kraftspalte(Mathe(r"N_{Ed}\ [\mathrm{kN}]"), lambda w: w.schrauben[0].N),
@@ -391,6 +393,10 @@ class Knotenblech(Verbindung):
     klasse: Festigkeitsklasse
     fuge: Scherfuge
     abstaende: Abstandswahl
+
+    def bezuege(self) -> List[Eingabebezug]:
+        """Dazu der Elastizitätsmodul des Blechs, weil es knicken kann."""
+        return [*super().bezuege(), Eingabebezug("E_a_blech", self.stoffe["blech"].id_von("E_a"))]
 
     def fuellen(self, b: Verbindungsbefund, e: Eingaben) -> None:
         f: Form = b.form

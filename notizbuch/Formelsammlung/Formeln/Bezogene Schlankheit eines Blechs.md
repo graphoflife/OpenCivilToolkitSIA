@@ -1,5 +1,5 @@
 ---
-erzeugt: 2bdff76cfee7
+erzeugt: 646d54322252
 art: formel
 tags: [formel]
 normstelle: "SIA 263:2013, 4.5.1.3, (7)"
@@ -7,7 +7,7 @@ normstelle: "SIA 263:2013, 4.5.1.3, (7)"
 > [!info] Normstelle
 > SIA 263:2013, 4.5.1.3, (7)
 
-*In der Herleitung: «Bezogene Schlankheit zwischen den Schrauben»*
+*In der Herleitung: «Bezogene Schlankheit des Blechs quer zu seiner Ebene»*
 
 $$
 \bar\lambda_{L} = \frac{\sqrt{12} \cdot L_K}{\pi \cdot t_{L}} \cdot \sqrt{\frac{f_y}{E_a}}
@@ -17,7 +17,7 @@ $$
 
 | Zeichen | Bedeutung | Einheit | Woher |
 | --- | --- | --- | --- |
-| $L_K$ | – | mm | Zwischenwert |
+| $L_K$ | – | mm | Zwischenwert, [[Knicklänge eines Knotenblechs]] |
 | $t_{L}$ | – | mm | Zwischenwert |
 | $f_y$ | Streckgrenze | N/mm² | Vorgabe |
 | $E_a$ | Elastizitätsmodul des Baustahls | N/mm² | Vorgabe |
@@ -32,17 +32,21 @@ $$
 
 ## Im Code
 
-- [[opencivil.verbindungen.nachweise_stoss#Laschendruck._knicken|Laschendruck._knicken]]
+- [[opencivil.verbindungen.mittel.blechknicken#knickspannung_schreiben|knickspannung_schreiben]]
 
 ## Themen
 
 - [[Druck in den Laschen]]
+- [[Knicken des Knotenblechs]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 
 ## Theorie
 
-Zwischen den Schrauben beidseits der Fuge steht die Lasche frei: ein kurzer
-Streifen, der wie ein Stab ausweichen kann. Der Trägheitsradius eines Rechtecks
-ist t/√12. Als Knicklänge gilt der ganze Abstand der Schrauben, als wären sie
-Gelenke; das liegt auf der sicheren Seite.
+Ein Streifen Blech zwischen zwei Halten kann wie ein Stab ausweichen, quer zu
+seiner Ebene. Der Trägheitsradius eines Rechtecks ist t/√12: doppelte Dicke,
+halbe Schlankheit.
+
+Bei der Lasche eines Stosses ist die Knicklänge der ganze Abstand der Schrauben
+beidseits der Fuge, als wären sie Gelenke; das liegt auf der sicheren Seite.
+Beim Knotenblech ist es die [[Knicklänge eines Knotenblechs]].

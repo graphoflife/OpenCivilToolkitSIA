@@ -1,5 +1,5 @@
 ---
-erzeugt: d8e7d4faaef0
+erzeugt: 7be7abcb7b5d
 art: formel
 tags: [formel]
 ---
@@ -194,6 +194,7 @@ $$
 - [[Naht der Stegbleche]]
 - [[Steg von beiden Seiten]]
 - [[Biegung des Stegs]]
+- [[Knicken des Knotenblechs]]
 - [[Mauerwerk]]
 - [[Obere Bewehrung]]
 - [[Örtliche Pressung]]

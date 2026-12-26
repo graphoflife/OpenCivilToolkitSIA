@@ -1,5 +1,5 @@
 ---
-erzeugt: 04780f380fd6
+erzeugt: 462d8997db20
 art: modul
 tags: [modul]
 ---
@@ -701,8 +701,8 @@ ist bei null kleiner als eins. Durch Halbieren, bis auf 1e-12 genau.
 - [[opencivil.nachweis.qa_verbund_stuetze]]
 - [[opencivil.projekt.querschnittsanalyse]]
 - [[opencivil.projekt.stabilitaet]]
+- [[opencivil.verbindungen.mittel.blechknicken]]
 - [[opencivil.verbindungen.mittel.krafteinleitung]]
-- [[opencivil.verbindungen.nachweise_stoss]]
 - [[opencivil.verbund.stuetze]]
 - [[opencivil.web.qakatalog]]
 - [[opencivil.web.zeichengeometrie]]

@@ -209,8 +209,8 @@ _KNOTENBLECH = {
 _KNOTENBLECH_KRAFT = {
     "zeilen": [
         [T("Was"), T("je Kombination die Bemessungswerte der Kraft im Stab")],
-        ["N", T("die Normalkraft, Zug ist positiv. Unter Druck prüft die App das Knicken von "
-                "Stab und Blech nicht und sagt es")],
+        ["N", T("die Normalkraft, Zug ist positiv. Unter Druck knickt vielleicht das Blech vor dem Stab: das ist "
+                "gerechnet, wo der Stab es beidseits fasst. Das Knicken des Stabs prüft die App nicht")],
     ],
 }
 

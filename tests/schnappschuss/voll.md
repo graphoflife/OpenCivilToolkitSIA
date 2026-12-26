@@ -1,6 +1,6 @@
 # Voll
 
-3860 Berechnungen ausgeführt, 4813 Werte bestimmt.
+3871 Berechnungen ausgeführt, 4827 Werte bestimmt.
 
 ## Herleitung
 
@@ -37216,8 +37216,6 @@ Der Gurt oder die Stütze an der Naht.
 
 Das Knicken des Stabs.
 
-Das Knicken des Blechs unter Druck.
-
 Ob neben der Ausrundung des Winkels Platz für den Schlüssel ist.
 
 Ermüdung, Erdbeben und Brand.
@@ -37898,6 +37896,18 @@ $$
 
 Massgebend: Volle Last (kleinster Erfüllungsgrad).
 
+### Knicken des Knotenblechs
+
+#### Knicken des Knotenblechs – Volle Last
+
+Das Blech ist nicht gedrückt.
+
+#### Knicken des Knotenblechs – Bauzustand
+
+Das Blech ist nicht gedrückt.
+
+Massgebend: Volle Last (kleinster Erfüllungsgrad).
+
 ### Stab an Knotenblech: Winkel unter Druck
 
 **Schrauben hintereinander**
@@ -38192,7 +38202,11 @@ $$
 \sigma_{v,Ed} = 40\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad f_{yd,\text{S355}} = 338\,\mathrm{N}/\mathrm{mm}^{2}
 $$
 
-> **Hinweis:** Unter Druck kann das Blech ausknicken – das ist hier nicht geprüft.
+**Erfüllungsgrad**
+
+$$
+\alpha_{sig,\text{Mit Wind}} = \frac{f_{yd,\text{S355}}}{\sigma_{v,Ed}} = \frac{338\,\mathrm{N}/\mathrm{mm}^{2}}{57.7\,\mathrm{N}/\mathrm{mm}^{2}} = 5.86 \quad \Rightarrow \quad \text{erfüllt}
+$$
 
 ### Kehlnaht
 
@@ -38239,6 +38253,12 @@ $$
 $$
 \alpha_{Fw,\text{Mit Wind}} = \frac{F_{w,Rd}}{F_{Ed}} = \frac{979\,\mathrm{N}/\mathrm{mm}}{200\,\mathrm{N}/\mathrm{mm}} = 4.90 \quad \Rightarrow \quad \text{erfüllt}
 $$
+
+### Knicken des Knotenblechs
+
+#### Knicken des Knotenblechs – Mit Wind
+
+> **Hinweis:** Der Stab liegt nur auf einer Seite des Blechs und biegt es unter Druck quer – das ist hier nicht geprüft. Mit einem Stab auf beiden Seiten geht der Nachweis.
 
 ### Stab an Knotenblech: Flachstahl am Knotenblech
 
@@ -38633,6 +38653,12 @@ $$
 $$
 \alpha_{Fw,\text{Volle Last}} = \frac{F_{w,Rd}}{F_{Ed}} = \frac{1958\,\mathrm{N}/\mathrm{mm}}{115\,\mathrm{N}/\mathrm{mm}} = 16.97 \quad \Rightarrow \quad \text{erfüllt}
 $$
+
+### Knicken des Knotenblechs
+
+#### Knicken des Knotenblechs – Volle Last
+
+Das Blech ist nicht gedrückt.
 
 ### Stab an Knotenblech: Zu wenige Schrauben
 
@@ -39069,6 +39095,12 @@ $$
 $$
 \alpha_{Fw,\text{Volle Last}} = \frac{F_{w,Rd}}{F_{Ed}} = \frac{734\,\mathrm{N}/\mathrm{mm}}{288\,\mathrm{N}/\mathrm{mm}} = 2.55 \quad \Rightarrow \quad \text{erfüllt}
 $$
+
+### Knicken des Knotenblechs
+
+#### Knicken des Knotenblechs – Volle Last
+
+Das Blech ist nicht gedrückt.
 
 ### Rahmenknoten: Rahmenecke mit Rippen
 
@@ -42814,7 +42846,7 @@ $$
 \sigma_{L,Ed} = \frac{F_{D,Ed}}{n_S \cdot t_{L} \cdot b_{L}} = \frac{1134.1\,\mathrm{kN}}{2 \cdot 12\,\mathrm{mm} \cdot 300\,\mathrm{mm}} = 157.5\,\mathrm{N}/\mathrm{mm}^{2}
 $$
 
-**Bezogene Schlankheit zwischen den Schrauben** *(SIA 263:2013, 4.5.1.3, (7))*
+**Bezogene Schlankheit des Blechs quer zu seiner Ebene** *(SIA 263:2013, 4.5.1.3, (7))*
 
 $$
 \bar\lambda_{L} = \frac{\sqrt{12} \cdot L_K}{\pi \cdot t_{L}} \cdot \sqrt{\frac{f_{y,\text{S355}}}{E_{a,\text{S355}}}} = \frac{\sqrt{12} \cdot 90\,\mathrm{mm}}{\pi \cdot 12\,\mathrm{mm}} \cdot \sqrt{\frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{210000\,\mathrm{N}/\mathrm{mm}^{2}}} = 0.34
@@ -42826,7 +42858,7 @@ $$
 \chi_{L} = 0.929
 $$
 
-**Druckspannung, bei der sie knickt** *(SIA 263:2013, 4.5.1.3, (7))*
+**Druckspannung, bei der es knickt** *(SIA 263:2013, 4.5.1.3, (7))*
 
 $$
 \sigma_{L,Rd} = \chi_{L} \cdot f_{yd,\text{S355}} = 0.929 \cdot 338\,\mathrm{N}/\mathrm{mm}^{2} = 314\,\mathrm{N}/\mathrm{mm}^{2}
@@ -42856,7 +42888,7 @@ $$
 \sigma_{I,Ed} = \frac{F_{D,Ed}}{n_S \cdot t_{I} \cdot b_{I}} = \frac{1134.1\,\mathrm{kN}}{2 \cdot 14\,\mathrm{mm} \cdot 220\,\mathrm{mm}} = 184.1\,\mathrm{N}/\mathrm{mm}^{2}
 $$
 
-**Bezogene Schlankheit zwischen den Schrauben** *(SIA 263:2013, 4.5.1.3, (7))*
+**Bezogene Schlankheit des Blechs quer zu seiner Ebene** *(SIA 263:2013, 4.5.1.3, (7))*
 
 $$
 \bar\lambda_{I} = \frac{\sqrt{12} \cdot L_K}{\pi \cdot t_{I}} \cdot \sqrt{\frac{f_{y,\text{S355}}}{E_{a,\text{S355}}}} = \frac{\sqrt{12} \cdot 90\,\mathrm{mm}}{\pi \cdot 14\,\mathrm{mm}} \cdot \sqrt{\frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{210000\,\mathrm{N}/\mathrm{mm}^{2}}} = 0.291
@@ -42868,7 +42900,7 @@ $$
 \chi_{I} = 0.954
 $$
 
-**Druckspannung, bei der sie knickt** *(SIA 263:2013, 4.5.1.3, (7))*
+**Druckspannung, bei der es knickt** *(SIA 263:2013, 4.5.1.3, (7))*
 
 $$
 \sigma_{I,Rd} = \chi_{I} \cdot f_{yd,\text{S355}} = 0.954 \cdot 338\,\mathrm{N}/\mathrm{mm}^{2} = 322.4\,\mathrm{N}/\mathrm{mm}^{2}
@@ -42892,7 +42924,7 @@ $$
 \end{aligned}
 $$
 
-**Bezogene Schlankheit zwischen den Schrauben** *(SIA 263:2013, 4.5.1.3, (7))*
+**Bezogene Schlankheit des Blechs quer zu seiner Ebene** *(SIA 263:2013, 4.5.1.3, (7))*
 
 $$
 \bar\lambda_{S} = \frac{\sqrt{12} \cdot L_K}{\pi \cdot t_{S}} \cdot \sqrt{\frac{f_{y,\text{S355}}}{E_{a,\text{S355}}}} = \frac{\sqrt{12} \cdot 90\,\mathrm{mm}}{\pi \cdot 10\,\mathrm{mm}} \cdot \sqrt{\frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{210000\,\mathrm{N}/\mathrm{mm}^{2}}} = 0.408
@@ -42904,7 +42936,7 @@ $$
 \chi_{S} = 0.893
 $$
 
-**Druckspannung, bei der sie knickt** *(SIA 263:2013, 4.5.1.3, (7))*
+**Druckspannung, bei der es knickt** *(SIA 263:2013, 4.5.1.3, (7))*
 
 $$
 \sigma_{S,Rd} = \chi_{S} \cdot f_{yd,\text{S355}} = 0.893 \cdot 338\,\mathrm{N}/\mathrm{mm}^{2} = 301.9\,\mathrm{N}/\mathrm{mm}^{2}
@@ -42942,7 +42974,7 @@ $$
 \sigma_{L,Ed} = \frac{F_{D,Ed}}{n_S \cdot t_{L} \cdot b_{L}} = \frac{478.9\,\mathrm{kN}}{2 \cdot 12\,\mathrm{mm} \cdot 300\,\mathrm{mm}} = 66.5\,\mathrm{N}/\mathrm{mm}^{2}
 $$
 
-**Bezogene Schlankheit zwischen den Schrauben** *(SIA 263:2013, 4.5.1.3, (7))*
+**Bezogene Schlankheit des Blechs quer zu seiner Ebene** *(SIA 263:2013, 4.5.1.3, (7))*
 
 $$
 \bar\lambda_{L} = \frac{\sqrt{12} \cdot L_K}{\pi \cdot t_{L}} \cdot \sqrt{\frac{f_{y,\text{S355}}}{E_{a,\text{S355}}}} = \frac{\sqrt{12} \cdot 90\,\mathrm{mm}}{\pi \cdot 12\,\mathrm{mm}} \cdot \sqrt{\frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{210000\,\mathrm{N}/\mathrm{mm}^{2}}} = 0.34
@@ -42954,7 +42986,7 @@ $$
 \chi_{L} = 0.929
 $$
 
-**Druckspannung, bei der sie knickt** *(SIA 263:2013, 4.5.1.3, (7))*
+**Druckspannung, bei der es knickt** *(SIA 263:2013, 4.5.1.3, (7))*
 
 $$
 \sigma_{L,Rd} = \chi_{L} \cdot f_{yd,\text{S355}} = 0.929 \cdot 338\,\mathrm{N}/\mathrm{mm}^{2} = 314\,\mathrm{N}/\mathrm{mm}^{2}
@@ -42984,7 +43016,7 @@ $$
 \sigma_{I,Ed} = \frac{F_{D,Ed}}{n_S \cdot t_{I} \cdot b_{I}} = \frac{478.9\,\mathrm{kN}}{2 \cdot 14\,\mathrm{mm} \cdot 220\,\mathrm{mm}} = 77.7\,\mathrm{N}/\mathrm{mm}^{2}
 $$
 
-**Bezogene Schlankheit zwischen den Schrauben** *(SIA 263:2013, 4.5.1.3, (7))*
+**Bezogene Schlankheit des Blechs quer zu seiner Ebene** *(SIA 263:2013, 4.5.1.3, (7))*
 
 $$
 \bar\lambda_{I} = \frac{\sqrt{12} \cdot L_K}{\pi \cdot t_{I}} \cdot \sqrt{\frac{f_{y,\text{S355}}}{E_{a,\text{S355}}}} = \frac{\sqrt{12} \cdot 90\,\mathrm{mm}}{\pi \cdot 14\,\mathrm{mm}} \cdot \sqrt{\frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{210000\,\mathrm{N}/\mathrm{mm}^{2}}} = 0.291
@@ -42996,7 +43028,7 @@ $$
 \chi_{I} = 0.954
 $$
 
-**Druckspannung, bei der sie knickt** *(SIA 263:2013, 4.5.1.3, (7))*
+**Druckspannung, bei der es knickt** *(SIA 263:2013, 4.5.1.3, (7))*
 
 $$
 \sigma_{I,Rd} = \chi_{I} \cdot f_{yd,\text{S355}} = 0.954 \cdot 338\,\mathrm{N}/\mathrm{mm}^{2} = 322.4\,\mathrm{N}/\mathrm{mm}^{2}
@@ -43020,7 +43052,7 @@ $$
 \end{aligned}
 $$
 
-**Bezogene Schlankheit zwischen den Schrauben** *(SIA 263:2013, 4.5.1.3, (7))*
+**Bezogene Schlankheit des Blechs quer zu seiner Ebene** *(SIA 263:2013, 4.5.1.3, (7))*
 
 $$
 \bar\lambda_{S} = \frac{\sqrt{12} \cdot L_K}{\pi \cdot t_{S}} \cdot \sqrt{\frac{f_{y,\text{S355}}}{E_{a,\text{S355}}}} = \frac{\sqrt{12} \cdot 90\,\mathrm{mm}}{\pi \cdot 10\,\mathrm{mm}} \cdot \sqrt{\frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{210000\,\mathrm{N}/\mathrm{mm}^{2}}} = 0.408
@@ -43032,7 +43064,7 @@ $$
 \chi_{S} = 0.893
 $$
 
-**Druckspannung, bei der sie knickt** *(SIA 263:2013, 4.5.1.3, (7))*
+**Druckspannung, bei der es knickt** *(SIA 263:2013, 4.5.1.3, (7))*
 
 $$
 \sigma_{S,Rd} = \chi_{S} \cdot f_{yd,\text{S355}} = 0.893 \cdot 338\,\mathrm{N}/\mathrm{mm}^{2} = 301.9\,\mathrm{N}/\mathrm{mm}^{2}
@@ -43064,7 +43096,7 @@ $$
 \end{aligned}
 $$
 
-**Bezogene Schlankheit zwischen den Schrauben** *(SIA 263:2013, 4.5.1.3, (7))*
+**Bezogene Schlankheit des Blechs quer zu seiner Ebene** *(SIA 263:2013, 4.5.1.3, (7))*
 
 $$
 \bar\lambda_{S} = \frac{\sqrt{12} \cdot L_K}{\pi \cdot t_{S}} \cdot \sqrt{\frac{f_{y,\text{S355}}}{E_{a,\text{S355}}}} = \frac{\sqrt{12} \cdot 90\,\mathrm{mm}}{\pi \cdot 10\,\mathrm{mm}} \cdot \sqrt{\frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{210000\,\mathrm{N}/\mathrm{mm}^{2}}} = 0.408
@@ -43076,7 +43108,7 @@ $$
 \chi_{S} = 0.893
 $$
 
-**Druckspannung, bei der sie knickt** *(SIA 263:2013, 4.5.1.3, (7))*
+**Druckspannung, bei der es knickt** *(SIA 263:2013, 4.5.1.3, (7))*
 
 $$
 \sigma_{S,Rd} = \chi_{S} \cdot f_{yd,\text{S355}} = 0.893 \cdot 338\,\mathrm{N}/\mathrm{mm}^{2} = 301.9\,\mathrm{N}/\mathrm{mm}^{2}
@@ -43768,7 +43800,7 @@ $$
 \sigma_{L,Ed} = \frac{F_{D,Ed}}{t_{L} \cdot b_{L}} = \frac{723.1\,\mathrm{kN}}{20\,\mathrm{mm} \cdot 200\,\mathrm{mm}} = 180.8\,\mathrm{N}/\mathrm{mm}^{2}
 $$
 
-**Bezogene Schlankheit zwischen den Schrauben** *(SIA 263:2013, 4.5.1.3, (7))*
+**Bezogene Schlankheit des Blechs quer zu seiner Ebene** *(SIA 263:2013, 4.5.1.3, (7))*
 
 $$
 \bar\lambda_{L} = \frac{\sqrt{12} \cdot L_K}{\pi \cdot t_{L}} \cdot \sqrt{\frac{f_{y,\text{S355}}}{E_{a,\text{S355}}}} = \frac{\sqrt{12} \cdot 95\,\mathrm{mm}}{\pi \cdot 20\,\mathrm{mm}} \cdot \sqrt{\frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{210000\,\mathrm{N}/\mathrm{mm}^{2}}} = 0.215
@@ -43780,7 +43812,7 @@ $$
 \chi_{L} = 0.992
 $$
 
-**Druckspannung, bei der sie knickt** *(SIA 263:2013, 4.5.1.3, (7))*
+**Druckspannung, bei der es knickt** *(SIA 263:2013, 4.5.1.3, (7))*
 
 $$
 \sigma_{L,Rd} = \chi_{L} \cdot f_{yd,\text{S355}} = 0.992 \cdot 338\,\mathrm{N}/\mathrm{mm}^{2} = 335.5\,\mathrm{N}/\mathrm{mm}^{2}
@@ -44334,7 +44366,7 @@ $$
 \sigma_{L,Ed} = \frac{F_{D,Ed}}{t_{L} \cdot b_{L}} = \frac{857.8\,\mathrm{kN}}{12\,\mathrm{mm} \cdot 200\,\mathrm{mm}} = 357.4\,\mathrm{N}/\mathrm{mm}^{2}
 $$
 
-**Bezogene Schlankheit zwischen den Schrauben** *(SIA 263:2013, 4.5.1.3, (7))*
+**Bezogene Schlankheit des Blechs quer zu seiner Ebene** *(SIA 263:2013, 4.5.1.3, (7))*
 
 $$
 \bar\lambda_{L} = \frac{\sqrt{12} \cdot L_K}{\pi \cdot t_{L}} \cdot \sqrt{\frac{f_{y,\text{S355}}}{E_{a,\text{S355}}}} = \frac{\sqrt{12} \cdot 90\,\mathrm{mm}}{\pi \cdot 12\,\mathrm{mm}} \cdot \sqrt{\frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{210000\,\mathrm{N}/\mathrm{mm}^{2}}} = 0.34
@@ -44346,7 +44378,7 @@ $$
 \chi_{L} = 0.929
 $$
 
-**Druckspannung, bei der sie knickt** *(SIA 263:2013, 4.5.1.3, (7))*
+**Druckspannung, bei der es knickt** *(SIA 263:2013, 4.5.1.3, (7))*
 
 $$
 \sigma_{L,Rd} = \chi_{L} \cdot f_{yd,\text{S355}} = 0.929 \cdot 338\,\mathrm{N}/\mathrm{mm}^{2} = 314\,\mathrm{N}/\mathrm{mm}^{2}
@@ -44370,7 +44402,7 @@ $$
 \end{aligned}
 $$
 
-**Bezogene Schlankheit zwischen den Schrauben** *(SIA 263:2013, 4.5.1.3, (7))*
+**Bezogene Schlankheit des Blechs quer zu seiner Ebene** *(SIA 263:2013, 4.5.1.3, (7))*
 
 $$
 \bar\lambda_{S} = \frac{\sqrt{12} \cdot L_K}{\pi \cdot t_{S}} \cdot \sqrt{\frac{f_{y,\text{S355}}}{E_{a,\text{S355}}}} = \frac{\sqrt{12} \cdot 90\,\mathrm{mm}}{\pi \cdot 8\,\mathrm{mm}} \cdot \sqrt{\frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{210000\,\mathrm{N}/\mathrm{mm}^{2}}} = 0.51
@@ -44382,7 +44414,7 @@ $$
 \chi_{S} = 0.837
 $$
 
-**Druckspannung, bei der sie knickt** *(SIA 263:2013, 4.5.1.3, (7))*
+**Druckspannung, bei der es knickt** *(SIA 263:2013, 4.5.1.3, (7))*
 
 $$
 \sigma_{S,Rd} = \chi_{S} \cdot f_{yd,\text{S355}} = 0.837 \cdot 338\,\mathrm{N}/\mathrm{mm}^{2} = 283.1\,\mathrm{N}/\mathrm{mm}^{2}
@@ -45126,7 +45158,7 @@ $$
 \sigma_{L,Ed} = \frac{F_{D,Ed}}{t_{L} \cdot b_{L}} = \frac{25.2\,\mathrm{kN}}{12\,\mathrm{mm} \cdot 200\,\mathrm{mm}} = 10.5\,\mathrm{N}/\mathrm{mm}^{2}
 $$
 
-**Bezogene Schlankheit zwischen den Schrauben** *(SIA 263:2013, 4.5.1.3, (7))*
+**Bezogene Schlankheit des Blechs quer zu seiner Ebene** *(SIA 263:2013, 4.5.1.3, (7))*
 
 $$
 \bar\lambda_{L} = \frac{\sqrt{12} \cdot L_K}{\pi \cdot t_{L}} \cdot \sqrt{\frac{f_{y,\text{S355}}}{E_{a,\text{S355}}}} = \frac{\sqrt{12} \cdot 80\,\mathrm{mm}}{\pi \cdot 12\,\mathrm{mm}} \cdot \sqrt{\frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{210000\,\mathrm{N}/\mathrm{mm}^{2}}} = 0.302
@@ -45138,7 +45170,7 @@ $$
 \chi_{L} = 0.948
 $$
 
-**Druckspannung, bei der sie knickt** *(SIA 263:2013, 4.5.1.3, (7))*
+**Druckspannung, bei der es knickt** *(SIA 263:2013, 4.5.1.3, (7))*
 
 $$
 \sigma_{L,Rd} = \chi_{L} \cdot f_{yd,\text{S355}} = 0.948 \cdot 338\,\mathrm{N}/\mathrm{mm}^{2} = 320.5\,\mathrm{N}/\mathrm{mm}^{2}
@@ -45162,7 +45194,7 @@ $$
 \end{aligned}
 $$
 
-**Bezogene Schlankheit zwischen den Schrauben** *(SIA 263:2013, 4.5.1.3, (7))*
+**Bezogene Schlankheit des Blechs quer zu seiner Ebene** *(SIA 263:2013, 4.5.1.3, (7))*
 
 $$
 \bar\lambda_{S} = \frac{\sqrt{12} \cdot L_K}{\pi \cdot t_{S}} \cdot \sqrt{\frac{f_{y,\text{S355}}}{E_{a,\text{S355}}}} = \frac{\sqrt{12} \cdot 80\,\mathrm{mm}}{\pi \cdot 8\,\mathrm{mm}} \cdot \sqrt{\frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{210000\,\mathrm{N}/\mathrm{mm}^{2}}} = 0.453
@@ -45174,7 +45206,7 @@ $$
 \chi_{S} = 0.869
 $$
 
-**Druckspannung, bei der sie knickt** *(SIA 263:2013, 4.5.1.3, (7))*
+**Druckspannung, bei der es knickt** *(SIA 263:2013, 4.5.1.3, (7))*
 
 $$
 \sigma_{S,Rd} = \chi_{S} \cdot f_{yd,\text{S355}} = 0.869 \cdot 338\,\mathrm{N}/\mathrm{mm}^{2} = 293.7\,\mathrm{N}/\mathrm{mm}^{2}
@@ -76928,9 +76960,13 @@ $$
 \sigma_{v,Ed} = 16.3\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad f_{yd,\text{S355}} = 338\,\mathrm{N}/\mathrm{mm}^{2}
 $$
 
-> **Hinweis:** Unter Druck kann das Blech ausknicken – das ist hier nicht geprüft.
+**Erfüllungsgrad**
 
-Massgebend: Mit Wind (kleinster Erfüllungsgrad).
+$$
+\alpha_{sig,\text{Mit Wind}} = \frac{f_{yd,\text{S355}}}{\sigma_{v,Ed}} = \frac{338\,\mathrm{N}/\mathrm{mm}^{2}}{21.7\,\mathrm{N}/\mathrm{mm}^{2}} = 15.56 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+Massgebend: Volle Last (kleinster Erfüllungsgrad).
 
 ### Kehlnaht
 
@@ -77023,6 +77059,18 @@ $$
 $$
 
 Massgebend: Volle Last (kleinster Erfüllungsgrad).
+
+### Knicken des Knotenblechs
+
+#### Knicken des Knotenblechs – Volle Last
+
+Das Blech ist nicht gedrückt.
+
+#### Knicken des Knotenblechs – Mit Wind
+
+> **Hinweis:** Der Stab liegt nur auf einer Seite des Blechs und biegt es unter Druck quer – das ist hier nicht geprüft. Mit einem Stab auf beiden Seiten geht der Nachweis.
+
+Massgebend: Mit Wind (kleinster Erfüllungsgrad).
 
 ### Stahlknoten: Kreuzung mit fünf Anschlüssen
 
@@ -78406,6 +78454,12 @@ $$
 \alpha_{Fw,\text{Volle Last}} = \frac{F_{w,Rd}}{F_{Ed}} = \frac{979\,\mathrm{N}/\mathrm{mm}}{154\,\mathrm{N}/\mathrm{mm}} = 6.36 \quad \Rightarrow \quad \text{erfüllt}
 $$
 
+### Knicken des Knotenblechs
+
+#### Knicken des Knotenblechs – Volle Last
+
+Das Blech ist nicht gedrückt.
+
 ### Stahlknoten: Stützenkopf mit Strebe
 
 #### Form
@@ -78927,8 +78981,6 @@ Der Gurt oder die Stütze an der Naht.
 
 Das Knicken des Stabs.
 
-Das Knicken des Blechs unter Druck.
-
 Ermüdung, Erdbeben und Brand.
 
 ### Nähte am Rohr
@@ -79367,6 +79419,18 @@ $$
 
 Massgebend: Volle Last (kleinster Erfüllungsgrad).
 
+### Knicken des Knotenblechs
+
+#### Knicken des Knotenblechs – Volle Last
+
+Das Blech ist nicht gedrückt.
+
+#### Knicken des Knotenblechs – Bauzustand
+
+Das Blech ist nicht gedrückt.
+
+Massgebend: Volle Last (kleinster Erfüllungsgrad).
+
 ### Rohr an Knotenblech: Rundrohr mit kürzeren Nähten
 
 **Länge jeder der vier Nähte am Rohr**
@@ -79458,8 +79522,6 @@ $$
 Der Gurt oder die Stütze an der Naht.
 
 Das Knicken des Stabs.
-
-Das Knicken des Blechs unter Druck.
 
 Ermüdung, Erdbeben und Brand.
 
@@ -79693,6 +79755,12 @@ $$
 \alpha_{Fw,\text{Volle Last}} = \frac{F_{w,Rd}}{F_{Ed}} = \frac{1224\,\mathrm{N}/\mathrm{mm}}{294\,\mathrm{N}/\mathrm{mm}} = 4.16 \quad \Rightarrow \quad \text{erfüllt}
 $$
 
+### Knicken des Knotenblechs
+
+#### Knicken des Knotenblechs – Volle Last
+
+Das Blech ist nicht gedrückt.
+
 ### Rohr an Knotenblech: Flaches Rohr am Knotenblech
 
 **Länge jeder der vier Nähte am Rohr**
@@ -79784,8 +79852,6 @@ $$
 Der Gurt oder die Stütze an der Naht.
 
 Das Knicken des Stabs.
-
-Das Knicken des Blechs unter Druck.
 
 Ermüdung, Erdbeben und Brand.
 
@@ -80015,6 +80081,12 @@ $$
 \alpha_{Fw,\text{Volle Last}} = \frac{F_{w,Rd}}{F_{Ed}} = \frac{1224\,\mathrm{N}/\mathrm{mm}}{412\,\mathrm{N}/\mathrm{mm}} = 2.97 \quad \Rightarrow \quad \text{erfüllt}
 $$
 
+### Knicken des Knotenblechs
+
+#### Knicken des Knotenblechs – Volle Last
+
+Das Blech ist nicht gedrückt.
+
 ### Rohr an Knotenblech: Rohr unter Druck
 
 **Länge jeder der vier Nähte am Rohr**
@@ -80056,7 +80128,7 @@ $$
 **Von der Naht zum Ende des Stabs, auf der Systemlinie**
 
 $$
-g = 20\,\mathrm{mm}
+g = 140\,\mathrm{mm}
 $$
 
 **Länge der Naht**
@@ -80092,8 +80164,8 @@ RRW 100 x 100 x 5 mit einem Schlitz über einem Knotenblech von 12 mm, mit vier 
 $$
 \begin{aligned}
   b_{eff} &= 2 \cdot \min\left(\frac{H}{2} + l_S \cdot \tan 30^{\circ};\ c\right) \\
-  &= 2 \cdot \min\left(\frac{100\,\mathrm{mm}}{2} + 160\,\mathrm{mm} \cdot \tan 30^{\circ};\ 116.7\,\mathrm{mm}\right) \\
-  &= 233.3\,\mathrm{mm}
+  &= 2 \cdot \min\left(\frac{100\,\mathrm{mm}}{2} + 160\,\mathrm{mm} \cdot \tan 30^{\circ};\ 106\,\mathrm{mm}\right) \\
+  &= 212\,\mathrm{mm}
 \end{aligned}
 $$
 
@@ -80106,8 +80178,6 @@ $$
 Der Gurt oder die Stütze an der Naht.
 
 Das Knicken des Stabs.
-
-Das Knicken des Blechs unter Druck.
 
 Ermüdung, Erdbeben und Brand.
 
@@ -80194,29 +80264,25 @@ Unter Druck reisst nichts aus.
 **Grösste Normalspannung im Blech**
 
 $$
-\begin{aligned}
-  \sigma_{Ed} &= \frac{N_{Ed}}{t \cdot b_{eff}} + \frac{6 \cdot M_{Ed}}{t \cdot \left(b_{eff}\right)^{2}} \\
-  &= \frac{150\,\mathrm{kN}}{12\,\mathrm{mm} \cdot 233\,\mathrm{mm}} + \frac{6 \cdot 0\,\mathrm{kNm}}{12\,\mathrm{mm} \cdot \left(233\,\mathrm{mm}\right)^{2}} \\
-  &= 53.6\,\mathrm{N}/\mathrm{mm}^{2}
-\end{aligned}
+\sigma_{Ed} = \frac{N_{Ed}}{t \cdot b_{eff}} + \frac{6 \cdot M_{Ed}}{t \cdot \left(b_{eff}\right)^{2}} = \frac{150\,\mathrm{kN}}{12\,\mathrm{mm} \cdot 212\,\mathrm{mm}} + \frac{6 \cdot 0\,\mathrm{kNm}}{12\,\mathrm{mm} \cdot \left(212\,\mathrm{mm}\right)^{2}} = 59\,\mathrm{N}/\mathrm{mm}^{2}
 $$
 
 **Schubspannung im Blech, gleichmässig verteilt**
 
 $$
-\tau_{Ed} = \frac{V_{Ed}}{t \cdot b_{eff}} = \frac{0\,\mathrm{kN}}{12\,\mathrm{mm} \cdot 233\,\mathrm{mm}} = 0\,\mathrm{N}/\mathrm{mm}^{2}
+\tau_{Ed} = \frac{V_{Ed}}{t \cdot b_{eff}} = \frac{0\,\mathrm{kN}}{12\,\mathrm{mm} \cdot 212\,\mathrm{mm}} = 0\,\mathrm{N}/\mathrm{mm}^{2}
 $$
 
 **Vergleichsspannung** *(SIA 263:2013, 4.3.5.4, (6))*
 
 $$
-\sigma_{v,Ed} = \sqrt{\left(\sigma_{Ed}\right)^{2} + 3 \cdot \left(\tau_{Ed}\right)^{2}} = \sqrt{\left(53.6\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2} + 3 \cdot \left(0\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2}} = 53.6\,\mathrm{N}/\mathrm{mm}^{2}
+\sigma_{v,Ed} = \sqrt{\left(\sigma_{Ed}\right)^{2} + 3 \cdot \left(\tau_{Ed}\right)^{2}} = \sqrt{\left(59\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2} + 3 \cdot \left(0\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2}} = 59\,\mathrm{N}/\mathrm{mm}^{2}
 $$
 
 **Vergleichsspannung gegen Streckgrenze**
 
 $$
-\sigma_{v,Ed} = 53.6\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad f_{yd,\text{S355}} = 338\,\mathrm{N}/\mathrm{mm}^{2}
+\sigma_{v,Ed} = 59\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad f_{yd,\text{S355}} = 338\,\mathrm{N}/\mathrm{mm}^{2}
 $$
 
 ##### An der Naht
@@ -80245,7 +80311,11 @@ $$
 \sigma_{v,Ed} = 52.1\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad f_{yd,\text{S355}} = 338\,\mathrm{N}/\mathrm{mm}^{2}
 $$
 
-> **Hinweis:** Unter Druck kann das Blech ausknicken – das ist hier nicht geprüft.
+**Erfüllungsgrad**
+
+$$
+\alpha_{sig,\text{Mit Wind}} = \frac{f_{yd,\text{S355}}}{\sigma_{v,Ed}} = \frac{338\,\mathrm{N}/\mathrm{mm}^{2}}{59\,\mathrm{N}/\mathrm{mm}^{2}} = 5.73 \quad \Rightarrow \quad \text{erfüllt}
+$$
 
 ### Kehlnaht
 
@@ -80291,6 +80361,58 @@ $$
 
 $$
 \alpha_{Fw,\text{Mit Wind}} = \frac{F_{w,Rd}}{F_{Ed}} = \frac{1224\,\mathrm{N}/\mathrm{mm}}{312\,\mathrm{N}/\mathrm{mm}} = 3.92 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+### Knicken des Knotenblechs
+
+#### Knicken des Knotenblechs – Mit Wind
+
+**Druckspannung im Streifen am Anfang des Stabs**
+
+$$
+\sigma_{K,Ed} = \frac{N_{Ed}}{t \cdot b_{eff}} = \frac{150\,\mathrm{kN}}{12\,\mathrm{mm} \cdot 212\,\mathrm{mm}} = 59\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Freies Blech zwischen der Naht und dem Stab, in seiner Achse**
+
+$$
+l_{frei} = 140\,\mathrm{mm}
+$$
+
+**Knicklänge: das Ende des Stabs kann quer ausweichen** *(nach Vorgabe)*
+
+$$
+L_K = 1.2 \cdot l_{frei} = 1.2 \cdot 140\,\mathrm{mm} = 168\,\mathrm{mm}
+$$
+
+**Bezogene Schlankheit des Blechs quer zu seiner Ebene** *(SIA 263:2013, 4.5.1.3, (7))*
+
+$$
+\bar\lambda_{K} = \frac{\sqrt{12} \cdot L_K}{\pi \cdot t} \cdot \sqrt{\frac{f_{y,\text{S355}}}{E_{a,\text{S355}}}} = \frac{\sqrt{12} \cdot 168\,\mathrm{mm}}{\pi \cdot 12\,\mathrm{mm}} \cdot \sqrt{\frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{210000\,\mathrm{N}/\mathrm{mm}^{2}}} = 0.635
+$$
+
+**Abminderung nach der Knickspannungskurve c** *(SIA 263:2013, 4.5.1.4, (8); Tabelle 8)*
+
+$$
+\chi_{K} = 0.765
+$$
+
+**Druckspannung, bei der es knickt** *(SIA 263:2013, 4.5.1.3, (7))*
+
+$$
+\sigma_{K,Rd} = \chi_{K} \cdot f_{yd,\text{S355}} = 0.765 \cdot 338\,\mathrm{N}/\mathrm{mm}^{2} = 258.5\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Druckspannung gegen Knickspannung**
+
+$$
+\sigma_{K,Ed} = 59\,\mathrm{N}/\mathrm{mm}^{2} \quad \le \quad \sigma_{K,Rd} = 258.5\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{Kn,\text{Mit Wind}} = \frac{\sigma_{K,Rd}}{\sigma_{K,Ed}} = \frac{258.5\,\mathrm{N}/\mathrm{mm}^{2}}{59\,\mathrm{N}/\mathrm{mm}^{2}} = 4.38 \quad \Rightarrow \quad \text{erfüllt}
 $$
 
 ### Rohr an Knotenblech: Zu kurze Nähte am Rohr
@@ -80384,8 +80506,6 @@ $$
 Der Gurt oder die Stütze an der Naht.
 
 Das Knicken des Stabs.
-
-Das Knicken des Blechs unter Druck.
 
 Ermüdung, Erdbeben und Brand.
 
@@ -80588,6 +80708,12 @@ $$
 $$
 \alpha_{Fw,\text{Volle Last}} = \frac{F_{w,Rd}}{F_{Ed}} = \frac{1224\,\mathrm{N}/\mathrm{mm}}{441\,\mathrm{N}/\mathrm{mm}} = 2.77 \quad \Rightarrow \quad \text{erfüllt}
 $$
+
+### Knicken des Knotenblechs
+
+#### Knicken des Knotenblechs – Volle Last
+
+Das Blech ist nicht gedrückt.
 
 ### Mauerwerk: Wand aus Kalksandstein
 
@@ -120697,6 +120823,20 @@ $$
 M_{Ed} = V_{Ed} \cdot l_M + N_{Ed} \cdot e_s
 $$
 
+### Knicken des Knotenblechs
+
+**Druckspannung im Streifen am Anfang des Stabs**
+
+$$
+\sigma_{K,Ed} = \frac{N_{Ed}}{t \cdot b_{eff}}
+$$
+
+**Knicklänge: das Ende des Stabs kann quer ausweichen** *(nach Vorgabe)*
+
+$$
+L_K = 1.2 \cdot l_{frei}
+$$
+
 ### Biegung im Knoten
 
 **Was der gezogene Flansch für das Moment behält** *(SIA 263:2013, 6.6.2.5)*
@@ -120825,13 +120965,13 @@ $$
 \sigma_{L,Ed} = \frac{F_{D,Ed}}{n_S \cdot t_{L} \cdot b_{L}}
 $$
 
-**Bezogene Schlankheit zwischen den Schrauben** *(SIA 263:2013, 4.5.1.3, (7))*
+**Bezogene Schlankheit des Blechs quer zu seiner Ebene** *(SIA 263:2013, 4.5.1.3, (7))*
 
 $$
 \bar\lambda_{L} = \frac{\sqrt{12} \cdot L_K}{\pi \cdot t_{L}} \cdot \sqrt{\frac{f_{y}}{E_{a}}}
 $$
 
-**Druckspannung, bei der sie knickt** *(SIA 263:2013, 4.5.1.3, (7))*
+**Druckspannung, bei der es knickt** *(SIA 263:2013, 4.5.1.3, (7))*
 
 $$
 \sigma_{L,Rd} = \chi_{L} \cdot f_{yd}
@@ -126061,6 +126201,9 @@ $$
 | Riss durch die Löcher | Volle Last | $R_{Rd,s,b} = 543.8\,\mathrm{kN}$ | $F_{N,Ed,s} = 225.0\,\mathrm{kN}$ | $2.42$ |
 | Spannung im Blech | Volle Last | $f_{yd,\text{S355}} = 338\,\mathrm{N}/\mathrm{mm}^{2}$ | $\sigma_{v,Ed} = 138.0\,\mathrm{N}/\mathrm{mm}^{2}$ | $2.45$ |
 | Kehlnaht | Volle Last | $F_{w,Rd} = 1469\,\mathrm{N}/\mathrm{mm}$ | $F_{Ed} = 908\,\mathrm{N}/\mathrm{mm}$ | $1.62$ |
+| Knicken des Knotenblechs | Volle Last | – | – | – |
+
+> **Hinweis:** Knicken des Knotenblechs – Volle Last: Das Blech ist nicht gedrückt.
 
 ### Winkel unter Druck
 
@@ -126081,12 +126224,13 @@ $$
 | Abscheren der Schrauben | Mit Wind | $F_{v,Rd} = 94.1\,\mathrm{kN}$ | $F_{v,Ed} = 26.7\,\mathrm{kN}$ | $3.53$ |
 | Lochleibung | Mit Wind | $F_{b,Rd,s,x} = 126.1\,\mathrm{kN}$ | $F_{x,Ed} = 26.7\,\mathrm{kN}$ | $4.73$ |
 | Riss durch die Löcher | Mit Wind | – | – | – |
-| Spannung im Blech | Mit Wind | – | – | – |
+| Spannung im Blech | Mit Wind | $f_{yd,\text{S355}} = 338\,\mathrm{N}/\mathrm{mm}^{2}$ | $\sigma_{v,Ed} = 57.7\,\mathrm{N}/\mathrm{mm}^{2}$ | $5.86$ |
 | Kehlnaht | Mit Wind | $F_{w,Rd} = 979\,\mathrm{N}/\mathrm{mm}$ | $F_{Ed} = 200\,\mathrm{N}/\mathrm{mm}$ | $4.90$ |
+| Knicken des Knotenblechs | Mit Wind | – | – | – |
 
 > **Hinweis:** Riss durch die Löcher – Mit Wind: Keine Einwirkung → kein Nachweis.
 
-> **Hinweis:** Spannung im Blech – Mit Wind: Unter Druck kann das Blech ausknicken – das ist hier nicht geprüft.
+> **Hinweis:** Knicken des Knotenblechs – Mit Wind: Der Stab liegt nur auf einer Seite des Blechs und biegt es unter Druck quer – das ist hier nicht geprüft. Mit einem Stab auf beiden Seiten geht der Nachweis.
 
 ### Flachstahl am Knotenblech
 
@@ -126109,6 +126253,9 @@ $$
 | Riss durch die Löcher | Volle Last | $N_{Rd,s,net} = 719.7\,\mathrm{kN}$ | $N_{Ed} = 60.0\,\mathrm{kN}$ | $12.00$ |
 | Spannung im Blech | Volle Last | $f_{yd,\text{S355}} = 338\,\mathrm{N}/\mathrm{mm}^{2}$ | $\sigma_{v,Ed} = 19.2\,\mathrm{N}/\mathrm{mm}^{2}$ | $17.57$ |
 | Kehlnaht | Volle Last | $F_{w,Rd} = 1958\,\mathrm{N}/\mathrm{mm}$ | $F_{Ed} = 115\,\mathrm{N}/\mathrm{mm}$ | $16.97$ |
+| Knicken des Knotenblechs | Volle Last | – | – | – |
+
+> **Hinweis:** Knicken des Knotenblechs – Volle Last: Das Blech ist nicht gedrückt.
 
 > **Hinweis:** Die Schrauben klemmen 65 mm, mehr als fünfmal ihren Durchmesser: dann braucht es vorgespannte hochfeste (SIA 263:2013, 6.2.6.3).
 
@@ -126133,6 +126280,9 @@ $$
 | Riss durch die Löcher | Volle Last | $N_{Rd,p,net} = 145.9\,\mathrm{kN}$ | $N_{Ed} = 150.0\,\mathrm{kN}$ | $0.97$ |
 | Spannung im Blech | Volle Last | $f_{yd,\text{S355}} = 338\,\mathrm{N}/\mathrm{mm}^{2}$ | $\sigma_{v,Ed} = 259.8\,\mathrm{N}/\mathrm{mm}^{2}$ | $1.30$ |
 | Kehlnaht | Volle Last | $F_{w,Rd} = 734\,\mathrm{N}/\mathrm{mm}$ | $F_{Ed} = 288\,\mathrm{N}/\mathrm{mm}$ | $2.55$ |
+| Knicken des Knotenblechs | Volle Last | – | – | – |
+
+> **Hinweis:** Knicken des Knotenblechs – Volle Last: Das Blech ist nicht gedrückt.
 
 > **Warnung:** Abscheren der Schrauben – Volle Last: nicht erfüllt. In der am stärksten belasteten Schraube.
 
@@ -128123,10 +128273,11 @@ $$
 | Abscheren der Schrauben | Volle Last | $F_{v,Rd} = 94.1\,\mathrm{kN}$ | $F_{v,Ed} = 22.9\,\mathrm{kN}$ | $4.10$ |
 | Lochleibung | Volle Last | $1 = 1$ | $\eta_s = 0.236$ | $4.25$ |
 | Riss durch die Löcher | Volle Last | $R_{Rd,s,b} = 280.4\,\mathrm{kN}$ | $N_{Ed} = 60.0\,\mathrm{kN}$ | $4.67$ |
-| Spannung im Blech | Mit Wind | – | – | – |
+| Spannung im Blech | Volle Last | $f_{yd,\text{S355}} = 338\,\mathrm{N}/\mathrm{mm}^{2}$ | $\sigma_{v,Ed} = 43.5\,\mathrm{N}/\mathrm{mm}^{2}$ | $7.78$ |
 | Kehlnaht | Volle Last | $F_{w,Rd} = 979\,\mathrm{N}/\mathrm{mm}$ | $F_{Ed} = 115\,\mathrm{N}/\mathrm{mm}$ | $8.49$ |
+| Knicken des Knotenblechs | Mit Wind | – | – | – |
 
-> **Hinweis:** Spannung im Blech – Mit Wind: Unter Druck kann das Blech ausknicken – das ist hier nicht geprüft.
+> **Hinweis:** Knicken des Knotenblechs – Mit Wind: Der Stab liegt nur auf einer Seite des Blechs und biegt es unter Druck quer – das ist hier nicht geprüft. Mit einem Stab auf beiden Seiten geht der Nachweis.
 
 ### Kreuzung mit fünf Anschlüssen
 
@@ -128192,6 +128343,9 @@ $$
 | Riss durch die Löcher | Volle Last | $R_{Rd,s,b} = 280.4\,\mathrm{kN}$ | $N_{Ed} = 80.0\,\mathrm{kN}$ | $3.50$ |
 | Spannung im Blech | Volle Last | $f_{yd,\text{S355}} = 338\,\mathrm{N}/\mathrm{mm}^{2}$ | $\sigma_{v,Ed} = 58.0\,\mathrm{N}/\mathrm{mm}^{2}$ | $5.83$ |
 | Kehlnaht | Volle Last | $F_{w,Rd} = 979\,\mathrm{N}/\mathrm{mm}$ | $F_{Ed} = 154\,\mathrm{N}/\mathrm{mm}$ | $6.36$ |
+| Knicken des Knotenblechs | Volle Last | – | – | – |
+
+> **Hinweis:** Knicken des Knotenblechs – Volle Last: Das Blech ist nicht gedrückt.
 
 ### Stützenkopf mit Strebe
 
@@ -128263,6 +128417,9 @@ $$
 | Block im Knotenblech | Volle Last | $R_{Rd,b} = 1133.3\,\mathrm{kN}$ | $N_{Ed} = 300.0\,\mathrm{kN}$ | $3.78$ |
 | Spannung im Blech | Volle Last | $f_{yd,\text{S355}} = 338\,\mathrm{N}/\mathrm{mm}^{2}$ | $\sigma_{v,Ed} = 138.9\,\mathrm{N}/\mathrm{mm}^{2}$ | $2.43$ |
 | Kehlnaht | Volle Last | $F_{w,Rd} = 1224\,\mathrm{N}/\mathrm{mm}$ | $F_{Ed} = 417\,\mathrm{N}/\mathrm{mm}$ | $2.94$ |
+| Knicken des Knotenblechs | Volle Last | – | – | – |
+
+> **Hinweis:** Knicken des Knotenblechs – Volle Last: Das Blech ist nicht gedrückt.
 
 ### Rundrohr mit kürzeren Nähten
 
@@ -128285,6 +128442,9 @@ $$
 | Block im Knotenblech | Volle Last | $R_{Rd,b} = 785.3\,\mathrm{kN}$ | $N_{Ed} = 200.0\,\mathrm{kN}$ | $3.93$ |
 | Spannung im Blech | Volle Last | $f_{yd,\text{S355}} = 338\,\mathrm{N}/\mathrm{mm}^{2}$ | $\sigma_{v,Ed} = 104.2\,\mathrm{N}/\mathrm{mm}^{2}$ | $3.25$ |
 | Kehlnaht | Volle Last | $F_{w,Rd} = 1224\,\mathrm{N}/\mathrm{mm}$ | $F_{Ed} = 294\,\mathrm{N}/\mathrm{mm}$ | $4.16$ |
+| Knicken des Knotenblechs | Volle Last | – | – | – |
+
+> **Hinweis:** Knicken des Knotenblechs – Volle Last: Das Blech ist nicht gedrückt.
 
 ### Flaches Rohr am Knotenblech
 
@@ -128307,6 +128467,9 @@ $$
 | Block im Knotenblech | Volle Last | $R_{Rd,b} = 982.1\,\mathrm{kN}$ | $N_{Ed} = 220.0\,\mathrm{kN}$ | $4.46$ |
 | Spannung im Blech | Volle Last | $f_{yd,\text{S355}} = 338\,\mathrm{N}/\mathrm{mm}^{2}$ | $\sigma_{v,Ed} = 83.1\,\mathrm{N}/\mathrm{mm}^{2}$ | $4.07$ |
 | Kehlnaht | Volle Last | $F_{w,Rd} = 1224\,\mathrm{N}/\mathrm{mm}$ | $F_{Ed} = 412\,\mathrm{N}/\mathrm{mm}$ | $2.97$ |
+| Knicken des Knotenblechs | Volle Last | – | – | – |
+
+> **Hinweis:** Knicken des Knotenblechs – Volle Last: Das Blech ist nicht gedrückt.
 
 ### Rohr unter Druck
 
@@ -128327,12 +128490,11 @@ $$
 | Nähte am Rohr | Mit Wind | $F_{w,Rd} = 734\,\mathrm{N}/\mathrm{mm}$ | $F_{Ed} = 234\,\mathrm{N}/\mathrm{mm}$ | $3.13$ |
 | Rohr am Schlitz | Mit Wind | $N_{Rd,net} = 586.0\,\mathrm{kN}$ | $N_{Ed} = 150.0\,\mathrm{kN}$ | $3.91$ |
 | Block im Knotenblech | Mit Wind | – | – | – |
-| Spannung im Blech | Mit Wind | – | – | – |
+| Spannung im Blech | Mit Wind | $f_{yd,\text{S355}} = 338\,\mathrm{N}/\mathrm{mm}^{2}$ | $\sigma_{v,Ed} = 59.0\,\mathrm{N}/\mathrm{mm}^{2}$ | $5.73$ |
 | Kehlnaht | Mit Wind | $F_{w,Rd} = 1224\,\mathrm{N}/\mathrm{mm}$ | $F_{Ed} = 312\,\mathrm{N}/\mathrm{mm}$ | $3.92$ |
+| Knicken des Knotenblechs | Mit Wind | $\sigma_{K,Rd} = 258.5\,\mathrm{N}/\mathrm{mm}^{2}$ | $\sigma_{K,Ed} = 59.0\,\mathrm{N}/\mathrm{mm}^{2}$ | $4.38$ |
 
 > **Hinweis:** Block im Knotenblech – Mit Wind: Unter Druck reisst nichts aus.
-
-> **Hinweis:** Spannung im Blech – Mit Wind: Unter Druck kann das Blech ausknicken – das ist hier nicht geprüft.
 
 ### Zu kurze Nähte am Rohr
 
@@ -128355,8 +128517,11 @@ $$
 | Block im Knotenblech | Volle Last | $R_{Rd,b} = 755.5\,\mathrm{kN}$ | $N_{Ed} = 300.0\,\mathrm{kN}$ | $2.52$ |
 | Spannung im Blech | Volle Last | $f_{yd,\text{S355}} = 338\,\mathrm{N}/\mathrm{mm}^{2}$ | $\sigma_{v,Ed} = 156.2\,\mathrm{N}/\mathrm{mm}^{2}$ | $2.16$ |
 | Kehlnaht | Volle Last | $F_{w,Rd} = 1224\,\mathrm{N}/\mathrm{mm}$ | $F_{Ed} = 441\,\mathrm{N}/\mathrm{mm}$ | $2.77$ |
+| Knicken des Knotenblechs | Volle Last | – | – | – |
 
 > **Hinweis:** Rohr am Schlitz – Volle Last: Die Nähte sind kürzer, als das Rohr in der Ebene des Blechs breit ist, 100 mm: für das Ende des Schlitzes gibt es dann keinen Beiwert. Längere Nähte helfen.
+
+> **Hinweis:** Knicken des Knotenblechs – Volle Last: Das Blech ist nicht gedrückt.
 
 > **Warnung:** Nähte am Rohr – Volle Last: nicht erfüllt. In allen vier Nähten gleich.
 
@@ -133233,8 +133398,9 @@ Mindestens ein Nachweis ist nicht erfüllt.
 | Länge der Naht | $l_K$ | $260$ | mm | Vorgabe |
 | Erfüllungsgrad Abscheren der Schrauben – Mit Wind | $\alpha_{Fv,\text{Mit Wind}}$ | $8.20$ |  | berechnet |
 | Erfüllungsgrad Abscheren der Schrauben – Volle Last | $\alpha_{Fv,\text{Volle Last}}$ | $4.10$ |  | berechnet |
-| Erfüllungsgrad Spannung im Blech – Mit Wind | $\alpha_{sig,\text{Mit Wind}}$ | $0.00$ |  | berechnet |
+| Erfüllungsgrad Spannung im Blech – Mit Wind | $\alpha_{sig,\text{Mit Wind}}$ | $15.56$ |  | berechnet |
 | Erfüllungsgrad Spannung im Blech – Volle Last | $\alpha_{sig,\text{Volle Last}}$ | $7.78$ |  | berechnet |
+| Erfüllungsgrad Knicken des Knotenblechs – Mit Wind | $\alpha_{Kn,\text{Mit Wind}}$ | $0.00$ |  | berechnet |
 | Erfüllungsgrad Kehlnaht – Mit Wind | $\alpha_{Fw,\text{Mit Wind}}$ | $16.97$ |  | berechnet |
 | Erfüllungsgrad Kehlnaht – Volle Last | $\alpha_{Fw,\text{Volle Last}}$ | $8.49$ |  | berechnet |
 | Erfüllungsgrad Lochleibung – Mit Wind | $\alpha_{Fb,\text{Mit Wind}}$ | $8.49$ |  | berechnet |
@@ -133342,10 +133508,11 @@ Mindestens ein Nachweis ist nicht erfüllt.
 | Breite des Blechs an seinem Ende, quer zum Stab | $b_K$ | $180$ | mm | Vorgabe |
 | Von der Systemlinie zur Mitte der Naht, längs der Naht | $e_N$ | $0$ | mm | Vorgabe |
 | Zugfestigkeit des Schweissguts | $f_{uE}$ | $510$ | N/mm² | Vorgabe |
-| Von der Naht zum Ende des Stabs, auf der Systemlinie | $g$ | $20$ | mm | Vorgabe |
+| Von der Naht zum Ende des Stabs, auf der Systemlinie | $g$ | $140$ | mm | Vorgabe |
 | Länge der Naht | $l_K$ | $240$ | mm | Vorgabe |
 | Länge jeder der vier Nähte am Rohr | $l_S$ | $160$ | mm | Vorgabe |
-| Erfüllungsgrad Spannung im Blech – Mit Wind | $\alpha_{sig,\text{Mit Wind}}$ | $0.00$ |  | berechnet |
+| Erfüllungsgrad Spannung im Blech – Mit Wind | $\alpha_{sig,\text{Mit Wind}}$ | $5.73$ |  | berechnet |
+| Erfüllungsgrad Knicken des Knotenblechs – Mit Wind | $\alpha_{Kn,\text{Mit Wind}}$ | $4.38$ |  | berechnet |
 | Erfüllungsgrad Kehlnaht – Mit Wind | $\alpha_{Fw,\text{Mit Wind}}$ | $3.92$ |  | berechnet |
 | Erfüllungsgrad Rohr am Schlitz – Mit Wind | $\alpha_{NR,\text{Mit Wind}}$ | $3.91$ |  | berechnet |
 | Erfüllungsgrad Nähte am Rohr – Mit Wind | $\alpha_{FwR,\text{Mit Wind}}$ | $3.13$ |  | berechnet |
@@ -133430,7 +133597,8 @@ Mindestens ein Nachweis ist nicht erfüllt.
 | Von der Naht zum Ende des Stabs, auf der Systemlinie | $g$ | $20$ | mm | Vorgabe |
 | Länge der Naht | $l_K$ | $200$ | mm | Vorgabe |
 | Erfüllungsgrad Abscheren der Schrauben – Mit Wind | $\alpha_{Fv,\text{Mit Wind}}$ | $3.53$ |  | berechnet |
-| Erfüllungsgrad Spannung im Blech – Mit Wind | $\alpha_{sig,\text{Mit Wind}}$ | $0.00$ |  | berechnet |
+| Erfüllungsgrad Spannung im Blech – Mit Wind | $\alpha_{sig,\text{Mit Wind}}$ | $5.86$ |  | berechnet |
+| Erfüllungsgrad Knicken des Knotenblechs – Mit Wind | $\alpha_{Kn,\text{Mit Wind}}$ | $0.00$ |  | berechnet |
 | Erfüllungsgrad Kehlnaht – Mit Wind | $\alpha_{Fw,\text{Mit Wind}}$ | $4.90$ |  | berechnet |
 | Erfüllungsgrad Lochleibung – Mit Wind | $\alpha_{Fb,\text{Mit Wind}}$ | $4.73$ |  | berechnet |
 | Abstand der Schrauben längs des Stabs | $p_1$ | $60$ | mm | Vorgabe |

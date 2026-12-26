@@ -857,6 +857,12 @@
       "bereich": "Verbindungen"
     },
     {
+      "name": "Knicken des Knotenblechs",
+      "pfad": "Formelsammlung/Themen/Knicken des Knotenblechs.md",
+      "art": "thema",
+      "bereich": "Verbindungen"
+    },
+    {
       "name": "Obere Bewehrung",
       "pfad": "Formelsammlung/Themen/Obere Bewehrung.md",
       "art": "thema",
@@ -2549,17 +2555,6 @@
       ]
     },
     {
-      "name": "Bezogene Schlankheit einer Lasche",
-      "pfad": "Formelsammlung/Formeln/Bezogene Schlankheit einer Lasche.md",
-      "art": "formel",
-      "zeichen": [
-        "\\bar\\lambda_{L}"
-      ],
-      "themen": [
-        "Druck in den Laschen"
-      ]
-    },
-    {
       "name": "Bezogene Schlankheit einer Verbundstütze",
       "pfad": "Formelsammlung/Formeln/Bezogene Schlankheit einer Verbundstütze.md",
       "art": "formel",
@@ -2568,6 +2563,18 @@
       ],
       "themen": [
         "Verbundstütze"
+      ]
+    },
+    {
+      "name": "Bezogene Schlankheit eines Blechs",
+      "pfad": "Formelsammlung/Formeln/Bezogene Schlankheit eines Blechs.md",
+      "art": "formel",
+      "zeichen": [
+        "\\bar\\lambda_{L}"
+      ],
+      "themen": [
+        "Druck in den Laschen",
+        "Knicken des Knotenblechs"
       ]
     },
     {
@@ -3643,6 +3650,17 @@
       ]
     },
     {
+      "name": "Druckspannung in einem Knotenblech",
+      "pfad": "Formelsammlung/Formeln/Druckspannung in einem Knotenblech.md",
+      "art": "formel",
+      "zeichen": [
+        "\\sigma_{K,Ed}"
+      ],
+      "themen": [
+        "Knicken des Knotenblechs"
+      ]
+    },
+    {
       "name": "Druckspannung in einer Lasche",
       "pfad": "Formelsammlung/Formeln/Druckspannung in einer Lasche.md",
       "art": "formel",
@@ -4229,6 +4247,7 @@
         "Naht der Stegbleche",
         "Steg von beiden Seiten",
         "Biegung des Stegs",
+        "Knicken des Knotenblechs",
         "Mauerwerk",
         "Obere Bewehrung",
         "Örtliche Pressung",
@@ -6412,6 +6431,17 @@
       ]
     },
     {
+      "name": "Knicklänge eines Knotenblechs",
+      "pfad": "Formelsammlung/Formeln/Knicklänge eines Knotenblechs.md",
+      "art": "formel",
+      "zeichen": [
+        "L_K"
+      ],
+      "themen": [
+        "Knicken des Knotenblechs"
+      ]
+    },
+    {
       "name": "Knicklast nach Euler",
       "pfad": "Formelsammlung/Formeln/Knicklast nach Euler.md",
       "art": "formel",
@@ -6423,14 +6453,15 @@
       ]
     },
     {
-      "name": "Knickspannung einer Lasche",
-      "pfad": "Formelsammlung/Formeln/Knickspannung einer Lasche.md",
+      "name": "Knickspannung eines Blechs",
+      "pfad": "Formelsammlung/Formeln/Knickspannung eines Blechs.md",
       "art": "formel",
       "zeichen": [
         "\\sigma_{L,Rd}"
       ],
       "themen": [
-        "Druck in den Laschen"
+        "Druck in den Laschen",
+        "Knicken des Knotenblechs"
       ]
     },
     {
@@ -24252,6 +24283,7 @@
         "Form.wirkung",
         "_abstand",
         "Knotenblech",
+        "Knotenblech.bezuege",
         "Knotenblech.fuellen",
         "Knotenblech.am_knoten",
         "Knotenblech.form_schreiben"
@@ -24553,6 +24585,7 @@
         "Form.bausteine",
         "Form.wirkung",
         "Rohranschluss",
+        "Rohranschluss.bezuege",
         "Rohranschluss.fuellen",
         "Rohranschluss.am_knoten",
         "Rohranschluss.form_schreiben"
@@ -24993,6 +25026,7 @@
         "risse_am_ende",
         "Schraubengruppe",
         "Blechschnitt",
+        "Knickstreifen",
         "Nahtpaar",
         "Steg",
         "Restquerschnitt",
@@ -25217,6 +25251,15 @@
         "lichter_abstand_schreiben",
         "stosslaenge_schreiben",
         "stoss_schreiben"
+      ]
+    },
+    {
+      "name": "opencivil.verbindungen.mittel.blechknicken",
+      "pfad": "Python/opencivil.verbindungen.mittel.blechknicken.md",
+      "art": "modul",
+      "kurz": "bei welcher Spannung ein gedrücktes Blech knickt.",
+      "stichworte": [
+        "knickspannung_schreiben"
       ]
     },
     {
@@ -25882,6 +25925,16 @@
         "Rippennaht.am_knoten",
         "Stegblechnaht",
         "Stegblechnaht.am_knoten"
+      ]
+    },
+    {
+      "name": "opencivil.verbindungen.nachweise_knotenblech",
+      "pfad": "Python/opencivil.verbindungen.nachweise_knotenblech.md",
+      "art": "modul",
+      "kurz": "ein Knotenblech unter Druck.",
+      "stichworte": [
+        "Blechknicken",
+        "Blechknicken.fall"
       ]
     },
     {

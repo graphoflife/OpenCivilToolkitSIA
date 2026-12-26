@@ -1,5 +1,5 @@
 ---
-erzeugt: 5f6f458137a5
+erzeugt: 3f50e8fec293
 art: modul
 tags: [modul]
 ---
@@ -421,6 +421,7 @@ def beschreibung(self) -> str
 - [[opencivil.verbindungen.arten.stuetzenfuss]]
 - [[opencivil.verbindungen.bauteil]]
 - [[opencivil.verbindungen.mittel.anker]]
+- [[opencivil.verbindungen.mittel.blechknicken]]
 - [[opencivil.verbindungen.mittel.holz_an_holz]]
 - [[opencivil.verbindungen.mittel.kehlnaht]]
 - [[opencivil.verbindungen.mittel.kopfbolzen]]

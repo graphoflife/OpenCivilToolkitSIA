@@ -1,5 +1,5 @@
 ---
-erzeugt: a1f4fa126893
+erzeugt: fcecb0fc210d
 art: modul
 tags: [modul]
 ---
@@ -754,6 +754,7 @@ Das Urteil eines Teils: sein Grad, sein Name, Ausgang und Begruendung.
 - [[opencivil.verbindungen.nachweise_holz]]
 - [[opencivil.verbindungen.nachweise_holzfuss]]
 - [[opencivil.verbindungen.nachweise_knoten]]
+- [[opencivil.verbindungen.nachweise_knotenblech]]
 - [[opencivil.verbindungen.nachweise_koecher]]
 - [[opencivil.verbindungen.nachweise_nagel]]
 - [[opencivil.verbindungen.nachweise_rohr]]

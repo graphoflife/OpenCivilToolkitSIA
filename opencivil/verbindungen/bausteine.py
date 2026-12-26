@@ -156,6 +156,21 @@ class Blechschnitt:
 
 
 @dataclass(frozen=True)
+class Knickstreifen:
+    """Was von einem Knotenblech unter Druck knicken kann."""
+
+    t: float
+    b: float
+    """Die Breite am Anfang des Stabs, auf die sich die Kraft ausbreitet."""
+
+    frei: float
+    """Von der Naht bis dorthin, wo der Stab das Blech hält, in seiner Achse."""
+
+    mittig: bool = True
+    """Ob der Stab das Blech beidseits fasst."""
+
+
+@dataclass(frozen=True)
 class Nahtpaar:
     """Zwei Kehlnähte, beidseits eines Blechs, über die ``laenge``."""
 
@@ -402,6 +417,7 @@ class Bausteine:
     stifte: Optional[Stiftanschluss] = None
     rest: Optional[Restquerschnitt] = None
     rohr: Optional[Rohrschlitz] = None
+    knickstreifen: Optional[Knickstreifen] = None
 
     @property
     def bild(self) -> Schraubenbild:

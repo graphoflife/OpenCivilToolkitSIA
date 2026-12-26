@@ -1,5 +1,5 @@
 ---
-erzeugt: f8c1e12df0cc
+erzeugt: 465a4a708ae7
 art: modul
 tags: [modul]
 ---
@@ -312,6 +312,14 @@ Ein Stab an einem Knotenblech – `stoffe` je Rolle: `stab`, `blech`, `tragend`.
 - `fuge: Scherfuge`
 - `abstaende: Abstandswahl`
 
+#### Knotenblech.bezuege
+
+```python
+def bezuege(self) -> List[Eingabebezug]
+```
+
+Dazu der Elastizitätsmodul des Blechs, weil es knicken kann.
+
 #### Knotenblech.fuellen
 
 ```python
@@ -358,6 +366,7 @@ Wo die Kraft liegt, wie breit das Blech trägt, und was an der Naht ankommt.
 - [[opencivil.verbindungen.mittel.kehlnaht]]
 - [[opencivil.verbindungen.mittel.schraube]]
 - [[opencivil.verbindungen.nachweise]]
+- [[opencivil.verbindungen.nachweise_knotenblech]]
 - [[opencivil.verbindungen.raumbild]]
 - [[opencivil.verbindungen.stuetzenknoten]]
 - [[opencivil.verbindungen.zeichnung]]

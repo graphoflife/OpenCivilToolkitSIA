@@ -1,6 +1,6 @@
 # Beispiel
 
-988 calculs effectués, 1154 valeurs déterminées.
+990 calculs effectués, 1156 valeurs déterminées.
 
 ## Développement
 
@@ -6793,6 +6793,12 @@ $$
 \alpha_{Fw,\text{GZT}} = \frac{F_{w,Rd}}{F_{Ed}} = \frac{979\,\mathrm{N}/\mathrm{mm}}{250\,\mathrm{N}/\mathrm{mm}} = 3.92 \quad \Rightarrow \quad \text{satisfait}
 $$
 
+### Flambage du gousset
+
+#### Flambage du gousset – GZT
+
+La tôle n’est pas comprimée.
+
 ### Courte platine d’about : Poutre avec platine d’about
 
 **Boulons superposés, par côté de l’âme**
@@ -11349,7 +11355,7 @@ $$
 \sigma_{L,Ed} = \frac{F_{D,Ed}}{t_{L} \cdot b_{L}} = \frac{203.2\,\mathrm{kN}}{12\,\mathrm{mm} \cdot 150\,\mathrm{mm}} = 112.9\,\mathrm{N}/\mathrm{mm}^{2}
 $$
 
-**Élancement réduit entre les boulons** *(SIA 263:2013, 4.5.1.3, (7))*
+**Élancement réduit de la tôle perpendiculairement à son plan** *(SIA 263:2013, 4.5.1.3, (7))*
 
 $$
 \bar\lambda_{L} = \frac{\sqrt{12} \cdot L_K}{\pi \cdot t_{L}} \cdot \sqrt{\frac{f_y}{E_a}} = \frac{\sqrt{12} \cdot 90\,\mathrm{mm}}{\pi \cdot 12\,\mathrm{mm}} \cdot \sqrt{\frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{210000\,\mathrm{N}/\mathrm{mm}^{2}}} = 0.34
@@ -11361,7 +11367,7 @@ $$
 \chi_{L} = 0.929
 $$
 
-**Contrainte de compression à laquelle il flambe** *(SIA 263:2013, 4.5.1.3, (7))*
+**Contrainte de compression à laquelle elle flambe** *(SIA 263:2013, 4.5.1.3, (7))*
 
 $$
 \sigma_{L,Rd} = \chi_{L} \cdot f_{yd} = 0.929 \cdot 338\,\mathrm{N}/\mathrm{mm}^{2} = 314\,\mathrm{N}/\mathrm{mm}^{2}
@@ -11385,7 +11391,7 @@ $$
 \end{aligned}
 $$
 
-**Élancement réduit entre les boulons** *(SIA 263:2013, 4.5.1.3, (7))*
+**Élancement réduit de la tôle perpendiculairement à son plan** *(SIA 263:2013, 4.5.1.3, (7))*
 
 $$
 \bar\lambda_{S} = \frac{\sqrt{12} \cdot L_K}{\pi \cdot t_{S}} \cdot \sqrt{\frac{f_y}{E_a}} = \frac{\sqrt{12} \cdot 90\,\mathrm{mm}}{\pi \cdot 8\,\mathrm{mm}} \cdot \sqrt{\frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{210000\,\mathrm{N}/\mathrm{mm}^{2}}} = 0.51
@@ -11397,7 +11403,7 @@ $$
 \chi_{S} = 0.837
 $$
 
-**Contrainte de compression à laquelle il flambe** *(SIA 263:2013, 4.5.1.3, (7))*
+**Contrainte de compression à laquelle elle flambe** *(SIA 263:2013, 4.5.1.3, (7))*
 
 $$
 \sigma_{S,Rd} = \chi_{S} \cdot f_{yd} = 0.837 \cdot 338\,\mathrm{N}/\mathrm{mm}^{2} = 283.1\,\mathrm{N}/\mathrm{mm}^{2}
@@ -12719,7 +12725,7 @@ $$
 \sigma_{L,Ed} = \frac{F_{D,Ed}}{t_{L} \cdot b_{L}} = \frac{126.1\,\mathrm{kN}}{12\,\mathrm{mm} \cdot 200\,\mathrm{mm}} = 52.5\,\mathrm{N}/\mathrm{mm}^{2}
 $$
 
-**Élancement réduit entre les boulons** *(SIA 263:2013, 4.5.1.3, (7))*
+**Élancement réduit de la tôle perpendiculairement à son plan** *(SIA 263:2013, 4.5.1.3, (7))*
 
 $$
 \bar\lambda_{L} = \frac{\sqrt{12} \cdot L_K}{\pi \cdot t_{L}} \cdot \sqrt{\frac{f_y}{E_a}} = \frac{\sqrt{12} \cdot 80\,\mathrm{mm}}{\pi \cdot 12\,\mathrm{mm}} \cdot \sqrt{\frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{210000\,\mathrm{N}/\mathrm{mm}^{2}}} = 0.302
@@ -12731,7 +12737,7 @@ $$
 \chi_{L} = 0.948
 $$
 
-**Contrainte de compression à laquelle il flambe** *(SIA 263:2013, 4.5.1.3, (7))*
+**Contrainte de compression à laquelle elle flambe** *(SIA 263:2013, 4.5.1.3, (7))*
 
 $$
 \sigma_{L,Rd} = \chi_{L} \cdot f_{yd} = 0.948 \cdot 338\,\mathrm{N}/\mathrm{mm}^{2} = 320.5\,\mathrm{N}/\mathrm{mm}^{2}
@@ -12755,7 +12761,7 @@ $$
 \end{aligned}
 $$
 
-**Élancement réduit entre les boulons** *(SIA 263:2013, 4.5.1.3, (7))*
+**Élancement réduit de la tôle perpendiculairement à son plan** *(SIA 263:2013, 4.5.1.3, (7))*
 
 $$
 \bar\lambda_{S} = \frac{\sqrt{12} \cdot L_K}{\pi \cdot t_{S}} \cdot \sqrt{\frac{f_y}{E_a}} = \frac{\sqrt{12} \cdot 80\,\mathrm{mm}}{\pi \cdot 8\,\mathrm{mm}} \cdot \sqrt{\frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{210000\,\mathrm{N}/\mathrm{mm}^{2}}} = 0.453
@@ -12767,7 +12773,7 @@ $$
 \chi_{S} = 0.869
 $$
 
-**Contrainte de compression à laquelle il flambe** *(SIA 263:2013, 4.5.1.3, (7))*
+**Contrainte de compression à laquelle elle flambe** *(SIA 263:2013, 4.5.1.3, (7))*
 
 $$
 \sigma_{S,Rd} = \chi_{S} \cdot f_{yd} = 0.869 \cdot 338\,\mathrm{N}/\mathrm{mm}^{2} = 293.7\,\mathrm{N}/\mathrm{mm}^{2}
@@ -12805,7 +12811,7 @@ $$
 \sigma_{L,Ed} = \frac{F_{D,Ed}}{t_{L} \cdot b_{L}} = \frac{51.7\,\mathrm{kN}}{12\,\mathrm{mm} \cdot 200\,\mathrm{mm}} = 21.6\,\mathrm{N}/\mathrm{mm}^{2}
 $$
 
-**Élancement réduit entre les boulons** *(SIA 263:2013, 4.5.1.3, (7))*
+**Élancement réduit de la tôle perpendiculairement à son plan** *(SIA 263:2013, 4.5.1.3, (7))*
 
 $$
 \bar\lambda_{L} = \frac{\sqrt{12} \cdot L_K}{\pi \cdot t_{L}} \cdot \sqrt{\frac{f_y}{E_a}} = \frac{\sqrt{12} \cdot 80\,\mathrm{mm}}{\pi \cdot 12\,\mathrm{mm}} \cdot \sqrt{\frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{210000\,\mathrm{N}/\mathrm{mm}^{2}}} = 0.302
@@ -12817,7 +12823,7 @@ $$
 \chi_{L} = 0.948
 $$
 
-**Contrainte de compression à laquelle il flambe** *(SIA 263:2013, 4.5.1.3, (7))*
+**Contrainte de compression à laquelle elle flambe** *(SIA 263:2013, 4.5.1.3, (7))*
 
 $$
 \sigma_{L,Rd} = \chi_{L} \cdot f_{yd} = 0.948 \cdot 338\,\mathrm{N}/\mathrm{mm}^{2} = 320.5\,\mathrm{N}/\mathrm{mm}^{2}
@@ -12841,7 +12847,7 @@ $$
 \end{aligned}
 $$
 
-**Élancement réduit entre les boulons** *(SIA 263:2013, 4.5.1.3, (7))*
+**Élancement réduit de la tôle perpendiculairement à son plan** *(SIA 263:2013, 4.5.1.3, (7))*
 
 $$
 \bar\lambda_{S} = \frac{\sqrt{12} \cdot L_K}{\pi \cdot t_{S}} \cdot \sqrt{\frac{f_y}{E_a}} = \frac{\sqrt{12} \cdot 80\,\mathrm{mm}}{\pi \cdot 8\,\mathrm{mm}} \cdot \sqrt{\frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{210000\,\mathrm{N}/\mathrm{mm}^{2}}} = 0.453
@@ -12853,7 +12859,7 @@ $$
 \chi_{S} = 0.869
 $$
 
-**Contrainte de compression à laquelle il flambe** *(SIA 263:2013, 4.5.1.3, (7))*
+**Contrainte de compression à laquelle elle flambe** *(SIA 263:2013, 4.5.1.3, (7))*
 
 $$
 \sigma_{S,Rd} = \chi_{S} \cdot f_{yd} = 0.869 \cdot 338\,\mathrm{N}/\mathrm{mm}^{2} = 293.7\,\mathrm{N}/\mathrm{mm}^{2}
@@ -17250,8 +17256,6 @@ La membrure ou la colonne à la soudure.
 
 Le flambage de la barre.
 
-Le flambage de la tôle en compression.
-
 Fatigue, séisme et incendie.
 
 ### Soudures sur le tube
@@ -17483,6 +17487,12 @@ $$
 $$
 \alpha_{Fw,\text{GZT}} = \frac{F_{w,Rd}}{F_{Ed}} = \frac{1224\,\mathrm{N}/\mathrm{mm}}{471\,\mathrm{N}/\mathrm{mm}} = 2.60 \quad \Rightarrow \quad \text{satisfait}
 $$
+
+### Flambage du gousset
+
+#### Flambage du gousset – GZT
+
+La tôle n’est pas comprimée.
 
 ### Rupture du sol de fondation : Fundament Stütze
 
@@ -26260,13 +26270,13 @@ $$
 \sigma_{L,Ed} = \frac{F_{D,Ed}}{t_{L} \cdot b_{L}}
 $$
 
-**Élancement réduit entre les boulons** *(SIA 263:2013, 4.5.1.3, (7))*
+**Élancement réduit de la tôle perpendiculairement à son plan** *(SIA 263:2013, 4.5.1.3, (7))*
 
 $$
 \bar\lambda_{L} = \frac{\sqrt{12} \cdot L_K}{\pi \cdot t_{L}} \cdot \sqrt{\frac{f_y}{E_a}}
 $$
 
-**Contrainte de compression à laquelle il flambe** *(SIA 263:2013, 4.5.1.3, (7))*
+**Contrainte de compression à laquelle elle flambe** *(SIA 263:2013, 4.5.1.3, (7))*
 
 $$
 \sigma_{L,Rd} = \chi_{L} \cdot f_{yd}
@@ -28307,6 +28317,9 @@ $$
 | Rupture à travers les trous | GZT | $R_{Rd,s,b} = 280.4\,\mathrm{kN}$ | $N_{Ed} = 130.0\,\mathrm{kN}$ | $2.16$ |
 | Contrainte dans la tôle | GZT | $f_{yd} = 338\,\mathrm{N}/\mathrm{mm}^{2}$ | $\sigma_{v,Ed} = 94.2\,\mathrm{N}/\mathrm{mm}^{2}$ | $3.59$ |
 | Soudure d’angle | GZT | $F_{w,Rd} = 979\,\mathrm{N}/\mathrm{mm}$ | $F_{Ed} = 250\,\mathrm{N}/\mathrm{mm}$ | $3.92$ |
+| Flambage du gousset | GZT | – | – | – |
+
+> **Remarque:** Flambage du gousset – GZT : La tôle n’est pas comprimée.
 
 ### Poutre avec platine d’about
 
@@ -28883,6 +28896,9 @@ $$
 | Bloc dans le gousset | GZT | $R_{Rd,b} = 1070.3\,\mathrm{kN}$ | $N_{Ed} = 320.0\,\mathrm{kN}$ | $3.34$ |
 | Contrainte dans la tôle | GZT | $f_{yd} = 338\,\mathrm{N}/\mathrm{mm}^{2}$ | $\sigma_{v,Ed} = 166.7\,\mathrm{N}/\mathrm{mm}^{2}$ | $2.03$ |
 | Soudure d’angle | GZT | $F_{w,Rd} = 1224\,\mathrm{N}/\mathrm{mm}$ | $F_{Ed} = 471\,\mathrm{N}/\mathrm{mm}$ | $2.60$ |
+| Flambage du gousset | GZT | – | – | – |
+
+> **Remarque:** Flambage du gousset – GZT : La tôle n’est pas comprimée.
 
 ### Fundament Stütze
 

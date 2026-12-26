@@ -626,4 +626,6 @@ class TestKnicken(unittest.TestCase):
     def test_ohne_knickfall_laeuft_er_nicht(self):
         aufbau, gefunden = urteile(Projekt.beispiel())
         self.assertEqual(aufbau.feld("knicken"), {})
-        self.assertFalse([n for n in gefunden if n.startswith("Knicken")])
+        # Die Bleche einer Verbindung knicken für sich, ohne Knickfall.
+        self.assertFalse([n for n, u in gefunden.items()
+                          if n.startswith("Knicken") and not u.raum.startswith("verbindung.")])

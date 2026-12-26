@@ -1,5 +1,5 @@
 ---
-erzeugt: 975af3902e2b
+erzeugt: c3d01003e946
 art: modul
 tags: [modul]
 ---
@@ -827,6 +827,7 @@ so von selbst übersetzt an. Der deutsche bleibt erreichbar
 - [[opencivil.verbindungen.arten.winkelverbinder]]
 - [[opencivil.verbindungen.bauteil]]
 - [[opencivil.verbindungen.mittel.anker]]
+- [[opencivil.verbindungen.mittel.blechknicken]]
 - [[opencivil.verbindungen.mittel.holz_an_holz]]
 - [[opencivil.verbindungen.mittel.kehlnaht]]
 - [[opencivil.verbindungen.mittel.kopfbolzen]]

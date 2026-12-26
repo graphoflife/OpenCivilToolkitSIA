@@ -244,7 +244,7 @@ class TestBeispiele(unittest.TestCase):
         ist = {n: g for n, g in urteile(daten, stab).items() if g == g}
         self.assertEqual(min(ist, key=ist.get), "Stabdübel im Holz")
         # «Am knappsten sind die Schrauben»
-        ist = urteile(daten, verband)
+        ist = {n: g for n, g in urteile(daten, verband).items() if g == g}
         self.assertEqual(min(ist, key=ist.get), "Abscheren der Schrauben")
         # «Am knappsten ist der Steg neben der Naht»
         ist = urteile(daten, platte)
@@ -353,8 +353,8 @@ class TestBeispiele(unittest.TestCase):
         ist = urteile(daten, beide)
         self.assertEqual(min(ist, key=ist.get), "Druck von beiden Seiten")
         # «am knappsten sind die Nähte am Rohr»
-        self.assertEqual(set(staende(daten, rohr).values()), {"erfuellt"})
-        ist = urteile(daten, rohr)
+        self.assertEqual(set(staende(daten, rohr).values()), {"erfuellt", "ohne"})
+        ist = {n: g for n, g in urteile(daten, rohr).items() if g == g}
         self.assertEqual(min(ist, key=ist.get), "Nähte am Rohr")
 
     def test_das_pruefprojekt(self):
@@ -374,11 +374,11 @@ class TestBeispiele(unittest.TestCase):
         self.assertEqual(je["Zu dünne Stütze"], {"erfuellt", "verfehlt"})
         self.assertEqual(je["Zwei am selben Ort"], set())
         self.assertEqual(je["Noch ohne Verbindung"], set())
-        self.assertEqual(je["Rundrohr am Knotenblech"], {"erfuellt"})
-        self.assertEqual(je["Rundrohr mit kürzeren Nähten"], {"erfuellt"})
-        self.assertEqual(je["Flaches Rohr am Knotenblech"], {"erfuellt"})
-        self.assertEqual(je["Rohr unter Druck"], {"erfuellt", "offen", "ohne"})
-        self.assertEqual(je["Zu kurze Nähte am Rohr"], {"erfuellt", "offen", "verfehlt"})
+        self.assertEqual(je["Rundrohr am Knotenblech"], {"erfuellt", "ohne"})
+        self.assertEqual(je["Rundrohr mit kürzeren Nähten"], {"erfuellt", "ohne"})
+        self.assertEqual(je["Flaches Rohr am Knotenblech"], {"erfuellt", "ohne"})
+        self.assertEqual(je["Rohr unter Druck"], {"erfuellt", "ohne"})
+        self.assertEqual(je["Zu kurze Nähte am Rohr"], {"erfuellt", "offen", "ohne", "verfehlt"})
         self.assertEqual(je["Rohr zu nah an der Naht"], set())
         self.assertEqual(je["Träger unter Druck"], {"erfuellt", "offen"})
         self.assertIn("verfehlt", je["Zu schwacher Anschluss"])
@@ -459,9 +459,9 @@ class TestBeispiele(unittest.TestCase):
         self.assertEqual(je["Nebenträger an zwei Winkeln"], {"erfuellt", "offen"})
         self.assertEqual(je["Zu schwacher Winkel"], {"verfehlt"})
         self.assertEqual(je["Muttern auf der Ausrundung"], set())
-        self.assertEqual(je["Zwei Winkel am Knotenblech"], {"erfuellt"})
+        self.assertEqual(je["Zwei Winkel am Knotenblech"], {"erfuellt", "ohne"})
         self.assertIn("offen", je["Winkel unter Druck"])
-        self.assertEqual(je["Flachstahl am Knotenblech"], {"erfuellt"})
+        self.assertEqual(je["Flachstahl am Knotenblech"], {"erfuellt", "ohne"})
         self.assertIn("verfehlt", je["Zu wenige Schrauben"])
         self.assertEqual(je["Stab stösst an die Naht"], set())
         self.assertEqual([falsch for _, falsch in unfertig(p).values()], [True] * 24)

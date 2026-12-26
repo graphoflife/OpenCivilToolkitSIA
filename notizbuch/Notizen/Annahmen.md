@@ -1730,8 +1730,8 @@ sie hier heraus. Was zu entscheiden ist, steht in [[TODO]].
     oberen Flansch, weil der Träger nicht ausgeklinkt ist.
   - **Der Spannungsquerschnitt A_s** ist der des Regelgewindes nach
     ISO 898-1; die Norm beschreibt ihn nur.
-- **Unter Druck bleibt die Spannung im Blech offen,** weil das Knicken des
-  Blechs nicht gerechnet ist. **Auf einem Steg** bleibt offen, was ihn quer
+- **Unter Druck bleibt die Spannung im Fahnenblech offen,** weil sein Knicken
+  nicht gerechnet ist. **Auf einem Steg** bleibt offen, was ihn quer
   biegt: Zug, Druck oder ein Moment an der Naht. Eine Formel dafür steht in
   SN EN 1993-1-8.
 - **Nicht gerechnet** sind das tragende Bauteil, der Versatz zwischen
@@ -1753,8 +1753,15 @@ sie hier heraus. Was zu entscheiden ist, steht in [[TODO]].
     als Webseite gelesen am 2026-12-23. Fläche und Schwerpunkt sind daraus
     gerechnet und stimmen mit der Quelle auf drei Stellen überein; beim
     L 45 × 45 × 4.5 weicht der Schwerpunkt um 0.07 mm ab.
-  - **Nicht gerechnet** sind das Knicken des Stabs und des Blechs, der Gurt an
-    der Naht und der Platz für den Schlüssel.
+  - **Das Knicken des Blechs,** wo der Stab es beidseits fasst, auch beim
+    geschlitzten Rohr: der Streifen von oben als Druckstab nach der Kurve c, mit
+    dem 1.2-Fachen des freien Stücks als Knicklänge. Das Ende des Stabs gilt damit
+    als quer nicht gehalten. Beiwert und Streifen aus Dowswell, Engineering
+    Journal 2/2006; dort trägt ein Blech an einem Rand im Mittel das 2.4-Fache.
+    Verglichen wurde nur mit mittigen Stäben: liegt der Stab auf einer Seite,
+    bleibt der Nachweis offen.
+  - **Nicht gerechnet** sind das Knicken des Stabs, der Gurt an der Naht und der
+    Platz für den Schlüssel.
 - Die kurze Stirnplatte, nach Vorgabe, nicht nachgeschlagen – je prüfen:
   - **V verteilt sich gleichmässig** auf alle Schrauben, und jede Hälfte der
     Platte trägt V/2 mit dem Hebelarm vom Steg bis zur Mitte der Schrauben.

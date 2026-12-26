@@ -1,5 +1,5 @@
 ---
-erzeugt: e3f07b85092b
+erzeugt: 4913c19c6a38
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -132,6 +132,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Naht der Stegbleche]] · 6
 - [[Steg von beiden Seiten]] · 6
 - [[Biegung des Stegs]] · 7
+- [[Knicken des Knotenblechs]] · 5
 
 **Weitere**
 
@@ -363,8 +364,8 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Bezogene Druckzonenhöhe bei reiner Biegung]] · $x/d$
 - [[Bezogene Längsspannung einer Stütze]] · $\eta_{x,1}$
 - [[Bezogene Normalkraft einer Stütze am Knoten]] · $n$
-- [[Bezogene Schlankheit einer Lasche]] · $\bar\lambda_{L}$
 - [[Bezogene Schlankheit einer Verbundstütze]] · $\bar{\lambda}_{z}$
+- [[Bezogene Schlankheit eines Blechs]] · $\bar\lambda_{L}$
 - [[Bezogene Schlankheit eines Rippenpaars]] · $\bar\lambda_{K,o}$
 - [[Bezugsgrösse der Normalkraft]] · $N_{ref}$
 - [[Bezugsgrösse des Moments]] · $M_{ref}$
@@ -462,6 +463,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Druckfestigkeit vor einer Knagge]] · $f_{K,Rd}$
 - [[Druckfläche unter dem Kopf eines Bolzens]] · $A_h$
 - [[Druckspannung in den Laschen am Steg]] · $\sigma_{S,Ed}$
+- [[Druckspannung in einem Knotenblech]] · $\sigma_{K,Ed}$
 - [[Druckspannung in einer Lasche]] · $\sigma_{L,Ed}$
 - [[Druckwiderstand an der Lagerplatte eines Stabwerks]] · $F_{Rd}$
 - [[Druckwiderstand der Strebe eines Köchers]] · $D_{Rd}$
@@ -702,8 +704,9 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Knicken eines Rippenpaars]] · $F_{D,o,Rd}$
 - [[Knicken und Biegung eines Holzstabs]]
 - [[Knicklänge einer Rippe]] · $L_K$
+- [[Knicklänge eines Knotenblechs]] · $L_K$
 - [[Knicklast nach Euler]] · $N_{cr,y}$
-- [[Knickspannung einer Lasche]] · $\sigma_{L,Rd}$
+- [[Knickspannung eines Blechs]] · $\sigma_{L,Rd}$
 - [[Knickwiderstand]] · $N_{K,y,Rd}$
 - [[Knickwiderstand einer Verbundstütze]] · $N_{K,z,Rd}$
 - [[Knickwiderstand eines Holzstabs]] · $N_{K,z,Rd}$
@@ -1281,7 +1284,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 
 ## Normstelle fehlt noch
 
-308 von 1062 Formeln haben im Code keine Normstelle – meist Geometrie oder Mechanik ohne Normbezug, oder eine Festlegung nach Vorgabe. Wo eine Norm oder das Buch die Formel regelt, wird die Stelle dort nachgeschlagen und im Code eingetragen, an der genannten Stelle – von dort kommt sie in Bericht und Notizbuch.
+309 von 1064 Formeln haben im Code keine Normstelle – meist Geometrie oder Mechanik ohne Normbezug, oder eine Festlegung nach Vorgabe. Wo eine Norm oder das Buch die Formel regelt, wird die Stelle dort nachgeschlagen und im Code eingetragen, an der genannten Stelle – von dort kommt sie in Bericht und Notizbuch.
 
 - [[Abstand bis zum Rand]] · [[opencivil.fundament.durchstanzen#_psi_schreiben|_psi_schreiben]]
 - [[Abstand der Auflagerkraft zur Ausklinkung]] · [[opencivil.verbindungen.nachweise_druck#Kerbschub|Kerbschub._k_red]]
@@ -1346,6 +1349,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Druck in der Strebe eines Köchers]] · [[opencivil.verbindungen.nachweise_koecher#Laengswand.im_koecher|Laengswand.im_koecher]]
 - [[Druck in der Strebe eines Stabwerks]] · [[opencivil.verbindungen.nachweise_stabwerk#Strebe.im_stabwerk|Strebe.im_stabwerk]]
 - [[Druckspannung in den Laschen am Steg]] · [[opencivil.verbindungen.nachweise_stoss#Laschendruck._am_steg|Laschendruck._am_steg]]
+- [[Druckspannung in einem Knotenblech]] · [[opencivil.verbindungen.nachweise_knotenblech#Blechknicken.fall|Blechknicken.fall]]
 - [[Druckspannung in einer Lasche]] · [[opencivil.verbindungen.nachweise_stoss#Laschendruck._am_flansch|Laschendruck._am_flansch]]
 - [[Druckwiderstand an der Lagerplatte eines Stabwerks]] · [[opencivil.verbindungen.nachweise_stabwerk#Lagerdruck.fall|Lagerdruck.fall]]
 - [[Druckzone der Querwand eines Köchers]] · [[opencivil.verbindungen.nachweise_koecher#Querwand.im_koecher|Querwand.im_koecher]]

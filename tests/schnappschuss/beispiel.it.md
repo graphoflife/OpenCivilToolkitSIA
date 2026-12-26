@@ -1,6 +1,6 @@
 # Beispiel
 
-988 calcoli eseguiti, 1154 valori determinati.
+990 calcoli eseguiti, 1156 valori determinati.
 
 ## Sviluppo
 
@@ -6793,6 +6793,12 @@ $$
 \alpha_{Fw,\text{GZT}} = \frac{F_{w,Rd}}{F_{Ed}} = \frac{979\,\mathrm{N}/\mathrm{mm}}{250\,\mathrm{N}/\mathrm{mm}} = 3.92 \quad \Rightarrow \quad \text{soddisfatto}
 $$
 
+### Instabilità flessionale del fazzoletto
+
+#### Instabilità flessionale del fazzoletto – GZT
+
+La lamiera non è compressa.
+
 ### Piastra di testa corta: Trave con piastra di testa
 
 **Bulloni sovrapposti, per lato dell’anima**
@@ -11349,7 +11355,7 @@ $$
 \sigma_{L,Ed} = \frac{F_{D,Ed}}{t_{L} \cdot b_{L}} = \frac{203.2\,\mathrm{kN}}{12\,\mathrm{mm} \cdot 150\,\mathrm{mm}} = 112.9\,\mathrm{N}/\mathrm{mm}^{2}
 $$
 
-**Snellezza relativa tra i bulloni** *(SIA 263:2013, 4.5.1.3, (7))*
+**Snellezza relativa della lamiera nella direzione del suo spessore** *(SIA 263:2013, 4.5.1.3, (7))*
 
 $$
 \bar\lambda_{L} = \frac{\sqrt{12} \cdot L_K}{\pi \cdot t_{L}} \cdot \sqrt{\frac{f_y}{E_a}} = \frac{\sqrt{12} \cdot 90\,\mathrm{mm}}{\pi \cdot 12\,\mathrm{mm}} \cdot \sqrt{\frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{210000\,\mathrm{N}/\mathrm{mm}^{2}}} = 0.34
@@ -11385,7 +11391,7 @@ $$
 \end{aligned}
 $$
 
-**Snellezza relativa tra i bulloni** *(SIA 263:2013, 4.5.1.3, (7))*
+**Snellezza relativa della lamiera nella direzione del suo spessore** *(SIA 263:2013, 4.5.1.3, (7))*
 
 $$
 \bar\lambda_{S} = \frac{\sqrt{12} \cdot L_K}{\pi \cdot t_{S}} \cdot \sqrt{\frac{f_y}{E_a}} = \frac{\sqrt{12} \cdot 90\,\mathrm{mm}}{\pi \cdot 8\,\mathrm{mm}} \cdot \sqrt{\frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{210000\,\mathrm{N}/\mathrm{mm}^{2}}} = 0.51
@@ -12719,7 +12725,7 @@ $$
 \sigma_{L,Ed} = \frac{F_{D,Ed}}{t_{L} \cdot b_{L}} = \frac{126.1\,\mathrm{kN}}{12\,\mathrm{mm} \cdot 200\,\mathrm{mm}} = 52.5\,\mathrm{N}/\mathrm{mm}^{2}
 $$
 
-**Snellezza relativa tra i bulloni** *(SIA 263:2013, 4.5.1.3, (7))*
+**Snellezza relativa della lamiera nella direzione del suo spessore** *(SIA 263:2013, 4.5.1.3, (7))*
 
 $$
 \bar\lambda_{L} = \frac{\sqrt{12} \cdot L_K}{\pi \cdot t_{L}} \cdot \sqrt{\frac{f_y}{E_a}} = \frac{\sqrt{12} \cdot 80\,\mathrm{mm}}{\pi \cdot 12\,\mathrm{mm}} \cdot \sqrt{\frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{210000\,\mathrm{N}/\mathrm{mm}^{2}}} = 0.302
@@ -12755,7 +12761,7 @@ $$
 \end{aligned}
 $$
 
-**Snellezza relativa tra i bulloni** *(SIA 263:2013, 4.5.1.3, (7))*
+**Snellezza relativa della lamiera nella direzione del suo spessore** *(SIA 263:2013, 4.5.1.3, (7))*
 
 $$
 \bar\lambda_{S} = \frac{\sqrt{12} \cdot L_K}{\pi \cdot t_{S}} \cdot \sqrt{\frac{f_y}{E_a}} = \frac{\sqrt{12} \cdot 80\,\mathrm{mm}}{\pi \cdot 8\,\mathrm{mm}} \cdot \sqrt{\frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{210000\,\mathrm{N}/\mathrm{mm}^{2}}} = 0.453
@@ -12805,7 +12811,7 @@ $$
 \sigma_{L,Ed} = \frac{F_{D,Ed}}{t_{L} \cdot b_{L}} = \frac{51.7\,\mathrm{kN}}{12\,\mathrm{mm} \cdot 200\,\mathrm{mm}} = 21.6\,\mathrm{N}/\mathrm{mm}^{2}
 $$
 
-**Snellezza relativa tra i bulloni** *(SIA 263:2013, 4.5.1.3, (7))*
+**Snellezza relativa della lamiera nella direzione del suo spessore** *(SIA 263:2013, 4.5.1.3, (7))*
 
 $$
 \bar\lambda_{L} = \frac{\sqrt{12} \cdot L_K}{\pi \cdot t_{L}} \cdot \sqrt{\frac{f_y}{E_a}} = \frac{\sqrt{12} \cdot 80\,\mathrm{mm}}{\pi \cdot 12\,\mathrm{mm}} \cdot \sqrt{\frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{210000\,\mathrm{N}/\mathrm{mm}^{2}}} = 0.302
@@ -12841,7 +12847,7 @@ $$
 \end{aligned}
 $$
 
-**Snellezza relativa tra i bulloni** *(SIA 263:2013, 4.5.1.3, (7))*
+**Snellezza relativa della lamiera nella direzione del suo spessore** *(SIA 263:2013, 4.5.1.3, (7))*
 
 $$
 \bar\lambda_{S} = \frac{\sqrt{12} \cdot L_K}{\pi \cdot t_{S}} \cdot \sqrt{\frac{f_y}{E_a}} = \frac{\sqrt{12} \cdot 80\,\mathrm{mm}}{\pi \cdot 8\,\mathrm{mm}} \cdot \sqrt{\frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{210000\,\mathrm{N}/\mathrm{mm}^{2}}} = 0.453
@@ -17250,8 +17256,6 @@ Il corrente o il pilastro presso la saldatura.
 
 L’instabilità flessionale dell’asta.
 
-L’instabilità flessionale della lamiera in compressione.
-
 Fatica, terremoto e incendio.
 
 ### Saldature sul tubo
@@ -17483,6 +17487,12 @@ $$
 $$
 \alpha_{Fw,\text{GZT}} = \frac{F_{w,Rd}}{F_{Ed}} = \frac{1224\,\mathrm{N}/\mathrm{mm}}{471\,\mathrm{N}/\mathrm{mm}} = 2.60 \quad \Rightarrow \quad \text{soddisfatto}
 $$
+
+### Instabilità flessionale del fazzoletto
+
+#### Instabilità flessionale del fazzoletto – GZT
+
+La lamiera non è compressa.
 
 ### Rottura del terreno di fondazione: Fundament Stütze
 
@@ -26260,7 +26270,7 @@ $$
 \sigma_{L,Ed} = \frac{F_{D,Ed}}{t_{L} \cdot b_{L}}
 $$
 
-**Snellezza relativa tra i bulloni** *(SIA 263:2013, 4.5.1.3, (7))*
+**Snellezza relativa della lamiera nella direzione del suo spessore** *(SIA 263:2013, 4.5.1.3, (7))*
 
 $$
 \bar\lambda_{L} = \frac{\sqrt{12} \cdot L_K}{\pi \cdot t_{L}} \cdot \sqrt{\frac{f_y}{E_a}}
@@ -28307,6 +28317,9 @@ $$
 | Rottura attraverso i fori | GZT | $R_{Rd,s,b} = 280.4\,\mathrm{kN}$ | $N_{Ed} = 130.0\,\mathrm{kN}$ | $2.16$ |
 | Tensione nella lamiera | GZT | $f_{yd} = 338\,\mathrm{N}/\mathrm{mm}^{2}$ | $\sigma_{v,Ed} = 94.2\,\mathrm{N}/\mathrm{mm}^{2}$ | $3.59$ |
 | Saldatura d’angolo | GZT | $F_{w,Rd} = 979\,\mathrm{N}/\mathrm{mm}$ | $F_{Ed} = 250\,\mathrm{N}/\mathrm{mm}$ | $3.92$ |
+| Instabilità flessionale del fazzoletto | GZT | – | – | – |
+
+> **Nota:** Instabilità flessionale del fazzoletto – GZT: La lamiera non è compressa.
 
 ### Trave con piastra di testa
 
@@ -28883,6 +28896,9 @@ $$
 | Blocco nel fazzoletto | GZT | $R_{Rd,b} = 1070.3\,\mathrm{kN}$ | $N_{Ed} = 320.0\,\mathrm{kN}$ | $3.34$ |
 | Tensione nella lamiera | GZT | $f_{yd} = 338\,\mathrm{N}/\mathrm{mm}^{2}$ | $\sigma_{v,Ed} = 166.7\,\mathrm{N}/\mathrm{mm}^{2}$ | $2.03$ |
 | Saldatura d’angolo | GZT | $F_{w,Rd} = 1224\,\mathrm{N}/\mathrm{mm}$ | $F_{Ed} = 471\,\mathrm{N}/\mathrm{mm}$ | $2.60$ |
+| Instabilità flessionale del fazzoletto | GZT | – | – | – |
+
+> **Nota:** Instabilità flessionale del fazzoletto – GZT: La lamiera non è compressa.
 
 ### Fundament Stütze
 

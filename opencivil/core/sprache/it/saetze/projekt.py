@@ -2453,13 +2453,6 @@ SAETZE: Dict[str, str] = {
             "[Ecke:sg] la tocca già: il collegamento non si calcola e dice quanto deve essere la "
             "distanza."),
     (
-        "Ein L 120 × 80 × 10, der kürzere Schenkel am Blech, 80 kN Druck. Ob das Blech ausknickt, "
-        "rechnet die App nicht: die Spannung im Blech bleibt grau."):
-        (
-            "Un L 120 × 80 × 10, il lato più corto contro [Blech:il], 80 kN di compressione. L’app"
-            " non calcola se [Blech:il] si instabilizza: [Spannung:il] nella [Blech:sg] resta "
-            "grigia."),
-    (
         "Ein dicker Flachstahl an einem dicken Blech, mit dünnen Schrauben M12. Erfüllt, aber die "
         "Schrauben klemmen mehr als fünfmal ihren Durchmesser, und ein Hinweis sagt es."):
         (
@@ -2997,4 +2990,11 @@ SAETZE: Dict[str, str] = {
             "«{name}» non si trova su [Stütze:un] in acciaio – [Knoten:un] accetta "
             "[Fahnenblech:un], una [Stirnplatte:sg] corta, squadrette, [Stab:un] o [Rohr:un] su "
             "[Knotenblech:sg] o [Rahmenknoten:un]"),
+    (
+        "Ein L 120 × 80 × 10, der kürzere Schenkel am Blech, 80 kN Druck. Er liegt nur auf einer "
+        "Seite und biegt das Blech quer: ob es knickt, rechnet die App dann nicht."):
+        (
+            "Un L 120 × 80 × 10, il lato più corto contro [Blech:il], 80 kN di compressione. Sta "
+            "su un solo lato e inflette [Blech:il] fuori dalla sua giacitura: l’app allora non "
+            "calcola se si instabilizza."),
 }

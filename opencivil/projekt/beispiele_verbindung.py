@@ -772,7 +772,7 @@ def _stahlknoten(p: Projekt) -> None:
 def _rohre(p: Projekt) -> None:
     """
     Ein Rundrohr mit langen Nähten: am Schlitz trägt es voll; mit kürzeren nicht mehr. Ein Rechteckrohr
-    mit der kürzeren Seite am Blech. Eines unter Druck: das Knicken des Blechs bleibt offen. Eines mit zu
+    mit der kürzeren Seite am Blech. Eines unter Druck: auf 140 mm freiem Blech kann es knicken. Eines mit zu
     kurzen Nähten, das auch am Schlitz keinen Nachweis hat. Eines, das der Naht des Blechs zu nah kommt.
     """
     rund = p.verbindung(T("Rundrohr am Knotenblech"), art="rohranschluss", rohranschluss={
@@ -785,7 +785,7 @@ def _rohre(p: Projekt) -> None:
         "rohr": "RRW 120 x 80 x 5", "seite": "kurz", "alpha": 60.0, "e_N": 20.0}).kombination(
         T("Volle Last"), V=0.0, N=220.0)
     p.verbindung(T("Rohr unter Druck"), art="rohranschluss", rohranschluss={
-        "alpha": 90.0, "g": 20.0, "l_K": 240.0}).kombination(T("Mit Wind"), V=0.0, N=-150.0)
+        "alpha": 90.0, "g": 140.0, "l_K": 240.0}).kombination(T("Mit Wind"), V=0.0, N=-150.0)
     p.verbindung(T("Zu kurze Nähte am Rohr"), art="rohranschluss", rohranschluss={"l_S": 80.0}).kombination(
         T("Volle Last"), V=0.0, N=300.0)
     p.verbindung(T("Rohr zu nah an der Naht"), art="rohranschluss", rohranschluss={"g": 50.0}).kombination(
