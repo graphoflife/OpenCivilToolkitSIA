@@ -1403,7 +1403,7 @@ $$
 **Was die Zellen tragen**
 
 $$
-T_{Zellen} = T_{Ed} - \Delta T = 0\,\mathrm{kNm} - \left(0\,\mathrm{kNm}\right) = 0\,\mathrm{kNm}
+T_{Zellen} = T_{Ed} - \Delta T = 0\,\mathrm{kNm} - 0\,\mathrm{kNm} = 0\,\mathrm{kNm}
 $$
 
 **Umlauf-Schubfluss der Zellen (Bredt)**
@@ -2684,7 +2684,7 @@ $$
 **Lastvektor (kN, kNm) und Lösung (m, rad)**
 
 $$
-\mathbf{F} = \begin{bmatrix} 9.000 \\ -105.3 \\ -93.22 \\ 0 \\ -105.3 \\ 99.23 \\ 0 \\ 0 \end{bmatrix} \qquad \mathbf{x} = \mathbf{K}^{-1} \cdot \mathbf{F} = \begin{bmatrix} 0.005451 \\ -1.386 \cdot 10^{-4} \\ -0.001668 \\ 0.005451 \\ -1.398 \cdot 10^{-4} \\ 0.001653 \\ -0.001363 \\ -0.001363 \end{bmatrix}
+\mathbf{F} = \begin{bmatrix} 9.000 \\ -105.3 \\ -93.22 \\ 0 \\ -105.3 \\ 99.22 \\ 0 \\ 0 \end{bmatrix} \qquad \mathbf{x} = \mathbf{K}^{-1} \cdot \mathbf{F} = \begin{bmatrix} 0.005451 \\ -1.386 \cdot 10^{-4} \\ -0.001668 \\ 0.005451 \\ -1.398 \cdot 10^{-4} \\ 0.001653 \\ -0.001363 \\ -0.001363 \end{bmatrix}
 $$
 
 **Verschiebungen der Knoten**
@@ -22080,7 +22080,7 @@ $$
 
 | Einwirkung | $V_k\ [\mathrm{kN/m}]$ | $M_k\ [\mathrm{kNm/m}]$ | $\gamma$ |
 | ---: | ---: | ---: | ---: |
-| Gewicht der Fussplatte | $-7.0$ | $-2.4$ | $1.35$ |
+| Gewicht der Fussplatte | $-7.0$ | $-2.5$ | $1.35$ |
 | Boden auf der Fussplatte vorn | $-9.0$ | $-3.1$ | $1.35$ |
 | Pressung unter der Sohle, bemessen | $101.3$ | $36.3$ | $1.00$ |
 

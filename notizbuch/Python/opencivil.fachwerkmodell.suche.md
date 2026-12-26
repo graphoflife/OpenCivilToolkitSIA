@@ -1,5 +1,5 @@
 ---
-erzeugt: 4bbf23143d71
+erzeugt: e2bef3975e89
 art: modul
 tags: [modul]
 ---
@@ -254,7 +254,8 @@ Ob zwei Stäbe an Knoten `k` in einer Flucht weiterlaufen.
 def _gefasst(knoten: Sequence[Punkt], staebe: Sequence[Tuple[int, int, float]]) -> Fachwerk
 ```
 
-Nur die Knoten, an denen ein Stab hängt, neu gezählt; die Stäbe nach der Grösse ihrer Kraft.
+Nur die Knoten, an denen ein Stab hängt, neu gezählt; die Stäbe nach der
+Grösse ihrer Kraft, gleich grosse in der Folge von `staebe`.
 
 ### _grundstruktur
 
@@ -282,6 +283,7 @@ Die Grundstruktur, aus dem Speicher, wenn sie zu Modell und Rasterweite schon ge
 
 ## Braucht
 
+- [[opencivil.core.einheiten]]
 - [[opencivil.core.sprache]]
 - [[opencivil.decke.geometrie]]
 - [[opencivil.fachwerkmodell.grundstruktur]]

@@ -36,6 +36,7 @@ from typing import List, Optional, Sequence, Tuple
 
 from opencivil.core import ebene
 from opencivil.core.ebene import Punkt
+from opencivil.core.einheiten import glatt
 from opencivil.durchstanzen.schnitt import (
     ECKENBEREICH, Auswertung, Halbebene, Kandidat, Stuetzenflaeche, auswerten,
     kandidat_polygon, kandidaten_stuetze,
@@ -153,7 +154,7 @@ def biegung(g: Geometrie, druck: Pressung, r: Richtung, *, a_s: float, d_von_h, 
 
 def massgebend(stellen: Sequence) -> object:
     """Die Stelle mit dem kleinsten Grad -- bei gleichem die erste."""
-    return min(stellen, key=lambda s: s.grad)
+    return min(stellen, key=lambda s: glatt(s.grad))
 
 
 def abgehoben(druck: Pressung) -> List[Punkt]:

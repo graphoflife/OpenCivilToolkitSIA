@@ -438,6 +438,23 @@ class UnbekannteEinheitFehler(EinheitenFehler):
 # ===========================================================================
 
 
+def glatt(zahl: float, ziffern: int = 12) -> float:
+    """
+    Eine Zahl auf ``ziffern`` geltende Ziffern -- ohne den Rest, den jedes
+    Rechnen in der letzten Stelle laesst.
+
+    Sinus und Potenz geben unter Windows, Linux und auf dem Mac dort nicht
+    immer dieselbe Ziffer. Wo eine Zahl genau auf einer Grenze liegt --
+    24.75 auf eine Stelle, zwei gleich knappe Nachweise --, entschiede sonst
+    der Rechner, was dasteht. Mit ihr runden und waehlen alle gleich.
+    """
+    return float(f"{zahl:.{ziffern}g}")
+
+
+#: Mehr geltende Ziffern zeigt :func:`fest` genau, wie sie sind.
+_ZIFFERN = 11
+
+
 def fest(zahl: float, stellen: int) -> str:
     """
     Eine Zahl mit fester Stellenzahl, fuer Tabellenspalten -- ohne «-0.0».
@@ -446,6 +463,8 @@ def fest(zahl: float, stellen: int) -> str:
     nach etwas aus, das es nicht gibt. Die Regel gilt fuer jede Zahl, die
     dasteht: auch :meth:`Groesse.formatiert` rundet hierueber.
     """
+    if abs(zahl) * 10.0 ** stellen < 10.0 ** _ZIFFERN:
+        zahl = glatt(zahl)
     text = f"{zahl:.{stellen}f}"
     return text[1:] if text.startswith("-") and not text.strip("-0.") else text
 

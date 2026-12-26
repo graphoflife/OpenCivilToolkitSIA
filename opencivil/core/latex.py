@@ -241,7 +241,7 @@ def platzhalter_zahl(wert: Wert, empirisch: Optional[Einheit], hoch: bool,
     """
     blank = empirisch is not None or wert.einheit is EINHEITSLOS
     text = _blank(wert, empirisch) if empirisch is not None else wert.zahl_latex()
-    negativ = wert.groesse.si < 0
+    negativ = text.startswith("-")  # was als 0 dasteht, braucht keine
     if (negativ and (nach_rechenzeichen or hoch)) or (hoch and not blank):
         return f"\\left({text}\\right)"
     return text

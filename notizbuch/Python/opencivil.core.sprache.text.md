@@ -1,5 +1,5 @@
 ---
-erzeugt: 6f5d2cf925cf
+erzeugt: b6abe61be6d5
 art: modul
 tags: [modul]
 ---
@@ -139,7 +139,8 @@ def _schlicht(vorlage: str) -> bool
 ```
 
 Ob `str.format_map` die Vorlage allein setzt: jedes Feld ein Name, jede
-Angabe ohne «\|» und ohne Feld darin.
+Angabe ohne «\|», ohne Feld darin und ohne feste Stellen
+([[opencivil.core.sprache.text#Konstanten|_STELLEN]]).
 
 ### _gelesen
 
@@ -564,6 +565,7 @@ Text ganz – so kommt er am Ausgang übersetzt an –, sonst ihr Text.
 - `_FORMATIERER = string.Formatter()`
 - `_GELESEN = _Gelesen()`
 - `_FORMATANGABE = re.compile('(?:.?[<>=^])?[-+ ]?z?#?0?\\d*[_,]?(?:\\.\\d+[_,]?)?[bcdeE…` – Was hinter dem Doppelpunkt eines f-Strings stehen kann, jedes Stück nach Wahl: die Ausrichtung mit ihrem Füllzeichen, das Vorzeichen, z, #, 0, die Breite, ihre Gruppierung, die Stellen mit ihrer und die Art.
+- `_STELLEN = re.compile('\\.(\\d+)f')` – Eine feste Stellenzahl, `.2f`: sie rundet wie jede Zahl, die dasteht ([[opencivil.core.einheiten#fest|fest]]).
 - `Stueck = Tuple[str, Optional[str], Optional[str], str]` – Ein Stück einer Vorlage: der Text davor, das Feld, seine Umwandlung (`!r`) und seine Angabe (`.2f`); im letzten Stück kein Feld.
 - `_GEMERKT = 1 << 15`
 - `_NAME = re.compile('[^.\\[]*')` – Der Name, mit dem ein Feld beginnt: `p` in `{p.name}`, `h` in `{h[1]}`.
@@ -577,6 +579,7 @@ Text ganz – so kommt er am Ausgang übersetzt an –, sonst ihr Text.
 
 ## Braucht
 
+- [[opencivil.core.einheiten]]
 - [[opencivil.core.sprache.formen]]
 - [[opencivil.core.sprache.lexikon]]
 

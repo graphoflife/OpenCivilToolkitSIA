@@ -1,5 +1,5 @@
 ---
-erzeugt: 47da1f4d6d70
+erzeugt: fdc964bb6d2b
 art: modul
 tags: [modul]
 ---
@@ -75,7 +75,8 @@ Ein Ort und was dort gegeneinander steht.
 def massgebend(orte: Sequence[Ausnuetzung], allein: str='') -> Fallausgang
 ```
 
-Der Ort mit dem kleinsten Erfüllungsgrad – `allein` sagt, wo, wenn es nur einen gibt.
+Der Ort mit dem kleinsten Erfüllungsgrad, bei gleichem der erste –
+`allein` sagt, wo, wenn es nur einen gibt.
 
 ### summe
 

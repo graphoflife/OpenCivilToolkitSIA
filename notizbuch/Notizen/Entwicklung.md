@@ -7,6 +7,28 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-26 · Auf der Grenze entscheidet nicht mehr der Rechner
+
+Der erste Lauf der Freigabe 1.6 scheiterte unter Windows, und nur dort: im Bericht des
+Prüfprojekts stand etwas anderes. Sinus und Potenz geben je System in der letzten Stelle
+nicht immer dieselbe Ziffer. Wo eine Zahl genau auf einer Grenze liegt, zeigte der eine
+Rechner 24.7, der andere 24.8 N/mm²; und waren zwei Nachweise gleich knapp, 250/292 und
+300/350, war «unter der Fuge» oder «über der Fuge» massgebend. Falsch war keines davon.
+
+- **Eine Regel für beides** (`glatt` in `opencivil/core/einheiten.py`): zwölf geltende
+  Ziffern zählen, der Rest ist Rundung. So rundet jede Zahl, die dasteht, auch in Sätzen,
+  und bei Gleichstand gilt der erste. An den Rechnungen ändert sich nichts, im Bericht
+  an gut hundert Stellen die letzte Ziffer oder der Name des gleich knappen Falls.
+- **Gefunden ohne Windows:** ein Lauf, der jede fünfte bis dritte Potenz und jeden Sinus
+  um die letzte Stelle verfälscht, zeigte, welche Zeilen kippen. Danach gab er in
+  mehreren Läufen denselben Bericht.
+- **Eine Null ohne Vorzeichen** steht auch in Formeln ohne Klammer: «60 kNm - 0 kNm» statt
+  «60 kNm - (0 kNm)».
+- **Der Test nennt die Zeilen,** die sich unterscheiden: das Protokoll eines Laufs auf
+  GitHub liest nur, wer angemeldet ist.
+
+---
+
 ## 2026-12-26 · Verbindungen – der freie Knoten
 
 Für einen Knoten, den es nicht fertig gibt, blieb bisher nur Papier. Jetzt legt man

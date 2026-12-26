@@ -88,7 +88,7 @@ from opencivil.core.berechnung import Eingabebezug, Eingaben
 from opencivil.core.nachweis import (
     Fallausgang, Fallbefund, NachweisUrteil, Teilnachweis, Vergleich, grade_je_fall,
 )
-from opencivil.core.einheiten import KN, KNM, N_PRO_MM2, Groesse
+from opencivil.core.einheiten import KN, KNM, N_PRO_MM2, Groesse, glatt
 from opencivil.core.latex import angabe, bedingung, vergleich
 from opencivil.core.protokoll import Abschnitt, Protokoll, Zwischenwerte
 from opencivil.core.sprache import T, verbunden
@@ -679,8 +679,9 @@ class Spannungsbegrenzung(Teilnachweis):
         # mehrere Stellen dieselbe Spannung, aber nur eine ist am weitesten
         # gedehnt. Bei einem Stahl ist das die am staerksten gedehnte Stelle;
         # bei mehreren zaehlt die Grenze jeder Stelle mit. Ohne gezogene
-        # Stelle steht die strengste Grenze da.
-        zug = ([(grenzen.sigma(i) / (st.E_s * eps), -eps, i)
+        # Stelle steht die strengste Grenze da. Gleich bis auf die Rundung
+        # heisst gleich: dann ist es die erste.
+        zug = ([(glatt(grenzen.sigma(i) / (st.E_s * eps), 9), -glatt(eps, 9), i)
                 for i, (st, eps) in enumerate(zip(stellen, ebene.eps_s)) if eps > 0.0]
                if ebene.konvergiert else [])
         i = erg.stelle = min(zug)[2] if zug else grenzen.strengste

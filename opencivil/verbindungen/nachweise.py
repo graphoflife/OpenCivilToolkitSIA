@@ -36,7 +36,7 @@ import re
 from typing import Any, Iterator, List, NamedTuple, Optional, Sequence, Tuple
 
 from opencivil.core.berechnung import Eingaben
-from opencivil.core.einheiten import CM3, CM4, N_PRO_MM, Groesse
+from opencivil.core.einheiten import CM3, CM4, N_PRO_MM, Groesse, glatt
 from opencivil.core.nachweis import (
     NICHT_FUEHRBAR, OHNE_EINWIRKUNG, UNBESCHRAENKT, Fallausgang, Vergleich,
 )
@@ -87,8 +87,11 @@ class Ausnuetzung(NamedTuple):
 
 
 def massgebend(orte: Sequence[Ausnuetzung], allein: str = "") -> Fallausgang:
-    """Der Ort mit dem kleinsten Erfüllungsgrad -- ``allein`` sagt, wo, wenn es nur einen gibt."""
-    ort = min(orte, key=lambda o: o.vergleich.grad)
+    """
+    Der Ort mit dem kleinsten Erfüllungsgrad, bei gleichem der erste --
+    ``allein`` sagt, wo, wenn es nur einen gibt.
+    """
+    ort = min(orte, key=lambda o: glatt(o.vergleich.grad))
     return Fallausgang(ausgang=ort.vergleich, begruendung=(
         T("Massgebend: {ort}.", ort=ort.ort) if ort.ort else allein))
 

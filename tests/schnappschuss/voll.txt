@@ -5458,7 +5458,7 @@ Versatz: Moment der Querkraftanteile um den Schwerpunkt
     \Delta T = \sum_i V_i \cdot r_i = 0\,\mathrm{kNm}
 
 Was die Zellen tragen
-    T_{Zellen} = T_{Ed} - \Delta T = 60\,\mathrm{kNm} - \left(0\,\mathrm{kNm}\right) = 60\,\mathrm{kNm}
+    T_{Zellen} = T_{Ed} - \Delta T = 60\,\mathrm{kNm} - 0\,\mathrm{kNm} = 60\,\mathrm{kNm}
 
 Umlauf-Schubfluss der Zellen (Bredt)
     Zelle    A_k\ [\mathrm{mm}^2]  q_k\ [\mathrm{kN/m}]
@@ -5501,7 +5501,7 @@ Versatz: Moment der Querkraftanteile um den Schwerpunkt
     \Delta T = \sum_i V_i \cdot r_i = 0\,\mathrm{kNm}
 
 Was die Zellen tragen
-    T_{Zellen} = T_{Ed} - \Delta T = 0\,\mathrm{kNm} - \left(0\,\mathrm{kNm}\right) = 0\,\mathrm{kNm}
+    T_{Zellen} = T_{Ed} - \Delta T = 0\,\mathrm{kNm} - 0\,\mathrm{kNm} = 0\,\mathrm{kNm}
 
 Umlauf-Schubfluss der Zellen (Bredt)
     Zelle    A_k\ [\mathrm{mm}^2]  q_k\ [\mathrm{kN/m}]
@@ -5546,7 +5546,7 @@ Versatz: Moment der Querkraftanteile um den Schwerpunkt
     \Delta T = \sum_i V_i \cdot r_i = 0\,\mathrm{kNm}
 
 Was die Zellen tragen
-    T_{Zellen} = T_{Ed} - \Delta T = -28.6\,\mathrm{kNm} - \left(0\,\mathrm{kNm}\right) = -28.6\,\mathrm{kNm}
+    T_{Zellen} = T_{Ed} - \Delta T = -28.6\,\mathrm{kNm} - 0\,\mathrm{kNm} = -28.6\,\mathrm{kNm}
 
 Umlauf-Schubfluss der Zellen (Bredt)
     Zelle    A_k\ [\mathrm{mm}^2]  q_k\ [\mathrm{kN/m}]
@@ -10373,7 +10373,7 @@ Bleche im Lastfall
 Querschnittsklasse – massgebend Profil 1: Flansch unten, links   [SIA 264:2014, 4.2.2.1, Tabellen 2 und 3; 5.2.1.3; SIA 263:2013, Tabellen 5a und 5b]
     \mathrm{QK} = 2
 
-Nulllinie: Zugrichtung n = (-0.000; 1.000), 90.0° gegen die y-Achse; gezogen ist, wo n_y y + n_z z >
+Nulllinie: Zugrichtung n = (0.000; 1.000), 90.0° gegen die y-Achse; gezogen ist, wo n_y y + n_z z >
 130.2 mm.
 
 Kräfte im plastischen Zustand – je Teil und Zone
@@ -16485,12 +16485,12 @@ Durchlaufträger, je Meter ihrer Breite
     Durchlaufträger  b\ [\mathrm{m}]  L\ [\mathrm{m}]  Q/b\ [\mathrm{kN/m}]                  Lager [kN/m]  m_{\min}\ [\mathrm{kNm/m}]  s\ [\mathrm{m}]  m_{\max}\ [\mathrm{kNm/m}]  s\ [\mathrm{m}]
     ---------------  ---------------  ---------------  --------------------  ----------------------------  --------------------------  ---------------  --------------------------  ---------------
            x1 … x18            0.250             9.00                  50.2   T1 11.4 · T2 27.4 · T3 11.4                        -7.4             4.50                         6.0             2.05
-           y5 … y16            0.250             5.50                  71.6             L1 32.2 · T4 39.4                         0.0                –                        39.9             2.47
-          y21 … y32            0.250             5.50                  71.6             L1 32.2 · T4 39.4                         0.0                –                        39.9             2.47
+           y5 … y16            0.250             5.50                  71.6             L1 32.2 · T4 39.4                         0.0                –                        39.9             2.48
+          y21 … y32            0.250             5.50                  71.6             L1 32.2 · T4 39.4                         0.0                –                        39.9             2.48
                  T4            1.000             9.00                 286.5  T1 52.5 · T2 181.5 · T3 52.5                       -60.1             4.50                        47.9             2.04
-                 T1            1.000             5.50                 175.5            L1 60.5 · S1 115.0                         0.0                –                        74.9             2.47
+                 T1            1.000             5.50                 175.5            L1 60.5 · S1 115.0                         0.0                –                        74.9             2.48
                  T2            1.000             5.50                 376.3           L1 100.0 · S2 276.4                         0.0                –                       123.7             2.48
-                 T3            1.000             5.50                 175.5            L1 60.5 · S3 115.0                         0.0                –                        74.9             2.47
+                 T3            1.000             5.50                 175.5            L1 60.5 · S3 115.0                         0.0                –                        74.9             2.48
 
 Q ist die Last auf dem Durchlaufträger, mit dem, was tiefere Durchlaufträger in ihn geben. s misst
 längs der Richtung φ des Durchlaufträgers, s = x · cos φ + y · sin φ: in x ist s = x, in y ist s =
@@ -16629,7 +16629,7 @@ Last und Lagerkräfte je Fall
     Eigengewicht             318.0                                  0.0                                          0.0                  318.0
          Auflast              59.0                                  0.0                                          0.0                   59.0
         Nutzlast              50.0                                  0.0                                          0.0                   50.0
-             GZT             583.9                                  0.0                                          0.0                  583.9
+             GZT             584.0                                  0.0                                          0.0                  584.0
      GZT günstig             301.6                                  0.0                                          0.0                  301.6
 
 Die Lager tragen die ganze Last ausser dem, was neben den Platten liegt oder auf einem Streifen, der
@@ -16671,19 +16671,17 @@ Durchlaufträger, je Meter ihrer Breite
     ---------------  ---------------  ---------------  --------------------  -----------------  --------------------------  ---------------  --------------------------  ---------------
         x1.1 … x3.1            0.500             6.00                  15.3    L3 8.4 · L2 6.9                        -7.7             6.00                         6.5             1.53
           x4.1 … x8            0.500             6.00                  31.2  L3 11.6 · L2 19.5                       -22.9             6.00                        12.3             2.17
-                x15            0.400             6.00                  26.3   L3 9.0 · S1 17.3                         0.0                –                        16.1             3.53
-               x1.2            0.500             4.17                   5.0    L9 2.5 · L7 2.5                         0.0                –                         1.3            10.17
-               x2.2            0.500             4.17                   5.0    L9 2.5 · L7 2.5                         0.0                –                         1.3            10.33
+                x15            0.400             6.00                  26.2   L3 9.0 · S1 17.3                         0.0                –                        16.1             3.53
+               x1.2            0.500             4.17                   5.0    L9 2.5 · L7 2.5                         0.0                –                         1.2            10.17
+               x2.2            0.500             4.17                   5.0    L9 2.5 · L7 2.5                         0.0                –                         1.2            10.33
                x3.2            0.500             4.17                  12.4    L9 6.2 · L7 6.2                         0.0                –                         4.3            11.42
                x4.2            0.500             4.17                  12.4    L9 6.2 · L7 6.2                         0.0                –                         4.3            11.58
-               x5.2            0.500             4.17                   5.0    L9 2.5 · L7 2.5                         0.0                –                         1.3            10.83
-               x6.2            0.500             4.17                   5.0    L9 2.5 · L7 2.5                         0.0                –                         1.3            11.00
+               x5.2            0.500             4.17                   5.0    L9 2.5 · L7 2.5                         0.0                –                         1.2            10.83
+               x6.2            0.500             4.17                   5.0    L9 2.5 · L7 2.5                         0.0                –                         1.2            11.00
             y1 … y3            0.500             7.00                  19.6   L1 4.5 · L4 15.1                         0.0                –                        19.3             4.64
                  y4            0.500             7.00                  21.0   L1 4.5 · L4 16.5                         0.0                –                        19.4             4.64
             y5 … y6            0.500             7.00                  33.8  L1 14.6 · L4 19.2                         0.0                –                        26.3             4.26
-                 y7            0.480             7.00                  26.4   L1 26.4 · L5 0.0                         0.0                –                       102.6             6.60
-                 y8            0.480             7.00                  26.5   L1 26.4 · L5 0.0                         0.0                –                       102.6             6.60
-                 y9            0.480             7.00                  26.4   L1 26.4 · L5 0.0                         0.0                –                       102.6             6.60
+            y7 … y9            0.480             7.00                  26.4   L1 26.4 · L5 0.0                         0.0                –                       102.6             6.60
           y10 … y11            0.480             7.00                  22.3   L1 22.3 · L5 0.0                         0.0                –                        99.6             6.60
           y12 … y13            0.300             7.00                  22.3   L1 22.3 · L5 0.0                         0.0                –                        99.6             6.60
            71.57° 1            0.474             3.32                   5.3    L6 2.6 · L8 2.6                         0.0                –                         1.4             4.06
@@ -20253,8 +20251,8 @@ Stäbe – 37, nach der Grösse ihrer Kraft
       10  (4.50, 2.20)  (5.00, 2.20)             0.50             259.8    Zug
       11  (2.00, 1.00)  (3.50, 2.20)             1.92             222.3    Zug
       12  (0.00, 0.00)  (0.00, 1.00)             1.00            -208.3  Druck
-      13  (1.00, 1.00)  (2.00, 1.00)             1.00             173.6    Zug
-      14  (0.00, 1.00)  (1.00, 1.00)             1.00             173.6    Zug
+      13  (0.00, 1.00)  (1.00, 1.00)             1.00             173.6    Zug
+      14  (1.00, 1.00)  (2.00, 1.00)             1.00             173.6    Zug
       15  (5.00, 2.20)  (6.00, 2.20)             1.00             173.6    Zug
       16  (2.00, 2.20)  (3.00, 3.00)             1.28            -170.2  Druck
       17  (2.00, 2.00)  (2.00, 2.20)             0.20            -167.9  Druck
@@ -20275,9 +20273,9 @@ Stäbe – 37, nach der Grösse ihrer Kraft
       32  (3.50, 2.20)  (4.00, 3.00)             0.94              54.5    Zug
       33  (5.00, 2.20)  (4.50, 3.00)             0.94             -53.6  Druck
       34  (0.00, 0.00)  (1.00, 0.00)             1.00              50.0    Zug
-      35  (1.00, 2.00)  (2.00, 2.00)             1.00              44.0    Zug
-      36  (1.00, 0.00)  (1.00, 1.00)             1.00             -44.0  Druck
-      37  (1.00, 1.00)  (1.00, 2.00)             1.00             -44.0  Druck
+      35  (1.00, 0.00)  (1.00, 1.00)             1.00             -44.0  Druck
+      36  (1.00, 1.00)  (1.00, 2.00)             1.00             -44.0  Druck
+      37  (1.00, 2.00)  (2.00, 2.00)             1.00              44.0    Zug
 
 Ziel des Fachwerks
     V = 6985.1\ \mathrm{kNm} \qquad w_Z = 1.00,\ w_D = 1
@@ -20364,8 +20362,8 @@ Stäbe – 52, nach der Grösse ihrer Kraft
       15  (0.50, 2.20)  (1.00, 2.20)             0.50             279.6    Zug
       16  (4.50, 3.00)  (5.00, 3.00)             0.50            -247.4  Druck
       17  (0.00, 0.00)  (0.00, 0.50)             0.50            -189.2  Druck
-      18  (3.50, 2.20)  (3.50, 3.00)             0.80             141.2    Zug
-      19  (3.50, 2.20)  (3.50, 1.00)             1.20             141.2    Zug
+      18  (3.50, 2.20)  (3.50, 1.00)             1.20             141.2    Zug
+      19  (3.50, 2.20)  (3.50, 3.00)             0.80             141.2    Zug
       20  (0.00, 0.50)  (0.50, 2.20)             1.77            -132.3  Druck
       21  (6.00, 2.20)  (5.50, 2.50)             0.58            -104.5  Druck
       22  (5.50, 2.50)  (4.50, 3.00)             1.12            -100.2  Druck
@@ -20383,16 +20381,16 @@ Stäbe – 52, nach der Grösse ihrer Kraft
       34  (0.00, 0.50)  (0.00, 1.00)             0.50             -62.3  Druck
       35  (4.50, 2.20)  (4.50, 2.50)             0.30              60.1    Zug
       36  (1.00, 2.20)  (2.00, 3.00)             1.28             -55.6  Druck
-      37  (3.50, 0.00)  (0.00, 0.00)             3.50              54.3    Zug
-      38  (3.50, 0.00)  (3.50, 0.50)             0.50              54.3    Zug
+      37  (3.50, 0.00)  (3.50, 0.50)             0.50              54.3    Zug
+      38  (3.50, 0.00)  (0.00, 0.00)             3.50              54.3    Zug
       39  (4.50, 2.50)  (4.50, 3.00)             0.50              53.8    Zug
       40  (3.50, 0.50)  (3.00, 1.00)             0.71             -52.8  Druck
       41  (3.00, 1.00)  (2.00, 2.20)             1.56             -48.6  Druck
       42  (3.00, 1.00)  (3.50, 1.00)             0.50              41.2    Zug
       43  (5.00, 2.20)  (5.00, 3.00)             0.80              37.9    Zug
       44  (3.00, 0.50)  (3.50, 0.50)             0.50              37.3    Zug
-      45  (2.00, 2.20)  (2.00, 3.00)             0.80             -37.3  Druck
-      46  (3.00, 0.50)  (0.00, 0.50)             3.00              37.3    Zug
+      45  (3.00, 0.50)  (0.00, 0.50)             3.00              37.3    Zug
+      46  (2.00, 2.20)  (2.00, 3.00)             0.80             -37.3  Druck
       47  (2.50, 1.00)  (3.00, 1.00)             0.50              35.0    Zug
       48  (1.00, 2.20)  (1.00, 2.50)             0.30              34.7    Zug
       49  (2.50, 1.00)  (0.00, 1.00)             2.50              26.0    Zug
@@ -20559,7 +20557,7 @@ Hebelarm von der Naht zu den Schrauben   [SIA 263:2013, 6.6.3.1]
     z = g + e_T + \frac{p_2}{2} = 100\,\mathrm{mm} + 45\,\mathrm{mm} + \frac{70\,\mathrm{mm}}{2} = 180\,\mathrm{mm}
 [*] Annahme: Das Gelenk liegt an der Naht: die Schrauben tragen V · z.
 
-Das Blech sitzt 3 mm neben der Achse des Trägers: eine Normalkraft bringt dazu das Moment N · 3 mm
+Das Blech sitzt 2 mm neben der Achse des Trägers: eine Normalkraft bringt dazu das Moment N · 2 mm
 in Schrauben und Naht.
 
 Nicht geprüft
@@ -24199,7 +24197,7 @@ Im Schenkel am tragenden Bauteil
 --------------------------------
 
 Grösste Normalspannung im Blech
-    \sigma_{Ed} = \frac{N_{Ed}}{t \cdot h_W} + \frac{6 \cdot M_{Ed}}{t \cdot \left(h_W\right)^{2}} = \frac{0\,\mathrm{kN}}{10\,\mathrm{mm} \cdot 200\,\mathrm{mm}} + \frac{6 \cdot 1.65\,\mathrm{kNm}}{10\,\mathrm{mm} \cdot \left(200\,\mathrm{mm}\right)^{2}} = 24.7\,\mathrm{N}/\mathrm{mm}^{2}
+    \sigma_{Ed} = \frac{N_{Ed}}{t \cdot h_W} + \frac{6 \cdot M_{Ed}}{t \cdot \left(h_W\right)^{2}} = \frac{0\,\mathrm{kN}}{10\,\mathrm{mm} \cdot 200\,\mathrm{mm}} + \frac{6 \cdot 1.65\,\mathrm{kNm}}{10\,\mathrm{mm} \cdot \left(200\,\mathrm{mm}\right)^{2}} = 24.8\,\mathrm{N}/\mathrm{mm}^{2}
 
 Schubspannung im Blech, gleichmässig verteilt
     \tau_{Ed} = \frac{V_{Ed}}{t \cdot h_W} = \frac{30\,\mathrm{kN}}{10\,\mathrm{mm} \cdot 200\,\mathrm{mm}} = 15\,\mathrm{N}/\mathrm{mm}^{2}
@@ -24207,7 +24205,7 @@ Schubspannung im Blech, gleichmässig verteilt
 Vergleichsspannung   [SIA 263:2013, 4.3.5.4, (6)]
     \begin{aligned}
       \sigma_{v,Ed} &= \sqrt{\left(\sigma_{Ed}\right)^{2} + 3 \cdot \left(\tau_{Ed}\right)^{2}} \\
-      &= \sqrt{\left(24.7\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2} + 3 \cdot \left(15\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2}} \\
+      &= \sqrt{\left(24.8\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2} + 3 \cdot \left(15\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2}} \\
       &= 35.9\,\mathrm{N}/\mathrm{mm}^{2}
     \end{aligned}
 
@@ -25119,12 +25117,12 @@ Grösste Normalspannung im Blech
     \sigma_{Ed} = \frac{N_{Ed}}{t \cdot l_K} + \frac{6 \cdot M_{Ed}}{t \cdot \left(l_K\right)^{2}} = \frac{52\,\mathrm{kN}}{15\,\mathrm{mm} \cdot 320\,\mathrm{mm}} + \frac{6 \cdot 1.04\,\mathrm{kNm}}{15\,\mathrm{mm} \cdot \left(320\,\mathrm{mm}\right)^{2}} = 14.9\,\mathrm{N}/\mathrm{mm}^{2}
 
 Schubspannung im Blech, gleichmässig verteilt
-    \tau_{Ed} = \frac{V_{Ed}}{t \cdot l_K} = \frac{30\,\mathrm{kN}}{15\,\mathrm{mm} \cdot 320\,\mathrm{mm}} = 6.3\,\mathrm{N}/\mathrm{mm}^{2}
+    \tau_{Ed} = \frac{V_{Ed}}{t \cdot l_K} = \frac{30\,\mathrm{kN}}{15\,\mathrm{mm} \cdot 320\,\mathrm{mm}} = 6.2\,\mathrm{N}/\mathrm{mm}^{2}
 
 Vergleichsspannung   [SIA 263:2013, 4.3.5.4, (6)]
     \begin{aligned}
       \sigma_{v,Ed} &= \sqrt{\left(\sigma_{Ed}\right)^{2} + 3 \cdot \left(\tau_{Ed}\right)^{2}} \\
-      &= \sqrt{\left(14.9\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2} + 3 \cdot \left(6.3\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2}} \\
+      &= \sqrt{\left(14.9\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2} + 3 \cdot \left(6.2\,\mathrm{N}/\mathrm{mm}^{2}\right)^{2}} \\
       &= 18.4\,\mathrm{N}/\mathrm{mm}^{2}
     \end{aligned}
 
@@ -28857,7 +28855,7 @@ Zug im Flansch am Stoss – Volle Last
 ------------------------------------
 
 Moment am äussersten Loch, höchstens
-    M_{a,Ed} = M_{Ed} + V_{Ed} \cdot x_a = 350\,\mathrm{kNm} + 250\,\mathrm{kN} \cdot 503\,\mathrm{mm} = 475.6\,\mathrm{kNm}
+    M_{a,Ed} = M_{Ed} + V_{Ed} \cdot x_a = 350\,\mathrm{kNm} + 250\,\mathrm{kN} \cdot 502\,\mathrm{mm} = 475.6\,\mathrm{kNm}
 
 Kraft im gezogenen Flansch   [nach Vorgabe]
     F_{f,Ed} = \frac{M_{a,Ed}}{z} = \frac{475.6\,\mathrm{kNm}}{484\,\mathrm{mm}} = 982.7\,\mathrm{kN}
@@ -35385,7 +35383,7 @@ Vom beanspruchten Rand bis zum entferntesten Verbindungsmittel   [SIA 265:2012, 
     a = 148\,\mathrm{mm}
 
 Anteil an der Höhe
-    a/h = \frac{a}{h} = \frac{148\,\mathrm{mm}}{200\,\mathrm{mm}} = 0.737
+    a/h = \frac{a}{h} = \frac{148\,\mathrm{mm}}{200\,\mathrm{mm}} = 0.738
 [*] Annahme: Ab a/h = 0.7 braucht es keine Verstärkung gegen Querzug (nach Vorgabe, aus dem Anhang
 D.2 geschlossen).
 
@@ -35412,7 +35410,7 @@ Vom beanspruchten Rand bis zum entferntesten Verbindungsmittel   [SIA 265:2012, 
     a = 148\,\mathrm{mm}
 
 Anteil an der Höhe
-    a/h = \frac{a}{h} = \frac{148\,\mathrm{mm}}{200\,\mathrm{mm}} = 0.737
+    a/h = \frac{a}{h} = \frac{148\,\mathrm{mm}}{200\,\mathrm{mm}} = 0.738
 [*] Annahme: Ab a/h = 0.7 braucht es keine Verstärkung gegen Querzug (nach Vorgabe, aus dem Anhang
 D.2 geschlossen).
 
@@ -37262,12 +37260,12 @@ Blech: ein Block reisst aus, unter Zug
     A_{t,p,N} = \left(l_{t,p,N} - n_{t,p,N} \cdot d_0\right) \cdot t_p = \left(160\,\mathrm{mm} - 8 \cdot 7\,\mathrm{mm}\right) \cdot 3\,\mathrm{mm} = 312\,\mathrm{mm}^{2}
 
 Blech: ein Block reisst aus, unter Zug
-    A_{v,p,N} = \left(l_{v,p,N} - n_{v,p,N} \cdot d_0\right) \cdot t_p = \left(270\,\mathrm{mm} - 13.5 \cdot 7\,\mathrm{mm}\right) \cdot 3\,\mathrm{mm} = 527\,\mathrm{mm}^{2}
+    A_{v,p,N} = \left(l_{v,p,N} - n_{v,p,N} \cdot d_0\right) \cdot t_p = \left(270\,\mathrm{mm} - 13.5 \cdot 7\,\mathrm{mm}\right) \cdot 3\,\mathrm{mm} = 526\,\mathrm{mm}^{2}
 
 Blech: ein Block reisst aus, unter Zug   [SIA 263:2013, 6.2.4.3, (83)]
     \begin{aligned}
       R_{Rd,p,N} &= \frac{0.9 \cdot f_{u,\text{S355}} \cdot A_{t,p,N} + \frac{f_{y,\text{S355}}}{\sqrt{3}} \cdot A_{v,p,N}}{\gamma_{M2,\text{S355}}} \\
-      &= \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 312\,\mathrm{mm}^{2} + \frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{\sqrt{3}} \cdot 527\,\mathrm{mm}^{2}}{1.25} \\
+      &= \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 312\,\mathrm{mm}^{2} + \frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{\sqrt{3}} \cdot 526\,\mathrm{mm}^{2}}{1.25} \\
       &= 200.9\,\mathrm{kN}
     \end{aligned}
 
@@ -37637,10 +37635,10 @@ Beide zusammen, linear
     \eta_{p,net} = \frac{V_{Ed}}{V_{Rd,p,v}} + \frac{N_{Ed}}{R_{Rd,p,N}} = \frac{1\,\mathrm{kN}}{26.2\,\mathrm{kN}} + \frac{4\,\mathrm{kN}}{85.1\,\mathrm{kN}} = 0.085
 
 Blech: Fläche ohne die Löcher
-    A_{net} = 127\,\mathrm{mm}^{2}
+    A_{net} = 128\,\mathrm{mm}^{2}
 
 Blech: Zug in der Lochreihe   [SIA 263:2013, 5.1.2.1, (39)]
-    N_{Rd,net} = \frac{0.9 \cdot f_{u,\text{S355}} \cdot A_{net}}{\gamma_{M2,\text{S355}}} = \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 127\,\mathrm{mm}^{2}}{1.25} = 46.8\,\mathrm{kN}
+    N_{Rd,net} = \frac{0.9 \cdot f_{u,\text{S355}} \cdot A_{net}}{\gamma_{M2,\text{S355}}} = \frac{0.9 \cdot 510\,\mathrm{N}/\mathrm{mm}^{2} \cdot 128\,\mathrm{mm}^{2}}{1.25} = 46.8\,\mathrm{kN}
 
 Blech: Widerstandsmoment ohne die Löcher
     W_{net} = 2.5\,\mathrm{cm}^{3}
@@ -41538,10 +41536,10 @@ Fläche der Lagerplatte
     A_{c0} = 0.06\,\mathrm{m}^{2}
 
 Verteilfläche, b_1 = b_0 + a_1 − a_0   [SIA 262:2025, 4.2.1.11, Figur 15]
-    A_{c1} = 0.088\,\mathrm{m}^{2}
+    A_{c1} = 0.087\,\mathrm{m}^{2}
 
 Beiwert der örtlichen Pressung   [SIA 262:2025, 4.2.1.11, (32)]
-    k_c = \min\left[3.0;\ \max\left[1;\ \sqrt{\frac{A_{c1}}{A_{c0}}}\right]\right] = \min\left[3.0;\ \max\left[1;\ \sqrt{\frac{0.088\,\mathrm{m}^{2}}{0.06\,\mathrm{m}^{2}}}\right]\right] = 1.208
+    k_c = \min\left[3.0;\ \max\left[1;\ \sqrt{\frac{A_{c1}}{A_{c0}}}\right]\right] = \min\left[3.0;\ \max\left[1;\ \sqrt{\frac{0.087\,\mathrm{m}^{2}}{0.06\,\mathrm{m}^{2}}}\right]\right] = 1.208
 [*] Annahme: Die Querzugkräfte unter der Lagerplatte nehmen Querdruck oder Bewehrung auf, wie
 4.2.1.11 es verlangt.
 
@@ -44664,7 +44662,7 @@ Die Rissbreite in der Ecke der Ausklinkung. Schräge Stäbe dort helfen, zählen
 Das Abplatzen der Ecke hinter der Lagerplatte, das Lager selbst und eine Kraft quer zum Träger.
 
 Ermüdung, Erdbeben und Brand.
-[i] Hinweis: 9 Stäbe ⌀10 liegen dicht: zwischen ihnen sind 17 mm frei, es sollen mindestens 20 mm
+[i] Hinweis: 9 Stäbe ⌀10 liegen dicht: zwischen ihnen sind 18 mm frei, es sollen mindestens 20 mm
 sein (SIA 262:2025, 5.2.3.2).
 
 Druck an der Lagerplatte
@@ -44804,13 +44802,13 @@ Rechnerische Überdeckung   [SIA 262:2025, 5.2.5.3, (105)]
     \begin{aligned}
       c_d &= \min\left[0.5 \cdot c_s;\ c;\ c;\ 3.75 \cdot \varnothing\right] \\
       &= \min\left[0.5 \cdot 17.5\,\mathrm{mm};\ 35\,\mathrm{mm};\ 35\,\mathrm{mm};\ 3.75 \cdot 10\,\mathrm{mm}\right] \\
-      &= 8.7\,\mathrm{mm}
+      &= 8.8\,\mathrm{mm}
     \end{aligned}
 
 Verankerungslänge eines geraden Stabs   [SIA 262:2025, 5.2.5.6, (108)]
     \begin{aligned}
       l_{bd} &= \max\left[50 \cdot 1.2 \cdot \varnothing \cdot \left(\frac{\sigma_{sd}}{435}\right)^{3/2} \cdot \left(\frac{25}{f_{ck}}\right)^{1/2} \cdot \left(\frac{\varnothing}{20}\right)^{1/3} \cdot \left(\frac{1.5 \cdot \varnothing}{c_d}\right)^{1/2};\ 10 \cdot \varnothing\right] \\
-      &= \max\left[50 \cdot 1.2 \cdot 10 \cdot \left(\frac{257}{435}\right)^{3/2} \cdot \left(\frac{25}{30}\right)^{1/2} \cdot \left(\frac{10}{20}\right)^{1/3} \cdot \left(\frac{1.5 \cdot 10}{8.7}\right)^{1/2};\ 10 \cdot 10\right] \\
+      &= \max\left[50 \cdot 1.2 \cdot 10 \cdot \left(\frac{257}{435}\right)^{3/2} \cdot \left(\frac{25}{30}\right)^{1/2} \cdot \left(\frac{10}{20}\right)^{1/3} \cdot \left(\frac{1.5 \cdot 10}{8.8}\right)^{1/2};\ 10 \cdot 10\right] \\
       &= 258\,\mathrm{mm} \quad \left(\varnothing\ \text{in}\ \mathrm{mm},\ \sigma_{sd}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ f_{ck}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2},\ c_d\ \text{in}\ \mathrm{mm}\right)
     \end{aligned}
 
@@ -53820,7 +53818,7 @@ Schub gegen Schubwiderstand
 Erfüllungsgrad
     \alpha_{V,\text{Wind hebt ab}} = \frac{V_{S,Rd}}{V_{Ed}} = \frac{484.8\,\mathrm{kN}}{56.6\,\mathrm{kN}} = 8.57 \quad \Rightarrow \quad \text{erfüllt}
 
-Massgebend: Wind hebt ab (kleinster Erfüllungsgrad).
+Massgebend: Mit Wind (kleinster Erfüllungsgrad).
 
 Steg hinter einem Blech
 -----------------------
@@ -55937,7 +55935,7 @@ Die Teile: x nach rechts, y vom Betrachter weg, z nach oben
     Teil    Woraus             x, y, z\ [\mathrm{mm}]  \ell\ [\mathrm{mm}]  Zeigt nach x, y, z
     ------  -----------------  ----------------------  -------------------  ------------------
     Stütze  HEB 200                        0, 0, -500                 1000    0.00, 0.00, 1.00
-    Fahne   Blech 200 × 10 mm                 0, 5, 0                  140    0.00, 1.00, 0.00
+    Fahne   Blech 200 × 10 mm                 0, 4, 0                  140    0.00, 1.00, 0.00
 
 Was sie verbindet, und ob das Gleichgewicht allein die Kraft darin sagt
     Fuge             Womit                                Eindeutig
@@ -55977,7 +55975,7 @@ Kehlnähte – Volle Last
 Fahne an Stütze
 ---------------
 
-Was die Fuge überträgt, in ihrer Mitte x = 0, y = 5, z = 0 mm
+Was die Fuge überträgt, in ihrer Mitte x = 0, y = 4, z = 0 mm
     F_x\ [\mathrm{kN}]  F_y\ [\mathrm{kN}]  F_z\ [\mathrm{kN}]  M_x\ [\mathrm{kNm}]  M_y\ [\mathrm{kNm}]  M_z\ [\mathrm{kNm}]
     ------------------  ------------------  ------------------  -------------------  -------------------  -------------------
                    0.0                 0.0               -60.0                 0.00                 0.00                 0.00
@@ -55988,13 +55986,13 @@ Je Länge, elastisch: r ab der Mitte, alle Nähte gleich steif   [nach Vorgabe]
 Länge aller Nähte dieser Fuge
     \ell = 400\,\mathrm{mm}
 
-An der am stärksten beanspruchten Stelle: x = -5, y = 5, z = -100 mm
+An der am stärksten beanspruchten Stelle: x = -5, y = 4, z = -100 mm
     q_x = 0\,\mathrm{N}/\mathrm{mm}
 
-An der am stärksten beanspruchten Stelle: x = -5, y = 5, z = -100 mm
+An der am stärksten beanspruchten Stelle: x = -5, y = 4, z = -100 mm
     q_y = 0\,\mathrm{N}/\mathrm{mm}
 
-An der am stärksten beanspruchten Stelle: x = -5, y = 5, z = -100 mm
+An der am stärksten beanspruchten Stelle: x = -5, y = 4, z = -100 mm
     q_z = -150\,\mathrm{N}/\mathrm{mm}
 
 Zusammen, unabhängig von der Richtung   [SIA 263:2013, 6.3.2.2, (87)]
@@ -56294,7 +56292,7 @@ Lasche an Knotenblech: Lasche
 Was die Fuge in dieser Richtung auf die Wand gibt
     F_{1,Ed} = 110\,\mathrm{kN}
 
-Streifen, auf den sich die Kraft unter 30° ausbreitet: 80 mm breit am Anfang, über 151 mm, höchstens so breit wie die Wand   [nach Vorgabe]
+Streifen, auf den sich die Kraft unter 30° ausbreitet: 80 mm breit am Anfang, über 150 mm, höchstens so breit wie die Wand   [nach Vorgabe]
     b_{eff,1} = 80\,\mathrm{mm}
 
 Der volle Streifen   [SIA 263:2013, 5.1.2.1, (38)]
@@ -56321,7 +56319,7 @@ Lasche an Knotenblech: Lasche
 Was die Fuge in dieser Richtung auf die Wand gibt
     F_{1,Ed} = 25\,\mathrm{kN}
 
-Streifen, auf den sich die Kraft unter 30° ausbreitet: 80 mm breit am Anfang, über 151 mm, höchstens so breit wie die Wand   [nach Vorgabe]
+Streifen, auf den sich die Kraft unter 30° ausbreitet: 80 mm breit am Anfang, über 150 mm, höchstens so breit wie die Wand   [nach Vorgabe]
     b_{eff,1} = 80\,\mathrm{mm}
 
 Der volle Streifen   [SIA 263:2013, 5.1.2.1, (38)]
@@ -57313,7 +57311,7 @@ Kraft gegen Widerstand der Naht
 Erfüllungsgrad
     \alpha_{w,\text{Mit Wind}} = \frac{F_{w,Rd}}{q_{Ed}} = \frac{1224\,\mathrm{N}/\mathrm{mm}}{187.5\,\mathrm{N}/\mathrm{mm}} = 6.53 \quad \Rightarrow \quad \text{erfüllt}
 
-Massgebend: Mit Wind (kleinster Erfüllungsgrad).
+Massgebend: Volle Last (kleinster Erfüllungsgrad).
 
 Schrauben
 ---------
@@ -58080,9 +58078,9 @@ Kräfte der Sturzauflager, in kN
                Eigengewicht  Auflast  Nutzlast  Wind  Erdbeben   GZT  GZT günstig  GZG quasi-ständig  GZT Wind  GZT Erdbeben
     ---------  ------------  -------  --------  ----  --------  ----  -----------  -----------------  --------  ------------
     O1 links            1.2     26.0       9.8   0.0       0.0  51.4         21.8               30.2      27.2          30.2
-    O1 rechts           1.2     26.0       9.7   0.0       0.0  51.4         21.8               30.2      27.2          30.2
+    O1 rechts           1.2     26.0       9.8   0.0       0.0  51.4         21.8               30.2      27.2          30.2
     O2 links            1.4     40.0      11.2   0.0       0.0  72.8         33.1               44.8      41.4          44.8
-    O2 rechts           1.4     40.0      11.3   0.0       0.0  72.8         33.1               44.8      41.4          44.8
+    O2 rechts           1.4     40.0      11.2   0.0       0.0  72.8         33.1               44.8      41.4          44.8
     O3 links            0.9     18.0       6.8   0.0       0.0  35.6         15.1               20.9      18.9          20.9
     O3 rechts           0.9     18.0       6.8   0.0       0.0  35.6         15.1               20.9      18.9          20.9
 
@@ -64557,7 +64555,7 @@ Erfüllungsgrad
 Biegung – Wind – y
 ------------------
 
-Schnitt am Anschnitt, auf der Seite −y
+Schnitt am Anschnitt, auf der Seite +y
     s = 0.2\,\mathrm{m}
 
 Moment aus der Pressung jenseits des Schnitts
@@ -64839,7 +64837,7 @@ Erfüllungsgrad
 Querkraft – Wind – y
 --------------------
 
-Schnitt d_v/2 vom Anschnitt, auf der Seite −y   [SIA 262:2025, 4.3.3.2.1]
+Schnitt d_v/2 vom Anschnitt, auf der Seite +y   [SIA 262:2025, 4.3.3.2.1]
     s = 0.463\,\mathrm{m}
 
 Querkraft aus der Pressung jenseits des Schnitts
@@ -66596,7 +66594,7 @@ Erfüllungsgrad
 Querkraft – Tragsicherheit – y
 ------------------------------
 
-Schnitt d_v/2 vom Anschnitt, auf der Seite −y   [SIA 262:2025, 4.3.3.2.1]
+Schnitt d_v/2 vom Anschnitt, auf der Seite +y   [SIA 262:2025, 4.3.3.2.1]
     s = 0.49\,\mathrm{m}
 
 Querkraft aus der Pressung jenseits des Schnitts
@@ -70306,7 +70304,7 @@ Beiwert der Gesteinskörnung   [SIA 262:2025, 4.3.3.2.1, (37)]
 Querkraft – Tragsicherheit
 --------------------------
 
-Schnitt d_v/2 vom Anschnitt, auf der Seite −x   [SIA 262:2025, 4.3.3.2.1]
+Schnitt d_v/2 vom Anschnitt, auf der Seite +x   [SIA 262:2025, 4.3.3.2.1]
     s = 0.272\,\mathrm{m}
 
 Querkraft aus der Pressung jenseits des Schnitts
@@ -73958,7 +73956,7 @@ Lamellen von P1, Janbu
        3             7.52                    0.79              68.8             5.50                83.9               10.0       S1                3.3        0.521       0.230                                      216.6                 183.7
        4             7.96                    0.09              68.8             6.64                11.0               21.1       S2               26.7        0.000       0.130                                       28.5                  17.6
        5             8.33                    0.67               3.8             6.77                87.2               22.2       S2               26.7        0.000       0.996                                        5.8                  17.9
-       6             9.00                    0.67               3.8             6.82                87.8               22.2       S2               26.7        0.000       0.996                                        5.9                  17.9
+       6             9.00                    0.67               3.8             6.82                87.8               22.2       S2               26.7        0.000       0.996                                        5.8                  17.9
        7             9.67                    0.67               3.8             6.86                88.3               22.2       S2               26.7        0.000       0.996                                        5.9                  17.9
        8            10.42                    0.83               3.8             6.70               107.9               22.2       S2               26.7        0.000       0.996                                        7.2                  22.3
        9            11.25                    0.83               3.8             6.34               102.2               22.2       S2               26.7        0.000       0.996                                        6.8                  22.3
@@ -76105,7 +76103,7 @@ Charakteristisch
     ---------------------------  --------------------  --------------------  -----------------  -----------------
     Boden mit ständiger Auflast                  76.1                  13.4               3.43               3.43
           Veränderliche Auflast                   7.9                   1.4               2.74               2.74
-                         Wasser                  31.3                   0.0               4.70                  –
+                         Wasser                  31.2                   0.0               4.70                  –
                        Zusammen                 115.3                  14.8               3.73               3.37
 
 Erddruck für Beton und Gebrauch
@@ -76203,7 +76201,7 @@ Charakteristisch
     ---------------------------  --------------------  --------------------  -----------------  -----------------
     Boden mit ständiger Auflast                 112.0                  19.7               3.50               3.50
           Veränderliche Auflast                  11.0                   1.9               2.74               2.74
-                         Wasser                  31.3                   0.0               4.70                  –
+                         Wasser                  31.2                   0.0               4.70                  –
                        Zusammen                 154.3                  21.7               3.69               3.44
 
 Erdwiderstand vor dem Fuss
@@ -76269,7 +76267,7 @@ Charakteristisch
     ---------------------------  --------------------  --------------------  -----------------  -----------------
     Boden mit ständiger Auflast                  21.6                   0.0               0.41                  –
           Veränderliche Auflast                   0.0                   0.0                  –                  –
-                         Wasser                   2.4                   0.0               0.47                  –
+                         Wasser                   2.5                   0.0               0.47                  –
                        Zusammen                  24.1                   0.0               0.41                  –
 
 Bemessungswerte
@@ -76286,7 +76284,7 @@ Die veränderliche Auflast zählt im Erdwiderstand nicht: sie wirkt günstig und
 nach Vorgabe, nicht nachgeschlagen.
 
 Wasserdruck waagrecht   [SIA 260:2013, Tabelle 1]
-    W_{h,d} = \gamma_W \cdot W_{h,k} = 1.2 \cdot 2.4\,\mathrm{kN}/\mathrm{m} = 2.9\,\mathrm{kN}/\mathrm{m}
+    W_{h,d} = \gamma_W \cdot W_{h,k} = 1.2 \cdot 2.5\,\mathrm{kN}/\mathrm{m} = 2.9\,\mathrm{kN}/\mathrm{m}
 [i] Hinweis: Der Wasserdruck ist eine Einwirkung für sich; auf beiden Seiten einer Wand darf er
 denselben Lastbeiwert tragen (SIA 267:2013, 12.5.2.1, Gl. (80), (81)).
 
@@ -76331,7 +76329,7 @@ Einwirkungen, charakteristisch, und ihre Beiwerte
       Veränderliche Kraft und Moment am Kopf                   0.0                   1.0                    6.0    1.50
     Erddruck aus Boden und ständiger Auflast                  13.4                  76.1                  128.2    1.35
          Erddruck aus veränderlicher Auflast                   1.4                   7.9                   18.8    1.35
-                          Wasserdruck hinten                   0.0                  31.3                   26.0    1.20
+                          Wasserdruck hinten                   0.0                  31.2                   26.0    1.20
                             Wasserdruck vorn                   0.0                  -3.2                   -0.9    1.20
                     Auftrieb unter der Sohle                 -77.5                   0.0                   31.3    0.90
              Erdwiderstand vor dem Fuss, R_d                   0.0                 -15.4                    0.0    1.00
@@ -76370,7 +76368,7 @@ Einwirkungen, charakteristisch, und ihre Beiwerte
       Veränderliche Kraft und Moment am Kopf                   0.0                   1.0                    6.0    1.50
     Erddruck aus Boden und ständiger Auflast                  13.4                  76.1                  128.2    1.35
          Erddruck aus veränderlicher Auflast                   1.4                   7.9                   18.8    1.35
-                          Wasserdruck hinten                   0.0                  31.3                   26.0    1.20
+                          Wasserdruck hinten                   0.0                  31.2                   26.0    1.20
                             Wasserdruck vorn                   0.0                  -3.2                   -0.9    1.20
                     Auftrieb unter der Sohle                 -77.5                   0.0                   31.3    1.20
              Erdwiderstand vor dem Fuss, R_d                   0.0                 -15.4                    0.0    1.00
@@ -76410,7 +76408,7 @@ Einwirkungen, charakteristisch, und ihre Beiwerte
       Veränderliche Kraft und Moment am Kopf                   0.0                   1.0                    6.0    1.50
     Erddruck aus Boden und ständiger Auflast                  13.4                  76.1                  128.2    1.35
          Erddruck aus veränderlicher Auflast                   1.4                   7.9                   18.8    1.35
-                          Wasserdruck hinten                   0.0                  31.3                   26.0    1.05
+                          Wasserdruck hinten                   0.0                  31.2                   26.0    1.05
                             Wasserdruck vorn                   0.0                  -3.2                   -0.9    1.05
                     Auftrieb unter der Sohle                 -77.5                   0.0                   31.3    1.05
              Erdwiderstand vor dem Fuss, R_d                   0.0                 -15.4                    0.0    0.00
@@ -76447,7 +76445,7 @@ Einwirkungen, charakteristisch, und ihre Beiwerte
       Veränderliche Kraft und Moment am Kopf                   0.0                   1.0                    6.0    1.00
     Erddruck aus Boden und ständiger Auflast                  19.7                 112.0                  180.4    1.00
          Erddruck aus veränderlicher Auflast                   1.9                  11.0                   26.2    1.00
-                          Wasserdruck hinten                   0.0                  31.3                   26.0    1.00
+                          Wasserdruck hinten                   0.0                  31.2                   26.0    1.00
                             Wasserdruck vorn                   0.0                  -3.2                   -0.9    1.00
                     Auftrieb unter der Sohle                 -77.5                   0.0                   31.3    1.00
              Erdwiderstand vor dem Fuss, R_d                   0.0                 -15.4                    0.0    0.00
@@ -76483,7 +76481,7 @@ Einwirkungen, charakteristisch, und ihre Beiwerte
       Veränderliche Kraft und Moment am Kopf                   0.0                   1.0                    6.0    1.00
     Erddruck aus Boden und ständiger Auflast                  19.7                 112.0                  180.4    1.00
          Erddruck aus veränderlicher Auflast                   1.9                  11.0                   26.2    1.00
-                          Wasserdruck hinten                   0.0                  31.3                   26.0    1.00
+                          Wasserdruck hinten                   0.0                  31.2                   26.0    1.00
                             Wasserdruck vorn                   0.0                  -3.2                   -0.9    1.00
                     Auftrieb unter der Sohle                 -77.5                   0.0                   31.3    1.00
              Erdwiderstand vor dem Fuss, R_d                   0.0                 -15.4                    0.0    0.00
@@ -78410,7 +78408,7 @@ Querkraft – Wand
 Geschnitten d_v/2 vom Anschnitt und an 8 Stellen weiter aussen; hier die massgebende.
 
 Schnitt durch die Wand, über der Oberseite der Fussplatte   [SIA 262:2025, 4.3.3.2.1]
-    s = 0.1\,\mathrm{m}
+    s = 0.101\,\mathrm{m}
 
 Was jenseits des Schnitts wirkt; positiv, wo es an der Lage «Wand hinten» zieht
                                   Einwirkung  V_k\ [\mathrm{kN/m}]  M_k\ [\mathrm{kNm/m}]  \gamma
@@ -80561,11 +80559,11 @@ Bemessungsspektrum bei T₁ in y   [SIA 261:2020, 16.2.4.1, (33)]
     \begin{aligned}
       S_{d,y}(q = 1) &= 2.5 \cdot \gamma_f \cdot \frac{a_{gd}}{g} \cdot S \cdot \frac{T_C}{T_{1,y} \cdot q} \\
       &= 2.5 \cdot 1.5 \cdot \frac{1.6\,\mathrm{m}/\mathrm{s}^{2}}{10\,\mathrm{m}/\mathrm{s}^{2}} \cdot 1.7 \cdot \frac{0.25\,\mathrm{s}}{1.2\,\mathrm{s} \cdot 1} \\
-      &= 0.213
+      &= 0.212
     \end{aligned}
 
 Ersatzkraft für Abheben und Kippen   [SIA 261:2020, 16.5.1.9]
-    F_{d,y}(q = 1) = S_{d,y}(q = 1) \cdot \sum W = 0.213 \cdot 5800\,\mathrm{kN} = 1233\,\mathrm{kN}
+    F_{d,y}(q = 1) = S_{d,y}(q = 1) \cdot \sum W = 0.212 \cdot 5800\,\mathrm{kN} = 1232\,\mathrm{kN}
 
 Kippmoment für Abheben und Kippen   [SIA 261:2020, 16.5.1.9]
     M_{0,y}(q = 1) = \sum_i F_{d,i} \cdot z_i = 9409\,\mathrm{kNm}
@@ -88145,7 +88143,7 @@ Angaben zur Verbindung
 Was wo wirkt
     Kombination  V_{Ed}\ [\mathrm{kN}]  N_{Ed}\ [\mathrm{kN}]  M in den Stiften [kNm]
     -----------  ---------------------  ---------------------  ----------------------
-    Volle Last                     1.0                  -20.0                    0.16
+    Volle Last                     1.0                  -20.0                    0.15
 
     Nachweis           Bezeichnung               Widerstand                  Einwirkung  \alpha_{eff}
     -----------------  -----------  -----------------------  --------------------------  ------------
@@ -88766,7 +88764,7 @@ Was wo wirkt
     Aufhängebewehrung            Volle Last   F_{h,Rd} = 87.4\,\mathrm{kN}    F_{Ed} = 200.0\,\mathrm{kN}          0.44
     Stäbe unten im Träger        Volle Last   T_{u,Rd} = 98.3\,\mathrm{kN}  T_{u,Ed} = 200.0\,\mathrm{kN}          0.49
     Verankerung der Stäbe unten  Volle Last          l_u = 95\,\mathrm{mm}     l_{b,h} = 780\,\mathrm{mm}          0.12
-[i] Hinweis: 9 Stäbe ⌀10 liegen dicht: zwischen ihnen sind 17 mm frei, es sollen mindestens 20 mm
+[i] Hinweis: 9 Stäbe ⌀10 liegen dicht: zwischen ihnen sind 18 mm frei, es sollen mindestens 20 mm
 sein (SIA 262:2025, 5.2.3.2).
 [!] Warnung: Druck an der Lagerplatte – Volle Last: nicht erfüllt.
 [!] Warnung: Verankerung des Zugbands – Volle Last: nicht erfüllt. Massgebend: im Träger.
@@ -89296,7 +89294,7 @@ Was wo wirkt
     Nachweis                 Bezeichnung                                             Widerstand                                        Einwirkung  \alpha_{eff}
     -----------------------  ------------  ----------------------------------------------------  ------------------------------------------------  ------------
     Stütze am Knoten         Mit Wind                              N_{Rd} = 2640.9\,\mathrm{kN}                       N_{Ed} = 300.0\,\mathrm{kN}          8.80
-    Schub in der Stütze      Wind hebt ab                         V_{S,Rd} = 484.8\,\mathrm{kN}                        V_{Ed} = 56.6\,\mathrm{kN}          8.57
+    Schub in der Stütze      Mit Wind                             V_{S,Rd} = 484.8\,\mathrm{kN}                        V_{Ed} = 56.6\,\mathrm{kN}          8.57
     Steg hinter einem Blech  Wind hebt ab  f_{yd,\text{S355}} = 338\,\mathrm{N}/\mathrm{mm}^{2}  \sigma_{v,Ed} = 23.0\,\mathrm{N}/\mathrm{mm}^{2}         14.70
     Druck von beiden Seiten  Mit Wind                                                         –                                                 –             –
 [i] Hinweis: Druck von beiden Seiten – Mit Wind: Keine Einwirkung → kein Nachweis.
@@ -89493,7 +89491,7 @@ Was wo wirkt
 
     Nachweis                           Bezeichnung                                            Widerstand                                         Einwirkung  \alpha_{eff}
     ---------------------------------  -----------  ----------------------------------------------------  -------------------------------------------------  ------------
-    Kehlnähte                          Mit Wind                  F_{w,Rd} = 1224\,\mathrm{N}/\mathrm{mm}             q_{Ed} = 187.5\,\mathrm{N}/\mathrm{mm}          6.53
+    Kehlnähte                          Volle Last                F_{w,Rd} = 1224\,\mathrm{N}/\mathrm{mm}             q_{Ed} = 187.5\,\mathrm{N}/\mathrm{mm}          6.53
     Schrauben                          Mit Wind                                                    1 = 1                                       \eta = 0.205          4.88
     Lochleibung                        Mit Wind                                                    1 = 1                                       \eta = 0.133          7.51
     Riss und Fliessen neben den Fugen  Mit Wind                            R_{1,Rd} = 469.7\,\mathrm{kN}                       F_{1,Ed} = 60.0\,\mathrm{kN}          7.83
@@ -90933,7 +90931,7 @@ Ersatzkräfte
     Richtung  T_1\ [\mathrm{s}]    S_d  F_d\ [\mathrm{kN}]  M_0\ [\mathrm{kNm}]  F_d(q = 1)\ [\mathrm{kN}]  M_0(q = 1)\ [\mathrm{kNm}]
     --------  -----------------  -----  ------------------  -------------------  -------------------------  --------------------------
     x                     0.050  0.405                2348                17925                       3991                       30470
-    y                     1.200  0.142                 822                 6273                       1233                        9409
+    y                     1.200  0.142                 822                 6273                       1232                        9409
 
     Nachweis              Bezeichnung                        Widerstand                  Einwirkung  \alpha_{eff}
     --------------------  ---------------  ----------------------------  --------------------------  ------------
@@ -90984,7 +90982,7 @@ rechnen.
 [!] Warnung: Verbindung 'Zu nah am Rand': Der Abstand e_2 ist für M20 zu klein: mindestens 25 mm
 (SIA 263:2013, 6.2.6.2, Tabelle 17) → nichts zu rechnen.
 [!] Warnung: Verbindung 'Kein Platz für die Muttern': Die Muttern haben neben dem Steg keinen Platz:
-w muss mindestens 79 mm sein → nichts zu rechnen.
+w muss mindestens 78 mm sein → nichts zu rechnen.
 [!] Warnung: Verbindung 'Ausklinkung zu kurz': Die Ausklinkung muss mindestens 71 mm lang sein,
 damit der IPE 300 vor den Flanschen des IPE 360 bleibt → nichts zu rechnen.
 [!] Warnung: Verbindung 'Muttern auf der Ausrundung': Die Muttern haben neben der Ausrundung keinen

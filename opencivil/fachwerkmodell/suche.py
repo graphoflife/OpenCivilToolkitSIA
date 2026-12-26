@@ -59,6 +59,7 @@ from collections import OrderedDict
 from dataclasses import dataclass
 from typing import ClassVar, Dict, List, Optional, Sequence, Tuple
 
+from opencivil.core.einheiten import glatt
 from opencivil.core.sprache import T
 from opencivil.decke import geometrie as geo
 from opencivil.decke.geometrie import Punkt
@@ -351,8 +352,11 @@ def _in_flucht(knoten: Sequence[Punkt], k: int, s1: Tuple[int, int, float],
 
 
 def _gefasst(knoten: Sequence[Punkt], staebe: Sequence[Tuple[int, int, float]]) -> Fachwerk:
-    """Nur die Knoten, an denen ein Stab hängt, neu gezählt; die Stäbe nach der Grösse ihrer Kraft."""
-    folge = sorted(staebe, key=lambda s: -abs(s[2]))
+    """
+    Nur die Knoten, an denen ein Stab hängt, neu gezählt; die Stäbe nach der
+    Grösse ihrer Kraft, gleich grosse in der Folge von ``staebe``.
+    """
+    folge = sorted(staebe, key=lambda s: -glatt(abs(s[2]), 6))
     platz: Dict[int, int] = {}
     for a, b, _ in folge:
         for k in (a, b):

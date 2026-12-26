@@ -28,7 +28,7 @@ from typing import (
 
 from opencivil.core import latex as tex
 from opencivil.core.berechnung import Ausfuehrung, Berechnung, BerechnungsFehler, Eingaben
-from opencivil.core.einheiten import EINHEITSLOS, Groesse
+from opencivil.core.einheiten import EINHEITSLOS, Groesse, glatt
 from opencivil.core.protokoll import Protokoll, TextBlock, TitelBlock
 from opencivil.core.sprache import T, verbunden
 from opencivil.core.wahl import Wahl
@@ -553,7 +553,7 @@ def massgebend(urteile: Iterable[NachweisUrteil]) -> Optional[NachweisUrteil]:
     nahm den kleinsten Grad, und ein offenes Urteil, Grad null, verdeckte
     dort ein verfehltes.
     """
-    return min(urteile, key=lambda u: (u.stand.rang, u.erfuellungsgrad.si), default=None)
+    return min(urteile, key=lambda u: (u.stand.rang, glatt(u.erfuellungsgrad.si)), default=None)
 
 
 @dataclass(frozen=True)

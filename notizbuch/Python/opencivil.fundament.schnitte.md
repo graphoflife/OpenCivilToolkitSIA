@@ -1,5 +1,5 @@
 ---
-erzeugt: 6a5b951ddb5f
+erzeugt: f45738c01904
 art: modul
 tags: [modul]
 ---
@@ -324,6 +324,7 @@ einspringt – `None`, wo neben der Stütze kein 0.5·d_v Platz bleibt.
 ## Braucht
 
 - [[opencivil.core.ebene]]
+- [[opencivil.core.einheiten]]
 - [[opencivil.durchstanzen.schnitt]]
 - [[opencivil.fundament.geometrie]]
 - [[opencivil.fundament.pressung]]

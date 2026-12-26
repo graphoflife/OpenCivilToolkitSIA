@@ -2,6 +2,7 @@
 
 import math
 import unittest
+from types import SimpleNamespace
 
 from opencivil.core.einheiten import (
     CM2, DIMENSIONSLOS, EINHEITSLOS, GRAD, KG_PRO_M3, KN, KNM, KNM_PRO_M, KN_PRO_M,
@@ -9,6 +10,10 @@ from opencivil.core.einheiten import (
     DimensionsFehler, Dimension, Groesse,
     einheit, empirisch, fest, summe,
 )
+from opencivil.core.sprache import T
+from opencivil.fachwerkmodell.suche import _gefasst
+from opencivil.fundament import schnitte
+from opencivil.verbindungen import nachweise
 
 
 class TestDimension(unittest.TestCase):
@@ -151,6 +156,37 @@ class TestGroesseFormatierung(unittest.TestCase):
         self.assertEqual(fest(-0.06, 1), "-0.1")
         self.assertEqual(Groesse(-0.001, MM).formatiert(2), "0")
         self.assertEqual(Groesse(-1.5, MM).formatiert(2), "-1.5")
+
+    def test_auf_der_grenze_entscheidet_nicht_der_rechner(self):
+        """
+        24.75 auf eine Stelle: ein Rest in der letzten Stelle, den Sinus und
+        Potenz je Rechner anders lassen, zeigte unter Windows eine andere
+        Zahl als unter Linux (2026-12-26, der erste Lauf von Fassung 1.6).
+        """
+        for grenze in (24.75, 20.25, -26.45, 0.125):
+            for zahl in (grenze, math.nextafter(grenze, 100.0), math.nextafter(grenze, -100.0)):
+                self.assertEqual(fest(zahl, 1), fest(grenze, 1))
+                self.assertEqual(T("{x:.1f} kN", x=zahl), f"{fest(grenze, 1)} kN")
+        self.assertEqual(T("{x:.3f}", x=-1e-17), "0.000")
+
+    def test_bei_gleichstand_gilt_das_erste(self):
+        """250/292 und 300/350 sind beide 6/7: welche der Rest der Rechnung kleiner macht, zaehlt nicht."""
+        knapp, kaum = 6 / 7, math.nextafter(6 / 7, 0.0)
+        erste, zweite = (SimpleNamespace(grad=g, vergleich=SimpleNamespace(grad=g), ort=ort)
+                         for g, ort in ((knapp, "unten"), (kaum, "oben")))
+        self.assertIs(schnitte.massgebend([erste, zweite]), erste)
+        self.assertEqual(nachweise.massgebend([erste, zweite]).begruendung, "Massgebend: unten.")
+
+    def test_gleich_grosse_staebe_bleiben_in_ihrer_folge(self):
+        staebe = [(0, 1, 100.0), (1, 2, math.nextafter(100.0, 200.0)), (2, 3, 200.0)]
+        werk = _gefasst([(0.0, 0.0), (1.0, 0.0), (2.0, 0.0), (3.0, 0.0)], staebe)
+        self.assertEqual([round(s[2]) for s in werk.staebe], [200, 100, 100])
+        self.assertEqual(werk.knoten[werk.staebe[1][0]], (0.0, 0.0))
+
+    def test_grosse_zahlen_behalten_ihre_ziffern(self):
+        self.assertEqual(fest(1234567890123.0, 0), "1234567890123")
+        self.assertEqual(fest(123456789012.25, 2), "123456789012.25")
+        self.assertEqual(fest(math.inf, 1), "inf")
 
     def test_latex_mit_einheit(self):
         self.assertEqual(Groesse(16.67, MPA).als_latex(1), r"16.7\,\mathrm{MPa}")

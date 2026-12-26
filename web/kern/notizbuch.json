@@ -14315,6 +14315,7 @@
         "EinheitenFehler",
         "DimensionsFehler",
         "UnbekannteEinheitFehler",
+        "glatt",
         "fest",
         "knapp",
         "Groesse",

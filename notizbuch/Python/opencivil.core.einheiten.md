@@ -1,5 +1,5 @@
 ---
-erzeugt: b44bb15e6ba4
+erzeugt: 8226c4e20785
 art: modul
 tags: [modul]
 ---
@@ -157,6 +157,20 @@ class UnbekannteEinheitFehler(EinheitenFehler)
 ```
 
 Eine Einheit wurde ueber einen unbekannten Namen angefordert.
+
+### glatt
+
+```python
+def glatt(zahl: float, ziffern: int=12) -> float
+```
+
+Eine Zahl auf `ziffern` geltende Ziffern – ohne den Rest, den jedes
+Rechnen in der letzten Stelle laesst.
+
+Sinus und Potenz geben unter Windows, Linux und auf dem Mac dort nicht
+immer dieselbe Ziffer. Wo eine Zahl genau auf einer Grenze liegt –
+24.75 auf eine Stelle, zwei gleich knappe Nachweise –, entschiede sonst
+der Rechner, was dasteht. Mit ihr runden und waehlen alle gleich.
 
 ### fest
 
@@ -464,6 +478,7 @@ print(erg.einheiten)       # {'f_ck': N/mm^2, 'gamma_c': -}
 - `GRAD = Einheit('Grad', DIMENSIONSLOS, math.pi / 180.0, latex='{}^{\\circ}', …`
 - `MRAD = Einheit('mrad', DIMENSIONSLOS, 0.001)` – Tausendstel Radiant – die Drehungen eines Stabwerks.
 - `EINHEITEN = {e.name: e for e in (EINHEITSLOS, PROZENT, PROMILLE, M, DM, CM, MM, K…` – Alle benannten Einheiten, nach Namen auffindbar.
+- `_ZIFFERN = 11` – Mehr geltende Ziffern zeigt [[opencivil.core.einheiten#fest|fest]] genau, wie sie sind.
 
 ## Gebraucht von
 
@@ -484,6 +499,7 @@ print(erg.einheiten)       # {'f_ck': N/mm^2, 'gamma_c': -}
 - [[opencivil.core.nachweis]]
 - [[opencivil.core.protokoll]]
 - [[opencivil.core.rechenwerk]]
+- [[opencivil.core.sprache.text]]
 - [[opencivil.core.vorgaben]]
 - [[opencivil.core.wert]]
 - [[opencivil.decke.aufteilung]]
@@ -506,6 +522,7 @@ print(erg.einheiten)       # {'f_ck': N/mm^2, 'gamma_c': -}
 - [[opencivil.erddruck.herleitung]]
 - [[opencivil.erddruck.werk]]
 - [[opencivil.fachwerkmodell.herleitung]]
+- [[opencivil.fachwerkmodell.suche]]
 - [[opencivil.fachwerkmodell.verfahren]]
 - [[opencivil.fachwerkmodell.werk]]
 - [[opencivil.fundament.bauteil]]
@@ -515,6 +532,7 @@ print(erg.einheiten)       # {'f_ck': N/mm^2, 'gamma_c': -}
 - [[opencivil.fundament.herleitung]]
 - [[opencivil.fundament.konstruktiv]]
 - [[opencivil.fundament.querkraft]]
+- [[opencivil.fundament.schnitte]]
 - [[opencivil.fundament.uebersicht]]
 - [[opencivil.geotechnik.ausmitte]]
 - [[opencivil.geotechnik.boden]]

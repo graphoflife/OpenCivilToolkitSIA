@@ -77,6 +77,7 @@ from functools import lru_cache
 from types import ModuleType
 from typing import Any, Callable, Dict, FrozenSet, List, Mapping, Optional, Sequence, Tuple
 
+from opencivil.core.einheiten import fest
 from opencivil.core.sprache.formen import FORMEN, GESCHLECHTER
 
 #: Die Sprachen des Werkzeugs, je in ihren eigenen Worten -- so stehen sie am
@@ -121,6 +122,10 @@ _GELESEN = _Gelesen()
 #: Breite, ihre Gruppierung, die Stellen mit ihrer und die Art.
 _FORMATANGABE = re.compile(
     r"(?:.?[<>=^])?[-+ ]?z?#?0?\d*[_,]?(?:\.\d+[_,]?)?[bcdeEfFgGnosxX%]?", re.DOTALL)
+
+
+#: Eine feste Stellenzahl, ``.2f``: sie rundet wie jede Zahl, die dasteht (:func:`fest`).
+_STELLEN = re.compile(r"\.(\d+)f")
 
 
 def ist_formatangabe(angabe: str) -> bool:
@@ -175,9 +180,11 @@ def _felder(vorlage: str) -> Tuple[str, ...]:
 def _schlicht(vorlage: str) -> bool:
     """
     Ob ``str.format_map`` die Vorlage allein setzt: jedes Feld ein Name, jede
-    Angabe ohne «|» und ohne Feld darin.
+    Angabe ohne «|», ohne Feld darin und ohne feste Stellen
+    (:data:`_STELLEN`).
     """
-    return all(feld is None or (feld.isidentifier() and "|" not in angabe and "{" not in angabe)
+    return all(feld is None or (feld.isidentifier() and "|" not in angabe and "{" not in angabe
+                                and not _STELLEN.fullmatch(angabe))
                for _, feld, _, angabe in _zerlegt(vorlage))
 
 
@@ -349,7 +356,8 @@ def _feld(wert: Any, umwandlung: Optional[str], angabe: str, sprache: str,
     gewaehlt = _wahlwort(wert)
     if umwandlung:
         wert = _FORMATIERER.convert_field(wert, umwandlung)
-    text = format(wert, angabe)
+    stellen = _STELLEN.fullmatch(angabe) if isinstance(wert, float) else None
+    text = fest(wert, int(stellen[1])) if stellen else format(wert, angabe)
     # In der Prüfsprache sichtbar, was eine Wahl als Wort einsetzt: «unten»
     # aus einer Zugseite bliebe in jeder Sprache deutsch (bis 2026-12-17 in
     # «traction unten»). Die Sprachprobe zählt es als deutsch.

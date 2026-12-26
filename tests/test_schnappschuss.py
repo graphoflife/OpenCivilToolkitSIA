@@ -22,6 +22,7 @@ Der Schnappschuss ist kein Ersatz für die Einzeltests: er sagt, *dass* sich
 etwas geändert hat, nicht ob es richtig ist. Aber er lässt nichts durch.
 """
 
+import difflib
 import functools
 import math
 import re
@@ -49,6 +50,9 @@ SPRACHEN = ("en", "fr", "it")
 #: schmalen Fenster oder in einer Pipe bricht der Fliesstext anders um, und
 #: ein Bytevergleich verglichen dann die Fenstergrösse statt der Rechnung.
 BREITE = 100
+
+#: So viele Zeilen Unterschied nennt die Meldung selbst.
+ZEILEN = 24
 
 
 def projekte() -> dict:
@@ -265,6 +269,10 @@ class TestSchnappschuss(unittest.TestCase):
                 # eine Meldung mit 2000 Zeilen Unterschied hilft niemandem.
                 ist_datei = soll_datei.with_suffix(soll_datei.suffix + ".ist")
                 ist_datei.write_text(ist, encoding="utf-8")
+                # Die ersten Zeilen hier: auf einem Rechner von GitHub kommt
+                # niemand an die Datei daneben.
+                zeilen = [z[:200] for z in difflib.unified_diff(
+                    soll.split("\n"), ist.split("\n"), "Soll", "Ist", lineterm="", n=0)]
                 self.fail(
                     f"Der Bericht hat sich geändert.\n"
                     f"  Soll: {soll_datei}\n"
@@ -272,7 +280,8 @@ class TestSchnappschuss(unittest.TestCase):
                     f"Ansehen mit `diff {soll_datei} {ist_datei}`.\n"
                     f"War die Änderung gewollt: "
                     f"`python3 -m tests.test_schnappschuss --uebernehmen`, "
-                    f"dann im git-Diff prüfen, was sich bewegt hat.")
+                    f"dann im git-Diff prüfen, was sich bewegt hat.\n"
+                    + "\n".join(zeilen[:ZEILEN]))
 
 
 if __name__ == "__main__":

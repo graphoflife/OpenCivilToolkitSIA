@@ -894,7 +894,7 @@ Versatz: Moment der Querkraftanteile um den Schwerpunkt
     \Delta T = \sum_i V_i \cdot r_i = 0\,\mathrm{kNm}
 
 Was die Zellen tragen
-    T_{Zellen} = T_{Ed} - \Delta T = 0\,\mathrm{kNm} - \left(0\,\mathrm{kNm}\right) = 0\,\mathrm{kNm}
+    T_{Zellen} = T_{Ed} - \Delta T = 0\,\mathrm{kNm} - 0\,\mathrm{kNm} = 0\,\mathrm{kNm}
 
 Umlauf-Schubfluss der Zellen (Bredt)
     Zelle    A_k\ [\mathrm{mm}^2]  q_k\ [\mathrm{kN/m}]
@@ -1807,7 +1807,7 @@ Kombination «GZT»
 1.35 · Eigengewicht + 1.35 · Auflast + 1.5 · Wind
 
 Lastvektor (kN, kNm) und Lösung (m, rad)
-    \mathbf{F} = \begin{bmatrix} 9.000 \\ -105.3 \\ -93.22 \\ 0 \\ -105.3 \\ 99.23 \\ 0 \\ 0 \end{bmatrix} \qquad \mathbf{x} = \mathbf{K}^{-1} \cdot \mathbf{F} = \begin{bmatrix} 0.005451 \\ -1.386 \cdot 10^{-4} \\ -0.001668 \\ 0.005451 \\ -1.398 \cdot 10^{-4} \\ 0.001653 \\ -0.001363 \\ -0.001363 \end{bmatrix}
+    \mathbf{F} = \begin{bmatrix} 9.000 \\ -105.3 \\ -93.22 \\ 0 \\ -105.3 \\ 99.22 \\ 0 \\ 0 \end{bmatrix} \qquad \mathbf{x} = \mathbf{K}^{-1} \cdot \mathbf{F} = \begin{bmatrix} 0.005451 \\ -1.386 \cdot 10^{-4} \\ -0.001668 \\ 0.005451 \\ -1.398 \cdot 10^{-4} \\ 0.001653 \\ -0.001363 \\ -0.001363 \end{bmatrix}
 
 Verschiebungen der Knoten
     Knoten  u_x\ [\mathrm{mm}]  u_z\ [\mathrm{mm}]  \varphi\ [\mathrm{mrad}]
@@ -14917,7 +14917,7 @@ Schnitt durch die Fussplatte, vor der Vorderseite der Wand
 Was jenseits des Schnitts wirkt; positiv, wo es an der Lage «Fussplatte unten» zieht
                             Einwirkung  V_k\ [\mathrm{kN/m}]  M_k\ [\mathrm{kNm/m}]  \gamma
     ----------------------------------  --------------------  ---------------------  ------
-                Gewicht der Fussplatte                  -7.0                   -2.4    1.35
+                Gewicht der Fussplatte                  -7.0                   -2.5    1.35
          Boden auf der Fussplatte vorn                  -9.0                   -3.1    1.35
     Pressung unter der Sohle, bemessen                 101.3                   36.3    1.00
 
