@@ -1,0 +1,2 @@
+sha256 d0ea9143e8cd1612a762f0f03ce716cb46a9e73669b0e298fcf7aa762b6f6bca
+1 × datenfassung = 50

@@ -1,0 +1,8 @@
+sha256 8e959c0aac3f357531ff03d7e9e5f207bd8833b5a801031bb6069d7fcfb1d731
+1 × datenfassung = 50
+173 × projekte[].verbindungen[].freierknoten.f_uE = 510.0
+173 × projekte[].verbindungen[].freierknoten.gehalten.ende = "anfang"
+173 × projekte[].verbindungen[].freierknoten.gehalten.teil = ""
+173 × projekte[].verbindungen[].freierknoten.last.ende = "ende"
+173 × projekte[].verbindungen[].freierknoten.last.teil = ""
+173 × projekte[].verbindungen[].freierknoten.last.weg = 0.0

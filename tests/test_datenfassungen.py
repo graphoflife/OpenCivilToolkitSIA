@@ -7,8 +7,9 @@ ist eine neue Datenfassung mit ihrem Uebergang faellig, und der Test sagt,
 was sich geaendert hat. Im Archiv, ``tests/datenfassungen/archiv/<n>/``,
 liegen Dateien jeder Datenfassung: jede geht auf, baut und behaelt jeden
 Wert. Wie eine aus einer aelteren aufgeht, steht unter
-``tests/datenfassungen/hochgebracht/<n>/``, was das Oeffnen an ihr
-anpasst, in ``tests/datenfassungen/angepasst.txt``. Eine Datei ohne
+``tests/datenfassungen/hochgebracht/<n>/``: was das Oeffnen ihr hinzufuegt
+oder an ihr aendert, und eine Pruefsumme des Ganzen (:func:`festgehalten`).
+Die Saetze dazu stehen in ``tests/datenfassungen/angepasst.txt``. Eine Datei ohne
 Nummer, von vor der ersten, geht seit der Datenfassung 2 nicht mehr auf
 (Benutzer, 2026-12-17): bis dahin lag im Archiv auch eine echte.
 
@@ -21,11 +22,15 @@ Die hochgebrachten Dateien und ``angepasst.txt`` schreibt es neu: vorher
 lesen, was der Test als geaendert meldet (``angepasst.txt.ist``).
 """
 
+import difflib
+import hashlib
 import json
+import re
 import sys
 import unittest
+from collections import Counter
 from pathlib import Path
-from typing import Any, Dict, Iterator, List, Tuple
+from typing import Any, Dict, Iterator, List, Optional, Tuple
 
 from opencivil.projekt import Mappe, Projekt, ProjektFehler
 from opencivil.projekt.beispiele_einfach import einfache
@@ -64,7 +69,7 @@ def alte_archivdateien() -> List[Tuple[int, Path]]:
 
 def hochgebracht(fassung: int, datei: Path) -> Path:
     """Wo festgehalten ist, wie die Datei ``datei`` der Datenfassung ``fassung`` heute aufgeht."""
-    return HOCHGEBRACHT / str(fassung) / datei.name
+    return HOCHGEBRACHT / str(fassung) / f"{datei.stem}.txt"
 
 
 def roh(datei: Path) -> Any:
@@ -91,6 +96,35 @@ def blaetter(daten: Any, pfad: str = "") -> Iterator[Tuple[str, Any]]:
             yield from blaetter(wert, f"{pfad}[{i}]")
     else:
         yield pfad, daten
+
+
+def wohin(fassung: int, pfad: str) -> Optional[str]:
+    """Wo der Wert an ``pfad`` einer Datei der Datenfassung ``fassung`` heute steht -- ``None``: nirgends mehr."""
+    for uebergang in UEBERGAENGE[fassung:]:
+        pfad = uebergang.wohin(pfad)
+        if pfad is None:
+            return None
+    return pfad
+
+
+def festgehalten(fassung: int, alt: Any, neu: Any) -> str:
+    """
+    Wie ``neu`` aus der Datei ``alt`` der Datenfassung ``fassung`` hervorging.
+
+    Zuerst die Pruefsumme von ``neu``: sie aendert sich mit jedem Wert, jeder
+    leeren Liste und jedem Platz. Darunter, woran man es liest: jeder Wert,
+    der in ``alt`` nicht oder anders steht, ohne seine Nummern in den Listen
+    und darum je einmal, mit seiner Anzahl. Was gleich blieb, steht in ``alt``
+    (``test_jeder_wert_bleibt``). Bis 2026-12-30 lag hier je Datei ``neu`` als
+    Ganzes: 70 MB, die jede Datenfassung neu schrieb.
+    """
+    text = json.dumps(neu, ensure_ascii=False, sort_keys=True)
+    vorher = {wohin(fassung, pfad): wert for pfad, wert in blaetter(alt)}
+    fehlt, nummer = object(), re.compile(r"\[\d+\]")
+    anders = Counter(f"{nummer.sub('[]', pfad)} = {json.dumps(wert, ensure_ascii=False)}"
+                     for pfad, wert in blaetter(neu) if vorher.get(pfad, fehlt) != wert)
+    return "".join([f"sha256 {hashlib.sha256(text.encode('utf-8')).hexdigest()}\n",
+                    *(f"{zahl} × {zeile}\n" for zeile, zahl in sorted(anders.items()))])
 
 
 def beispiele() -> Mappe:
@@ -192,10 +226,7 @@ class TestArchiv(unittest.TestCase):
             for pfad, wert in blaetter(roh(datei)):
                 if pfad == "datenfassung":
                     continue
-                for uebergang in UEBERGAENGE[fassung:]:
-                    pfad = uebergang.wohin(pfad)
-                    if pfad is None:
-                        break
+                pfad = wohin(fassung, pfad)
                 if pfad is None:
                     continue
                 jetzt = neu.get(pfad, "(fehlt)")
@@ -217,17 +248,17 @@ class TestArchiv(unittest.TestCase):
                 ziel = hochgebracht(fassung, datei)
                 self.assertTrue(ziel.exists(), f"Noch nicht festgehalten: {ziel} – "
                                                f"python3 -m tests.test_datenfassungen --uebernehmen")
-                soll, ist = roh(ziel), als_json(self.geoeffnet[datei][0].als_dict())
+                ist = festgehalten(fassung, roh(datei), als_json(self.geoeffnet[datei][0].als_dict()))
+                soll = ziel.read_text(encoding="utf-8")
                 if ist == soll:
                     continue
-                vorher, nachher = dict(blaetter(soll)), dict(blaetter(ist))
-                anders = [f"weg:    {p}" for p in vorher if p not in nachher]
-                anders += [f"neu:    {p}" for p in nachher if p not in vorher]
-                anders += [f"anders: {p}: {vorher[p]!r} → {nachher[p]!r}"
-                           for p in nachher if p in vorher and vorher[p] != nachher[p]]
+                anders = [zeile for zeile in difflib.unified_diff(soll.splitlines()[1:], ist.splitlines()[1:],
+                                                                  lineterm="", n=0)
+                          if not zeile.startswith(("---", "+++", "@@"))]
                 self.fail(
                     f"\n{datei.relative_to(ARCHIV)} geht anders auf als festgehalten:\n  "
-                    + ("\n  ".join(anders[:40]) if anders else "(nur leere Listen oder Felder)")
+                    + ("\n  ".join(anders[:40]) if anders else "(dieselben Werte an anderen Plätzen, oder nur leere "
+                                                             "Listen und Felder)")
                     + ("\n  …" if len(anders) > 40 else "")
                     + "\nGewollt – etwa mit einer neuen Datenfassung –, dann python3 -m "
                       "tests.test_datenfassungen --uebernehmen. Sonst deutet der Code von heute "
@@ -311,8 +342,7 @@ def uebernehmen() -> None:
         ziel = hochgebracht(fassung, alt)
         ziel.parent.mkdir(parents=True, exist_ok=True)
         mappe, _ = Mappe.oeffnen(roh(alt))
-        ziel.write_text(json.dumps(mappe.als_dict(), indent=2, ensure_ascii=False) + "\n",
-                        encoding="utf-8")
+        ziel.write_text(festgehalten(fassung, roh(alt), als_json(mappe.als_dict())), encoding="utf-8")
         print(f"festgehalten: {ziel}")
     ANGEPASST.write_text(angepasst_als_text(), encoding="utf-8")
     ANGEPASST.with_name(ANGEPASST.name + ".ist").unlink(missing_ok=True)

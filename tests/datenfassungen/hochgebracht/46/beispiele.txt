@@ -1,0 +1,26 @@
+sha256 7b54a45c1a37519497c09385fe0259543326fe2b8b938eb18b8e894e986c1a08
+1 × datenfassung = 50
+143 × projekte[].verbindungen[].einspannung.vom_knoten.knoten = ""
+143 × projekte[].verbindungen[].einspannung.vom_knoten.z = -500.0
+143 × projekte[].verbindungen[].freierknoten.f_uE = 510.0
+143 × projekte[].verbindungen[].freierknoten.gehalten.ende = "anfang"
+143 × projekte[].verbindungen[].freierknoten.gehalten.teil = ""
+143 × projekte[].verbindungen[].freierknoten.last.ende = "ende"
+143 × projekte[].verbindungen[].freierknoten.last.teil = ""
+143 × projekte[].verbindungen[].freierknoten.last.weg = 0.0
+143 × projekte[].verbindungen[].rohranschluss.a = 5.0
+143 × projekte[].verbindungen[].rohranschluss.a_R = 3.0
+143 × projekte[].verbindungen[].rohranschluss.alpha = 45.0
+143 × projekte[].verbindungen[].rohranschluss.b_K = 180.0
+143 × projekte[].verbindungen[].rohranschluss.e_N = 0.0
+143 × projekte[].verbindungen[].rohranschluss.f_uE = 510.0
+143 × projekte[].verbindungen[].rohranschluss.g = 80.0
+143 × projekte[].verbindungen[].rohranschluss.l_K = 340.0
+143 × projekte[].verbindungen[].rohranschluss.l_S = 160.0
+143 × projekte[].verbindungen[].rohranschluss.rohr = "RRW 100 x 100 x 5"
+143 × projekte[].verbindungen[].rohranschluss.s_R = 14.0
+143 × projekte[].verbindungen[].rohranschluss.seite = "lang"
+143 × projekte[].verbindungen[].rohranschluss.t = 12.0
+143 × projekte[].verbindungen[].stahlknoten.stuetzenende = "durch"
+143 × projekte[].verbindungen[].stuetzenfuss.vom_knoten.knoten = ""
+143 × projekte[].verbindungen[].stuetzenfuss.vom_knoten.z = -500.0

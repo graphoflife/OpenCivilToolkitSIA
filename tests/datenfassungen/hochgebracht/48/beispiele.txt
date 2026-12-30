@@ -1,0 +1,12 @@
+sha256 48900d6fcc8abecc5a49fbc5ba70ef3417ef5e6f7c7c6685d2be98af1315b3c8
+1 × datenfassung = 50
+161 × projekte[].verbindungen[].einspannung.vom_knoten.knoten = ""
+161 × projekte[].verbindungen[].einspannung.vom_knoten.z = -500.0
+161 × projekte[].verbindungen[].freierknoten.f_uE = 510.0
+161 × projekte[].verbindungen[].freierknoten.gehalten.ende = "anfang"
+161 × projekte[].verbindungen[].freierknoten.gehalten.teil = ""
+161 × projekte[].verbindungen[].freierknoten.last.ende = "ende"
+161 × projekte[].verbindungen[].freierknoten.last.teil = ""
+161 × projekte[].verbindungen[].freierknoten.last.weg = 0.0
+161 × projekte[].verbindungen[].stuetzenfuss.vom_knoten.knoten = ""
+161 × projekte[].verbindungen[].stuetzenfuss.vom_knoten.z = -500.0

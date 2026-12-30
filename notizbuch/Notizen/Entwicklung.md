@@ -7,6 +7,22 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-30 · Wie eine alte Datei aufgeht, steht als Änderung da
+
+`tests/datenfassungen/hochgebracht/` hielt je Datei des Archivs das ganze Ergebnis des
+Öffnens fest: 49 Dateien, 70 MB, und jede neue Datenfassung schrieb alle neu. Jetzt steht je
+Datei eine Prüfsumme da und darunter jeder Wert, der beim Öffnen dazukam oder sich änderte, je
+einmal mit seiner Anzahl: zusammen 0.6 MB, und im Vergleich von Git liest man, was eine
+Datenfassung an alten Dateien ändert.
+
+- **So scharf wie vorher:** die Prüfsumme merkt jeden Wert, jeden vertauschten Platz und jede
+  leere Liste. Geprüft mit absichtlichen Fehlern an allen 49 Dateien; und aus den alten Kopien
+  ergab sich dasselbe wie aus dem Öffnen heute.
+- **Weniger sagt der Test**, wenn nur Plätze vertauscht sind: dann nennt er keinen Wert, nur
+  dass etwas anders ist. Das Archiv selbst bleibt ganz, es sind die echten alten Dateien.
+
+---
+
 ## 2026-12-30 · Eine Verbindungsart steht an einem Ort
 
 Eine neue Art hiess bisher: ihr Modul, und dazu je eine Zeile in sieben Listen – Klasse,
