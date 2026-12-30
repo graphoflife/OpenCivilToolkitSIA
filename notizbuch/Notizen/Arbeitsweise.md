@@ -247,6 +247,10 @@ die Marke wieder löschen.
 - Jede Regel steht an genau einer Stelle.
 - Die Oberfläche rechnet nichts, was in eine Rechnung eingeht.
 - Die Zahlen des Benutzers werden nie still umgedeutet.
+- Eine Zahl, die dasteht, rundet `fest`, auch über `T("{x:.1f}", …)`; wer das
+  Massgebende aus fast gleichen Werten wählt, vergleicht mit `glatt`. Sonst
+  entscheidet die letzte Stelle des Rechners, und unter Windows steht etwas
+  anderes da als unter Linux (2026-12-26).
 - Ein Bruchfeld (Balkensystem analytisch) legt seine Zahl gekürzt ab:
   «0.25» steht danach als «1/4» da, «inf» als «∞» – derselbe Wert, anders
   geschrieben, kein Umdeuten (2026-12-17).

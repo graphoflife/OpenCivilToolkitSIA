@@ -7,6 +7,20 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-26 · Fassung 1.6
+
+Vom Benutzer freigegeben am 2026-12-26 («mache neue fassung», nach dem Lesen von «Was ist
+neu» «ja»): die App «Verbindungen» mit 33 Arten, die Lastkombinationen, die sich selbst
+bilden, die Umhüllenden und drei Korrekturen. «Was ist neu» in vier Sprachen,
+`fassungen/1.6.md`, je elf Sätze. Die Datenfassung ist 50.
+
+- **Der erste Lauf scheiterte unter Windows** an der letzten Ziffer einiger Zahlen im
+  Bericht (nächster Eintrag). Der zweite war auf allen vier Systemen grün.
+- **Die Seite im Netz** steht seit dem 2026-12-30 auf 1.6: die Sitzung endete, bevor der
+  zweite Lauf fertig war, und den Zweig `freigabe` schiebt niemand von selbst.
+
+---
+
 ## 2026-12-26 · Auf der Grenze entscheidet nicht mehr der Rechner
 
 Der erste Lauf der Freigabe 1.6 scheiterte unter Windows, und nur dort: im Bericht des

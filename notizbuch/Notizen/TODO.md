@@ -167,14 +167,11 @@ Die alte Liste mit allem Erledigten steht in git:
 - [ ] **Zahlen genau auf der Hälfte.** 26.45 kN steht im Bericht als 26.4:
       gerundet wird die Zahl, wie der Rechner sie hält, und das ist
       26.4499…; 20.25 hält er genau, dort geht es zur geraden Ziffer, 20.2.
-      Bis 2026-12-03 stand 26.5 und 20.3, weil die Rechnung ein wenig
-      darüber lag; seit dem Gleichungslöser mit `math.sumprod` liegt sie
-      genauer (Lagerkräfte im Prüfprojekt). Von Hand schreibt man 26.5 und
-      20.3. Gerundet wird an vielen Stellen (`:.1f` und ähnlich), nicht an
-      einer. Vorschlag: eine Funktion, die wie von Hand rundet – die Hälfte
-      nach oben, von der kürzesten Schreibweise der Zahl aus –, überall
-      genommen, als eigener Schritt. Vorläufig: wie bisher. Am
-      2026-12-03 zur Wahl gestellt und nicht gewählt.
+      Von Hand schreibt man 26.5 und 20.3. Seit dem 2026-12-26 steht auf
+      jedem System dasselbe da, und fast jede Zahl rundet an einer Stelle
+      (`fest` in `opencivil/core/einheiten.py`): wie von Hand zu runden wäre
+      nun ein kleiner Schritt. Vorläufig: wie bisher. Am 2026-12-03 zur
+      Wahl gestellt und nicht gewählt.
 
 - [ ] **Was ein neues Fundament sonst rot zeigt:** der Streifen mit den
       Stäben des Kerns, quer ⌀12 @ 150 und längs ⌀10 @ 200 bei
@@ -534,6 +531,11 @@ Je App zuerst ein Plan, den der Benutzer freigibt (2026-12-22).
       beim Beenden unter Last, etwa ein Faden, der noch schreibt, während
       Python endet. Vorschlag: beobachten; kommt es wieder, die Ausgabe des
       Programms in der Meldung des Tests zeigen. Vorläufig: so.
+
+- [ ] **Balkensystem: wo ein Grösstwert steht, der null ist.** Trägt ein Stab
+      keine Normalkraft, nennt die Tabelle «Extremwerte» trotzdem eine
+      Stelle, etwa x = 0.42 m, und welche, hängt an der Rundung. Gefunden
+      am 2026-12-26; falsch ist nichts. Vorschlag: bei null der Stabanfang.
 
 - [ ] **Erdbeben: der Name eines neuen Geschosses.** «+ Geschoss» nennt es
       «Geschoss n» mit der ersten freien Zahl, wie einen Lastfall. Heissen
