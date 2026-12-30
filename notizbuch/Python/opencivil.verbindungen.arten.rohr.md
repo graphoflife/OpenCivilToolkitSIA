@@ -1,5 +1,5 @@
 ---
-erzeugt: 8c86333e340e
+erzeugt: 71fd9c0c9492
 art: modul
 tags: [modul]
 ---
@@ -184,6 +184,7 @@ class Rohranschluss(Verbindung)
 Ein geschlitztes Rohr an einem Knotenblech – `stoffe` je Rolle: `stab`, `blech`, `tragend`.
 
 - `WAS = T('Rohr an Knotenblech')`
+- `HILFE = HILFE`
 - `VORGABEN = VORGABEN`
 - `FORM = Form`
 - `AM_KNOTEN = True`
@@ -223,11 +224,18 @@ def form_schreiben(self, b: Verbindungsbefund, e: Eingaben, p: Protokoll, w: Zwi
 
 Das Rohr, wie breit das Blech trägt, und was an der Naht ankommt.
 
+#### Rohranschluss.legende
+
+```python
+def legende(self, b: Verbindungsbefund) -> List[str]
+```
+
 
 ## Konstanten
 
 - `VORSTAND = 0.005` – Wie weit das Blech neben Rohr und Naht mindestens vorsteht, m (nach Vorgabe, nicht nachgeschlagen).
 - `VORGABEN = (Gruppe(T('Schlitz und Nähte'), _schlitz), Gruppe(T('Knotenblech und …` – Die Zahlen des Anschlusses.
+- `HILFE = {'rohr': {'zeilen': [[T('Reihe'), T('Rechteckrohre warm- oder kaltgef…` – Die Hilfe je Kapitel ihrer Maske.
 
 ## Braucht
 
@@ -245,6 +253,7 @@ Das Rohr, wie breit das Blech trägt, und was an der Naht ankommt.
 - [[opencivil.verbindungen.bausteine]]
 - [[opencivil.verbindungen.bauteil]]
 - [[opencivil.verbindungen.gruppe]]
+- [[opencivil.verbindungen.hilfe]]
 - [[opencivil.verbindungen.mittel.kehlnaht]]
 - [[opencivil.verbindungen.nachweise]]
 - [[opencivil.verbindungen.nachweise_knotenblech]]

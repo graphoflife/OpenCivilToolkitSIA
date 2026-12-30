@@ -21,16 +21,19 @@ from types import SimpleNamespace
 from typing import Any, Callable, List, Mapping, Optional
 
 from opencivil.core.berechnung import Eingaben
+from opencivil.core.einheiten import MM
+from opencivil.core.latex import zahlformel
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.sprache import T, beschriftung, normstelle
 from opencivil.core.vorgaben import Feld, Gruppe
 from opencivil.core.wahl import Wahl
 from opencivil.material.holz import Holzart
-from opencivil.verbindungen import nachweise_nagel as am_holz
+from opencivil.verbindungen import hilfe, nachweise_nagel as am_holz
 from opencivil.verbindungen.arten import holz_bild, laschenstoss
 from opencivil.verbindungen.arten.genagelt import GenagelteForm, MitNaegeln, nagelfelder
 from opencivil.verbindungen.arten.holzende import TOLERANZ, Holzverbindung, regelfelder
 from opencivil.verbindungen.bausteine import Bausteine
+from opencivil.verbindungen.legende import am_meisten
 from opencivil.verbindungen.mittel import nagel
 from opencivil.verbindungen.mittel.nagel import Bohrung, Drahtgroesse, Nagel, Nagelart, Nagellaschen
 from opencivil.verbindungen.raumbild import Raumbild
@@ -106,10 +109,68 @@ class Form(GenagelteForm, laschenstoss.Form):
         return holz_bild.raum_laschen(self, tief=self.eindringung)
 
 
+#: Die Hilfe je Kapitel ihrer Maske.
+HILFE = {
+    "holz": {
+        "zeilen": [
+            [T("Mitte des Stosses"), T("dort gelten V, N und M. Bis zu den Nägeln kommt das Moment "
+                                       "V · z dazu. Gerechnet ist eine Seite, die andere ist "
+                                       "gleich")],
+            *hilfe.HOLZENDE["zeilen"][1:],
+        ],
+    },
+    "laschen": {
+        "zeilen": [
+            [T("Was"), T("zwei gleiche Laschen aus Holz, so hoch wie der Stab, je eine auf jeder "
+                         "Seite. Jede bekommt die Hälfte")],
+            [T("Üblich"), T("mindestens 9 Nageldurchmesser dick, sonst tragen die Nägel weniger. "
+                            "Unter Zug braucht es oft mehr: die Nägel ziehen an der Innenseite der "
+                            "Lasche und biegen sie")],
+        ],
+    },
+    "naegel": {
+        "zeilen": [
+            [T("Was"), T("auf jeder Seite gleich viele, an denselben Stellen. Reihen und Spalten "
+                         "gelten je Lasche und je Seite des Stosses")],
+            [T("Länge"), T("die Lasche und mindestens 9 Durchmesser im Stab. Zu lange kommen denen der "
+                           "anderen Seite zu nahe")],
+            [T("Schaft"), T("mit Rillen trägt ein Nagel ohne Vorbohrung längs der Faser etwas mehr, "
+                            "vorgebohrt etwas weniger")],
+            hilfe.VORGEBOHRT,
+            [T("Hintereinander"), T("mehrere in einer Reihe tragen je weniger, darum hilft eine "
+                                    "Reihe mehr als eine Spalte mehr")],
+        ],
+    },
+    "abstaende": {
+        "zeilen": [
+            [T("Eigene Abstände"), T("dürfen kleiner sein als die üblichen, aber nicht kleiner "
+                                     "als die Mindestabstände: ein zu kleiner steht im Bild "
+                                     "rot")],
+            ["a_1", T("längs der Faser, von Nagel zu Nagel")],
+            ["a_2", T("quer zur Faser, von Reihe zu Reihe")],
+            ["a_3", T("bis zum Hirnholz. Reissen die Blöcke mit den Nägeln aus, hilft hier am "
+                      "meisten")],
+            hilfe.STIFTABSTAENDE["zeilen"][-1],
+        ],
+    },
+    "kombinationen": {
+        "zeilen": [
+            [T("Was"), T("je Kombination die Bemessungswerte in der Mitte des Stosses")],
+            ["V", T("die Querkraft, positiv, wenn sie mit dem Hebelarm z Zug unten macht")],
+            ["N", T("die Normalkraft, Zug ist positiv. Auch ein Druck geht ganz über die Nägel, "
+                    "nicht von Stab zu Stab")],
+            ["M", T("ein Moment, positiv mit Zug unten")],
+            hilfe.KOMBINATIONEN_AM_HOLZ["zeilen"][-1],
+        ],
+    },
+}
+
+
 class Nagelstoss(MitNaegeln, Holzverbindung):
     """Ein Stab zwischen zwei genagelten Laschen -- ``stoffe`` wie beim Laschenstoss."""
 
     WAS = T("Genagelte Laschen")
+    HILFE = HILFE
     WAHLEN = (*Holzverbindung.WAHLEN, "bohrung", "nagelart")
     VORGABEN = (*VORGABEN_NAEGEL, *VORGABEN_ANSCHLUSS)
     FORM = Form
@@ -141,3 +202,14 @@ class Nagelstoss(MitNaegeln, Holzverbindung):
                 T("Die Nägel sind ohne Vorbohrung eingeschlagen, rechtwinklig zur Faser, und haben "
                   "mindestens 600 N/mm² Zugfestigkeit ({stelle}). Dass die Stäbe aufeinander drücken, "
                   "zählt nicht.", stelle=stelle))
+
+    def legende(self, b: Verbindungsbefund) -> List[str]:
+        f = b.form
+        saetze = [T("Gezeigt ist die rechte Hälfte des Stosses. Der Hebelarm von seiner Mitte zu den "
+                    "Nägeln ist {z}. Ein Nagel steckt {s} tief im Stab.",
+                    z=zahlformel("z", f.z, MM, f.z_stellen), s=zahlformel("s", f.eindringung, MM, 0))]
+        werte = am_meisten(self, b, lambda w: w.holz)
+        if werte:
+            saetze.append(T("Am meisten bekommen die zwei Nägel einer Stelle in «{name}»: {F}, mit "
+                            "{M} in allen auf einer Seite.", **werte))
+        return saetze

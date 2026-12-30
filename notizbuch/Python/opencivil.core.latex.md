@@ -1,5 +1,5 @@
 ---
-erzeugt: 1a5fc2dc0453
+erzeugt: 9e4219b51729
 art: modul
 tags: [modul]
 ---
@@ -114,6 +114,22 @@ def formeltext(teile: Sequence[str], trenner: str='') -> str
 das Urteil hinter einem Nachweis, `\Rightarrow \text{erfüllt}`. Ein
 f-String oder `join` gaebe gewoehnlichen, deutschen Text. Ohne Satz
 unter den Teilen gewoehnlicher Text.
+
+### masszahl
+
+```python
+def masszahl(si_wert: float, einheit: Einheit, stellen: int) -> str
+```
+
+`Zahl Einheit` in LaTeX, gerundet wie in der Herleitung.
+
+### zahlformel
+
+```python
+def zahlformel(zeichen: str, si_wert: float, einheit: Einheit, stellen: int) -> Mathe
+```
+
+`Zeichen = Zahl Einheit` als Formel – eine Zahl im Satz einer Legende.
 
 ### ohne_namen_im_index
 
@@ -577,28 +593,38 @@ nimmt sie die Zeilenbreite ein, und nur diese Spalten brechen um
 - [[opencivil.verbindungen.arten.betonauflager]]
 - [[opencivil.verbindungen.arten.betonierfuge]]
 - [[opencivil.verbindungen.arten.bewehrungsanschluss]]
+- [[opencivil.verbindungen.arten.druck]]
 - [[opencivil.verbindungen.arten.einspannung]]
 - [[opencivil.verbindungen.arten.fahnenblech]]
 - [[opencivil.verbindungen.arten.freierknoten]]
+- [[opencivil.verbindungen.arten.fuge]]
+- [[opencivil.verbindungen.arten.holz_an_blech]]
 - [[opencivil.verbindungen.arten.holz_beton]]
 - [[opencivil.verbindungen.arten.holzauflager]]
 - [[opencivil.verbindungen.arten.holzende]]
+- [[opencivil.verbindungen.arten.holzstuetze]]
 - [[opencivil.verbindungen.arten.knotenblech]]
 - [[opencivil.verbindungen.arten.koecher]]
 - [[opencivil.verbindungen.arten.konsole]]
+- [[opencivil.verbindungen.arten.laschenstoss]]
+- [[opencivil.verbindungen.arten.lochblech]]
+- [[opencivil.verbindungen.arten.nagelstoss]]
 - [[opencivil.verbindungen.arten.profilstoss]]
 - [[opencivil.verbindungen.arten.rahmenknoten]]
 - [[opencivil.verbindungen.arten.rohr]]
 - [[opencivil.verbindungen.arten.schwelle]]
+- [[opencivil.verbindungen.arten.schwellebeton]]
 - [[opencivil.verbindungen.arten.stahlauflager]]
 - [[opencivil.verbindungen.arten.stahlknoten]]
 - [[opencivil.verbindungen.arten.stirnplatte]]
 - [[opencivil.verbindungen.arten.stuetzenfuss]]
 - [[opencivil.verbindungen.arten.stuetzenstoss]]
 - [[opencivil.verbindungen.arten.versatz]]
+- [[opencivil.verbindungen.arten.vollgewinde]]
 - [[opencivil.verbindungen.arten.winkelanschluss]]
 - [[opencivil.verbindungen.arten.winkelverbinder]]
 - [[opencivil.verbindungen.bauteil]]
+- [[opencivil.verbindungen.legende]]
 - [[opencivil.verbindungen.nachweise_frei]]
 - [[opencivil.verbindungen.nachweise_stahlknoten]]
 - [[opencivil.verbindungen.uebersicht]]
@@ -609,4 +635,6 @@ nimmt sie die Zeilenbreite ein, und nur diese Spalten brechen um
 - [[opencivil.web.fundamentdaten]]
 - [[opencivil.web.grundbruchdaten]]
 - [[opencivil.web.pfahldaten]]
+- [[opencivil.web.schneewinddaten]]
 - [[opencivil.web.setzungsdaten]]
+- [[opencivil.web.stuetzmauerdaten]]

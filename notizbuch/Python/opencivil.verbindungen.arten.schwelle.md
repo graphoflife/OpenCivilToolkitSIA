@@ -1,5 +1,5 @@
 ---
-erzeugt: 3af9b9bc6102
+erzeugt: 70f30d7cc73a
 art: modul
 tags: [modul]
 ---
@@ -87,6 +87,7 @@ class Schwelle(Druckverbindung)
 Eine Stütze (`holz`) auf einer Schwelle (`holz_2`).
 
 - `WAS = T('Stütze auf Schwelle')`
+- `HILFE = HILFE`
 - `VORGABEN = VORGABEN`
 - `FORM = Form`
 - `NACHWEISE = (Querdruck,)`
@@ -110,6 +111,7 @@ def lage_schreiben(self, f: Form, p: Protokoll) -> None
 ## Konstanten
 
 - `VORGABEN = (Gruppe(T('Stütze'), _stuetze), Gruppe(T('Schwelle'), _schwelle, nach…`
+- `HILFE = {'stuetze': {'zeilen': [[T('Stirn'), T('die Stütze drückt mit ihrer S…` – Die Hilfe je Kapitel ihrer Maske.
 
 ## Braucht
 
@@ -120,6 +122,7 @@ def lage_schreiben(self, f: Form, p: Protokoll) -> None
 - [[opencivil.verbindungen.arten.druck]]
 - [[opencivil.verbindungen.arten.druck_bild]]
 - [[opencivil.verbindungen.bauteil]]
+- [[opencivil.verbindungen.hilfe]]
 - [[opencivil.verbindungen.mittel.querdruck]]
 - [[opencivil.verbindungen.nachweise_druck]]
 - [[opencivil.verbindungen.raumbild]]
@@ -130,4 +133,3 @@ def lage_schreiben(self, f: Form, p: Protokoll) -> None
 - [[opencivil.projekt.verbindung_holz]]
 - [[opencivil.verbindungen.arten]]
 - [[opencivil.verbindungen.arten.druck_bild]]
-- [[opencivil.web.verbindungsdaten]]

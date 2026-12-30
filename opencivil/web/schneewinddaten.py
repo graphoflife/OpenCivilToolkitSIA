@@ -17,6 +17,7 @@ from __future__ import annotations
 from typing import Any, Dict, List, Sequence
 
 from opencivil.core.einheiten import EINHEITSLOS, KN, KN_PRO_M, KN_PRO_M2, M
+from opencivil.core.latex import zahlformel
 from opencivil.core.rechenwerk import Loesung
 from opencivil.core.sprache import T, verbunden
 from opencivil.core.wahl import stellungen
@@ -37,7 +38,7 @@ from opencivil.einwirkungen.wind import (
 from opencivil.einwirkungen.windbeiwerte import DACH, WAENDE
 from opencivil.einwirkungen.windherleitung import richtung
 from opencivil.projekt import Aufbau
-from opencivil.web.anzeige import si, zahlformel, zeile
+from opencivil.web.anzeige import si, zeile
 
 
 def leer(meldungen: List[Dict[str, Any]]) -> Dict[str, Any]:

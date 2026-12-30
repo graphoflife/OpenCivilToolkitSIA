@@ -13,13 +13,13 @@ import { t } from './sprache.js';
 import { hilfeVon, schalter } from './vb_maske.js';
 
 /** Höhe, Breite und Zugband in der Liste links: «400 × 300, 4 ⌀14». */
-export const konsoleKurztext = ({ konsole: s }) => `${s.h} × ${s.b}, ${s.n} ⌀${s.D}`;
+const konsoleKurztext = ({ konsole: s }) => `${s.h} × ${s.b}, ${s.n} ⌀${s.D}`;
 
 /** Der Träger und die Höhe seiner Nase: «650 × 300, 350». */
-export const betonauflagerKurztext = ({ betonauflager: s }) => `${s.h_T} × ${s.b}, ${s.h}`;
+const betonauflagerKurztext = ({ betonauflager: s }) => `${s.h_T} × ${s.b}, ${s.h}`;
 
 /** Die Stütze und wie tief sie steckt: «400 × 400, 950 tief». */
-export const koecherKurztext = ({ koecher: s }) => t('{h} × {b}, {t} tief', { h: s.h, b: s.b, t: s.t });
+const koecherKurztext = ({ koecher: s }) => t('{h} × {b}, {t} tief', { h: s.h, b: s.b, t: s.t });
 
 /** Was alle brauchen: die Gruppen, die zwei Materialien und die Schalter ihrer Stabenden. */
 function werkzeug(e, aendern, art, betonTitel) {
@@ -43,7 +43,7 @@ function werkzeug(e, aendern, art, betonTitel) {
   };
 }
 
-export function konsoleKacheln(e, aendern) {
+function konsoleKacheln(e, aendern) {
   const { gruppen, beton, stab, kapitel, ende } = werkzeug(e, aendern, 'konsole',
     t('Der Beton der Konsole und der Stütze'));
   const kacheln = [
@@ -57,7 +57,7 @@ export function konsoleKacheln(e, aendern) {
   return kacheln;
 }
 
-export function betonauflagerKacheln(e, aendern) {
+function betonauflagerKacheln(e, aendern) {
   const { gruppen, beton, stab, kapitel, ende } = werkzeug(e, aendern, 'betonauflager', t('Der Beton des Trägers'));
   const kacheln = [
     kapitel('Träger und Nase', 'vb-art-betonauflager', 'traeger', ['h_T', 'b', 'h'],
@@ -75,7 +75,7 @@ export function betonauflagerKacheln(e, aendern) {
   return kacheln;
 }
 
-export function koecherKacheln(e, aendern) {
+function koecherKacheln(e, aendern) {
   const { gruppen, s, amTeil, beton, stab, kapitel } = werkzeug(e, aendern, 'koecher', t('Der Beton des Köchers'));
   const kacheln = [
     kapitel('Stütze im Köcher', 'vb-art-koecher', 'stuetze', ['h', 'b'], { fehlt: beton.fehlt, vor: [beton.zeile] }),
@@ -89,3 +89,10 @@ export function koecherKacheln(e, aendern) {
   gruppen.vollstaendig();
   return kacheln;
 }
+
+/** Je Art, was in der Liste links steht, und ihre Kacheln. */
+export const ARTEN = {
+  konsole: { kurztext: konsoleKurztext, kacheln: konsoleKacheln },
+  koecher: { kurztext: koecherKurztext, kacheln: koecherKacheln },
+  betonauflager: { kurztext: betonauflagerKurztext, kacheln: betonauflagerKacheln },
+};

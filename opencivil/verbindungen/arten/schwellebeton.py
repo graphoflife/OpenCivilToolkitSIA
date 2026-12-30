@@ -17,9 +17,12 @@ from dataclasses import dataclass
 from typing import List, Sequence
 
 from opencivil.core.berechnung import Eingaben
+from opencivil.core.einheiten import KN
+from opencivil.core.latex import zahlformel
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.sprache import T
 from opencivil.core.vorgaben import Feld, Gruppe
+from opencivil.verbindungen import hilfe
 from opencivil.verbindungen.arten import holz_beton_bild
 from opencivil.verbindungen.arten.druck import Fugenform, Wahlen, Zahl, feld_mm
 from opencivil.verbindungen.arten.holz_beton import Holzfussverbindung, haltfelder
@@ -90,10 +93,32 @@ class Form(Fugenform):
         return holz_beton_bild.schwelle_im_raum(self)
 
 
+#: Die Hilfe je Kapitel ihrer Maske.
+HILFE = {
+    "schwelle": {
+        "zeilen": [
+            [T("Streifen"), T("die Kräfte gelten für diese Länge. Mit 1000 mm sind es Kräfte je Meter")],
+            hilfe.FEUCHTE_AM_FUSS,
+        ],
+    },
+    "beton": {
+        "zeilen": [
+            [T("Mörtel"), T("er zählt mit 60 % seiner Festigkeit. Meist ist trotzdem das Holz schwächer: quer "
+                            "zur Faser trägt es wenig")],
+        ],
+    },
+    "halt": {"zeilen": [*hilfe.HOLZFUSS_HALT,
+                        [T("Abstand der Anker"), T("im Streifen zählen so viele Anker, wie ihr Abstand "
+                                                   "hineinpasst, auch Bruchteile")]]},
+    "kombinationen": hilfe.KOMBINATIONEN_AUF_BETON,
+}
+
+
 class SchwelleAufBeton(Holzfussverbindung):
     """Eine Schwelle (``holz``) auf ``beton``."""
 
     WAS = T("Schwelle auf Beton")
+    HILFE = HILFE
     VORGABEN = VORGABEN
     FORM = Form
     WAHLEN = ("halt",)
@@ -123,3 +148,10 @@ class SchwelleAufBeton(Holzfussverbindung):
             p.formel(w.kraft(f"{kurz}_l", zeichen, gesamt), r"@R \cdot \frac{@l}{@s}",
                      {"R": e[kurz], "l": e["l"], "s": e["s_A"]}, titel=titel, referenz="nach Vorgabe",
                      name=name)
+
+    def legende(self, b: Verbindungsbefund) -> List[str]:
+        saetze = [T("Unter der Schwelle tragen Mörtel und Beton {N} im Streifen.",
+                    N=zahlformel("R_{B,d}", b.bausteine.R_B, KN, 0))]
+        if b.bausteine.halt is Halt.PRODUKT:
+            saetze.append(T("Die Anker sind nur angedeutet: ihre Form steht im Datenblatt."))
+        return saetze

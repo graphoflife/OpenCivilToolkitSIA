@@ -29,7 +29,7 @@ from __future__ import annotations
 from typing import Any, Dict, List, Optional
 
 from opencivil.core.einheiten import KN, KNM, KPA, MM, MRAD, fest
-from opencivil.core.latex import Mathe
+from opencivil.core.latex import Mathe, zahlformel
 from opencivil.core.nachweis import massgebend
 from opencivil.core.rechenwerk import Loesung
 from opencivil.core.sprache import T
@@ -45,7 +45,7 @@ from opencivil.pfahl.pfahl import (
 from opencivil.pfahl.quer import Querbefund
 from opencivil.pfahl.steifigkeit import GAMMA_E, Pfahlsteifigkeit, Steifigkeitsbefund, Verlauf
 from opencivil.projekt import Aufbau
-from opencivil.web.anzeige import Anzeigegroesse, zahl, zahlformel, zeile
+from opencivil.web.anzeige import Anzeigegroesse, zahl, zeile
 
 #: Die Verläufe über die Tiefe, in der Folge der Bilder: Feld des Befunds und
 #: Grösse der Anzeige. Eine Grenze steht in derselben Einheit wie ihr Verlauf.

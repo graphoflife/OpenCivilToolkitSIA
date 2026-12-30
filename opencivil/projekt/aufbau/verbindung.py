@@ -4,7 +4,7 @@ opencivil/projekt/aufbau/verbindung.py -- eine Verbindung wird Rechnung.
 VERANTWORTUNG:
 Aus einem :class:`~opencivil.projekt.verbindung.VerbindungEintrag` die
 Verbindung des Kerns, je nach ihrer Art
-(:data:`~opencivil.verbindungen.arten.ARTEN`), mit ihren Nachweisen je
+(:attr:`~opencivil.verbindungen.arten.Verbindungsart.klasse`), mit ihren Nachweisen je
 Kombination (:func:`bauen`). Passen die Masse nicht zusammen -- ein Blech
 höher als der Steg, ein Abstand unter dem kleinsten --, rechnet sie nicht,
 rot, mit den Sätzen des Kerns.
@@ -37,7 +37,7 @@ from opencivil.verbindungen import (
     nachweise_stahlknoten as an_der_stuetze,
     nachweise_stoss as am_stoss, nachweise_versatz as am_versatz, nachweise_vollgewinde as am_gewinde,
 )
-from opencivil.verbindungen.arten import ARTEN, Verbindungsart
+from opencivil.verbindungen.arten import Verbindungsart
 from opencivil.verbindungen.bauteil import Verbindungsbefund
 
 from opencivil.projekt.aufbau.kern import Aufbau, Bauteil, material_von, ohne_kombination
@@ -85,7 +85,7 @@ def bauen(art: "Bauteilart", eintrag: VerbindungEintrag, aufbau: Aufbau) -> Baut
     if eintrag.art is Verbindungsart.STAHLKNOTEN:
         knoten = knotenteile(eintrag, aufbau, von, wo)
         kombinationen, wahlen = list(knoten.kombinationen), {**wahlen, "glieder": knoten.glieder}
-    verbindung = ARTEN[eintrag.art](
+    verbindung = eintrag.art.klasse(
         name=eintrag.name, kennung=eintrag.kennung, praefix=f"{art.raum}.{eintrag.kennung}",
         stoffe={rolle: material_von(aufbau.baustoffe, eintrag, feld, wo, heisst)
                 for feld, (rolle, heisst) in STOFFE.items() if wirkt(eintrag, feld)},

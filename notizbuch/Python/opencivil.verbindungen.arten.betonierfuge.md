@@ -1,5 +1,5 @@
 ---
-erzeugt: c97cc322d4a5
+erzeugt: 1dbd6b6bac43
 art: modul
 tags: [modul]
 ---
@@ -45,6 +45,7 @@ class Betonierfuge(fuge.Betonverbindung)
 Eine Fuge unter V und N.
 
 - `WAS = T('Betonierfuge')`
+- `HILFE = HILFE`
 - `VORGABEN = VORGABEN`
 - `FORM = Form`
 - `MASSE = ('b', 'd', 'D', 's', 'l_u', 'l_o')`
@@ -55,6 +56,7 @@ Eine Fuge unter V und N.
 ## Konstanten
 
 - `VORGABEN = (Gruppe(T('Fuge'), fuge.masse_der_fuge), Gruppe(T('Stäbe durch die Fu…`
+- `HILFE = {'fuge': {'zeilen': hilfe.FUGE}, 'staebe': {'zeilen': [*hilfe.FUGENST…` – Die Hilfe je Kapitel ihrer Maske.
 
 ## Braucht
 
@@ -64,9 +66,9 @@ Eine Fuge unter V und N.
 - [[opencivil.verbindungen.arten.fuge]]
 - [[opencivil.verbindungen.bauteil]]
 - [[opencivil.verbindungen.fuge]]
+- [[opencivil.verbindungen.hilfe]]
 
 ## Gebraucht von
 
 - [[opencivil.projekt.verbindung_beton]]
 - [[opencivil.verbindungen.arten]]
-- [[opencivil.web.verbindungsdaten]]

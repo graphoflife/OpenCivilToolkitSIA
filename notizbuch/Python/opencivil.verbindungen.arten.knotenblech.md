@@ -1,5 +1,5 @@
 ---
-erzeugt: 465a4a708ae7
+erzeugt: a8afd89a0bee
 art: modul
 tags: [modul]
 ---
@@ -294,6 +294,7 @@ class Knotenblech(Verbindung)
 Ein Stab an einem Knotenblech – `stoffe` je Rolle: `stab`, `blech`, `tragend`.
 
 - `WAS = T('Stab an Knotenblech')`
+- `HILFE = HILFE`
 - `VORGABEN = (*VORGABEN_SCHRAUBEN, *VORGABEN_BLECH)`
 - `FORM = Form`
 - `AM_KNOTEN = True`
@@ -340,11 +341,18 @@ def form_schreiben(self, b: Verbindungsbefund, e: Eingaben, p: Protokoll, w: Zwi
 
 Wo die Kraft liegt, wie breit das Blech trägt, und was an der Naht ankommt.
 
+#### Knotenblech.legende
+
+```python
+def legende(self, b: Verbindungsbefund) -> List[str]
+```
+
 
 ## Konstanten
 
 - `VORGABEN_SCHRAUBEN = (Gruppe(T('Schraubenreihe'), _anzahl), Gruppe(T('Abstände der Schraub…` – Die Zahlen der Schrauben.
 - `VORGABEN_BLECH = (Gruppe(T('Stab'), _stab, nach=('stabform',)), Gruppe(T('Knotenblech …` – Die Zahlen des Stabs und des Blechs.
+- `HILFE = {'stab': {'zeilen': [[T('Zwei Stäbe'), T('beidseits des Blechs: die S…` – Die Hilfe je Kapitel ihrer Maske.
 
 ## Braucht
 
@@ -363,6 +371,8 @@ Wo die Kraft liegt, wie breit das Blech trägt, und was an der Naht ankommt.
 - [[opencivil.verbindungen.bausteine]]
 - [[opencivil.verbindungen.bauteil]]
 - [[opencivil.verbindungen.gruppe]]
+- [[opencivil.verbindungen.hilfe]]
+- [[opencivil.verbindungen.legende]]
 - [[opencivil.verbindungen.mittel.kehlnaht]]
 - [[opencivil.verbindungen.mittel.schraube]]
 - [[opencivil.verbindungen.nachweise]]

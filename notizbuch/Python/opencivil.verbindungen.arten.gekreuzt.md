@@ -1,5 +1,5 @@
 ---
-erzeugt: eedd6fbdcb30
+erzeugt: a4564117f41a
 art: modul
 tags: [modul]
 ---
@@ -177,6 +177,7 @@ class Gekreuzt(MitBolzen)
 Ein Stab an einem zweiten Holz – `stoffe` je Rolle: `holz` und `holz_2`.
 
 - `WAS = T('Gekreuzte Hölzer')`
+- `HILFE = HILFE`
 - `VORGABEN = (*VORGABEN_BOLZEN, *VORGABEN_ANSCHLUSS)`
 - `FORM = Form`
 - `MASSE = (*MitBolzen.MASSE, 'b_2', 'h_2')`
@@ -212,11 +213,18 @@ def schraeg_schreiben(self, K_1: Wert, e: Eingaben, p: Protokoll, w: Zwischenwer
 
 Quer zur Faser ist ein Bolzen halb so steif, schräg geradlinig dazwischen (Tabelle 21).
 
+#### Gekreuzt.legende
+
+```python
+def legende(self, b: Verbindungsbefund) -> List[str]
+```
+
 
 ## Konstanten
 
 - `VORGABEN_BOLZEN = (Gruppe(T('Bolzen'), anzahlfelder), Gruppe(T('Abstände der Bolzen'), …` – Die Zahlen der Bolzen.
 - `VORGABEN_ANSCHLUSS = (Gruppe(T('Stab'), _stab, nach=('lage', 'verstaerkung')), Gruppe(T('Z…` – Die Zahlen der beiden Hölzer.
+- `HILFE = {'holz': {'zeilen': [[T('Der Stab'), T('das Holz, das hier endet: V, …` – Die Hilfe je Kapitel ihrer Maske.
 
 ## Braucht
 
@@ -233,6 +241,8 @@ Quer zur Faser ist ein Bolzen halb so steif, schräg geradlinig dazwischen (Tabe
 - [[opencivil.verbindungen.arten.kreuz_bild]]
 - [[opencivil.verbindungen.arten.mit_bolzen]]
 - [[opencivil.verbindungen.bausteine]]
+- [[opencivil.verbindungen.hilfe]]
+- [[opencivil.verbindungen.legende]]
 - [[opencivil.verbindungen.mittel.holz_an_holz]]
 - [[opencivil.verbindungen.mittel.stabduebel]]
 - [[opencivil.verbindungen.nachweise_holz]]

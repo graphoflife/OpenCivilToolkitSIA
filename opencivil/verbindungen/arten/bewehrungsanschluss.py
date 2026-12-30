@@ -24,6 +24,7 @@ from opencivil.core.latex import Mathe
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.sprache import T, normstelle
 from opencivil.core.vorgaben import Feld, Gruppe
+from opencivil.verbindungen import hilfe
 from opencivil.verbindungen.arten import fuge
 from opencivil.verbindungen.arten.druck import TOLERANZ, feld_mm
 from opencivil.verbindungen.bauteil import Kraftspalte
@@ -68,10 +69,38 @@ class Form(fuge.Form):
                 *self.auch_nicht_geprueft())
 
 
+#: Die Hilfe je Kapitel ihrer Maske.
+HILFE = {
+    "fuge": {"zeilen": hilfe.FUGE},
+    "staebe": {
+        "zeilen": [
+            *hilfe.FUGENSTAEBE,
+            [T("Länge oben"), T("dort übergreifen sie mit der Bewehrung der Wand: gerade, gleich dick und "
+                                "gleich verteilt")],
+            [T("Stahl könnte fliessen"), T("ja, wo sich im Tragwerk ein Fliessgelenk bilden darf oder man es "
+                                           "nicht ausschliessen kann: der Stoss muss dann das 1.2-Fache halten")],
+            [T("Unfallgefahr"), T("aus dem Fundament ragende Stäbe brauchen auf der Baustelle einen Schutz, etwa "
+                                  "Haken oder Kappen")],
+        ],
+    },
+    "kombinationen": {
+        "zeilen": [
+            [T("Was"), T("je Kombination die Bemessungswerte für einen Streifen")],
+            ["V", T("die Kraft in der Fuge; ihr Vorzeichen spielt keine Rolle")],
+            ["N", T("die Kraft quer zur Fuge, Druck ist negativ. Druck hilft der Reibung: es braucht auch die "
+                    "Kombination mit dem kleinsten")],
+            ["M", T("das Moment um die Mitte der Dicke; sein Vorzeichen spielt keine Rolle, weil beide Lagen "
+                    "gleich sind")],
+        ],
+    },
+}
+
+
 class Bewehrungsanschluss(fuge.Betonverbindung):
     """Eine Fuge unter V, N und M."""
 
     WAS = T("Bewehrungsanschluss")
+    HILFE = HILFE
     VORGABEN = VORGABEN
     FORM = Form
     MASSE = ("b", "d", "H", "D", "s", "l_u", "l_o")

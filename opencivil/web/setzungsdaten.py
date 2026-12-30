@@ -23,7 +23,7 @@ import math
 from typing import Any, Dict, List, Optional
 
 from opencivil.core.einheiten import EINHEITSLOS, MM, MN_PRO_M2, M, Groesse
-from opencivil.core.latex import Mathe
+from opencivil.core.latex import Mathe, masszahl, zahlformel
 from opencivil.core.nachweis import Stand
 from opencivil.core.rechenwerk import Loesung
 from opencivil.core.sprache import T
@@ -32,7 +32,7 @@ from opencivil.geotechnik import setzung
 from opencivil.geotechnik.fundamentform import Fundamentform
 from opencivil.geotechnik.setzung import Steifigkeit
 from opencivil.projekt import Aufbau
-from opencivil.web.anzeige import masszahl, urteil, zahl, zahlformel, zeile
+from opencivil.web.anzeige import urteil, zahl, zeile
 
 
 def situation(aufbau: Aufbau, kennung: str, loesung: Loesung) -> Dict[str, Any]:

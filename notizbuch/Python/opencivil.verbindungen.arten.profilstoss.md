@@ -1,5 +1,5 @@
 ---
-erzeugt: b88739012e4e
+erzeugt: cce640c25e70
 art: modul
 tags: [modul]
 ---
@@ -305,6 +305,7 @@ class Traegerstoss(Verbindung)
 Ein Träger, mit Laschen gestossen – `stoffe` je Rolle: `traeger` und `blech`.
 
 - `WAS = T('Trägerstoss')`
+- `HILFE = HILFE`
 - `VORGABEN = VORGABEN`
 - `FORM = Form`
 - `WAHLEN = ('traeger', 'groesse', 'klasse', 'fuge', 'abstaende', 'laschen', 'mom…`
@@ -351,6 +352,12 @@ def zum_druck(f: Form) -> Sequence[str]
 
 Welchen Weg der Druck nimmt, je ein Satz.
 
+#### Traegerstoss.legende
+
+```python
+def legende(self, b: Verbindungsbefund) -> List[str]
+```
+
 ### hinweise
 
 ```python
@@ -367,6 +374,7 @@ Was auffällt, ohne ein Nachweis zu sein.
 - `SCHRAUBEN = Gruppe(T('Schrauben im Stoss'), _schrauben)` – Die Zahlen eines Stosses, je Gruppe eine Kachel der Maske und ein Kasten der Herleitung.
 - `LASCHEN = (Gruppe(T('Laschen am Flansch'), _am_flansch, nach=('laschen',)), Gru…`
 - `VORGABEN = (SCHRAUBEN, Gruppe(T('Abstände der Schrauben'), _abstaende, nach=('gr…`
+- `HILFE = {'bauteile': {'zeilen': [[T('Träger'), T('ein I-Profil, auf beiden Se…` – Die Hilfe je Kapitel ihrer Maske.
 
 ## Braucht
 
@@ -386,6 +394,8 @@ Was auffällt, ohne ein Nachweis zu sein.
 - [[opencivil.verbindungen.bausteine]]
 - [[opencivil.verbindungen.bauteil]]
 - [[opencivil.verbindungen.gruppe]]
+- [[opencivil.verbindungen.hilfe]]
+- [[opencivil.verbindungen.legende]]
 - [[opencivil.verbindungen.mittel.schraube]]
 - [[opencivil.verbindungen.nachweise_stoss]]
 - [[opencivil.verbindungen.raumbild]]

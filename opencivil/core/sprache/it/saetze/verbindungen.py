@@ -6071,4 +6071,166 @@ SAETZE: Dict[str, str] = {
             "Dal punto che la tiene, fin dove arriva la compressione, con le [Blech:pl] compresse "
             "che seguono nella sua stessa giacitura"),
     "Am Halt": "All’appoggio",
+    "stossartig": "di tipo impulsivo",
+    "Am meisten bekommt eine Schraube in «{name}»: {F}, mit {M} in den Schrauben.":
+        "[Schraube:Il] più sollecitato lo è in «{name}»: {F}, con {M} nei [Schraube:pl].",
+    "Der Hebelarm von der Naht zu den Schrauben ist {z}.":
+        "[Hebelarm:Il] tra [Naht:il] e [Schraube:i] è {z}.",
+    (
+        "Hervorgehoben ist die Fläche, die drückt: neben Flansch und Steg reicht sie höchstens {c}"
+        " weit."):
+        (
+            "Evidenziata è l’area che preme: accanto [Flansch:al] e [Steg:al] si estende al "
+            "massimo per {c}."),
+    "In der Mitte belastet trägt sie {N}.": "Caricata al centro, porta {N}.",
+    (
+        "Die strichpunktierte Linie ist die Systemlinie. An der hintersten Schraube trägt das "
+        "Knotenblech auf der Breite {b}."):
+        (
+            "La linea a tratto e punto è [Systemlinie:il]. Presso [Schraube:il] più arretrato, "
+            "[Knotenblech:il] porta sulla larghezza {b}."),
+    "Am meisten bekommt eine Schraube in «{name}»: {F}.":
+        "[Schraube:Un] riceve di più in «{name}»: {F}.",
+    "Die Platte ist {b} breit und kragt neben dem Steg {a} bis zu den Schrauben aus.":
+        "[Stirnplatte:Il] è larga {b} e sporge di {a} accanto [Steg:al] fino [Schraube:ai].",
+    "Am Trägersteg bekommt eine Schraube am meisten in «{name}»: {F}, mit {M} in allen zusammen.":
+        (
+            "[Steg:Sul] [Träger:del] [Schraube:un] riceve di più in «{name}»: {F}, con {M} in "
+            "tutti insieme."),
+    (
+        "Am tragenden Bauteil bekommt eine am meisten in «{name}»: {F}, mit {M} in den Schrauben "
+        "eines Winkels."):
+        (
+            "[Bauteil:Sul] portante riceve di più in «{name}»: {F}, con {M} nei [Schraube:pl] di "
+            "[Winkelprofil:un]."),
+    "Am meisten bekommt ein Stift in «{name}»: {F}, mit {M} in allen zusammen.":
+        "Un mezzo di unione riceve di più in «{name}»: {F}, con {M} in tutti insieme.",
+    "Der Hebelarm vom Gelenk zu den Stiften ist {z}.":
+        "[Hebelarm:Il] tra [Gelenk:il] e i mezzi di unione è {z}.",
+    "Am meisten bekommt ein Bolzen in «{name}»: {F}, mit {M} in allen auf einer Seite.":
+        "[Schraube:Un] è più sollecitato in «{name}»: {F}, con {M} in tutti quelli di un lato.",
+    (
+        "Gezeigt ist die rechte Hälfte des Stosses. Der Hebelarm von seiner Mitte zu den Bolzen "
+        "ist {z}."):
+        (
+            "È rappresentata la metà destra della giunzione. [Hebelarm:Il] dal suo centro "
+            "[Schraube:ai] è {z}."),
+    "Am meisten bekommt ein Bolzen in «{name}»: {F}, mit {M} in allen zusammen.":
+        "[Schraube:Un] è più sollecitato in «{name}»: {F}, con {M} in tutti insieme.",
+    "Hervorgehoben ist die Fläche, die drückt: {b} breit und {l} lang.":
+        "È evidenziata la superficie che preme: larga {b} e lunga {l}.",
+    "Hervorgehoben ist die Stirn, die drückt. Das Vorholz schert auf {a} ab.":
+        "È evidenziata la testa che preme. La sporgenza cede per [Schub:sg] su {a}.",
+    "Am meisten Zug bekommen die Anker in «{name}»: {T_Ed} auf einer Seite, {F} je Anker.":
+        (
+            "[Ankerschraube:I] ricevono la trazione maggiore in «{name}»: {T_Ed} da un lato, {F} "
+            "per [Ankerschraube:sg]."),
+    "Hervorgehoben sind die Streifen, die unter den Flanschen drücken: jeder trägt {C}.":
+        "In evidenza le strisce che premono sotto [Flansch:i]: ciascuna porta {C}.",
+    "Durch die Fuge gehen im Streifen {A}, auf alle Lagen zusammen.":
+        "Nella striscia attraversano il giunto {A}, tutti gli strati insieme.",
+    "Der Stützenschuh ist nicht gezeichnet: seine Form steht im Datenblatt.":
+        "Il portapilastro non è disegnato: la sua forma è nella scheda tecnica.",
+    (
+        "Hervorgehoben ist die Fläche, die drückt: neben der Stütze reicht sie höchstens {c} weit."
+        " Sie trägt {N}."):
+        (
+            "In evidenza la superficie che preme: accanto [Stütze:al] si estende al massimo per "
+            "{c}. Porta {N}."),
+    "Unter der Schwelle tragen Mörtel und Beton {N} im Streifen.":
+        "Sotto [Schwelle:il], [Mörtel:sg] e [Beton:sg] portano {N} nella striscia.",
+    "Die Anker sind nur angedeutet: ihre Form steht im Datenblatt.":
+        "[Verankerung:I] sono solo accennati: la loro forma è nella scheda tecnica.",
+    (
+        "Am meisten bekommt ein Flansch des Trägers in «{name}»: {H}. Im Schubfeld der Stütze "
+        "wirkt dann {V}."):
+        (
+            "[Flansch:Un] [Träger:del] riceve di più in «{name}»: {H}. [Schubfeld:Nel] "
+            "[Stütze:del] agisce allora {V}."),
+    (
+        "Am meisten bekommen die Laschen an einem Flansch in «{name}»: {F}. Den Schrauben am Steg "
+        "bleiben {V} und {M}."):
+        (
+            "[Lasche:I] su [Flansch:un] ricevono di più in «{name}»: {F}. [Schraube:Ai] [Steg:sul]"
+            " restano {V} e {M}."),
+    (
+        "In «{name}» gehen {N} durch die Fuge von Stück zu Stück. Die Laschen halten quer {V} und "
+        "tragen das Moment {M}."):
+        (
+            "In «{name}» {N} passa per contatto da un pezzo all’altro. [Lasche:I] tengono {V} "
+            "trasversalmente e portano [Moment:il] {M}."),
+    "Am meisten bekommen die Schrauben in «{name}»: {druck} Druck je Schraube.":
+        "Le viti ricevono di più in «{name}»: {druck} di compressione per vite.",
+    "Am meisten bekommen die Schrauben in «{name}»: {zug} Zug je Schraube.":
+        "Le viti ricevono di più in «{name}»: {zug} di trazione per vite.",
+    "Am meisten bekommen die Schrauben in «{name}»: {zug} Zug und {druck} Druck je Schraube.":
+        (
+            "Le viti ricevono di più in «{name}»: {zug} di trazione e {druck} di compressione per "
+            "vite."),
+    (
+        "Am meisten bekommen die zwei Nägel einer Stelle in «{name}»: {F}, mit {M} in allen "
+        "zusammen."):
+        "I due chiodi di un punto ricevono di più in «{name}»: {F}, con {M} in tutti insieme.",
+    "Der Hebelarm vom Gelenk zu den Nägeln ist {z}. Ein Nagel steckt {s} tief im Holz.":
+        "[Hebelarm:Il] tra [Gelenk:il] e i chiodi è {z}. Un chiodo penetra {s} [Holz:nel].",
+    (
+        "Am meisten bekommen die zwei Nägel einer Stelle in «{name}»: {F}, mit {M} in allen auf "
+        "einer Seite."):
+        (
+            "I due chiodi di un punto ricevono di più in «{name}»: {F}, con {M} in tutti quelli di"
+            " un lato."),
+    (
+        "Gezeigt ist die rechte Hälfte des Stosses. Der Hebelarm von seiner Mitte zu den Nägeln "
+        "ist {z}. Ein Nagel steckt {s} tief im Stab."):
+        (
+            "È rappresentata la metà destra della giunzione. [Hebelarm:Il] dal suo centro ai "
+            "chiodi è {z}. Un chiodo penetra {s} [Stab:nel]."),
+    (
+        "Das Blechteil ist nur angedeutet: wie dick es ist und wo genau seine Nägel sitzen, steht "
+        "im Datenblatt."):
+        (
+            "Il pezzo di [Blech:sg] è solo accennato: lo spessore e la posizione esatta dei chiodi"
+            " sono nella scheda tecnica."),
+    "Hervorgehoben ist die Fläche, die drückt: sie trägt {N}. Der Steg darüber leitet {F} ein.":
+        "È evidenziata l’area che preme: porta {N}. [Steg:Il] sopra introduce {F}.",
+    (
+        "In der Ansicht zeigt die Linie, wie die Last in die Stütze geht; oben hält sie das "
+        "Zugband mit {A}. Die Bügel sind nicht gezeichnet."):
+        (
+            "Di fianco, la linea mostra come [Last:il] passa nel [Stütze:sg]; in alto lo trattiene"
+            " [Zugband:il] con {A}. Le [Bügel:pl] non sono disegnate."),
+    (
+        "In der Ansicht zeigt die Linie, wie die Auflagerkraft nach oben zu den Bügeln geht. Diese"
+        " haben zusammen {A}, das Zugband der Nase {B}. Die übrigen Bügel sind nicht gezeichnet."):
+        (
+            "Di fianco, la linea mostra come [Auflagerkraft:il] sale alle [Bügel:pl]. Queste hanno"
+            " in totale {A}, [Zugband:il] del dente {B}. Le altre [Bügel:pl] non sono disegnate."),
+    (
+        "Im Schnitt zeigt die Linie, wo die Querkraft angreift. Die Bolzen halten {h} tief, und "
+        "der Beton bricht mit ihnen bis {c} daneben aus."):
+        (
+            "[Schnitt:Nel] la linea mostra dove agisce [Querkraft:il]. I pioli tengono a {h} di "
+            "profondità, e [Beton:il] si stacca con loro fino a {c} di lato."),
+    (
+        "Oben drückt die Stütze auf {h} Höhe gegen die Wand, unten ebenso auf der anderen Seite: "
+        "die zwei Kräfte liegen {z} auseinander."):
+        (
+            "In alto [Stütze:il] preme contro [Wand:il] su un’altezza di {h}, e lo stesso in basso"
+            " dall’altro lato: le due forze distano {z}."),
+    (
+        "Oben drückt die Stütze auf {h} Höhe gegen die Wand, unten geht die Kraft am Fuss in die "
+        "Platte: die zwei liegen {z} auseinander."):
+        (
+            "In alto [Stütze:il] preme contro [Wand:il] su un’altezza di {h}; in basso la forza va"
+            " nella platea al piede: le due distano {z}."),
+    "Unter dem Knoten wirkt in der Stütze {N}, zwischen den Anschlüssen höchstens {V}.":
+        "Sotto [Knoten:il] agisce {N} [Stütze:nel]; tra gli attacchi al massimo {V}.",
+    (
+        "Die strichpunktierte Linie ist die Systemlinie. Am Anfang des Rohrs trägt das Knotenblech"
+        " auf der Breite {b}."):
+        (
+            "La linea a tratto e punto è [Systemlinie:il]. All’inizio [Rohr:del], [Knotenblech:il]"
+            " porta sulla larghezza {b}."),
+    "Am meisten geht in «{name}» durch eine Fuge: {F}.":
+        "In «{name}» la forza più grande in una giunzione è {F}.",
 }

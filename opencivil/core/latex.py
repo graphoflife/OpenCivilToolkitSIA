@@ -34,7 +34,7 @@ import re
 from dataclasses import dataclass, field
 from typing import Iterable, Mapping, Optional, Sequence, Tuple, Union
 
-from opencivil.core.einheiten import EINHEITSLOS, Einheit
+from opencivil.core.einheiten import EINHEITSLOS, Einheit, Groesse
 from opencivil.core.sprache.text import Satz, T, Uebersetzbar, auf
 from opencivil.core.wert import Wert
 
@@ -141,6 +141,16 @@ def formeltext(teile: Sequence[str], trenner: str = "") -> str:
 
 #: Ein Name im Index: ``\alpha_{eff,x,\text{Feld}}``, ``f_{cd,\text{C30/37}}``.
 _NAME_IM_INDEX = re.compile(r",\\text\{[^{}]*\}")
+
+
+def masszahl(si_wert: float, einheit: Einheit, stellen: int) -> str:
+    """``Zahl Einheit`` in LaTeX, gerundet wie in der Herleitung."""
+    return Groesse.aus_si(si_wert, einheit).als_latex(stellen)
+
+
+def zahlformel(zeichen: str, si_wert: float, einheit: Einheit, stellen: int) -> Mathe:
+    """``Zeichen = Zahl Einheit`` als Formel -- eine Zahl im Satz einer Legende."""
+    return Mathe(f"{zeichen} = {masszahl(si_wert, einheit, stellen)}")
 
 
 def ohne_namen_im_index(symbol: str) -> str:

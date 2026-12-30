@@ -1,5 +1,5 @@
 ---
-erzeugt: b966eae6360b
+erzeugt: 8c2fa8651e58
 art: modul
 tags: [modul]
 ---
@@ -122,6 +122,7 @@ class Winkelverbinder(ImHolz)
 Ein Holz (`holz`) quer auf einem anderen (`holz_2`), mit Winkeln gehalten.
 
 - `WAS = T('Winkelverbinder')`
+- `HILFE = HILFE`
 - `VORGABEN = VORGABEN`
 - `FORM = Form`
 - `WAHLEN = ('verstaerkung', 'wert', 'anzahl', 'datenblatt', 'feuchteklasse')`
@@ -154,12 +155,19 @@ def fuellen(self, b: Verbindungsbefund, e: Eingaben) -> None
 def form_schreiben(self, b: Verbindungsbefund, e: Eingaben, p: Protokoll, w: Zwischenwerte) -> None
 ```
 
+#### Winkelverbinder.legende
+
+```python
+def legende(self, b: Verbindungsbefund) -> List[str]
+```
+
 
 ## Konstanten
 
 - `AUF = Richtung('R_auf', ('V_Ed', 'V_{Ed}'), T('Was ein Winkel gegen Abheben…`
 - `LAENGS = Richtung('R_H', ('N_Ed', 'N_{Ed}'), T('Was ein Winkel längs des obere…`
 - `VORGABEN = (Gruppe(T('Oberes Holz'), _oberes, nach=('verstaerkung',)), Gruppe(T(…`
+- `HILFE = {'oben': {'zeilen': [[T('Lage'), T('es liegt quer auf dem unteren. Ei…` – Die Hilfe je Kapitel ihrer Maske.
 
 ## Braucht
 
@@ -176,6 +184,7 @@ def form_schreiben(self, b: Verbindungsbefund, e: Eingaben, p: Protokoll, w: Zwi
 - [[opencivil.verbindungen.arten.formteil_bild]]
 - [[opencivil.verbindungen.arten.holzende]]
 - [[opencivil.verbindungen.bauteil]]
+- [[opencivil.verbindungen.hilfe]]
 - [[opencivil.verbindungen.mittel.formteil]]
 - [[opencivil.verbindungen.nachweise]]
 - [[opencivil.verbindungen.nachweise_formteil]]

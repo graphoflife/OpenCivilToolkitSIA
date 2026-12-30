@@ -1,5 +1,5 @@
 ---
-erzeugt: 745bafe5edb2
+erzeugt: f64af1221fdf
 art: modul
 tags: [modul]
 ---
@@ -153,7 +153,6 @@ Je Stab ein Satz, der im System ein anderes Stahlprofil hat als hier.
 - [[opencivil.projekt.staebe]]
 - [[opencivil.projekt.verbindung]]
 - [[opencivil.stabwerk.stabende]]
-- [[opencivil.verbindungen.arten]]
 
 ## Gebraucht von
 

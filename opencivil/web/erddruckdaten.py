@@ -22,7 +22,7 @@ from __future__ import annotations
 from typing import Any, Dict, List, Optional
 
 from opencivil.core.einheiten import KN_PRO_M, M
-from opencivil.core.latex import Mathe
+from opencivil.core.latex import Mathe, masszahl, zahlformel
 from opencivil.core.rechenwerk import Loesung
 from opencivil.core.sprache import T, verbunden
 from opencivil.core.wahl import stellungen
@@ -32,7 +32,7 @@ from opencivil.erddruck.wand import (
 )
 from opencivil.erddruck.werk import Grundwasser, befund_von
 from opencivil.projekt import Aufbau
-from opencivil.web.anzeige import masszahl, si, zahlformel, zeile
+from opencivil.web.anzeige import si, zeile
 
 #: Was die Zeichnung sagt, wo beim Ruhedruck der Keil stünde.
 OHNE_KEIL_IN_RUHE = T("Beim Ruhedruck gleitet der Boden nicht – es gibt keinen Gleitkeil.")

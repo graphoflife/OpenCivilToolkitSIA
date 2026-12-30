@@ -18,11 +18,13 @@ from dataclasses import dataclass, replace
 from typing import Dict, List, Optional, Sequence
 
 from opencivil.core.berechnung import Eingaben
-from opencivil.core.einheiten import MM
+from opencivil.core.einheiten import KN, MM
+from opencivil.core.latex import zahlformel
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.sprache import T
 from opencivil.core.vorgaben import Feld, Gruppe
 from opencivil.nachweis import oertliche_pressung
+from opencivil.verbindungen import hilfe
 from opencivil.verbindungen.arten import holz_beton_bild
 from opencivil.verbindungen.arten.druck import Fugenform, Wahlen, Zahl, feld_mm
 from opencivil.verbindungen.arten.holz_beton import Holzfussverbindung, haltfelder
@@ -127,10 +129,29 @@ class Form(Fugenform):
         return holz_beton_bild.stuetze_im_raum(self)
 
 
+#: Die Hilfe je Kapitel ihrer Maske.
+HILFE = {
+    "stuetze": {"zeilen": [hilfe.FEUCHTE_AM_FUSS]},
+    "platte": {
+        "zeilen": [
+            [T("Wozu"), T("die Stirn des Holzes trägt mehr als der Mörtel: die Platte verteilt den Druck")],
+            [T("Dicke"), T("je dicker, desto weiter drückt sie neben der Stütze. Eine dünne biegt sich, und "
+                           "nur die Mitte trägt")],
+        ],
+    },
+    "beton": hilfe.FUSS_BETON,
+    "halt": {"zeilen": [*hilfe.HOLZFUSS_HALT,
+                        [T("Zusammen"), T("Querkraft und Zug zählen am selben Produkt zusammen. Manches "
+                                          "Datenblatt lässt mehr zu")]]},
+    "kombinationen": hilfe.KOMBINATIONEN_AUF_BETON,
+}
+
+
 class Holzstuetze(Holzfussverbindung):
     """Eine Stütze (``holz``) auf einer Platte (``blech``) auf ``beton``."""
 
     WAS = T("Holzstütze auf Beton")
+    HILFE = HILFE
     VORGABEN = VORGABEN
     FORM = Form
     WAHLEN = ("halt",)
@@ -171,3 +192,11 @@ class Holzstuetze(Holzfussverbindung):
                  titel=T("Fläche, die unter der Platte drückt"), referenz="nach Vorgabe",
                  name="Wirksame Fläche unter einer Holzstütze")
         p.annahme(T("Die Stirn der Stütze ist eben gesägt und liegt ganz auf."))
+
+    def legende(self, b: Verbindungsbefund) -> List[str]:
+        saetze = [T("Hervorgehoben ist die Fläche, die drückt: neben der Stütze reicht sie höchstens {c} "
+                    "weit. Sie trägt {N}.", c=zahlformel("c", b.form.c, MM, 0),
+                    N=zahlformel("R_{B,d}", b.bausteine.R_B, KN, 0))]
+        if b.bausteine.halt is Halt.PRODUKT:
+            saetze.append(T("Der Stützenschuh ist nicht gezeichnet: seine Form steht im Datenblatt."))
+        return saetze

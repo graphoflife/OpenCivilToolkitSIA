@@ -1,5 +1,5 @@
 ---
-erzeugt: 7fa94f512db7
+erzeugt: b5c83e3b2747
 art: modul
 tags: [modul]
 ---
@@ -94,6 +94,7 @@ class Koecherfuss(Verbindung)
 Eine Stütze in einem Köcher – `stoffe` je Rolle: `beton` und `betonstahl`.
 
 - `WAS = T('Köcher')`
+- `HILFE = HILFE`
 - `VORGABEN = VORGABEN`
 - `FORM = Form`
 - `WAHLEN = ('schalung',)`
@@ -115,10 +116,17 @@ def fuellen(self, b: Verbindungsbefund, e: Eingaben) -> None
 def form_schreiben(self, b: Verbindungsbefund, e: Eingaben, p: Protokoll, w: Zwischenwerte) -> None
 ```
 
+#### Koecherfuss.legende
+
+```python
+def legende(self, b: Verbindungsbefund) -> List[str]
+```
+
 
 ## Konstanten
 
 - `VORGABEN = (Gruppe(T('Stütze im Köcher'), _stuetze), Gruppe(T('Köcher und Vergus…`
+- `HILFE = {'stuetze': {'zeilen': [[T('Stütze'), T('vorgefertigt, rechteckig. Di…` – Die Hilfe je Kapitel ihrer Maske.
 
 ## Braucht
 
@@ -144,4 +152,3 @@ def form_schreiben(self, b: Verbindungsbefund, e: Eingaben, p: Protokoll, w: Zwi
 
 - [[opencivil.projekt.verbindung_beton]]
 - [[opencivil.verbindungen.arten]]
-- [[opencivil.web.verbindungsdaten]]

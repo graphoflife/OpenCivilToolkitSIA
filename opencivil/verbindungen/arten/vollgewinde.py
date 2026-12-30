@@ -26,17 +26,20 @@ from typing import Dict, List, Optional, Sequence, Tuple
 
 from opencivil.core.berechnung import Eingaben
 from opencivil.core.einheiten import EINHEITSLOS, GRAD, KN, MM, Groesse
+from opencivil.core.latex import zahlformel
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.sprache import T, beschriftung, normstelle
 from opencivil.core.vorgaben import Feld, Gruppe
 from opencivil.core.wahl import Wahl
 from opencivil.material.holz import Feuchteklasse
+from opencivil.verbindungen import hilfe
 from opencivil.verbindungen.arten import gewinde_bild
 from opencivil.verbindungen.arten.druck import TOLERANZ, Wahlen, Zahl, feld_mm
 from opencivil.verbindungen.arten.feuchte import ImHolz
 from opencivil.verbindungen.arten.holzende import Verstaerkung
 from opencivil.verbindungen.arten.nebentraeger import ZweiTraeger, haupttraegerfelder, nebentraegerfelder
 from opencivil.verbindungen.bauteil import Kraftspalte, Verbindungsbefund
+from opencivil.verbindungen.legende import massgebende
 from opencivil.verbindungen.mittel import vollgewinde as regeln
 from opencivil.verbindungen.mittel.vollgewinde import (
     Eigenwiderstand, Gewinde, Gewindegroesse, Schraubenanschluss,
@@ -340,10 +343,52 @@ class Form(ZweiTraeger):
 # ===========================================================================
 
 
+#: Die Hilfe je Kapitel ihrer Maske.
+HILFE = {
+    "nebentraeger": {
+        "zeilen": [
+            [T("Feuchteklasse"), T("durch das Hirnholz dürfen Schrauben nur in den Klassen 1 und 2")],
+            [T("Gegen Querzug"), T("reichen die Schrauben über weniger als 70 % der Höhe, kann das Holz "
+                                   "aufreissen: dann braucht es eine Verstärkung, etwa Schrauben quer zur "
+                                   "Faser neben dem Anschluss")],
+        ],
+    },
+    "haupttraeger": {
+        "zeilen": [
+            hilfe.VERDREHEN,
+            hilfe.BUENDIG,
+        ],
+    },
+    "schrauben": {
+        "zeilen": [
+            [T("Winkel"), T("je steiler die Schrauben, desto mehr Querkraft tragen sie; je flacher, desto "
+                            "weiter liegt ihr Gewinde hinter dem Hirnholz")],
+            [T("Gewinde"), T("die Schraube braucht mindestens beide Längen zusammen. Am meisten trägt sie, "
+                             "wo sie in beiden Hölzern gleich gut hält")],
+            [T("Nur nach Norm"), T("die SIA 265 verlangt, dass die Schraube nicht reisst und nicht knickt, "
+                                   "nennt aber keinen Widerstand dafür. Dieser Nachweis bleibt offen")],
+            [T("Nach Datenblatt"), T("die Widerstände der Schraube und ihre kleineren Abstände stehen in "
+                                     "ihrer Zulassung")],
+        ],
+    },
+    "anordnung": {
+        "zeilen": [
+            [T("Gekreuzt"), T("eine Schraube des Paars zieht, die andere drückt: zusammen tragen sie wie ein "
+                              "kleines Fachwerk")],
+            [T("Nur auf Zug"), T("die Schrauben ziehen die Hölzer aneinander, den Rest trägt der Druck in "
+                                 "der Fuge. Abheben hält das nicht")],
+            [T("In der Höhe"), T("die Schrauben gehen in der Mitte des Nebenträgers durch die Fuge")],
+        ],
+    },
+    "kombinationen": hilfe.KOMBINATIONEN_IN_DER_FUGE,
+}
+
+
 class Vollgewindeanschluss(ImHolz):
     """Ein Nebenträger (``holz``) an einem Hauptträger (``holz_2``)."""
 
     WAS = T("Vollgewindeschrauben")
+    HILFE = HILFE
     VORGABEN = VORGABEN
     FORM = Form
     WAHLEN = ("groesse", "stellung", "produkt", "verstaerkung", "datenblatt", "feuchteklasse")
@@ -391,3 +436,16 @@ class Vollgewindeanschluss(ImHolz):
                     "Ausziehfestigkeit der Norm."))
         p.annahme(T("Jede Schraube wirkt nur in ihrer Achse, und alle gleich gerichteten gleich stark. "
                     "Reibung in der Fuge zählt nicht mit."))
+
+    def legende(self, b: Verbindungsbefund) -> List[str]:
+        groesste = massgebende(self, b, lambda w: max(w.zug, w.druck))
+        if groesste is None:
+            return []
+        name, s = groesste
+        zug, druck = zahlformel("F_{ax,t,Ed}", s.zug, KN, 2), zahlformel("F_{ax,c,Ed}", s.druck, KN, 2)
+        return [T("Am meisten bekommen die Schrauben in «{name}»: {zug} Zug und {druck} Druck je Schraube.",
+                  name=name, zug=zug, druck=druck) if s.druck and s.zug else
+                T("Am meisten bekommen die Schrauben in «{name}»: {zug} Zug je Schraube.", name=name,
+                  zug=zug) if s.zug else
+                T("Am meisten bekommen die Schrauben in «{name}»: {druck} Druck je Schraube.", name=name,
+                  druck=druck)]

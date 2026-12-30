@@ -1,5 +1,5 @@
 ---
-erzeugt: 9d9d9b7778f2
+erzeugt: 164420799701
 art: modul
 tags: [modul]
 ---
@@ -60,14 +60,6 @@ def _legende(verbindung: Any, befund: Verbindungsbefund) -> List[list]
 
 Was unter dem Bild steht, je Art – ohne Rechnung nichts.
 
-### _am_meisten
-
-```python
-def _am_meisten(verbindung: Any, befund: Verbindungsbefund, wirkt: Callable[[Any], Schnittkraefte]) -> Optional[Dict[str, Any]]
-```
-
-In welcher Kombination eine Schraube oder ein Stabdübel am meisten bekommt, und wie viel.
-
 ### katalog
 
 ```python
@@ -79,15 +71,9 @@ je mit ihren Arten, dann je Art die eigenen; die Reihen mit I-Profilen und
 die Hilfe.
 
 
-## Konstanten
-
-- `_LEGENDEN = {Fahnenblech: _an_schrauben, Stirnplatte: _an_der_platte, Winkelansch…` – Je Art, was unter ihrem Bild steht.
-
 ## Braucht
 
-- [[opencivil.core.einheiten]]
 - [[opencivil.core.rechenwerk]]
-- [[opencivil.core.sprache]]
 - [[opencivil.core.wahl]]
 - [[opencivil.projekt]]
 - [[opencivil.projekt.artteil]]
@@ -97,35 +83,18 @@ die Hilfe.
 - [[opencivil.stahlprofile.tabelle]]
 - [[opencivil.stahlprofile.winkel]]
 - [[opencivil.verbindungen.arten]]
-- [[opencivil.verbindungen.arten.ankerplatte]]
 - [[opencivil.verbindungen.arten.auflage]]
-- [[opencivil.verbindungen.arten.aussenbleche]]
-- [[opencivil.verbindungen.arten.balkenschuh]]
-- [[opencivil.verbindungen.arten.betonauflager]]
-- [[opencivil.verbindungen.arten.betonierfuge]]
-- [[opencivil.verbindungen.arten.bewehrungsanschluss]]
-- [[opencivil.verbindungen.arten.einspannung]]
 - [[opencivil.verbindungen.arten.fahnenblech]]
-- [[opencivil.verbindungen.arten.freierknoten]]
 - [[opencivil.verbindungen.arten.gekreuzt]]
 - [[opencivil.verbindungen.arten.holzauflager]]
 - [[opencivil.verbindungen.arten.holzende]]
-- [[opencivil.verbindungen.arten.holzstuetze]]
 - [[opencivil.verbindungen.arten.knotenblech]]
-- [[opencivil.verbindungen.arten.koecher]]
-- [[opencivil.verbindungen.arten.konsole]]
-- [[opencivil.verbindungen.arten.laschenstoss]]
 - [[opencivil.verbindungen.arten.lochblech]]
 - [[opencivil.verbindungen.arten.nagelstoss]]
 - [[opencivil.verbindungen.arten.profilstoss]]
 - [[opencivil.verbindungen.arten.rahmenknoten]]
 - [[opencivil.verbindungen.arten.rohr]]
 - [[opencivil.verbindungen.arten.schlitzblech]]
-- [[opencivil.verbindungen.arten.schwelle]]
-- [[opencivil.verbindungen.arten.schwellebeton]]
-- [[opencivil.verbindungen.arten.stahlauflager]]
-- [[opencivil.verbindungen.arten.stahlknoten]]
-- [[opencivil.verbindungen.arten.stirnplatte]]
 - [[opencivil.verbindungen.arten.stuetzenfuss]]
 - [[opencivil.verbindungen.arten.stuetzenstoss]]
 - [[opencivil.verbindungen.arten.traegerende]]
@@ -137,8 +106,6 @@ die Hilfe.
 - [[opencivil.verbindungen.frei.fugen]]
 - [[opencivil.verbindungen.frei.teile]]
 - [[opencivil.verbindungen.fuge]]
-- [[opencivil.verbindungen.gruppe]]
-- [[opencivil.verbindungen.hilfe]]
 - [[opencivil.verbindungen.holzfuss]]
 - [[opencivil.verbindungen.koecher]]
 - [[opencivil.verbindungen.mittel.anker]]

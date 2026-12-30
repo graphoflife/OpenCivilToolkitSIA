@@ -16,7 +16,7 @@ import { hilfeVon, profilZeilen, schalter } from './vb_maske.js';
 import { ausVorlage, feldangabe, istSandbox, katalog, zustand } from './zustand.js';
 
 /** Die Stütze und wie viel an ihr hängt: «HEA 200, 2 Anschlüsse». */
-export const stahlknotenKurztext = (e) => t('{stuetze}, {n} {n:Anschluss|Anschlüsse}', {
+const stahlknotenKurztext = (e) => t('{stuetze}, {n} {n:Anschluss|Anschlüsse}', {
   stuetze: e.tragend, n: e.stahlknoten.anschluesse.length,
 });
 
@@ -86,4 +86,9 @@ function anschluesse(e, aendern) {
   };
 }
 
-export const stahlknotenKacheln = (e, aendern) => [stuetze(e, aendern), anschluesse(e, aendern)];
+const stahlknotenKacheln = (e, aendern) => [stuetze(e, aendern), anschluesse(e, aendern)];
+
+/** Je Art, was in der Liste links steht, und ihre Kacheln. */
+export const ARTEN = {
+  stahlknoten: { kurztext: stahlknotenKurztext, kacheln: stahlknotenKacheln },
+};

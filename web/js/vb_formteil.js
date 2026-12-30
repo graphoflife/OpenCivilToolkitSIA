@@ -48,9 +48,9 @@ function kacheln(art, e, aendern, { erstes, zweites, teil, wahlen = () => [] }) 
   return liste;
 }
 
-export const balkenschuhKurztext = kurztext('balkenschuh');
+const balkenschuhKurztext = kurztext('balkenschuh');
 
-export const balkenschuhKacheln = (e, aendern) => kacheln('balkenschuh', e, aendern, {
+const balkenschuhKacheln = (e, aendern) => kacheln('balkenschuh', e, aendern, {
   erstes: { gruppe: 'Nebenträger', hilfe: 'nebentraeger', titel: t('Das Holz des Nebenträgers') },
   zweites: {
     gruppe: 'Hauptträger', hilfe: 'haupttraeger', titel: t('Das Holz des Hauptträgers'), zeichen: 'vb-haupttraeger',
@@ -58,9 +58,9 @@ export const balkenschuhKacheln = (e, aendern) => kacheln('balkenschuh', e, aend
   teil: { gruppe: 'Balkenschuh', hilfe: 'schuh', zeichen: 'vb-balkenschuh', werte: ['h_S', 'R_ab'] },
 });
 
-export const winkelverbinderKurztext = kurztext('winkelverbinder');
+const winkelverbinderKurztext = kurztext('winkelverbinder');
 
-export const winkelverbinderKacheln = (e, aendern) => kacheln('winkelverbinder', e, aendern, {
+const winkelverbinderKacheln = (e, aendern) => kacheln('winkelverbinder', e, aendern, {
   erstes: { gruppe: 'Oberes Holz', hilfe: 'oben', titel: t('Das Holz, das oben liegt') },
   zweites: { gruppe: 'Unteres Holz', hilfe: 'unten', titel: t('Das Holz darunter'), zeichen: 'vb-schwelle' },
   teil: {
@@ -70,3 +70,9 @@ export const winkelverbinderKacheln = (e, aendern) => kacheln('winkelverbinder',
   wahlen: (s, setzen) => [wahlBlock(t('Anzahl'), schalter('verbinderzahlen', s.anzahl, setzen('anzahl'),
     t('Wie viele Winkel das obere Holz halten')))],
 });
+
+/** Je Art, was in der Liste links steht, und ihre Kacheln. */
+export const ARTEN = {
+  balkenschuh: { kurztext: balkenschuhKurztext, kacheln: balkenschuhKacheln },
+  winkelverbinder: { kurztext: winkelverbinderKurztext, kacheln: winkelverbinderKacheln },
+};

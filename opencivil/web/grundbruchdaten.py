@@ -25,7 +25,7 @@ import math
 from typing import Any, Dict, List, Optional
 
 from opencivil.core.einheiten import GRAD, M, kleinstes
-from opencivil.core.latex import Mathe
+from opencivil.core.latex import Mathe, zahlformel
 from opencivil.core.rechenwerk import Loesung
 from opencivil.core.sprache import T
 from opencivil.core.wahl import stellungen
@@ -36,7 +36,7 @@ from opencivil.geotechnik.grundbruch import HINWEIS_ABSCHEREN
 from opencivil.pfahl.pfahl import Abscheren
 from opencivil.projekt import Aufbau
 from opencivil.projekt.grundbruch import einheiten_der_kombination
-from opencivil.web.anzeige import zahl, zahlformel, zeile
+from opencivil.web.anzeige import zahl, zeile
 
 
 def situation(aufbau: Aufbau, kennung: str, loesung: Loesung) -> Dict[str, Any]:

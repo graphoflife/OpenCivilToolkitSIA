@@ -1,5 +1,5 @@
 ---
-erzeugt: 1c4f99e0f9c6
+erzeugt: 1d8bc7958795
 art: modul
 tags: [modul]
 ---
@@ -11,7 +11,7 @@ tags: [modul]
 
 Aus einem [[opencivil.projekt.verbindung#VerbindungEintrag|VerbindungEintrag]] die
 Verbindung des Kerns, je nach ihrer Art
-([[opencivil.verbindungen.arten#Konstanten|ARTEN]]), mit ihren Nachweisen je
+([[opencivil.verbindungen.arten#Verbindungsart|klasse]]), mit ihren Nachweisen je
 Kombination ([[opencivil.projekt.aufbau.verbindung#bauen|bauen]]). Passen die Masse nicht zusammen – ein Blech
 höher als der Steg, ein Abstand unter dem kleinsten –, rechnet sie nicht,
 rot, mit den Sätzen des Kerns.

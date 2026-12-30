@@ -1,16 +1,18 @@
 ---
-erzeugt: d4d376e882e7
+erzeugt: a82799643cc8
 art: modul
 tags: [modul]
 ---
 > [!abstract] opencivil/verbindungen/hilfe.py
-> die Hilfe je Kapitel der Maske einer Verbindung.
+> was die Hilfe mehrerer Arten einer Verbindung teilt.
 > Paket [[opencivil.verbindungen]] · [Quelltext](../../opencivil/verbindungen/hilfe.py)
 
 ## VERANTWORTUNG
 
-Was hinter dem Fragezeichen eines Kapitels steht, je Art: was seine Zahlen
-heissen und woher die Vorgaben kommen. Was die Oberfläche dazu setzt, steht dort.
+Was hinter dem Fragezeichen eines Kapitels steht, sagt jede Art selbst
+([[opencivil.verbindungen.bauteil#Verbindung|HILFE]]): was seine Zahlen
+heissen und woher die Vorgaben kommen. Hier stehen die Kapitel und Zeilen, die
+bei mehreren gleich sind.
 
 ## Konstanten
 
@@ -18,7 +20,6 @@ heissen und woher die Vorgaben kommen. Was die Oberfläche dazu setzt, steht dor
 - `STIFTABSTAENDE = {'zeilen': [[T('Eigene Abstände'), T('dürfen kleiner sein als die übl…` – Die Abstände von Stabdübeln und Bolzen.
 - `BOLZEN = {'zeilen': [[T('Üblich'), T('M12 bis M20 in 4.6 oder 8.8. Ein Passbol…` – Bolzen im Holz.
 - `VORGEBOHRT = [T('Vorgebohrt'), T('nötig in schwerem Holz, etwa Eiche oder Buche. D…` – Wann das Holz für Nägel vorgebohrt ist.
-- `VORHOLZ = [T('Vorholz'), T('geht das Holz auf beiden Seiten mindestens 100 mm w…` – Was das Holz neben einer gedrückten Fläche hilft.
 - `QUERDRUCK = ([T('Verfahren'), T('beide stehen in der Norm. Mit dem Anhang C zählt…` – Wie der Querdruck gerechnet wird.
 - `KOMBINATIONEN_AM_HOLZ = {'zeilen': [[T('Was'), T('je Kombination die Bemessungswerte am Gelen…` – Was am Gelenk eines Holzes an Blechen wirkt.
 - `VERDREHEN = [T('Verdrehen'), T('der Nebenträger hängt an einer Seite und dreht de…` – Was ein Nebenträger mit seinem Hauptträger macht, und wo er sitzt.
@@ -36,9 +37,8 @@ heissen und woher die Vorgaben kommen. Was die Oberfläche dazu setzt, steht dor
 - `AUSKLINKUNG = {'zeilen': [[T('Wozu'), T('liegen Neben- und Hauptträger oben bündig,…` – Bei jeder Art mit einem Träger dieselbe.
 - `FUGE = [[T('Oberfläche'), T('glatt heisst: abgezogen und nicht weiter behand…` – Die beiden Betone und die Fläche dazwischen.
 - `FUGENSTAEBE = [[T('Wozu'), T('sie halten die Fuge zusammen: je mehr sie drücken, de…` – Was für die Stäbe in jeder Fuge gilt.
-- `_KNOTENBLECH = {'zeilen': [[T('Stahl an der Naht'), T('der Gurt oder die Stütze, an …` – Was am Knotenblech und an seiner Naht gleich ist, welcher Stab auch daran sitzt.
-- `_KNOTENBLECH_KRAFT = {'zeilen': [[T('Was'), T('je Kombination die Bemessungswerte der Kraf…` – Die Kraft in einem Stab an einem Knotenblech.
-- `HILFE = {'fahnenblech': {'bauteile': {'zeilen': [[T('Träger'), T('was angesch…`
+- `KNOTENBLECH = {'zeilen': [[T('Stahl an der Naht'), T('der Gurt oder die Stütze, an …` – Was am Knotenblech und an seiner Naht gleich ist, welcher Stab auch daran sitzt.
+- `KNOTENBLECH_KRAFT = {'zeilen': [[T('Was'), T('je Kombination die Bemessungswerte der Kraf…` – Die Kraft in einem Stab an einem Knotenblech.
 
 ## Braucht
 
@@ -46,4 +46,27 @@ heissen und woher die Vorgaben kommen. Was die Oberfläche dazu setzt, steht dor
 
 ## Gebraucht von
 
-- [[opencivil.web.verbindungsdaten]]
+- [[opencivil.verbindungen.arten.aussenbleche]]
+- [[opencivil.verbindungen.arten.balkenschuh]]
+- [[opencivil.verbindungen.arten.betonierfuge]]
+- [[opencivil.verbindungen.arten.bewehrungsanschluss]]
+- [[opencivil.verbindungen.arten.einspannung]]
+- [[opencivil.verbindungen.arten.fahnenblech]]
+- [[opencivil.verbindungen.arten.gekreuzt]]
+- [[opencivil.verbindungen.arten.holzauflager]]
+- [[opencivil.verbindungen.arten.holzstuetze]]
+- [[opencivil.verbindungen.arten.knotenblech]]
+- [[opencivil.verbindungen.arten.laschenstoss]]
+- [[opencivil.verbindungen.arten.lochblech]]
+- [[opencivil.verbindungen.arten.nagelstoss]]
+- [[opencivil.verbindungen.arten.profilstoss]]
+- [[opencivil.verbindungen.arten.rohr]]
+- [[opencivil.verbindungen.arten.schlitzblech]]
+- [[opencivil.verbindungen.arten.schwelle]]
+- [[opencivil.verbindungen.arten.schwellebeton]]
+- [[opencivil.verbindungen.arten.stirnplatte]]
+- [[opencivil.verbindungen.arten.stuetzenfuss]]
+- [[opencivil.verbindungen.arten.stuetzenstoss]]
+- [[opencivil.verbindungen.arten.vollgewinde]]
+- [[opencivil.verbindungen.arten.winkelanschluss]]
+- [[opencivil.verbindungen.arten.winkelverbinder]]

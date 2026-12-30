@@ -31,11 +31,12 @@ from typing import Any, Callable, List, Mapping, Sequence
 
 from opencivil.core.berechnung import Eingaben
 from opencivil.core.einheiten import MM
+from opencivil.core.latex import zahlformel
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.sprache import T, normstelle
 from opencivil.core.vorgaben import Feld, Gruppe
 from opencivil.material.holz import Holzart
-from opencivil.verbindungen import nachweise_holz as am_holz
+from opencivil.verbindungen import hilfe, nachweise_holz as am_holz
 from opencivil.verbindungen.arten import holz_bild
 from opencivil.verbindungen.arten.holzende import (
     Holzende, Stiftlage, Verstaerkung, querschnitt_und,
@@ -44,6 +45,7 @@ from opencivil.verbindungen.arten.mit_bolzen import (
     REFERENZ_LOCHSPIEL, VORGABEN_BOLZEN, MitBolzen, bolzen,
 )
 from opencivil.verbindungen.bausteine import Bausteine, Stiftanschluss
+from opencivil.verbindungen.legende import am_meisten
 from opencivil.verbindungen.mittel.holz_an_holz import Laschenlagen
 from opencivil.verbindungen.raumbild import Raumbild
 from opencivil.verbindungen.zeichnung import Sicht
@@ -101,10 +103,44 @@ class Form(Holzende):
         return holz_bild.raum_laschen(self)
 
 
+#: Die Hilfe je Kapitel ihrer Maske.
+HILFE = {
+    "holz": {
+        "zeilen": [
+            [T("Mitte des Stosses"), T("dort gelten V, N und M. Bis zu den Bolzen kommt das Moment "
+                                       "V · z dazu. Gerechnet ist eine Seite, die andere ist "
+                                       "gleich")],
+            *hilfe.HOLZENDE["zeilen"][1:],
+        ],
+    },
+    "laschen": {
+        "zeilen": [
+            [T("Was"), T("zwei gleiche Laschen aus Holz, so hoch wie der Stab, je eine auf jeder "
+                         "Seite. Jede bekommt die Hälfte")],
+            [T("Üblich"), T("je halb so dick wie der Stab. Unter Zug braucht es oft mehr: die "
+                            "Bolzen ziehen an der Innenseite der Lasche und biegen sie")],
+        ],
+    },
+    "bolzen": hilfe.BOLZEN,
+    "abstaende": hilfe.STIFTABSTAENDE,
+    "kombinationen": {
+        "zeilen": [
+            [T("Was"), T("je Kombination die Bemessungswerte in der Mitte des Stosses")],
+            ["V", T("die Querkraft, positiv, wenn sie mit dem Hebelarm z Zug unten macht")],
+            ["N", T("die Normalkraft, Zug ist positiv. Auch ein Druck geht ganz über die Bolzen, "
+                    "nicht von Stab zu Stab")],
+            ["M", T("ein Moment, positiv mit Zug unten")],
+            hilfe.KOMBINATIONEN_AM_HOLZ["zeilen"][-1],
+        ],
+    },
+}
+
+
 class Laschenstoss(MitBolzen):
     """Ein Stab zwischen zwei Laschen -- ``stoffe`` je Rolle: ``holz`` und, für die Laschen, ``holz_2``."""
 
     WAS = T("Laschenstoss")
+    HILFE = HILFE
     VORGABEN = (*VORGABEN_BOLZEN, *VORGABEN_ANSCHLUSS)
     FORM = Form
     MASSE = (*MitBolzen.MASSE, "t_L")
@@ -125,3 +161,12 @@ class Laschenstoss(MitBolzen):
                  "In den Fugen liegt der glatte Schaft, unter Kopf und Mutter je eine "
                  "Unterlagsscheibe. Dass die Stäbe aufeinander drücken, zählt nicht.",
                  stelle=normstelle(REFERENZ_LOCHSPIEL))
+
+    def legende(self, b: Verbindungsbefund) -> List[str]:
+        saetze = [T("Gezeigt ist die rechte Hälfte des Stosses. Der Hebelarm von seiner Mitte zu "
+                    "den Bolzen ist {z}.", z=zahlformel("z", b.form.z, MM, b.form.z_stellen))]
+        werte = am_meisten(self, b, lambda w: w.holz)
+        if werte:
+            saetze.append(T("Am meisten bekommt ein Bolzen in «{name}»: {F}, mit {M} in allen auf "
+                            "einer Seite.", **werte))
+        return saetze

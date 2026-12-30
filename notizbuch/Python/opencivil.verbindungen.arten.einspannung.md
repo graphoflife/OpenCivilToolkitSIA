@@ -1,5 +1,5 @@
 ---
-erzeugt: 6ab85068df97
+erzeugt: 0056033ef738
 art: modul
 tags: [modul]
 ---
@@ -132,6 +132,7 @@ class Eingespannt(Stuetzenfuss)
 Eine eingespannte Stütze – `stoffe` wie beim Stützenfuss, dazu `betonstahl` für gerippte Stäbe.
 
 - `WAS = T('Eingespannter Stützenfuss')`
+- `HILFE = HILFE`
 - `VORGABEN = VORGABEN`
 - `FORM = Form`
 - `WAHLEN = ('stuetze', 'schub', 'knagge', 'verankerung', 'groesse', 'klasse')`
@@ -166,10 +167,17 @@ def _flaeche_schreiben(self, f: Form, fuss: Einspannung, e: Eingaben, p: Protoko
 
 Der Streifen unter einem Flansch, die Hebelarme und wie die Platte die Anker hält.
 
+#### Eingespannt.legende
+
+```python
+def legende(self, b: Verbindungsbefund) -> List[str]
+```
+
 
 ## Konstanten
 
 - `VORGABEN = (stuetzenfuss.VORGABEN[0], Gruppe(T('Anker', zusammenhang='fuss'), _a…`
+- `HILFE = {'platte': {'zeilen': [[T('Länge'), T('in der Richtung des Stegs. Je …` – Die Hilfe je Kapitel ihrer Maske.
 
 ## Braucht
 
@@ -184,6 +192,8 @@ Der Streifen unter einem Flansch, die Hebelarme und wie die Platte die Anker hä
 - [[opencivil.verbindungen.arten.stuetzenfuss]]
 - [[opencivil.verbindungen.bauteil]]
 - [[opencivil.verbindungen.einspannung]]
+- [[opencivil.verbindungen.hilfe]]
+- [[opencivil.verbindungen.legende]]
 - [[opencivil.verbindungen.mittel.anker]]
 - [[opencivil.verbindungen.mittel.schraube]]
 - [[opencivil.verbindungen.nachweise_einspannung]]
@@ -195,7 +205,6 @@ Der Streifen unter einem Flansch, die Hebelarme und wie die Platte die Anker hä
 - [[opencivil.projekt.verbindung_fuss]]
 - [[opencivil.verbindungen.arten]]
 - [[opencivil.verbindungen.arten.einspannung_bild]]
-- [[opencivil.web.verbindungsdaten]]
 
 ## Formeln aus diesem Modul
 

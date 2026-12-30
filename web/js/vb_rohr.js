@@ -12,10 +12,10 @@ import { eingabegruppen } from './maske.js';
 import { t } from './sprache.js';
 import { hilfeVon, profilkachel, schalter } from './vb_maske.js';
 
-export const rohranschlussKurztext = (e) => e.rohranschluss.rohr;
+const rohranschlussKurztext = (e) => e.rohranschluss.rohr;
 
 /** Die Kacheln, in der Folge, in der man den Anschluss entwirft. */
-export function rohranschlussKacheln(e, aendern) {
+function rohranschlussKacheln(e, aendern) {
   const r = e.rohranschluss;
   const amTeil = (veraenderer) => aendern((x) => veraenderer(x.rohranschluss));
   const setzen = (schluessel) => (w) => amTeil((x) => { x[schluessel] = w; });
@@ -44,3 +44,8 @@ export function rohranschlussKacheln(e, aendern) {
   felder.vollstaendig();
   return kacheln;
 }
+
+/** Je Art, was in der Liste links steht, und ihre Kacheln. */
+export const ARTEN = {
+  rohranschluss: { kurztext: rohranschlussKurztext, kacheln: rohranschlussKacheln },
+};

@@ -1,5 +1,5 @@
 ---
-erzeugt: 5022d081c031
+erzeugt: d67e7d1250cd
 art: modul
 tags: [modul]
 ---
@@ -73,6 +73,7 @@ class Bewehrungsanschluss(fuge.Betonverbindung)
 Eine Fuge unter V, N und M.
 
 - `WAS = T('Bewehrungsanschluss')`
+- `HILFE = HILFE`
 - `VORGABEN = VORGABEN`
 - `FORM = Form`
 - `MASSE = ('b', 'd', 'H', 'D', 's', 'l_u', 'l_o')`
@@ -91,6 +92,7 @@ def form_schreiben(self, b, e, p: Protokoll, w: Zwischenwerte) -> None
 ## Konstanten
 
 - `VORGABEN = (Gruppe(T('Fuge'), _fuge), Gruppe(T('Stäbe durch die Fuge'), fuge.mas…`
+- `HILFE = {'fuge': {'zeilen': hilfe.FUGE}, 'staebe': {'zeilen': [*hilfe.FUGENST…` – Die Hilfe je Kapitel ihrer Maske.
 
 ## Braucht
 
@@ -103,10 +105,10 @@ def form_schreiben(self, b, e, p: Protokoll, w: Zwischenwerte) -> None
 - [[opencivil.verbindungen.arten.fuge]]
 - [[opencivil.verbindungen.bauteil]]
 - [[opencivil.verbindungen.fuge]]
+- [[opencivil.verbindungen.hilfe]]
 - [[opencivil.verbindungen.mittel.anker]]
 
 ## Gebraucht von
 
 - [[opencivil.projekt.verbindung_beton]]
 - [[opencivil.verbindungen.arten]]
-- [[opencivil.web.verbindungsdaten]]

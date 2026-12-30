@@ -1,5 +1,5 @@
 ---
-erzeugt: d9f01aa30501
+erzeugt: fccf8a0d18e2
 art: modul
 tags: [modul]
 ---
@@ -144,6 +144,7 @@ class Ankerplatte(Verbindung)
 Eine Ankerplatte im Beton – `stoffe` je Rolle: `blech` und `beton`.
 
 - `WAS = T('Ankerplatte')`
+- `HILFE = HILFE`
 - `VORGABEN = VORGABEN`
 - `FORM = Form`
 - `WAHLEN = ('zustand',)`
@@ -172,11 +173,18 @@ def fuellen(self, b: Verbindungsbefund, e: Eingaben) -> None
 def form_schreiben(self, b: Verbindungsbefund, e: Eingaben, p: Protokoll, w: Zwischenwerte) -> None
 ```
 
+#### Ankerplatte.legende
+
+```python
+def legende(self, b: Verbindungsbefund) -> List[str]
+```
+
 
 ## Konstanten
 
 - `REFERENZ_ABSTAND = 'SIA 264:2014, 7.1.2'`
 - `VORGABEN = (Gruppe(T('Blech und Naht'), _blech), Gruppe(T('Ankerplatte'), _platt…`
+- `HILFE = {'blech': {'zeilen': [[T('Blech'), T('steht senkrecht auf der Platte,…` – Die Hilfe je Kapitel ihrer Maske.
 
 ## Braucht
 
@@ -204,7 +212,6 @@ def form_schreiben(self, b: Verbindungsbefund, e: Eingaben, p: Protokoll, w: Zwi
 - [[opencivil.projekt.verbindung_fuss]]
 - [[opencivil.verbindungen.arten]]
 - [[opencivil.verbindungen.arten.ankerplatte_bild]]
-- [[opencivil.web.verbindungsdaten]]
 
 ## Formeln aus diesem Modul
 

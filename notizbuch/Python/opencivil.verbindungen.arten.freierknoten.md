@@ -1,5 +1,5 @@
 ---
-erzeugt: 50fdadd607b7
+erzeugt: 4d43b0ddca31
 art: modul
 tags: [modul]
 ---
@@ -166,6 +166,7 @@ class FreierKnoten(Verbindung)
 Ein selbst zusammengesetzter Knoten – `stoffe`: `stab` und `blech`.
 
 - `WAS = T('Freier Knoten')`
+- `HILFE = HILFE`
 - `VORGABEN = VORGABEN`
 - `FORM = Form`
 - `WAHLEN = ('teile', 'fugen', 'gehalten')`
@@ -216,10 +217,17 @@ def form_schreiben(self, b: Verbindungsbefund, e: Eingaben, p: Protokoll, w: Zwi
 
 Was wo liegt, was es verbindet und welche Kräfte wirken.
 
+#### FreierKnoten.legende
+
+```python
+def legende(self, b: Verbindungsbefund) -> List[str]
+```
+
 
 ## Konstanten
 
 - `VORGABEN = (Gruppe(T('Schweissgut'), lambda: (Feld('f_uE', 'f_{uE}', N_PRO_MM2, …`
+- `HILFE = {'teile': {'zeilen': [[T('Teil', zusammenhang='knoten'), T('ein Stab …` – Die Hilfe je Kapitel ihrer Maske.
 
 ## Braucht
 
@@ -236,6 +244,7 @@ Was wo liegt, was es verbindet und welche Kräfte wirken.
 - [[opencivil.verbindungen.frei.kraftweg]]
 - [[opencivil.verbindungen.frei.raum]]
 - [[opencivil.verbindungen.frei.teile]]
+- [[opencivil.verbindungen.legende]]
 - [[opencivil.verbindungen.mittel.kehlnaht]]
 - [[opencivil.verbindungen.mittel.schraube]]
 - [[opencivil.verbindungen.nachweise_frei]]
@@ -247,4 +256,3 @@ Was wo liegt, was es verbindet und welche Kräfte wirken.
 - [[opencivil.projekt.verbindung_frei]]
 - [[opencivil.verbindungen.arten]]
 - [[opencivil.verbindungen.arten.freierknoten_bild]]
-- [[opencivil.web.verbindungsdaten]]

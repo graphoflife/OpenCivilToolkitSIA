@@ -1,5 +1,5 @@
 ---
-erzeugt: 96f02dc5ff88
+erzeugt: c7a6558c89b5
 art: modul
 tags: [modul]
 ---
@@ -92,6 +92,7 @@ class Laschenstoss(MitBolzen)
 Ein Stab zwischen zwei Laschen – `stoffe` je Rolle: `holz` und, für die Laschen, `holz_2`.
 
 - `WAS = T('Laschenstoss')`
+- `HILFE = HILFE`
 - `VORGABEN = (*VORGABEN_BOLZEN, *VORGABEN_ANSCHLUSS)`
 - `FORM = Form`
 - `MASSE = (*MitBolzen.MASSE, 't_L')`
@@ -111,15 +112,23 @@ def lagen_schreiben(self, f: Form, e: Eingaben, p: Protokoll, w: Zwischenwerte) 
 def annahme(self) -> str
 ```
 
+#### Laschenstoss.legende
+
+```python
+def legende(self, b: Verbindungsbefund) -> List[str]
+```
+
 
 ## Konstanten
 
 - `VORGABEN_ANSCHLUSS = (Gruppe(T('Stab'), _stab, nach=('lage', 'verstaerkung')), Gruppe(T('L…` – Die Zahlen des Stabs und der Laschen.
+- `HILFE = {'holz': {'zeilen': [[T('Mitte des Stosses'), T('dort gelten V, N und…` – Die Hilfe je Kapitel ihrer Maske.
 
 ## Braucht
 
 - [[opencivil.core.berechnung]]
 - [[opencivil.core.einheiten]]
+- [[opencivil.core.latex]]
 - [[opencivil.core.protokoll]]
 - [[opencivil.core.sprache]]
 - [[opencivil.core.sprache.normstelle]]
@@ -129,6 +138,8 @@ def annahme(self) -> str
 - [[opencivil.verbindungen.arten.holzende]]
 - [[opencivil.verbindungen.arten.mit_bolzen]]
 - [[opencivil.verbindungen.bausteine]]
+- [[opencivil.verbindungen.hilfe]]
+- [[opencivil.verbindungen.legende]]
 - [[opencivil.verbindungen.mittel.holz_an_holz]]
 - [[opencivil.verbindungen.nachweise_holz]]
 - [[opencivil.verbindungen.raumbild]]
@@ -140,4 +151,3 @@ def annahme(self) -> str
 - [[opencivil.verbindungen.arten]]
 - [[opencivil.verbindungen.arten.holz_bild]]
 - [[opencivil.verbindungen.arten.nagelstoss]]
-- [[opencivil.web.verbindungsdaten]]

@@ -1,5 +1,5 @@
 ---
-erzeugt: f2bc726400ec
+erzeugt: 5c8ae59401e6
 art: modul
 tags: [modul]
 ---
@@ -121,6 +121,7 @@ class Schlitzblech(HolzAnBlech)
 Ein Holz an Schlitzblechen.
 
 - `WAS = T('Schlitzblech')`
+- `HILFE = HILFE`
 - `VORGABEN = (*VORGABEN_STABDUEBEL, *VORGABEN_ANSCHLUSS)`
 - `FORM = Form`
 - `WAHLEN = (*HolzAnBlech.WAHLEN, 'bleche', 'teilung')`
@@ -146,6 +147,7 @@ def annahme(self) -> str
 - `REFERENZ_LOCH = 'SIA 265:2012, 8.5.4'`
 - `VORGABEN_STABDUEBEL = (Gruppe(T('Stabdübel'), _duebel), Gruppe(T('Abstände der Stabdübel'),…` – Die Zahlen der Stabdübel, je Gruppe eine Kachel der Maske und ein Kasten der Herleitung.
 - `VORGABEN_ANSCHLUSS = (Gruppe(T('Holz'), holzfelder, nach=('lage', 'verstaerkung')), Gruppe…` – Die Zahlen des Holzes und der Bleche.
+- `HILFE = {'holz': hilfe.HOLZENDE, 'stabduebel': {'zeilen': [[T('Üblich'), T('⌀…` – Die Hilfe je Kapitel ihrer Maske.
 
 ## Braucht
 
@@ -159,6 +161,7 @@ def annahme(self) -> str
 - [[opencivil.verbindungen.arten.holz_an_blech]]
 - [[opencivil.verbindungen.arten.holz_bild]]
 - [[opencivil.verbindungen.arten.holzende]]
+- [[opencivil.verbindungen.hilfe]]
 - [[opencivil.verbindungen.mittel.stabduebel]]
 - [[opencivil.verbindungen.nachweise]]
 - [[opencivil.verbindungen.nachweise_holz]]

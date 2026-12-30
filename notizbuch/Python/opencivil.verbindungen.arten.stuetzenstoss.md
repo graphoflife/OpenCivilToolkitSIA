@@ -1,5 +1,5 @@
 ---
-erzeugt: afa5729f5a9c
+erzeugt: 381e937547d5
 art: modul
 tags: [modul]
 ---
@@ -73,6 +73,7 @@ class Stuetzenstoss(Traegerstoss)
 Eine Stütze, mit Laschen gestossen – `stoffe` je Rolle: `stuetze` und `blech`.
 
 - `WAS = T('Stützenstoss')`
+- `HILFE = HILFE`
 - `VORGABEN = VORGABEN`
 - `FORM = Form`
 - `WAHLEN = ('stuetze', *Traegerstoss.WAHLEN[1:], 'druckweg')`
@@ -96,13 +97,21 @@ Den Kontakt nur, wo es einen gibt.
 def zum_druck(f: Form) -> Sequence[str]
 ```
 
+#### Stuetzenstoss.legende
+
+```python
+def legende(self, b: Verbindungsbefund) -> List[str]
+```
+
 
 ## Konstanten
 
 - `VORGABEN = (SCHRAUBEN, Gruppe(T('Abstände der Schrauben'), _abstaende, nach=('gr…` – Die Zahlen eines Stützenstosses: ohne Fuge, wo die Stücke aufeinander stehen.
+- `HILFE = {'stuetze': {'zeilen': [[T('Stütze'), T('ein I-Profil, unter und über…` – Die Hilfe je Kapitel ihrer Maske.
 
 ## Braucht
 
+- [[opencivil.core.einheiten]]
 - [[opencivil.core.latex]]
 - [[opencivil.core.sprache]]
 - [[opencivil.core.vorgaben]]
@@ -112,6 +121,8 @@ def zum_druck(f: Form) -> Sequence[str]
 - [[opencivil.verbindungen.arten.profilstoss]]
 - [[opencivil.verbindungen.arten.profilstoss_bild]]
 - [[opencivil.verbindungen.bauteil]]
+- [[opencivil.verbindungen.hilfe]]
+- [[opencivil.verbindungen.legende]]
 - [[opencivil.verbindungen.mittel.schraube]]
 - [[opencivil.verbindungen.nachweise_stoss]]
 - [[opencivil.verbindungen.raumbild]]

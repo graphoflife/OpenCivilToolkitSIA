@@ -30,7 +30,7 @@ from typing import Any, ClassVar, FrozenSet, List, Optional, Sequence, Tuple
 
 from opencivil.core.einheiten import fest, groesstes
 from opencivil.core.nachweis import Sammlung
-from opencivil.core.sprache import T, verbunden
+from opencivil.core.sprache import T
 from opencivil.einwirkungen.kombinationen import Grenzzustand
 from opencivil.projekt.balkensystem import Profilachse
 from opencivil.projekt.meldung import ProjektFehler
@@ -39,7 +39,6 @@ from opencivil.projekt.verbindung import VerbindungEintrag, Verbindungskombinati
 from opencivil.stabwerk.stabende import (
     Endkraefte, Stabende, Stabendenherleitung, aeusserste, endkraefte,
 )
-from opencivil.verbindungen.arten import ARTEN
 
 from opencivil.projekt.aufbau.kern import Aufbau
 from opencivil.projekt.aufbau.systemkombinationen import (
@@ -106,7 +105,7 @@ def von_stabenden(eintrag: VerbindungEintrag, aufbau: Aufbau, wo: str) -> Option
     if not wahl.system:
         return None
     system = gewaehltes(aufbau, wahl.system)
-    von = VonStabenden(system.name, ARTEN[eintrag.art].NIMMT)
+    von = VonStabenden(system.name, eintrag.art.klasse.NIMMT)
     if system.teil is None:
         return _ohne(von, system.ohne)
     querschnitte = {q.kennung: q for q in system.teil.eintrag.querschnitte}

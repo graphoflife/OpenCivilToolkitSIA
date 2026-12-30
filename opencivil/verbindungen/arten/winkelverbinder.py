@@ -31,6 +31,7 @@ from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.sprache import T, beschriftung, normstelle
 from opencivil.core.vorgaben import Feld, Gruppe
 from opencivil.core.wahl import Wahl
+from opencivil.verbindungen import hilfe
 from opencivil.verbindungen.arten import formteil_bild
 from opencivil.verbindungen.arten.druck import TOLERANZ, Wahlen, Zahl, feld_mm
 from opencivil.verbindungen.arten.feuchte import ImHolz
@@ -152,10 +153,47 @@ class Form:
         return formteil_bild.winkel_im_raum(self)
 
 
+#: Die Hilfe je Kapitel ihrer Maske.
+HILFE = {
+    "oben": {
+        "zeilen": [
+            [T("Lage"), T("es liegt quer auf dem unteren. Eine Last nach unten geht direkt ins untere Holz, "
+                          "die Winkel halten nur, was abhebt oder schiebt")],
+            [T("Gegen Querzug"), T("hebt das Holz ab, ziehen die Nägel beide Hölzer quer zur Faser "
+                                   "auseinander. Die Verstärkung gilt für beide")],
+        ],
+    },
+    "unten": {
+        "zeilen": [
+            [T("Druck"), T("die Fläche ist b mal b_2, ohne Zuschlag für das Holz daneben. Genauer rechnet es "
+                           "das Trägerauflager")],
+        ],
+    },
+    "winkel": {
+        "zeilen": [
+            [T("Zwei"), T("einander gegenüber halten sie das Holz in der Mitte. Ein einzelner zieht daneben: "
+                          "dann muss etwas anderes das Verdrehen halten")],
+            hilfe.WERT_IM_DATENBLATT,
+            [T("Je Winkel"), T("nennt das Datenblatt den Wert für ein Paar, gibt man die Hälfte ein")],
+            [T("Nägel nach unten"), T("sie stecken von oben im unteren Holz. Reichen sie über weniger als "
+                                      "70 % seiner Höhe, braucht es beim Abheben eine Verstärkung")],
+        ],
+    },
+    "kombinationen": {
+        "zeilen": [
+            [T("Was"), T("je Kombination die Bemessungswerte in der Fuge")],
+            ["V", T("was das obere Holz nach unten drückt; negativ, wo es abhebt")],
+            ["N", T("was es längs seiner Achse schiebt, in beiden Richtungen gleich")],
+        ],
+    },
+}
+
+
 class Winkelverbinder(ImHolz):
     """Ein Holz (``holz``) quer auf einem anderen (``holz_2``), mit Winkeln gehalten."""
 
     WAS = T("Winkelverbinder")
+    HILFE = HILFE
     VORGABEN = VORGABEN
     FORM = Form
     WAHLEN = ("verstaerkung", "wert", "anzahl", "datenblatt", "feuchteklasse")
@@ -190,3 +228,6 @@ class Winkelverbinder(ImHolz):
         p.annahme(T("Es gilt, was der Anbieter des Winkels vorgibt ({stelle}): seine Widerstände schliessen "
                     "Blech und Nägel ein. Drückt das obere Holz nach unten, geht das von Holz zu Holz.",
                     stelle=normstelle(regeln.REFERENZ_ANBIETER)))
+
+    def legende(self, b: Verbindungsbefund) -> List[str]:
+        return [regeln.NUR_ANGEDEUTET]

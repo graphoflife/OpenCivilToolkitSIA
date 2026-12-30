@@ -6,13 +6,18 @@ Beispiele. Die Rechnung selbst prüft tests/test_verbindungen.py.
 
 import ast
 import json
+import re
 import unittest
+from pathlib import Path
 
 from opencivil.projekt import Projekt
 from opencivil.projekt.beispiele import pruefprojekt
 from opencivil.projekt.lesen import widersprueche
 from opencivil.projekt.verbindung import VerbindungEintrag
+from opencivil.verbindungen import arten
 from opencivil.web import dienst, katalogdaten, verbindungsdaten
+
+WURZEL = Path(__file__).resolve().parent.parent
 
 
 def anschluss(V=100.0, N=0.0, stahl="S235", **felder):
@@ -189,12 +194,22 @@ class TestKatalog(unittest.TestCase):
 
     def test_kein_schluessel_steht_zweimal(self):
         """Der zweite überschriebe den ersten still: ein Schalter zeigte die Stellungen eines anderen."""
-        with open(verbindungsdaten.__file__, encoding="utf-8") as datei:
-            baum = ast.parse(datei.read())
-        for knoten in ast.walk(baum):
-            if isinstance(knoten, ast.Dict):
-                namen = [k.value for k in knoten.keys if isinstance(k, ast.Constant)]
-                self.assertEqual(sorted(namen), sorted(set(namen)))
+        for pfad in (Path(verbindungsdaten.__file__), *Path(arten.__file__).parent.glob("*.py")):
+            for knoten in ast.walk(ast.parse(pfad.read_text(encoding="utf-8"))):
+                if isinstance(knoten, ast.Dict):
+                    namen = [k.value for k in knoten.keys if isinstance(k, ast.Constant)]
+                    self.assertEqual(sorted(namen), sorted(set(namen)), pfad.name)
+
+    def test_die_seite_hat_je_art_ihre_kacheln(self):
+        """Genau einmal, im Modul der Art: sonst merkte es erst, wer sie anklickt."""
+        namen = []
+        for pfad in sorted((WURZEL / "web" / "js").glob("vb_*.js")):
+            for tafel in re.findall(r"^export const ARTEN = \{\n(.*?)^\};", pfad.read_text(encoding="utf-8"),
+                                    re.M | re.S):
+                namen += re.findall(r"^  (\w+): \{ kurztext: \w+, kacheln: \w+ \},$", tafel, re.M)
+                self.assertRegex((WURZEL / "web" / "js" / "verbindung.js").read_text(encoding="utf-8"),
+                                 rf"import \{{ ARTEN as \w+ \}} from './{pfad.name}'")
+        self.assertEqual(sorted(namen), sorted(a.value for a in arten.Verbindungsart))
 
     def test_jede_art_bringt_die_felder_ihrer_maske_mit(self):
         """Die Seite sucht sie unter dem Schlüssel der Art; fehlt er, bricht sie beim Wechsel ab."""

@@ -1,5 +1,5 @@
 ---
-erzeugt: 8a6fea22f7f2
+erzeugt: c219379209a4
 art: modul
 tags: [modul]
 ---
@@ -231,6 +231,7 @@ class Stirnplatte(Verbindung)
 Ein Träger mit kurzer Stirnplatte – `stoffe` je Rolle: `traeger`, `blech`, `tragend`.
 
 - `WAS = T('Kurze Stirnplatte')`
+- `HILFE = HILFE`
 - `VORGABEN = (*VORGABEN_SCHRAUBEN, *VORGABEN_PLATTE, *traegerende.VORGABEN)`
 - `FORM = Form`
 - `AM_KNOTEN = True`
@@ -279,6 +280,12 @@ def form_schreiben(self, b: Verbindungsbefund, e: Eingaben, p: Protokoll, w: Zwi
 
 Höhe und Breite der Platte und wie weit sie neben dem Steg auskragt.
 
+#### Stirnplatte.legende
+
+```python
+def legende(self, b: Verbindungsbefund) -> List[str]
+```
+
 ### hinweise
 
 ```python
@@ -293,6 +300,7 @@ Was auffällt, ohne ein Nachweis zu sein: ob der Anschluss weich ist, und die Na
 - `WEICH_BIS = 0.5` – Das halbe Eckmass einer Mutter, als Teil des Schraubendurchmessers. Bis zu welcher Dicke, bezogen auf den Schraubendurchmesser, sich die Platte gut verbiegt.
 - `VORGABEN_SCHRAUBEN = (Gruppe(T('Schraubenbild'), _reihen), Gruppe(T('Abstände der Schraube…` – Die Zahlen der Schrauben, je Gruppe eine Kachel der Maske und ein Kasten der Herleitung.
 - `VORGABEN_PLATTE = (Gruppe(T('Platte und Naht'), _platte, nach=('lage',)),)` – Die Zahlen der Platte.
+- `HILFE = {'bauteile': {'zeilen': [[T('Träger'), T('was angeschlossen wird, ein…` – Die Hilfe je Kapitel ihrer Maske.
 
 ## Braucht
 
@@ -311,6 +319,8 @@ Was auffällt, ohne ein Nachweis zu sein: ob der Anschluss weich ist, und die Na
 - [[opencivil.verbindungen.bausteine]]
 - [[opencivil.verbindungen.bauteil]]
 - [[opencivil.verbindungen.gruppe]]
+- [[opencivil.verbindungen.hilfe]]
+- [[opencivil.verbindungen.legende]]
 - [[opencivil.verbindungen.mittel.kehlnaht]]
 - [[opencivil.verbindungen.mittel.schraube]]
 - [[opencivil.verbindungen.nachweise]]
@@ -323,7 +333,6 @@ Was auffällt, ohne ein Nachweis zu sein: ob der Anschluss weich ist, und die Na
 - [[opencivil.projekt.verbindung]]
 - [[opencivil.verbindungen.arten]]
 - [[opencivil.verbindungen.arten.stirnplatte_bild]]
-- [[opencivil.web.verbindungsdaten]]
 
 ## Formeln aus diesem Modul
 

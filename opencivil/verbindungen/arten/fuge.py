@@ -22,6 +22,8 @@ from types import SimpleNamespace
 from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence
 
 from opencivil.core.berechnung import Eingabebezug, Eingaben
+from opencivil.core.einheiten import MM2
+from opencivil.core.latex import zahlformel
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.sprache import T, normstelle
 from opencivil.core.vorgaben import Feld
@@ -150,3 +152,9 @@ class Betonverbindung(Verbindung):
         if f.staebe is not None:
             p.annahme(T("Die Stäbe stehen quer zur Fuge und haben guten Verbund. Verankert wird ihre "
                         "Fliessgrenze, nicht nur die Kraft, die wirkt."))
+
+    def legende(self, b: Verbindungsbefund) -> List[str]:
+        if b.bausteine.staebe is None:
+            return [T("Durch die Fuge gehen keine Stäbe.")]
+        return [T("Durch die Fuge gehen im Streifen {A}, auf alle Lagen zusammen.",
+                  A=zahlformel("A_s", b.bausteine.A_s, MM2, 0))]

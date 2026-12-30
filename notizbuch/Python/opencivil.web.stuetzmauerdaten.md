@@ -1,5 +1,5 @@
 ---
-erzeugt: 1a426365f1de
+erzeugt: 5c894c078932
 art: modul
 tags: [modul]
 ---
@@ -105,6 +105,7 @@ Die Wahlen einer Stützmauer – je ein Schalter – und die Hilfe je Kapitel.
 ## Braucht
 
 - [[opencivil.core.einheiten]]
+- [[opencivil.core.latex]]
 - [[opencivil.core.rechenwerk]]
 - [[opencivil.core.sprache]]
 - [[opencivil.core.wahl]]

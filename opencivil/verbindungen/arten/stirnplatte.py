@@ -33,12 +33,12 @@ from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence
 
 from opencivil.core.berechnung import Eingaben
 from opencivil.core.einheiten import EINHEITSLOS, MM, N_PRO_MM2
-from opencivil.core.latex import Mathe
+from opencivil.core.latex import Mathe, zahlformel
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.sprache import T, normstelle
 from opencivil.core.vorgaben import Feld, Gruppe
 from opencivil.stahlprofile.tabelle import Profil
-from opencivil.verbindungen import nachweise as pruefungen
+from opencivil.verbindungen import hilfe, nachweise as pruefungen
 from opencivil.verbindungen.arten import stirnplatte_bild, traegerende
 from opencivil.verbindungen.arten.auflage import HALBE_MUTTER, Auflage, gebraucht
 from opencivil.verbindungen.arten.fahnenblech import Abstandswahl, Blechlage
@@ -50,6 +50,7 @@ from opencivil.verbindungen.bauteil import (
     Kraftspalte, Verbindung, Verbindungsbefund, Verbindungskombination,
 )
 from opencivil.verbindungen.gruppe import Schnittkraefte, Schraubenbild
+from opencivil.verbindungen.legende import am_meisten
 from opencivil.verbindungen.mittel import kehlnaht
 from opencivil.verbindungen.mittel.schraube import (
     TABELLE_17, Festigkeitsklasse, Scherfuge, Schraube, Schraubengroesse,
@@ -295,10 +296,63 @@ class Form:
 # ===========================================================================
 
 
+#: Die Hilfe je Kapitel ihrer Maske.
+HILFE = {
+    "bauteile": {
+        "zeilen": [
+            [T("Träger"), T("was angeschlossen wird, ein I-Profil")],
+            [T("Tragendes Bauteil"), T("die Stütze oder der Hauptträger, ein I-Profil mit eigenem "
+                                       "Stahl")],
+        ],
+    },
+    "schrauben": {
+        "zeilen": [
+            [T("Üblich"), T("M16 bis M24 in 8.8, das Gewinde in der Scherfuge, beidseits des "
+                            "Stegs gleich viele")],
+            [T("Gewinde"), T("die Schraube schert durch ihr Gewinde: der kleinere Querschnitt "
+                             "zählt")],
+            [T("Schaft"), T("die Fuge liegt im glatten Schaft; das muss auf der Baustelle "
+                            "stimmen")],
+        ],
+    },
+    "abstaende": {
+        "zeilen": [
+            [T("Eigene Abstände"), T("dürfen kleiner sein als die üblichen, aber nicht kleiner als "
+                                     "die Mindestabstände: ein zu kleiner steht im Bild rot")],
+            ["w", T("von Spalte zu Spalte, über den Steg. Die Muttern brauchen Platz neben Steg "
+                    "und Naht, am Flansch einer Stütze auch neben deren Ausrundung")],
+            ["p_1", T("von Schraube zu Schraube, übereinander")],
+            ["e_1, e_2", T("von der Schraube zum Rand der Platte: oben und unten, und zur "
+                           "Seite")],
+        ],
+    },
+    "blech": {
+        "zeilen": [
+            [T("Höhe"), T("die Platte ist so hoch, wie die Schrauben mit ihren Randabständen es "
+                          "brauchen, und lässt die Flansche frei")],
+            [T("Dicke"), T("dünn ist gut: die Platte biegt sich, und der Träger kann sich "
+                           "verdrehen")],
+            ["a", T("die Dicke der Naht, nicht ihre Schenkellänge; sie liegt auf beiden Seiten "
+                    "des Stegs")],
+        ],
+    },
+    "ausklinkung": hilfe.AUSKLINKUNG,
+    "kombinationen": {
+        "zeilen": [
+            [T("Was"), T("je Kombination die Bemessungswerte am Ende des Trägers")],
+            ["V", T("die Querkraft; ihr Vorzeichen spielt keine Rolle")],
+            ["N", T("die Normalkraft, Zug ist positiv. Druck geht durch Kontakt; Zug biegt die "
+                    "Platte, und dafür gibt die Norm keine Formel: der Nachweis bleibt offen")],
+        ],
+    },
+}
+
+
 class Stirnplatte(Verbindung):
     """Ein Träger mit kurzer Stirnplatte -- ``stoffe`` je Rolle: ``traeger``, ``blech``, ``tragend``."""
 
     WAS = T("Kurze Stirnplatte")
+    HILFE = HILFE
     VORGABEN = (*VORGABEN_SCHRAUBEN, *VORGABEN_PLATTE, *traegerende.VORGABEN)
     FORM = Form
     AM_KNOTEN = True
@@ -379,6 +433,14 @@ class Stirnplatte(Verbindung):
             p.text(T("Die Platte sitzt {versatz:.0f} mm neben der Achse des Trägers: eine "
                      "Normalkraft bringt dazu das Moment N · {versatz:.0f} mm in Steg und Naht.",
                      versatz=abs(f.versatz) * 1e3))
+
+    def legende(self, b: Verbindungsbefund) -> List[str]:
+        saetze = [T("Die Platte ist {b} breit und kragt neben dem Steg {a} bis zu den Schrauben aus.",
+                    b=zahlformel("b_p", b.form.b_p, MM, 0), a=zahlformel("b_a", b.form.b_a, MM, 0))]
+        werte = am_meisten(self, b, lambda w: w.schrauben[0])
+        if werte:
+            saetze.append(T("Am meisten bekommt eine Schraube in «{name}»: {F}.", **werte))
+        return saetze
 
 
 def hinweise(f: Form, e: Eingaben) -> List[str]:

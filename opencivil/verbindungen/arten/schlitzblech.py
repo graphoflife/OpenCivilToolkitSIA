@@ -28,7 +28,7 @@ from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.sprache import T, beschriftung, normstelle
 from opencivil.core.vorgaben import Feld, Gruppe
 from opencivil.core.wahl import Wahl
-from opencivil.verbindungen import nachweise as am_blech, nachweise_holz as am_holz
+from opencivil.verbindungen import hilfe, nachweise as am_blech, nachweise_holz as am_holz
 from opencivil.verbindungen.arten import holz_bild
 from opencivil.verbindungen.arten.holz_an_blech import Blechende, HolzAnBlech, randfelder
 from opencivil.verbindungen.arten.holzende import (
@@ -155,10 +155,36 @@ class Form(Blechende):
 # ===========================================================================
 
 
+#: Die Hilfe je Kapitel ihrer Maske.
+HILFE = {
+    "holz": hilfe.HOLZENDE,
+    "stabduebel": {
+        "zeilen": [
+            [T("Üblich"), T("⌀12 bis ⌀16 aus S235, das Holz ist vorgebohrt")],
+            [T("Hintereinander"), T("mehrere in einer Reihe tragen je weniger, darum hilft eine "
+                                    "Reihe mehr als eine Spalte mehr")],
+        ],
+    },
+    "abstaende": hilfe.STIFTABSTAENDE,
+    "bleche": {
+        "zeilen": [
+            [T("Anzahl"), T("jedes Blech gibt zwei Scherfugen mehr, macht aber das Holz "
+                            "dazwischen dünner")],
+            [T("Schlitz"), T("geht über die ganze Höhe des Holzes, üblich 2 mm breiter als das "
+                             "Blech")],
+            [T("Teilung"), T("gleichmässig bekommt jedes Blech gleich viel Holz. Weit daneben "
+                             "gibt die Norm keine Formel, und die App sagt es")],
+        ],
+    },
+    "kombinationen": hilfe.KOMBINATIONEN_AM_HOLZ,
+}
+
+
 class Schlitzblech(HolzAnBlech):
     """Ein Holz an Schlitzblechen."""
 
     WAS = T("Schlitzblech")
+    HILFE = HILFE
     VORGABEN = (*VORGABEN_STABDUEBEL, *VORGABEN_ANSCHLUSS)
     FORM = Form
     WAHLEN = (*HolzAnBlech.WAHLEN, "bleche", "teilung")

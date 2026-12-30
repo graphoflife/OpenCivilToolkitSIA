@@ -1,5 +1,5 @@
 ---
-erzeugt: cacf2d6f0166
+erzeugt: 86c723f85f5c
 art: modul
 tags: [modul]
 ---
@@ -214,6 +214,7 @@ class Vollgewindeanschluss(ImHolz)
 Ein Nebenträger (`holz`) an einem Hauptträger (`holz_2`).
 
 - `WAS = T('Vollgewindeschrauben')`
+- `HILFE = HILFE`
 - `VORGABEN = VORGABEN`
 - `FORM = Form`
 - `WAHLEN = ('groesse', 'stellung', 'produkt', 'verstaerkung', 'datenblatt', 'feu…`
@@ -252,15 +253,23 @@ def fuellen(self, b: Verbindungsbefund, e: Eingaben) -> None
 def form_schreiben(self, b: Verbindungsbefund, e: Eingaben, p: Protokoll, w: Zwischenwerte) -> None
 ```
 
+#### Vollgewindeanschluss.legende
+
+```python
+def legende(self, b: Verbindungsbefund) -> List[str]
+```
+
 
 ## Konstanten
 
 - `VORGABEN = (Gruppe(T('Nebenträger'), nebentraegerfelder, nach=('verstaerkung',))…`
+- `HILFE = {'nebentraeger': {'zeilen': [[T('Feuchteklasse'), T('durch das Hirnho…` – Die Hilfe je Kapitel ihrer Maske.
 
 ## Braucht
 
 - [[opencivil.core.berechnung]]
 - [[opencivil.core.einheiten]]
+- [[opencivil.core.latex]]
 - [[opencivil.core.protokoll]]
 - [[opencivil.core.sprache]]
 - [[opencivil.core.sprache.normstelle]]
@@ -273,6 +282,8 @@ def form_schreiben(self, b: Verbindungsbefund, e: Eingaben, p: Protokoll, w: Zwi
 - [[opencivil.verbindungen.arten.holzende]]
 - [[opencivil.verbindungen.arten.nebentraeger]]
 - [[opencivil.verbindungen.bauteil]]
+- [[opencivil.verbindungen.hilfe]]
+- [[opencivil.verbindungen.legende]]
 - [[opencivil.verbindungen.mittel.vollgewinde]]
 - [[opencivil.verbindungen.nachweise_vollgewinde]]
 - [[opencivil.verbindungen.raumbild]]

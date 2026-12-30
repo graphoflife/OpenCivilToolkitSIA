@@ -1,5 +1,5 @@
 ---
-erzeugt: 368f081c99e5
+erzeugt: d751dbcc460b
 art: modul
 tags: [modul]
 ---
@@ -373,6 +373,14 @@ Mit einem Winkel, den es gibt ([[opencivil.projekt.verbindung#KnotenblechEintrag
 def regeln_der_art(self, eintrag: 'VerbindungEintrag', wo: str) -> Iterator[ProjektFehler]
 ```
 
+### masse
+
+```python
+def masse(klasse: Type[Artteil], art: Verbindungsart) -> Any
+```
+
+Der Teil des Eintrags mit den Massen einer Art: er heisst wie sie.
+
 ### VerbindungEintrag
 
 ```python
@@ -399,39 +407,39 @@ Eine Verbindung – siehe Dateikopf.
 - `beton: str = materialfeld('beton', wirkt=wenn('art', *Paarung.STAHL_BETON.arten, *…`
 - `beton_2: str = materialfeld('beton', wirkt=wenn('art', Verbindungsart.BETONIERFUGE, …` – Der zweite Beton: der neuere, über der Fuge.
 - `betonstahl: str = materialfeld('betonstahl', wirkt=Wenn(({'art': (Verbindungsart.EINSPA…` – Der Betonstahl der Stäbe: der Anker, wo sie gerippt sind, der durch eine Fuge, eines Zugbands oder Köchers.
-- `fahnenblech: FahnenblechEintrag = teil(FahnenblechEintrag, heisst=T('Fahnenblech'))`
-- `stirnplatte: StirnplatteEintrag = teil(StirnplatteEintrag, heisst=T('Kurze Stirnplatte'))`
-- `winkelanschluss: WinkelanschlussEintrag = teil(WinkelanschlussEintrag, heisst=T('Winkelanschluss'))`
-- `knotenblech: KnotenblechEintrag = teil(KnotenblechEintrag, heisst=T('Stab an Knotenblech'))`
-- `rohranschluss: RohranschlussEintrag = teil(RohranschlussEintrag, heisst=T('Rohr an Knotenblech'))`
-- `rahmenknoten: RahmenknotenEintrag = teil(RahmenknotenEintrag, heisst=T('Rahmenknoten'))`
-- `traegerstoss: TraegerstossEintrag = teil(TraegerstossEintrag, heisst=T('Trägerstoss'))`
-- `stuetzenstoss: StuetzenstossEintrag = teil(StuetzenstossEintrag, heisst=T('Stützenstoss'))`
-- `stahlknoten: StahlknotenEintrag = teil(StahlknotenEintrag, heisst=T('Stahlknoten'))`
-- `freierknoten: FreierKnotenEintrag = teil(FreierKnotenEintrag, heisst=T('Freier Knoten'))`
-- `schlitzblech: SchlitzblechEintrag = teil(SchlitzblechEintrag, heisst=T('Schlitzblech'))`
-- `aussenbleche: AussenblecheEintrag = teil(AussenblecheEintrag, heisst=T('Bleche aussen'))`
-- `lochblech: LochblechEintrag = teil(LochblechEintrag, heisst=T('Lochbleche'))`
-- `laschenstoss: LaschenstossEintrag = teil(LaschenstossEintrag, heisst=T('Laschenstoss'))`
-- `nagelstoss: NagelstossEintrag = teil(NagelstossEintrag, heisst=T('Genagelte Laschen'))`
-- `gekreuzt: GekreuztEintrag = teil(GekreuztEintrag, heisst=T('Gekreuzte Hölzer'))`
-- `schwelle: SchwelleEintrag = teil(SchwelleEintrag, heisst=T('Stütze auf Schwelle'))`
-- `holzauflager: HolzauflagerEintrag = teil(HolzauflagerEintrag, heisst=T('Trägerauflager'))`
-- `versatz: VersatzEintrag = teil(VersatzEintrag, heisst=T('Versatz'))`
-- `vollgewinde: VollgewindeEintrag = teil(VollgewindeEintrag, heisst=T('Vollgewindeschrauben'))`
-- `balkenschuh: BalkenschuhEintrag = teil(BalkenschuhEintrag, heisst=T('Balkenschuh'))`
-- `winkelverbinder: WinkelverbinderEintrag = teil(WinkelverbinderEintrag, heisst=T('Winkelverbinder'))`
-- `stuetzenfuss: StuetzenfussEintrag = teil(StuetzenfussEintrag, heisst=T('Stützenfuss'))`
-- `einspannung: EinspannungEintrag = teil(EinspannungEintrag, heisst=T('Eingespannter Stützenfuss'))`
-- `stahlauflager: StahlauflagerEintrag = teil(StahlauflagerEintrag, heisst=T('Träger auf Beton'))`
-- `ankerplatte: AnkerplatteEintrag = teil(AnkerplatteEintrag, heisst=T('Ankerplatte'))`
-- `holzstuetze: HolzstuetzeEintrag = teil(HolzstuetzeEintrag, heisst=T('Holzstütze auf Beton'))`
-- `schwellebeton: SchwelleBetonEintrag = teil(SchwelleBetonEintrag, heisst=T('Schwelle auf Beton'))`
-- `betonierfuge: BetonierfugeEintrag = teil(BetonierfugeEintrag, heisst=T('Betonierfuge'))`
-- `bewehrungsanschluss: BewehrungsanschlussEintrag = teil(BewehrungsanschlussEintrag, heisst=T('Bewehrungsanschluss'))`
-- `konsole: KonsoleEintrag = teil(KonsoleEintrag, heisst=T('Konsole'))`
-- `betonauflager: BetonauflagerEintrag = teil(BetonauflagerEintrag, heisst=T('Ausgeklinktes Auflager'))`
-- `koecher: KoecherEintrag = teil(KoecherEintrag, heisst=T('Köcher'))`
+- `fahnenblech: FahnenblechEintrag = masse(FahnenblechEintrag, Verbindungsart.FAHNENBLECH)`
+- `stirnplatte: StirnplatteEintrag = masse(StirnplatteEintrag, Verbindungsart.STIRNPLATTE)`
+- `winkelanschluss: WinkelanschlussEintrag = masse(WinkelanschlussEintrag, Verbindungsart.WINKELANSCHLUSS)`
+- `knotenblech: KnotenblechEintrag = masse(KnotenblechEintrag, Verbindungsart.KNOTENBLECH)`
+- `rohranschluss: RohranschlussEintrag = masse(RohranschlussEintrag, Verbindungsart.ROHRANSCHLUSS)`
+- `rahmenknoten: RahmenknotenEintrag = masse(RahmenknotenEintrag, Verbindungsart.RAHMENKNOTEN)`
+- `traegerstoss: TraegerstossEintrag = masse(TraegerstossEintrag, Verbindungsart.TRAEGERSTOSS)`
+- `stuetzenstoss: StuetzenstossEintrag = masse(StuetzenstossEintrag, Verbindungsart.STUETZENSTOSS)`
+- `stahlknoten: StahlknotenEintrag = masse(StahlknotenEintrag, Verbindungsart.STAHLKNOTEN)`
+- `freierknoten: FreierKnotenEintrag = masse(FreierKnotenEintrag, Verbindungsart.FREIERKNOTEN)`
+- `schlitzblech: SchlitzblechEintrag = masse(SchlitzblechEintrag, Verbindungsart.SCHLITZBLECH)`
+- `aussenbleche: AussenblecheEintrag = masse(AussenblecheEintrag, Verbindungsart.AUSSENBLECHE)`
+- `lochblech: LochblechEintrag = masse(LochblechEintrag, Verbindungsart.LOCHBLECH)`
+- `laschenstoss: LaschenstossEintrag = masse(LaschenstossEintrag, Verbindungsart.LASCHENSTOSS)`
+- `nagelstoss: NagelstossEintrag = masse(NagelstossEintrag, Verbindungsart.NAGELSTOSS)`
+- `gekreuzt: GekreuztEintrag = masse(GekreuztEintrag, Verbindungsart.GEKREUZT)`
+- `schwelle: SchwelleEintrag = masse(SchwelleEintrag, Verbindungsart.SCHWELLE)`
+- `holzauflager: HolzauflagerEintrag = masse(HolzauflagerEintrag, Verbindungsart.HOLZAUFLAGER)`
+- `versatz: VersatzEintrag = masse(VersatzEintrag, Verbindungsart.VERSATZ)`
+- `vollgewinde: VollgewindeEintrag = masse(VollgewindeEintrag, Verbindungsart.VOLLGEWINDE)`
+- `balkenschuh: BalkenschuhEintrag = masse(BalkenschuhEintrag, Verbindungsart.BALKENSCHUH)`
+- `winkelverbinder: WinkelverbinderEintrag = masse(WinkelverbinderEintrag, Verbindungsart.WINKELVERBINDER)`
+- `stuetzenfuss: StuetzenfussEintrag = masse(StuetzenfussEintrag, Verbindungsart.STUETZENFUSS)`
+- `einspannung: EinspannungEintrag = masse(EinspannungEintrag, Verbindungsart.EINSPANNUNG)`
+- `stahlauflager: StahlauflagerEintrag = masse(StahlauflagerEintrag, Verbindungsart.STAHLAUFLAGER)`
+- `ankerplatte: AnkerplatteEintrag = masse(AnkerplatteEintrag, Verbindungsart.ANKERPLATTE)`
+- `holzstuetze: HolzstuetzeEintrag = masse(HolzstuetzeEintrag, Verbindungsart.HOLZSTUETZE)`
+- `schwellebeton: SchwelleBetonEintrag = masse(SchwelleBetonEintrag, Verbindungsart.SCHWELLE_BETON)`
+- `betonierfuge: BetonierfugeEintrag = masse(BetonierfugeEintrag, Verbindungsart.BETONIERFUGE)`
+- `bewehrungsanschluss: BewehrungsanschlussEintrag = masse(BewehrungsanschlussEintrag, Verbindungsart.BEWEHRUNGSANSCHLUSS)`
+- `konsole: KonsoleEintrag = masse(KonsoleEintrag, Verbindungsart.KONSOLE)`
+- `betonauflager: BetonauflagerEintrag = masse(BetonauflagerEintrag, Verbindungsart.BETONAUFLAGER)`
+- `koecher: KoecherEintrag = masse(KoecherEintrag, Verbindungsart.KOECHER)`
 - `beschreibung: str = ''` – Freier Text – geht in keine Rechnung ein.
 - `kombinationen: List[VerbindungskombinationEintrag] = field(default_factory=list)` – Die von Hand – die aus einem Balkensystem kommen im Aufbau dazu.
 - `von_stabenden: VonStabendenEintrag = teil(VonStabendenEintrag, heisst=T('Aus dem Balkensystem'))`

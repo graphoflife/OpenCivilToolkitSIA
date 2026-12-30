@@ -25,6 +25,7 @@ from typing import Any, Callable, Dict, List, Mapping, Sequence, Tuple, Union
 
 from opencivil.core.berechnung import Eingaben
 from opencivil.core.einheiten import MM
+from opencivil.core.latex import zahlformel
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.sprache import T
 from opencivil.core.vorgaben import Feld
@@ -156,6 +157,11 @@ class Druckverbindung(Fugenverbindung):
         if self.eindrueckung is Eindrueckung.GROESSER:
             p.annahme(T("Grössere Eindrückungen des Holzes schaden dem Tragwerk nicht: das ist "
                         "nachgewiesen."))
+
+    def legende(self, b: Verbindungsbefund) -> List[str]:
+        flaeche = b.bausteine.flaechen[0]
+        return [T("Hervorgehoben ist die Fläche, die drückt: {b} breit und {l} lang.",
+                  b=zahlformel("b_K", flaeche.b, MM, 0), l=zahlformel("l_K", flaeche.l, MM, 0))]
 
 
 Zahl = Callable[[str], float]

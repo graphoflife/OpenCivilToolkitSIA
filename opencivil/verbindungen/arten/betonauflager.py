@@ -28,8 +28,8 @@ from types import SimpleNamespace
 from typing import Any, Callable, List, Mapping, Sequence
 
 from opencivil.core.berechnung import Eingaben
-from opencivil.core.einheiten import EINHEITSLOS
-from opencivil.core.latex import Mathe
+from opencivil.core.einheiten import EINHEITSLOS, MM2
+from opencivil.core.latex import Mathe, zahlformel
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.sprache import T, normstelle
 from opencivil.core.vorgaben import Feld, Gruppe
@@ -182,10 +182,60 @@ class Form:
         return betonauflager_bild.raum(self)
 
 
+#: Die Hilfe je Kapitel ihrer Maske.
+HILFE = {
+    "traeger": {
+        "zeilen": [
+            [T("Nase"), T("was am Ende über der Ausklinkung vom Träger bleibt. Je höher sie ist, desto kleiner der "
+                          "Zug in ihr")],
+            [T("Länge"), T("hinter dem Lager müssen die Stäbe noch Platz haben, um ihre Kraft abzugeben")],
+        ],
+    },
+    "lager": {
+        "zeilen": [
+            [T("Abstand"), T("so klein wie möglich: er dreht an der Nase. Verschiebt sich das Lager oder verdreht "
+                             "sich der Träger, den grösseren Abstand eingeben")],
+            [T("Lagerplatte"), T("wie lang und breit das Lager drückt, etwa ein Elastomer")],
+        ],
+    },
+    "nase": {
+        "zeilen": [
+            [T("Stäbe"), T("unten in der Nase, in einer Lage. Eine liegende Schlaufe zählt als zwei Stäbe")],
+            [T("Im Träger"), T("sie gehen gerade weiter und müssen hinter den Bügeln noch lang genug sein")],
+            [T("Bügel"), T("in der Nase braucht es dazu liegende Bügel, zusammen etwa ein Viertel des Zugbands")],
+        ],
+    },
+    "aufhaengung": {
+        "zeilen": [
+            [T("Wozu"), T("gleich hinter der Ausklinkung tragen sie die ganze Auflagerkraft vom unteren Rand des "
+                          "Trägers nach oben")],
+            [T("Lage"), T("dicht an der Ausklinkung und dicht beieinander: liegt ihre Mitte weiter hinten, wächst "
+                          "der Zug in der Nase")],
+            [T("Dazu"), T("die Bügel für die Querkraft des Trägers sind andere; sie beginnen dahinter")],
+        ],
+    },
+    "unten": {
+        "zeilen": [
+            [T("Welche"), T("die Stäbe unten im Träger, die bis zur Ausklinkung reichen")],
+            [T("Ende"), T("bis zur Stirne ist wenig Platz: meist brauchen sie Haken oder liegende Schlaufen")],
+        ],
+    },
+    "kombinationen": {
+        "zeilen": [
+            [T("Was"), T("je Kombination die Bemessungswerte am Lager")],
+            ["V", T("die Auflagerkraft, positiv, wenn der Träger aufliegt")],
+            ["N", T("die Kraft waagrecht, aus Reibung am Lager, Temperatur und Schwinden. Wo man sie nicht kennt, "
+                    "rechnet man oft mit einem Fünftel der Last")],
+        ],
+    },
+}
+
+
 class Betonauflager(Verbindung):
     """Ein ausgeklinktes Trägerende -- ``stoffe`` je Rolle: ``beton`` und ``betonstahl``."""
 
     WAS = T("Ausgeklinktes Auflager")
+    HILFE = HILFE
     VORGABEN = VORGABEN
     FORM = Form
     WAHLEN = ("ende", "ende_unten")
@@ -222,3 +272,9 @@ class Betonauflager(Verbindung):
                     "Träger unter 45°."))
         p.annahme(T("N zählt in beiden Richtungen als Zug an der Nase."))
         p.annahme(T("Das Zugband hat mässigen Verbund, die Stäbe unten im Träger guten."))
+
+    def legende(self, b: Verbindungsbefund) -> List[str]:
+        s = b.bausteine
+        return [T("In der Ansicht zeigt die Linie, wie die Auflagerkraft nach oben zu den Bügeln geht. Diese haben "
+                  "zusammen {A}, das Zugband der Nase {B}. Die übrigen Bügel sind nicht gezeichnet.",
+                  A=zahlformel("A_{s,h}", s.aufhaengung.A_s, MM2, 0), B=zahlformel("A_s", s.zugband.A_s, MM2, 0))]

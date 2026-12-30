@@ -1,5 +1,5 @@
 ---
-erzeugt: b01cd383dce2
+erzeugt: 3b8340502b6c
 art: modul
 tags: [modul]
 ---
@@ -115,6 +115,7 @@ class Genagelt(MitNaegeln, HolzAnBlech)
 Ein Holz zwischen zwei Lochblechen.
 
 - `WAS = T('Lochbleche')`
+- `HILFE = HILFE`
 - `WAHLEN = (*HolzAnBlech.WAHLEN, 'bohrung')`
 - `VORGABEN = (*VORGABEN_NAEGEL, *VORGABEN_ANSCHLUSS)`
 - `FORM = Form`
@@ -133,16 +134,24 @@ def lagen_schreiben(self, f: Form, e: Eingaben, p: Protokoll, w: Zwischenwerte) 
 def annahme(self) -> str
 ```
 
+#### Genagelt.legende
+
+```python
+def legende(self, b: Verbindungsbefund) -> List[str]
+```
+
 
 ## Konstanten
 
 - `VORGABEN_NAEGEL = (Gruppe(T('Nägel'), nagelfelder), Gruppe(T('Abstände der Nägel'), _ab…` – Die Zahlen der Nägel.
 - `VORGABEN_ANSCHLUSS = (Gruppe(T('Holz'), holzfelder, nach=('lage', 'verstaerkung')), Gruppe…` – Die Zahlen des Holzes und der Bleche.
+- `HILFE = {'holz': hilfe.HOLZENDE, 'naegel': {'zeilen': [[T('Was'), T('Rillennä…` – Die Hilfe je Kapitel ihrer Maske.
 
 ## Braucht
 
 - [[opencivil.core.berechnung]]
 - [[opencivil.core.einheiten]]
+- [[opencivil.core.latex]]
 - [[opencivil.core.protokoll]]
 - [[opencivil.core.sprache]]
 - [[opencivil.core.sprache.normstelle]]
@@ -152,6 +161,8 @@ def annahme(self) -> str
 - [[opencivil.verbindungen.arten.holz_an_blech]]
 - [[opencivil.verbindungen.arten.holz_bild]]
 - [[opencivil.verbindungen.arten.holzende]]
+- [[opencivil.verbindungen.hilfe]]
+- [[opencivil.verbindungen.legende]]
 - [[opencivil.verbindungen.mittel.nagel]]
 - [[opencivil.verbindungen.nachweise]]
 - [[opencivil.verbindungen.nachweise_nagel]]

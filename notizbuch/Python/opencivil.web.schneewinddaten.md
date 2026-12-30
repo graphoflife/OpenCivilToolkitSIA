@@ -1,5 +1,5 @@
 ---
-erzeugt: 3856933bd696
+erzeugt: ead7b2f20789
 art: modul
 tags: [modul]
 ---
@@ -76,6 +76,7 @@ Die Wahlen eines Gebäudes, je ein Schalter, die Form des Dachs mit ihrem Bild, 
 ## Braucht
 
 - [[opencivil.core.einheiten]]
+- [[opencivil.core.latex]]
 - [[opencivil.core.rechenwerk]]
 - [[opencivil.core.sprache]]
 - [[opencivil.core.wahl]]

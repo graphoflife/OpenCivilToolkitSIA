@@ -1,5 +1,5 @@
 ---
-erzeugt: f92dd7157c83
+erzeugt: 2a924da3a6c0
 art: modul
 tags: [modul]
 ---
@@ -120,6 +120,7 @@ class Konsole(Verbindung)
 Eine Konsole an einer Stütze – `stoffe` je Rolle: `beton` und `betonstahl`.
 
 - `WAS = T('Konsole')`
+- `HILFE = HILFE`
 - `VORGABEN = VORGABEN`
 - `FORM = Form`
 - `WAHLEN = ('ende',)`
@@ -140,12 +141,19 @@ def fuellen(self, b: Verbindungsbefund, e: Eingaben) -> None
 def form_schreiben(self, b: Verbindungsbefund, e: Eingaben, p: Protokoll, w: Zwischenwerte) -> None
 ```
 
+#### Konsole.legende
+
+```python
+def legende(self, b: Verbindungsbefund) -> List[str]
+```
+
 
 ## Konstanten
 
 - `REFERENZ_ABSTAND = 'SIA 262:2025, 5.2.3.2'`
 - `LICHT_AB = 0.02` – So viel lichten Abstand haben zwei Stäbe mindestens, auch wenn sie dünner sind (5.2.3.2).
 - `VORGABEN = (Gruppe(T('Konsole'), _konsole), Gruppe(T('Last und Lagerplatte'), _l…`
+- `HILFE = {'konsole': {'zeilen': [[T('Kurz'), T('eine Konsole ist kurz, wo die …` – Die Hilfe je Kapitel ihrer Maske.
 
 ## Braucht
 
@@ -172,7 +180,6 @@ def form_schreiben(self, b: Verbindungsbefund, e: Eingaben, p: Protokoll, w: Zwi
 - [[opencivil.verbindungen.arten.betonauflager]]
 - [[opencivil.verbindungen.arten.koecher]]
 - [[opencivil.verbindungen.arten.konsole_bild]]
-- [[opencivil.web.verbindungsdaten]]
 
 ## Formeln aus diesem Modul
 

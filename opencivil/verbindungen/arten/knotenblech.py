@@ -36,13 +36,13 @@ from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence, Tuple
 
 from opencivil.core.berechnung import Eingabebezug, Eingaben
 from opencivil.core.einheiten import EINHEITSLOS, MM
-from opencivil.core.latex import Mathe
+from opencivil.core.latex import Mathe, zahlformel
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.sprache import T, beschriftung, normstelle
 from opencivil.core.vorgaben import Feld, Gruppe
 from opencivil.core.wahl import Wahl
 from opencivil.stahlprofile.winkel import Winkelprofil
-from opencivil.verbindungen import nachweise as pruefungen
+from opencivil.verbindungen import hilfe, nachweise as pruefungen
 from opencivil.verbindungen.arten import knotenblech_bild
 from opencivil.verbindungen.arten.blechform import AUSBREITUNG, Blechform, blechfelder
 from opencivil.verbindungen.arten.fahnenblech import TOLERANZ, Abstandswahl
@@ -53,6 +53,7 @@ from opencivil.verbindungen.bauteil import (
     Kraftspalte, Verbindung, Verbindungsbefund, Verbindungskombination,
 )
 from opencivil.verbindungen.gruppe import Schnittkraefte, Schraubenbild
+from opencivil.verbindungen.legende import am_meisten
 from opencivil.verbindungen.mittel import kehlnaht
 from opencivil.verbindungen.mittel.schraube import (
     TABELLE_17, Festigkeitsklasse, Scherfuge, Schraube, Schraubengroesse, klemmhinweis,
@@ -362,10 +363,48 @@ def _abstand(p: Punkt, kante: Tuple[Punkt, Punkt]) -> float:
 # ===========================================================================
 
 
+#: Die Hilfe je Kapitel ihrer Maske.
+HILFE = {
+    "stab": {
+        "zeilen": [
+            [T("Zwei Stäbe"), T("beidseits des Blechs: die Schrauben scheren zweimal ab, und "
+                                "nichts sitzt neben der Mitte des Blechs")],
+            [T("Wurzelmass"), T("vom Rücken des Winkels zu den Schrauben; sie sitzen weit genug "
+                                "neben der Ausrundung, dass der Schlüssel Platz hat")],
+            [T("Systemlinie"), T("die Linie des Stabs im Fachwerk. Auf der Schwerachse bekommen "
+                                 "die Schrauben ein Moment dazu, weil sie daneben sitzen: das "
+                                 "ist die sichere Seite. Auf den Schrauben bekommt es der "
+                                 "Stab")],
+        ],
+    },
+    "schrauben": {
+        "zeilen": [
+            [T("Üblich"), T("M16 bis M24 in 8.8, das Gewinde in der Scherfuge, in einer Reihe "
+                            "längs des Stabs")],
+            [T("Hintereinander"), T("mindestens zwei, damit sich der Stab nicht dreht. Mehr "
+                                    "Schrauben machen auch den Streifen breiter, der im Blech "
+                                    "trägt")],
+        ],
+    },
+    "abstaende": {
+        "zeilen": [
+            [T("Eigene Abstände"), T("dürfen kleiner sein als die üblichen, aber nicht kleiner als "
+                                     "die Mindestabstände: ein zu kleiner steht im Bild rot")],
+            ["p_1", T("von Schraube zu Schraube, längs des Stabs")],
+            ["e_1", T("vom Ende des Stabs zur ersten Schraube")],
+            ["e_K", T("von der letzten Schraube zum Ende des Blechs")],
+        ],
+    },
+    "blech": hilfe.KNOTENBLECH,
+    "kombinationen": hilfe.KNOTENBLECH_KRAFT,
+}
+
+
 class Knotenblech(Verbindung):
     """Ein Stab an einem Knotenblech -- ``stoffe`` je Rolle: ``stab``, ``blech``, ``tragend``."""
 
     WAS = T("Stab an Knotenblech")
+    HILFE = HILFE
     VORGABEN = (*VORGABEN_SCHRAUBEN, *VORGABEN_BLECH)
     FORM = Form
     AM_KNOTEN = True
@@ -443,3 +482,12 @@ class Knotenblech(Verbindung):
         p.annahme(T("An der Naht teilt sich N nach dem Winkel α: N · sin α quer zu ihr, N · cos α "
                     "längs. Liegt ihre Mitte neben der Systemlinie, kommt das Moment "
                     "N · sin α · e_N dazu."))
+
+    def legende(self, b: Verbindungsbefund) -> List[str]:
+        saetze = [T("Die strichpunktierte Linie ist die Systemlinie. An der hintersten Schraube "
+                    "trägt das Knotenblech auf der Breite {b}.", b=zahlformel("b_{eff}", b.form.b_eff, MM, 0))]
+        werte = am_meisten(self, b, lambda w: w.schrauben[0])
+        if werte:
+            saetze.append(T("Am meisten bekommt eine Schraube in «{name}»: {F}, mit {M} in den "
+                            "Schrauben.", **werte))
+        return saetze

@@ -33,7 +33,7 @@ from __future__ import annotations
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 from opencivil.core.einheiten import EINHEITSLOS, KN, MM, Groesse
-from opencivil.core.latex import Mathe
+from opencivil.core.latex import Mathe, masszahl, zahlformel
 from opencivil.core.nachweis import OHNE_EINWIRKUNG, NachweisUrteil, Stand, massgebend
 from opencivil.core.rechenwerk import Loesung
 from opencivil.core.sprache import T, verbunden
@@ -55,7 +55,7 @@ from opencivil.durchstanzen.systeme import Buegel, Durchstanzsystem
 from opencivil.querschnitt.platte import Richtung
 from opencivil.projekt import Aufbau
 from opencivil.projekt.durchstanzen import TEILE
-from opencivil.web.anzeige import masszahl, punkte, urteil, zahl, zahlformel, zeile
+from opencivil.web.anzeige import punkte, urteil, zahl, zeile
 
 #: Die Farben der Schnitte an den Stufen, der Reihe nach -- im Bild die Klassen
 #: «ds-stufe-0» bis «ds-stufe-2» (web/css/80-skizzen.css).

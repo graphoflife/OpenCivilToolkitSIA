@@ -1,5 +1,5 @@
 ---
-erzeugt: 2125293218b9
+erzeugt: d2c502ee72be
 art: modul
 tags: [modul]
 ---
@@ -128,6 +128,12 @@ Ein Holz an Blechen – `stoffe` je Rolle: `holz` und `blech`.
 def fuellen(self, b: Verbindungsbefund, e: Eingaben) -> None
 ```
 
+#### HolzAnBlech.legende
+
+```python
+def legende(self, b: Verbindungsbefund) -> List[str]
+```
+
 
 ## Konstanten
 
@@ -137,6 +143,7 @@ def fuellen(self, b: Verbindungsbefund, e: Eingaben) -> None
 
 - [[opencivil.core.berechnung]]
 - [[opencivil.core.einheiten]]
+- [[opencivil.core.latex]]
 - [[opencivil.core.sprache]]
 - [[opencivil.core.vorgaben]]
 - [[opencivil.material.holz]]
@@ -144,6 +151,7 @@ def fuellen(self, b: Verbindungsbefund, e: Eingaben) -> None
 - [[opencivil.verbindungen.bausteine]]
 - [[opencivil.verbindungen.bauteil]]
 - [[opencivil.verbindungen.gruppe]]
+- [[opencivil.verbindungen.legende]]
 - [[opencivil.verbindungen.mittel.stabduebel]]
 - [[opencivil.verbindungen.nachweise]]
 - [[opencivil.verbindungen.nachweise_holz]]

@@ -31,15 +31,16 @@ from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence
 
 from opencivil.core.berechnung import Eingaben
 from opencivil.core.einheiten import EINHEITSLOS, KN, MM
-from opencivil.core.latex import Mathe
+from opencivil.core.latex import Mathe, zahlformel
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.sprache import T, normstelle
 from opencivil.core.vorgaben import Feld, Gruppe
-from opencivil.verbindungen import nachweise_einspannung
+from opencivil.verbindungen import hilfe, nachweise_einspannung
 from opencivil.verbindungen.arten import einspannung_bild, stuetzenfuss
 from opencivil.verbindungen.arten.stuetzenfuss import TOLERANZ, Druckweg, Querrichtung, Stuetzenfuss
 from opencivil.verbindungen.bauteil import Kraftspalte, Verbindungskombination
 from opencivil.verbindungen.einspannung import Einspannung, Einspannwirkung, druck_und_zug
+from opencivil.verbindungen.legende import massgebende
 from opencivil.verbindungen.mittel import anker
 from opencivil.verbindungen.mittel.anker import Ankerreihe, Verankerung
 from opencivil.verbindungen.mittel.schraube import TABELLE_17, Festigkeitsklasse, Schraubengroesse
@@ -200,10 +201,58 @@ class Form(stuetzenfuss.Form):
 # ===========================================================================
 
 
+#: Die Hilfe je Kapitel ihrer Maske.
+HILFE = {
+    "platte": {
+        "zeilen": [
+            [T("Länge"), T("in der Richtung des Stegs. Je länger, desto weiter aussen stehen die "
+                           "Anker und desto weniger ziehen sie – aber desto mehr biegt sich die "
+                           "Platte")],
+            [T("Dicke"), T("sie muss zwei Dinge halten: den Druck neben dem einen Flansch und den "
+                           "Zug der Anker neben dem anderen")],
+        ],
+    },
+    "anker": {
+        "zeilen": [
+            [T("Gerippter Stab"), T("ein Betonstahl mit Gewinde, der gerade im Fundament steckt und "
+                                    "neben einem Stab der Bewehrung liegt. Er braucht viel Tiefe: "
+                                    "der Stahl muss fliessen, bevor er aus dem Beton reisst")],
+            [T("Nach Datenblatt"), T("für ein Produkt. Sein Widerstand gilt für Stahl und Beton "
+                                     "zusammen und hängt an Abständen und Rändern")],
+            [T("Ankerschraube"), T("geprüft ist nur ihr Gewinde. Was sie im Beton hält, bleibt "
+                                   "offen: SIA 262 und SIA 263 sagen es nicht")],
+            [T("Wo"), T("ausserhalb des Flanschs und nicht breiter als er: nur so trägt die Platte "
+                        "ihren Zug zur Stütze")],
+        ],
+    },
+    "beton": hilfe.FUSS_BETON,
+    "vom_knoten": hilfe.FUSS_VOM_KNOTEN,
+    "schub": {
+        "zeilen": [
+            *hilfe.FUSS_SCHUB,
+            [T("Moment"), T("die Knagge gibt V tiefer ab, als es ankommt: was daraus entsteht, "
+                            "kommt zu M dazu")],
+            [T("Anker"), T("sie halten nur Zug, nie V")],
+        ],
+    },
+    "kombinationen": {
+        "zeilen": [
+            [T("Was"), T("je Kombination die Bemessungswerte an der Unterkante der Fussplatte")],
+            ["V", T("die Querkraft längs des Stegs; ihr Vorzeichen spielt keine Rolle")],
+            ["N", T("die Normalkraft, Druck ist negativ. Der kleinste Druck gibt oft den grössten "
+                    "Zug in den Ankern: es braucht auch diese Kombination")],
+            ["M", T("das Moment um die starke Achse; sein Vorzeichen spielt keine Rolle, weil auf "
+                    "beiden Seiten gleich viele Anker stehen")],
+        ],
+    },
+}
+
+
 class Eingespannt(Stuetzenfuss):
     """Eine eingespannte Stütze -- ``stoffe`` wie beim Stützenfuss, dazu ``betonstahl`` für gerippte Stäbe."""
 
     WAS = T("Eingespannter Stützenfuss")
+    HILFE = HILFE
     VORGABEN = VORGABEN
     FORM = Form
     WAHLEN = ("stuetze", "schub", "knagge", "verankerung", "groesse", "klasse")
@@ -290,3 +339,15 @@ class Eingespannt(Stuetzenfuss):
                         stelle=normstelle(anker.REFERENZ_FLIESSEN)))
         elif self.verankerung is Verankerung.PRODUKT and self.datenblatt.strip():
             p.text(T("Widerstand der Anker nach: {quelle}.", quelle=self.datenblatt.strip()))
+
+    def legende(self, b: Verbindungsbefund) -> List[str]:
+        fuss = b.bausteine
+        saetze = [T("Hervorgehoben sind die Streifen, die unter den Flanschen drücken: jeder trägt {C}.",
+                    C=zahlformel("C_{Rd}", fuss.C_Rd, KN, 0))]
+        groesste = massgebende(self, b, lambda w: w.T)
+        if groesste is not None and groesste[1].T > 0.0:
+            name, s = groesste
+            saetze.append(T("Am meisten Zug bekommen die Anker in «{name}»: {T_Ed} auf einer Seite, "
+                            "{F} je Anker.", name=name, T_Ed=zahlformel("T_{Ed}", s.T, KN, 0),
+                            F=zahlformel("F_{t,Ed}", fuss.je_anker(s.T), KN, 0)))
+        return saetze

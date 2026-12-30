@@ -1,5 +1,5 @@
 ---
-erzeugt: a7ba30c48a02
+erzeugt: 37d266ae9520
 art: modul
 tags: [modul]
 ---
@@ -195,6 +195,7 @@ class Stuetzenfuss(Verbindung)
 Eine Stütze auf Beton – `stoffe` je Rolle: `stuetze`, `blech` und `beton`.
 
 - `WAS = T('Stützenfuss')`
+- `HILFE = HILFE`
 - `VORGABEN = VORGABEN`
 - `FORM = Form`
 - `WAHLEN = ('stuetze', 'schub', 'richtung', 'knagge')`
@@ -260,11 +261,18 @@ def _flansch_schreiben(f: Form, fuss: Fuss, e: Eingaben, p: Protokoll, w: Zwisch
 
 Der Streifen unter einem Flansch. Zurück kommen seine Masse und die der Stütze.
 
+#### Stuetzenfuss.legende
+
+```python
+def legende(self, b: Verbindungsbefund) -> List[str]
+```
+
 
 ## Konstanten
 
 - `REFERENZ_EINLEITUNG = 'SIA 263:2013, 6.8.1.3'`
 - `VORGABEN = (Gruppe(T('Fussplatte', zusammenhang='stahl'), _platte), Gruppe(T('Mö…`
+- `HILFE = {'platte': {'zeilen': [[T('Dicke'), T('eine dünne Platte biegt sich n…` – Die Hilfe je Kapitel ihrer Maske.
 
 ## Braucht
 
@@ -282,6 +290,7 @@ Der Streifen unter einem Flansch. Zurück kommen seine Masse und die der Stütze
 - [[opencivil.verbindungen.arten.stuetzenfuss_bild]]
 - [[opencivil.verbindungen.bauteil]]
 - [[opencivil.verbindungen.fuss]]
+- [[opencivil.verbindungen.hilfe]]
 - [[opencivil.verbindungen.mittel.kehlnaht]]
 - [[opencivil.verbindungen.mittel.unterlage]]
 - [[opencivil.verbindungen.nachweise_fuss]]

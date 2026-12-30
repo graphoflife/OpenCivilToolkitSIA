@@ -46,7 +46,7 @@ Ein Stahlknoten beginnt ohne Anschluss, an einer Stütze, die weitergeht, ein fr
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Any, Dict, Iterator, List, Tuple
+from typing import Any, Dict, Iterator, List, Tuple, Type
 
 from opencivil.core.einheiten import GRAD, KN, KNM, MM, N_PRO_MM2, Groesse
 from opencivil.core.sprache import T, ohne_punkt
@@ -76,7 +76,7 @@ from opencivil.projekt.verbindung_stahl import (
 from opencivil.stahlprofile.tabelle import profil
 from opencivil.stahlprofile.winkel import winkel
 from opencivil.verbindungen.arten import (
-    ARTEN, Paarung, Verbindungsart, knotenblech as am_knoten, stirnplatte as am_ende,
+    Paarung, Verbindungsart, knotenblech as am_knoten, stirnplatte as am_ende,
     traegerende, winkelanschluss as am_winkel,
 )
 from opencivil.verbindungen.arten.auflage import Auflage
@@ -367,6 +367,11 @@ class KnotenblechEintrag(Artteil):
             yield from nur_winkel(self.winkel, wo)
 
 
+def masse(klasse: Type[Artteil], art: Verbindungsart) -> Any:
+    """Der Teil des Eintrags mit den Massen einer Art: er heisst wie sie."""
+    return teil(klasse, heisst=art.klasse.WAS)
+
+
 @dataclass
 class VerbindungEintrag(BauteilEintrag):
     """Eine Verbindung -- siehe Dateikopf."""
@@ -423,41 +428,39 @@ class VerbindungEintrag(BauteilEintrag):
                  Verbindungsart.KOECHER)})))
     """Der Betonstahl der Stäbe: der Anker, wo sie gerippt sind, der durch eine Fuge, eines Zugbands oder Köchers."""
 
-    fahnenblech: FahnenblechEintrag = teil(FahnenblechEintrag, heisst=T("Fahnenblech"))
-    stirnplatte: StirnplatteEintrag = teil(StirnplatteEintrag, heisst=T("Kurze Stirnplatte"))
-    winkelanschluss: WinkelanschlussEintrag = teil(WinkelanschlussEintrag,
-                                                   heisst=T("Winkelanschluss"))
-    knotenblech: KnotenblechEintrag = teil(KnotenblechEintrag, heisst=T("Stab an Knotenblech"))
-    rohranschluss: RohranschlussEintrag = teil(RohranschlussEintrag, heisst=T("Rohr an Knotenblech"))
-    rahmenknoten: RahmenknotenEintrag = teil(RahmenknotenEintrag, heisst=T("Rahmenknoten"))
-    traegerstoss: TraegerstossEintrag = teil(TraegerstossEintrag, heisst=T("Trägerstoss"))
-    stuetzenstoss: StuetzenstossEintrag = teil(StuetzenstossEintrag, heisst=T("Stützenstoss"))
-    stahlknoten: StahlknotenEintrag = teil(StahlknotenEintrag, heisst=T("Stahlknoten"))
-    freierknoten: FreierKnotenEintrag = teil(FreierKnotenEintrag, heisst=T("Freier Knoten"))
-    schlitzblech: SchlitzblechEintrag = teil(SchlitzblechEintrag, heisst=T("Schlitzblech"))
-    aussenbleche: AussenblecheEintrag = teil(AussenblecheEintrag, heisst=T("Bleche aussen"))
-    lochblech: LochblechEintrag = teil(LochblechEintrag, heisst=T("Lochbleche"))
-    laschenstoss: LaschenstossEintrag = teil(LaschenstossEintrag, heisst=T("Laschenstoss"))
-    nagelstoss: NagelstossEintrag = teil(NagelstossEintrag, heisst=T("Genagelte Laschen"))
-    gekreuzt: GekreuztEintrag = teil(GekreuztEintrag, heisst=T("Gekreuzte Hölzer"))
-    schwelle: SchwelleEintrag = teil(SchwelleEintrag, heisst=T("Stütze auf Schwelle"))
-    holzauflager: HolzauflagerEintrag = teil(HolzauflagerEintrag, heisst=T("Trägerauflager"))
-    versatz: VersatzEintrag = teil(VersatzEintrag, heisst=T("Versatz"))
-    vollgewinde: VollgewindeEintrag = teil(VollgewindeEintrag, heisst=T("Vollgewindeschrauben"))
-    balkenschuh: BalkenschuhEintrag = teil(BalkenschuhEintrag, heisst=T("Balkenschuh"))
-    winkelverbinder: WinkelverbinderEintrag = teil(WinkelverbinderEintrag, heisst=T("Winkelverbinder"))
-    stuetzenfuss: StuetzenfussEintrag = teil(StuetzenfussEintrag, heisst=T("Stützenfuss"))
-    einspannung: EinspannungEintrag = teil(EinspannungEintrag, heisst=T("Eingespannter Stützenfuss"))
-    stahlauflager: StahlauflagerEintrag = teil(StahlauflagerEintrag, heisst=T("Träger auf Beton"))
-    ankerplatte: AnkerplatteEintrag = teil(AnkerplatteEintrag, heisst=T("Ankerplatte"))
-    holzstuetze: HolzstuetzeEintrag = teil(HolzstuetzeEintrag, heisst=T("Holzstütze auf Beton"))
-    schwellebeton: SchwelleBetonEintrag = teil(SchwelleBetonEintrag, heisst=T("Schwelle auf Beton"))
-    betonierfuge: BetonierfugeEintrag = teil(BetonierfugeEintrag, heisst=T("Betonierfuge"))
-    bewehrungsanschluss: BewehrungsanschlussEintrag = teil(BewehrungsanschlussEintrag,
-                                                           heisst=T("Bewehrungsanschluss"))
-    konsole: KonsoleEintrag = teil(KonsoleEintrag, heisst=T("Konsole"))
-    betonauflager: BetonauflagerEintrag = teil(BetonauflagerEintrag, heisst=T("Ausgeklinktes Auflager"))
-    koecher: KoecherEintrag = teil(KoecherEintrag, heisst=T("Köcher"))
+    fahnenblech: FahnenblechEintrag = masse(FahnenblechEintrag, Verbindungsart.FAHNENBLECH)
+    stirnplatte: StirnplatteEintrag = masse(StirnplatteEintrag, Verbindungsart.STIRNPLATTE)
+    winkelanschluss: WinkelanschlussEintrag = masse(WinkelanschlussEintrag, Verbindungsart.WINKELANSCHLUSS)
+    knotenblech: KnotenblechEintrag = masse(KnotenblechEintrag, Verbindungsart.KNOTENBLECH)
+    rohranschluss: RohranschlussEintrag = masse(RohranschlussEintrag, Verbindungsart.ROHRANSCHLUSS)
+    rahmenknoten: RahmenknotenEintrag = masse(RahmenknotenEintrag, Verbindungsart.RAHMENKNOTEN)
+    traegerstoss: TraegerstossEintrag = masse(TraegerstossEintrag, Verbindungsart.TRAEGERSTOSS)
+    stuetzenstoss: StuetzenstossEintrag = masse(StuetzenstossEintrag, Verbindungsart.STUETZENSTOSS)
+    stahlknoten: StahlknotenEintrag = masse(StahlknotenEintrag, Verbindungsart.STAHLKNOTEN)
+    freierknoten: FreierKnotenEintrag = masse(FreierKnotenEintrag, Verbindungsart.FREIERKNOTEN)
+    schlitzblech: SchlitzblechEintrag = masse(SchlitzblechEintrag, Verbindungsart.SCHLITZBLECH)
+    aussenbleche: AussenblecheEintrag = masse(AussenblecheEintrag, Verbindungsart.AUSSENBLECHE)
+    lochblech: LochblechEintrag = masse(LochblechEintrag, Verbindungsart.LOCHBLECH)
+    laschenstoss: LaschenstossEintrag = masse(LaschenstossEintrag, Verbindungsart.LASCHENSTOSS)
+    nagelstoss: NagelstossEintrag = masse(NagelstossEintrag, Verbindungsart.NAGELSTOSS)
+    gekreuzt: GekreuztEintrag = masse(GekreuztEintrag, Verbindungsart.GEKREUZT)
+    schwelle: SchwelleEintrag = masse(SchwelleEintrag, Verbindungsart.SCHWELLE)
+    holzauflager: HolzauflagerEintrag = masse(HolzauflagerEintrag, Verbindungsart.HOLZAUFLAGER)
+    versatz: VersatzEintrag = masse(VersatzEintrag, Verbindungsart.VERSATZ)
+    vollgewinde: VollgewindeEintrag = masse(VollgewindeEintrag, Verbindungsart.VOLLGEWINDE)
+    balkenschuh: BalkenschuhEintrag = masse(BalkenschuhEintrag, Verbindungsart.BALKENSCHUH)
+    winkelverbinder: WinkelverbinderEintrag = masse(WinkelverbinderEintrag, Verbindungsart.WINKELVERBINDER)
+    stuetzenfuss: StuetzenfussEintrag = masse(StuetzenfussEintrag, Verbindungsart.STUETZENFUSS)
+    einspannung: EinspannungEintrag = masse(EinspannungEintrag, Verbindungsart.EINSPANNUNG)
+    stahlauflager: StahlauflagerEintrag = masse(StahlauflagerEintrag, Verbindungsart.STAHLAUFLAGER)
+    ankerplatte: AnkerplatteEintrag = masse(AnkerplatteEintrag, Verbindungsart.ANKERPLATTE)
+    holzstuetze: HolzstuetzeEintrag = masse(HolzstuetzeEintrag, Verbindungsart.HOLZSTUETZE)
+    schwellebeton: SchwelleBetonEintrag = masse(SchwelleBetonEintrag, Verbindungsart.SCHWELLE_BETON)
+    betonierfuge: BetonierfugeEintrag = masse(BetonierfugeEintrag, Verbindungsart.BETONIERFUGE)
+    bewehrungsanschluss: BewehrungsanschlussEintrag = masse(BewehrungsanschlussEintrag, Verbindungsart.BEWEHRUNGSANSCHLUSS)
+    konsole: KonsoleEintrag = masse(KonsoleEintrag, Verbindungsart.KONSOLE)
+    betonauflager: BetonauflagerEintrag = masse(BetonauflagerEintrag, Verbindungsart.BETONAUFLAGER)
+    koecher: KoecherEintrag = masse(KoecherEintrag, Verbindungsart.KOECHER)
     beschreibung: str = ""
     """Freier Text -- geht in keine Rechnung ein."""
 
@@ -478,7 +481,7 @@ class VerbindungEintrag(BauteilEintrag):
     def regeln(self, wo: str) -> Iterator[ProjektFehler]:
         """Was die Art verlangt -- und V, N und M nur, wo sie es trägt."""
         yield from self.artteil.regeln_der_art(self, wo)
-        nimmt = ARTEN[self.art].NIMMT
+        nimmt = self.art.klasse.NIMMT
         for k in self.kombinationen:
             if k.aktiv and k.V and "V" not in nimmt:
                 yield ProjektFehler(T("die Kombination «{name}» hat eine Querkraft von {V:g} kN – "
@@ -508,7 +511,7 @@ class VerbindungEintrag(BauteilEintrag):
     def form(self) -> Any:
         """Die Form aus den eingegebenen Zahlen -- für das Bild, auch wo nichts rechnet."""
         zahlen = self.kernvorgaben()
-        return ARTEN[self.art].FORM.aus(self.wahlen(), lambda kurz: zahlen[kurz].si)
+        return self.art.klasse.FORM.aus(self.wahlen(), lambda kurz: zahlen[kurz].si)
 
     # -- Fuer die Oberflaeche -------------------------------------------------
 
@@ -527,7 +530,7 @@ class VerbindungEintrag(BauteilEintrag):
         name = naechster_name(T("Kombination"), (k.name for k in self.kombinationen),
                               sprache=sprache)
         neu = VerbindungskombinationEintrag(name=name)
-        if "V" not in ARTEN[self.art].NIMMT:
+        if "V" not in self.art.klasse.NIMMT:
             neu.V, neu.N = neu.N, neu.V
         return angehaengt(self.kombinationen, neu)
 

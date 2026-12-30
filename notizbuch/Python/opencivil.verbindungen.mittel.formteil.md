@@ -1,5 +1,5 @@
 ---
-erzeugt: 3efc0b3a3931
+erzeugt: 035c7d79a64e
 art: modul
 tags: [modul]
 ---
@@ -109,6 +109,7 @@ Zwei Hölzer, die ein Formteil verbindet.
 - `GAMMA = 1.7` – γ_M/η_M einer Verbindung im Holz.
 - `REFERENZ = 'SIA 265:2012, 2.2.1, (1); Tabelle 1'`
 - `REFERENZ_ANBIETER = 'SIA 265:2012, 8.6'`
+- `NUR_ANGEDEUTET = T('Das Blechteil ist nur angedeutet: wie dick es ist und wo genau sei…` – Was unter dem Bild jedes Formteils steht.
 
 ## Braucht
 

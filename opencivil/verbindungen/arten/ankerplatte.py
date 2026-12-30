@@ -32,8 +32,8 @@ from types import SimpleNamespace
 from typing import Any, Callable, List, Mapping, Sequence
 
 from opencivil.core.berechnung import Eingabebezug, Eingaben
-from opencivil.core.einheiten import EINHEITSLOS, N_PRO_MM2
-from opencivil.core.latex import Mathe
+from opencivil.core.einheiten import EINHEITSLOS, MM, N_PRO_MM2
+from opencivil.core.latex import Mathe, zahlformel
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.sprache import T, normstelle
 from opencivil.core.vorgaben import Feld, Gruppe
@@ -206,10 +206,56 @@ class Form:
         return ankerplatte_bild.raum(self)
 
 
+#: Die Hilfe je Kapitel ihrer Maske.
+HILFE = {
+    "blech": {
+        "zeilen": [
+            [T("Blech"), T("steht senkrecht auf der Platte, in ihrer Mitte. Daran hängt der Träger, etwa mit "
+                           "Schrauben: die prüft ein Fahnenblech")],
+            [T("Abstand der Querkraft"), T("je weiter vor der Platte sie angreift, desto mehr ziehen die oberen "
+                                           "Bolzen")],
+        ],
+    },
+    "platte": {
+        "zeilen": [
+            [T("Dicke"), T("sie bringt den Zug der Bolzen zum Blech und drückt an dessen Ende auf den Beton: "
+                           "beides will eine dicke Platte")],
+            [T("Lage"), T("bündig mit der Oberfläche des Betons, einbetoniert")],
+        ],
+    },
+    "bolzen": {
+        "zeilen": [
+            [T("Bolzen"), T("mit Kopf, auf die Rückseite geschweisst: zwei Reihen, in jeder gleich viele")],
+            [T("Länge"), T("sie zählt am meisten: der Beton bricht als Kegel aus, und doppelt so tief trägt er "
+                           "fast dreimal so viel")],
+            [T("Kopf"), T("Durchmesser und Höhe aus dem Datenblatt")],
+        ],
+    },
+    "beton": {
+        "zeilen": [
+            [T("Ränder"), T("nahe an einer Kante bricht der Beton viel früher aus. Weit weg heisst: über zehnmal "
+                            "so weit, wie die Bolzen tief sind")],
+            [T("Gerissen"), T("ein Riss durch die Bolzen nimmt dem Beton rund ein Drittel. Ungerissen gilt nur, wo "
+                              "er immer gedrückt ist")],
+            [T("Quelle"), T("für den Beton nennt keine Norm des SIA eine Formel. Gerechnet ist nach der "
+                            "SN EN 1992-4, aus zweiter Hand")],
+        ],
+    },
+    "kombinationen": {
+        "zeilen": [
+            [T("Was"), T("je Kombination die Bemessungswerte am Blech")],
+            ["V", T("die Querkraft längs der Platte, nach unten positiv")],
+            ["N", T("Zug von der Wand weg positiv, auf der Höhe der Mitte der Platte")],
+        ],
+    },
+}
+
+
 class Ankerplatte(Verbindung):
     """Eine Ankerplatte im Beton -- ``stoffe`` je Rolle: ``blech`` und ``beton``."""
 
     WAS = T("Ankerplatte")
+    HILFE = HILFE
     VORGABEN = VORGABEN
     FORM = Form
     WAHLEN = ("zustand",)
@@ -264,3 +310,9 @@ class Ankerplatte(Verbindung):
                   else T("Der Beton um die Bolzen bleibt ungerissen."))
         p.annahme(T("Was der Beton auf Zug und an seinen Kanten hält, folgt der SN EN 1992-4 aus zweiter Hand: die "
                     "Norm selbst lag nicht vor."))
+
+    def legende(self, b: Verbindungsbefund) -> List[str]:
+        bolzen = b.bausteine.bolzen.bolzen
+        return [T("Im Schnitt zeigt die Linie, wo die Querkraft angreift. Die Bolzen halten {h} tief, und der "
+                  "Beton bricht mit ihnen bis {c} daneben aus.", h=zahlformel("h_{ef}", bolzen.h_ef, MM, 0),
+                  c=zahlformel(r"1.5 \cdot h_{ef}", bolzen.c_cr, MM, 0))]

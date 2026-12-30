@@ -1,5 +1,5 @@
 ---
-erzeugt: ac40d23f9e3a
+erzeugt: 32e7ad3283d4
 art: modul
 tags: [modul]
 ---
@@ -137,6 +137,7 @@ class Holzauflager(Druckverbindung)
 Ein Träger (`holz`) auf einem Unterzug oder einer Stütze (`holz_2`).
 
 - `WAS = T('Trägerauflager')`
+- `HILFE = HILFE`
 - `VORGABEN = VORGABEN`
 - `FORM = Form`
 - `WAHLEN = (*Druckverbindung.WAHLEN, 'unterlage', 'ausklinkung', 'verstaerkung')`
@@ -179,6 +180,7 @@ def lage_schreiben(self, f: Form, p: Protokoll) -> None
 ## Konstanten
 
 - `VORGABEN = (Gruppe(T('Träger'), _traeger), Gruppe(T('Auflager'), _auflager, nach…`
+- `HILFE = {'traeger': {'zeilen': [[T('Was'), T('der Träger, der hier endet oder…` – Die Hilfe je Kapitel ihrer Maske.
 
 ## Braucht
 
@@ -193,6 +195,7 @@ def lage_schreiben(self, f: Form, p: Protokoll) -> None
 - [[opencivil.verbindungen.arten.druck_bild]]
 - [[opencivil.verbindungen.arten.holzende]]
 - [[opencivil.verbindungen.bauteil]]
+- [[opencivil.verbindungen.hilfe]]
 - [[opencivil.verbindungen.mittel.kerbe]]
 - [[opencivil.verbindungen.mittel.querdruck]]
 - [[opencivil.verbindungen.nachweise]]

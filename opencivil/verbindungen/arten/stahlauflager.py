@@ -31,8 +31,8 @@ from types import SimpleNamespace
 from typing import Any, Callable, List, Mapping, Optional, Sequence
 
 from opencivil.core.berechnung import Eingabebezug, Eingaben
-from opencivil.core.einheiten import EINHEITSLOS, MM
-from opencivil.core.latex import Mathe
+from opencivil.core.einheiten import EINHEITSLOS, KN, MM
+from opencivil.core.latex import Mathe, zahlformel
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.sprache import T
 from opencivil.core.vorgaben import Feld, Gruppe
@@ -151,10 +151,51 @@ class Form:
         return stahlauflager_bild.raum(self)
 
 
+#: Die Hilfe je Kapitel ihrer Maske.
+HILFE = {
+    "bauteile": {
+        "zeilen": [
+            [T("Träger"), T("ein I-Profil, ohne Rippen über dem Auflager")],
+            [T("Steg"), T("er leitet die Auflagerkraft ein. Reicht er nicht, hilft eine längere Platte oder "
+                          "ein Träger mit dickerem Steg")],
+        ],
+    },
+    "platte": {
+        "zeilen": [
+            [T("Dicke"), T("neben dem Steg biegen sich Flansch und Platte weg: je dicker die Platte, desto "
+                           "breiter drückt sie")],
+            [T("Länge"), T("der Träger verdreht sich und drückt vorn mehr als hinten. Gerechnet ist mit den "
+                           "vorderen zwei Dritteln")],
+            [T("Überstand"), T("geht der Träger hinter der Platte weiter, trägt sein Steg mehr: am Ende weicht "
+                               "er früher aus")],
+        ],
+    },
+    "beton": {
+        "zeilen": [
+            [T("Mörtel"), T("er zählt mit 60 % seiner Festigkeit und ist oft schwächer als der "
+                            "Beton darunter")],
+            [T("Randabstand"), T("liegt die Platte nahe an der Kante, trägt der Beton unter ihr kaum mehr als "
+                                 "f_cd, und die Kante kann abplatzen")],
+            [T("Am Rand"), T("liegt die Platte quer zum Träger nicht in der Mitte, zählt für B der doppelte "
+                             "Abstand von ihrer Achse zum näheren Rand")],
+        ],
+    },
+    "kombinationen": {
+        "zeilen": [
+            [T("Was"), T("je Kombination die Bemessungswerte am Auflager")],
+            ["V", T("die Auflagerkraft, nach unten positiv. Hebt der Träger ab, braucht es Anker im Beton")],
+            ["N", T("die Kraft längs des Trägers. Sie hält nur die Reibung, mit der Auflagerkraft derselben "
+                    "Kombination")],
+        ],
+    },
+}
+
+
 class Stahlauflager(Verbindung):
     """Ein Träger auf Beton -- ``stoffe`` je Rolle: ``traeger``, ``blech`` und ``beton``."""
 
     WAS = T("Träger auf Beton")
+    HILFE = HILFE
     VORGABEN = VORGABEN
     FORM = Form
     WAHLEN = ("traeger",)
@@ -257,3 +298,8 @@ class Stahlauflager(Verbindung):
             titel_ende=T("Am Ende des Trägers gilt ein Teil: halb am Rand, ganz ab seiner halben Höhe"), **masse)
         p.annahme(T("Der Träger endet hier: sein Flansch hat über dem Auflager keine Längsspannung. Rippen hat "
                     "er keine."))
+
+    def legende(self, b: Verbindungsbefund) -> List[str]:
+        return [T("Hervorgehoben ist die Fläche, die drückt: sie trägt {N}. Der Steg darüber leitet {F} ein.",
+                  N=zahlformel("R_{P,Rd}", b.bausteine.R_P, KN, 0),
+                  F=zahlformel("F_{Rd}", b.bausteine.F_steg, KN, 0))]

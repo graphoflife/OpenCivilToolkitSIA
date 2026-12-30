@@ -26,8 +26,8 @@ from types import SimpleNamespace
 from typing import Any, Callable, List, Mapping, Sequence
 
 from opencivil.core.berechnung import Eingaben
-from opencivil.core.einheiten import EINHEITSLOS
-from opencivil.core.latex import Mathe
+from opencivil.core.einheiten import EINHEITSLOS, MM2
+from opencivil.core.latex import Mathe, zahlformel
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.sprache import T, normstelle
 from opencivil.core.vorgaben import Feld, Gruppe
@@ -164,10 +164,49 @@ class Form:
         return konsole_bild.raum(self)
 
 
+#: Die Hilfe je Kapitel ihrer Maske.
+HILFE = {
+    "konsole": {
+        "zeilen": [
+            [T("Kurz"), T("eine Konsole ist kurz, wo die Last näher an der Stütze steht, als die Konsole hoch ist. "
+                          "Sonst ist sie ein Kragarm")],
+            [T("Höhe"), T("je höher, desto steiler die Strebe und desto kleiner der Zug oben")],
+            [T("Vorn"), T("unten darf sie abgeschrägt sein; vorn bleibt sie mindestens halb so hoch")],
+        ],
+    },
+    "last": {
+        "zeilen": [
+            [T("Abstand"), T("bis zur Mitte der Lagerplatte. Verdreht sich der Träger darauf, steht die Last "
+                             "weiter vorn: dann den grösseren Abstand eingeben")],
+            [T("Lagerplatte"), T("wie lang und breit das Lager drückt, etwa ein Elastomer")],
+        ],
+    },
+    "zugband": {
+        "zeilen": [
+            [T("Stäbe"), T("oben in einer Lage. Eine liegende Schlaufe zählt als zwei Stäbe")],
+            [T("Ende"), T("mit Haken sind sie auf beiden Seiten abgebogen. Eine liegende Schlaufe biegt auch ab "
+                          "und zählt wie ein Haken")],
+            [T("In der Stütze"), T("die Länge zählt ab der Konsole. Geht das Zugband auf der anderen Seite weiter, "
+                                   "die ganze Dicke der Stütze eingeben")],
+            [T("Bügel"), T("darunter braucht es liegende Bügel, zusammen etwa ein Viertel des Zugbands")],
+        ],
+    },
+    "kombinationen": {
+        "zeilen": [
+            [T("Was"), T("je Kombination die Bemessungswerte auf der Lagerplatte")],
+            ["V", T("die Last, nach unten positiv")],
+            ["N", T("die Kraft waagrecht, aus Reibung am Lager, Temperatur und Schwinden. Wo man sie nicht kennt, "
+                    "rechnet man oft mit einem Fünftel der Last")],
+        ],
+    },
+}
+
+
 class Konsole(Verbindung):
     """Eine Konsole an einer Stütze -- ``stoffe`` je Rolle: ``beton`` und ``betonstahl``."""
 
     WAS = T("Konsole")
+    HILFE = HILFE
     VORGABEN = VORGABEN
     FORM = Form
     WAHLEN = ("ende",)
@@ -199,3 +238,7 @@ class Konsole(Verbindung):
         p.annahme(T("Die Last geht in einer schrägen Strebe nach unten in die Stütze, oben hält sie das Zugband."))
         p.annahme(T("N zählt in beiden Richtungen als Zug von der Stütze weg."))
         p.annahme(T("Das Zugband liegt oben und hat mässigen Verbund."))
+
+    def legende(self, b: Verbindungsbefund) -> List[str]:
+        return [T("In der Ansicht zeigt die Linie, wie die Last in die Stütze geht; oben hält sie das Zugband mit "
+                  "{A}. Die Bügel sind nicht gezeichnet.", A=zahlformel("A_s", b.bausteine.zugband.A_s, MM2, 0))]

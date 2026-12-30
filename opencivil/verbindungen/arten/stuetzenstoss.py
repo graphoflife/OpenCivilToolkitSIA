@@ -18,18 +18,20 @@ from dataclasses import dataclass
 from types import SimpleNamespace
 from typing import ClassVar, List, Sequence
 
-from opencivil.core.latex import Mathe
+from opencivil.core.einheiten import KN, KNM
+from opencivil.core.latex import Mathe, zahlformel
 from opencivil.core.sprache import T, beschriftung
 from opencivil.core.vorgaben import Feld, Gruppe
 from opencivil.core.wahl import Wahl
 from opencivil.stahlprofile.tabelle import Profil
-from opencivil.verbindungen import nachweise_stoss as pruefungen
+from opencivil.verbindungen import hilfe, nachweise_stoss as pruefungen
 from opencivil.verbindungen.arten import profilstoss_bild
 from opencivil.verbindungen.arten.fahnenblech import Abstandswahl
 from opencivil.verbindungen.arten.profilstoss import (
     LASCHEN, SCHRAUBEN, Form as Stossform, Traegerstoss, abstandsfelder,
 )
 from opencivil.verbindungen.bauteil import Kraftspalte
+from opencivil.verbindungen.legende import massgebende
 from opencivil.verbindungen.mittel.schraube import Schraubengroesse
 from opencivil.verbindungen.raumbild import Raumbild
 from opencivil.verbindungen.zeichnung import Sicht
@@ -85,10 +87,55 @@ class Form(Stossform):
         return saetze
 
 
+#: Die Hilfe je Kapitel ihrer Maske.
+HILFE = {
+    "stuetze": {
+        "zeilen": [
+            [T("Stütze"), T("ein I-Profil, unter und über dem Stoss dasselbe")],
+            [T("Wo stossen"), T("gleich über einer Decke, wo die Stütze seitlich gehalten ist: dort biegt sie "
+                                "sich beim Knicken am wenigsten")],
+        ],
+    },
+    "druck": {
+        "zeilen": [
+            [T("Durch Kontakt"), T("üblich: die Enden werden gesägt, und die Laschen bleiben kurz. Erlaubt nur "
+                                   "neben einem seitlich gehaltenen Punkt")],
+            [T("Durch die Laschen"), T("braucht keine ebenen Enden, aber viel mehr Schrauben: der ganze Druck "
+                                       "muss über die Fuge")],
+            [T("Zug"), T("geht immer durch die Laschen, etwa wenn der Wind abhebt")],
+        ],
+    },
+    "schrauben": {
+        "zeilen": [
+            [T("Am Flansch"), T("je Seite des Stosses zwei Reihen, eine auf jeder Seite des Stegs. Bei Kontakt "
+                                "tragen sie nur das Moment und Zug")],
+            [T("Am Steg"), T("sie tragen die Querkraft und scheren immer in zwei Fugen ab")],
+        ],
+    },
+    "abstaende": hilfe.STOSS_ABSTAENDE,
+    "am_flansch": {
+        "zeilen": [
+            [T("Dicke"), T("bei Kontakt meist so dick wie der halbe Flansch, mindestens 8 mm. Geht der Druck "
+                           "durch die Laschen, zusammen etwa so stark wie der Flansch")],
+        ],
+    },
+    "am_steg": hilfe.STOSS_AM_STEG,
+    "kombinationen": {
+        "zeilen": [
+            [T("Was"), T("je Kombination die Bemessungswerte in der Mitte des Stosses")],
+            ["N", T("die Normalkraft in der Stütze: Druck ist negativ, etwa −800")],
+            ["V", T("die Querkraft; bei Kontakt zählen mindestens 2.5 % des Drucks")],
+            ["M", T("das Moment um die starke Achse, mit dem Anteil aus der Verformung (Theorie 2. Ordnung)")],
+        ],
+    },
+}
+
+
 class Stuetzenstoss(Traegerstoss):
     """Eine Stütze, mit Laschen gestossen -- ``stoffe`` je Rolle: ``stuetze`` und ``blech``."""
 
     WAS = T("Stützenstoss")
+    HILFE = HILFE
     VORGABEN = VORGABEN
     FORM = Form
     WAHLEN = ("stuetze", *Traegerstoss.WAHLEN[1:], "druckweg")
@@ -116,3 +163,12 @@ class Stuetzenstoss(Traegerstoss):
                   "neben dem Stoss seitlich gehalten ist, und mit ebenen Enden."),
                 T("Die Laschen tragen das ganze Moment, als gäbe es keinen Druck, der es entlastet. Quer halten sie "
                   "in jeder Richtung mindestens 2.5 % des Drucks."))
+
+    def legende(self, b: Verbindungsbefund) -> List[str]:
+        groesste = massgebende(self, b, lambda w: w.kontakt)
+        if groesste is None or not groesste[1].kontakt:
+            return super().legende(b)
+        name, s = groesste
+        return [T("In «{name}» gehen {N} durch die Fuge von Stück zu Stück. Die Laschen halten quer {V} und tragen "
+                  "das Moment {M}.", name=name, N=zahlformel("N_{Ed}", -s.kontakt, KN, 0),
+                  V=zahlformel("V_{Ed}", s.V, KN, 0), M=zahlformel("M_{Ed}", s.M, KNM, 1))]

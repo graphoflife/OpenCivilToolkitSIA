@@ -25,15 +25,17 @@ from typing import Any, Callable, List, Mapping, Optional
 
 from opencivil.core.berechnung import Eingaben
 from opencivil.core.einheiten import MM
+from opencivil.core.latex import zahlformel
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.sprache import T, beschriftung, normstelle
 from opencivil.core.vorgaben import Feld, Gruppe
 from opencivil.core.wahl import Wahl
-from opencivil.verbindungen import nachweise as am_blech, nachweise_nagel as am_holz
+from opencivil.verbindungen import hilfe, nachweise as am_blech, nachweise_nagel as am_holz
 from opencivil.verbindungen.arten import holz_bild
 from opencivil.verbindungen.arten.genagelt import GenagelteForm, MitNaegeln, nagelfelder
 from opencivil.verbindungen.arten.holz_an_blech import Blechende, HolzAnBlech, randfelder
 from opencivil.verbindungen.arten.holzende import TOLERANZ, holzfelder, regelfelder
+from opencivil.verbindungen.legende import am_meisten
 from opencivil.verbindungen.mittel import nagel
 from opencivil.verbindungen.mittel.nagel import Bohrung, Nagel, Nagelgroesse, Nagellagen
 from opencivil.verbindungen.raumbild import Raumbild
@@ -134,10 +136,52 @@ class Form(GenagelteForm, Blechende):
         return holz_bild.raum_genagelt(self)
 
 
+#: Die Hilfe je Kapitel ihrer Maske.
+HILFE = {
+    "holz": hilfe.HOLZENDE,
+    "naegel": {
+        "zeilen": [
+            [T("Was"), T("Rillennägel, auf jeder Seite gleich viele an denselben Stellen. Reihen und "
+                         "Spalten gelten je Seite")],
+            [T("Länge"), T("voll trägt ein Nagel ab 9 Durchmessern im Holz, längs der Faser steigt es "
+                           "bis 12. Zu lange kommen denen der anderen Seite zu nahe")],
+            hilfe.VORGEBOHRT,
+            [T("Hintereinander"), T("mehrere in einer Reihe tragen je weniger, darum hilft eine "
+                                    "Reihe mehr als eine Spalte mehr")],
+        ],
+    },
+    "abstaende": {
+        "zeilen": [
+            [T("Eigene Abstände"), T("dürfen kleiner sein als die üblichen, aber nicht kleiner "
+                                     "als die Mindestabstände: ein zu kleiner steht im Bild "
+                                     "rot")],
+            ["a_1", T("längs der Faser, von Nagel zu Nagel: ein Vielfaches des Lochrasters")],
+            ["a_2", T("quer zur Faser, von Reihe zu Reihe: ebenso")],
+            ["a_3", T("bis zum Hirnholz. Reissen die Blöcke mit den Nägeln aus, hilft hier am "
+                      "meisten")],
+            [T("Rand"), T("oben und unten ergibt er sich aus der Höhe des Holzes. Ohne "
+                          "Querkraft und Moment darf er kleiner sein")],
+        ],
+    },
+    "bleche": {
+        "zeilen": [
+            [T("Was"), T("zwei gleiche Lochbleche, je eines auf jeder Seite des Holzes. Jedes bekommt "
+                         "die Hälfte")],
+            [T("Üblich"), T("1.5 bis 3 mm dick, Löcher von 5 mm für Nägel ⌀4, im Raster von 20 mm. "
+                            "Ab 2 mm tragen die Nägel mehr")],
+            [T("Baustahl"), T("Lochbleche sind oft aus S250GD. Seine Zugfestigkeit von 330 N/mm² ist "
+                              "kleiner als die von S235: beide Werte am Material eintragen")],
+        ],
+    },
+    "kombinationen": hilfe.KOMBINATIONEN_AM_HOLZ,
+}
+
+
 class Genagelt(MitNaegeln, HolzAnBlech):
     """Ein Holz zwischen zwei Lochblechen."""
 
     WAS = T("Lochbleche")
+    HILFE = HILFE
     WAHLEN = (*HolzAnBlech.WAHLEN, "bohrung")
     VORGABEN = (*VORGABEN_NAEGEL, *VORGABEN_ANSCHLUSS)
     FORM = Form
@@ -164,3 +208,13 @@ class Genagelt(MitNaegeln, HolzAnBlech):
                 T("Die Nägel sind ohne Vorbohrung eingeschlagen, rechtwinklig zur Faser. Sie haben "
                   "mindestens 600 N/mm² Zugfestigkeit und auf 8 Durchmessern Rillen ({stelle}).",
                   stelle=stelle))
+
+    def legende(self, b: Verbindungsbefund) -> List[str]:
+        f = b.form
+        saetze = [T("Der Hebelarm vom Gelenk zu den Nägeln ist {z}. Ein Nagel steckt {s} tief im "
+                    "Holz.", z=zahlformel("z", f.z, MM, f.z_stellen), s=zahlformel("s", f.eindringung, MM, 0))]
+        werte = am_meisten(self, b, lambda w: w.holz)
+        if werte:
+            saetze.append(T("Am meisten bekommen die zwei Nägel einer Stelle in «{name}»: {F}, mit "
+                            "{M} in allen zusammen.", **werte))
+        return saetze

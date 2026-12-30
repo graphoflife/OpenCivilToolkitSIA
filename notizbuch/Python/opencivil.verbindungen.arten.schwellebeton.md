@@ -1,5 +1,5 @@
 ---
-erzeugt: 106844afef94
+erzeugt: deba93bd7bb8
 art: modul
 tags: [modul]
 ---
@@ -77,6 +77,7 @@ class SchwelleAufBeton(Holzfussverbindung)
 Eine Schwelle (`holz`) auf `beton`.
 
 - `WAS = T('Schwelle auf Beton')`
+- `HILFE = HILFE`
 - `VORGABEN = VORGABEN`
 - `FORM = Form`
 - `WAHLEN = ('halt',)`
@@ -94,14 +95,23 @@ def fuss(self, f: Form, e: Eingaben) -> Holzfuss
 def form_schreiben(self, b: Verbindungsbefund, e: Eingaben, p: Protokoll, w: Zwischenwerte) -> None
 ```
 
+#### SchwelleAufBeton.legende
+
+```python
+def legende(self, b: Verbindungsbefund) -> List[str]
+```
+
 
 ## Konstanten
 
 - `VORGABEN = (Gruppe(T('Schwelle'), _schwelle), Gruppe(T('Mörtel und Beton'), _moe…`
+- `HILFE = {'schwelle': {'zeilen': [[T('Streifen'), T('die Kräfte gelten für die…` – Die Hilfe je Kapitel ihrer Maske.
 
 ## Braucht
 
 - [[opencivil.core.berechnung]]
+- [[opencivil.core.einheiten]]
+- [[opencivil.core.latex]]
 - [[opencivil.core.protokoll]]
 - [[opencivil.core.sprache]]
 - [[opencivil.core.vorgaben]]
@@ -109,6 +119,7 @@ def form_schreiben(self, b: Verbindungsbefund, e: Eingaben, p: Protokoll, w: Zwi
 - [[opencivil.verbindungen.arten.holz_beton]]
 - [[opencivil.verbindungen.arten.holz_beton_bild]]
 - [[opencivil.verbindungen.bauteil]]
+- [[opencivil.verbindungen.hilfe]]
 - [[opencivil.verbindungen.holzfuss]]
 - [[opencivil.verbindungen.mittel.unterlage]]
 - [[opencivil.verbindungen.raumbild]]
@@ -119,7 +130,6 @@ def form_schreiben(self, b: Verbindungsbefund, e: Eingaben, p: Protokoll, w: Zwi
 - [[opencivil.projekt.verbindung_holz_beton]]
 - [[opencivil.verbindungen.arten]]
 - [[opencivil.verbindungen.arten.holz_beton_bild]]
-- [[opencivil.web.verbindungsdaten]]
 
 ## Formeln aus diesem Modul
 

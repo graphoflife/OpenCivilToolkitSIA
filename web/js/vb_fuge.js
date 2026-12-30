@@ -17,8 +17,8 @@ import { hilfeVon, schalter } from './vb_maske.js';
 /** Dicke und Stäbe in der Liste links: «d = 250, ⌀12/150». */
 const kurztext = (s, bewehrt) => (bewehrt ? `d = ${s.d}, ⌀${s.D}/${s.s}` : `d = ${s.d}`);
 
-export const betonierfugeKurztext = ({ betonierfuge: s }) => kurztext(s, s.bewehrt);
-export const bewehrungsanschlussKurztext = ({ bewehrungsanschluss: s }) => kurztext(s, true);
+const betonierfugeKurztext = ({ betonierfuge: s }) => kurztext(s, s.bewehrt);
+const bewehrungsanschlussKurztext = ({ bewehrungsanschluss: s }) => kurztext(s, true);
 
 /** Beide Kacheln: `bewehrt`, ob Stäbe durch die Fuge gehen, `davor` und `danach` die Schalter nur einer Art. */
 function kacheln(art, e, aendern, { bewehrt, davor = () => null, danach = () => null }) {
@@ -61,7 +61,7 @@ function kacheln(art, e, aendern, { bewehrt, davor = () => null, danach = () => 
   return alle;
 }
 
-export const betonierfugeKacheln = (e, aendern) => kacheln('betonierfuge', e, aendern, {
+const betonierfugeKacheln = (e, aendern) => kacheln('betonierfuge', e, aendern, {
   bewehrt: e.betonierfuge.bewehrt,
   davor: (s, setzen) => wahlBlock(t('Stäbe'), zweiSchalter({
     stellungen: [[false, t('ohne')], [true, t('mit')]], gewaehlt: s.bewehrt, setzen: setzen('bewehrt'),
@@ -69,10 +69,16 @@ export const betonierfugeKacheln = (e, aendern) => kacheln('betonierfuge', e, ae
   })),
 });
 
-export const bewehrungsanschlussKacheln = (e, aendern) => kacheln('bewehrungsanschluss', e, aendern, {
+const bewehrungsanschlussKacheln = (e, aendern) => kacheln('bewehrungsanschluss', e, aendern, {
   bewehrt: true,
   danach: (s, setzen) => wahlBlock(t('Stahl könnte fliessen'), zweiSchalter({
     stellungen: [[false, t('nein')], [true, t('ja')]], gewaehlt: s.plastisch, setzen: setzen('plastisch'),
     titel: t('Ob sich an der Fuge ein Fliessgelenk bilden kann: dann muss der Stoss mehr halten'),
   })),
 });
+
+/** Je Art, was in der Liste links steht, und ihre Kacheln. */
+export const ARTEN = {
+  betonierfuge: { kurztext: betonierfugeKurztext, kacheln: betonierfugeKacheln },
+  bewehrungsanschluss: { kurztext: bewehrungsanschlussKurztext, kacheln: bewehrungsanschlussKacheln },
+};

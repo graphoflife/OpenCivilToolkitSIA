@@ -26,8 +26,8 @@ from types import SimpleNamespace
 from typing import Any, Callable, List, Mapping, Sequence
 
 from opencivil.core.berechnung import Eingaben
-from opencivil.core.einheiten import EINHEITSLOS
-from opencivil.core.latex import Mathe
+from opencivil.core.einheiten import EINHEITSLOS, MM
+from opencivil.core.latex import Mathe, zahlformel
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.sprache import T, normstelle
 from opencivil.core.vorgaben import Feld, Gruppe
@@ -137,10 +137,52 @@ class Form:
         return koecher_bild.raum(self.koecher)
 
 
+#: Die Hilfe je Kapitel ihrer Maske.
+HILFE = {
+    "stuetze": {
+        "zeilen": [
+            [T("Stütze"), T("vorgefertigt, rechteckig. Die Höhe liegt in der Richtung, in der sie sich neigt")],
+            [T("Beton"), T("der des Köchers. Der Beton der Stütze ist mindestens so fest")],
+        ],
+    },
+    "koecher": {
+        "zeilen": [
+            [T("Schalung"), T("rau heisst verzahnt, an der Stütze und am Köcher. Dann reicht eine kleinere Tiefe, "
+                              "und unten braucht es keine Ringe")],
+            [T("Tiefe"), T("sie zählt am meisten: doppelt so tief, und die Kräfte im Köcher sind halb so gross")],
+            [T("Mörtelfuge"), T("der Verguss, Beton oder Mörtel, rund um die Stütze und unter ihr. Er trägt hier "
+                                "nur 60 % seiner Festigkeit")],
+        ],
+    },
+    "ringe": {
+        "zeilen": [
+            [T("Ringe"), T("sie bringen die Kraft der Stütze in die Längswände, und in der Querwand halten sie "
+                           "deren Biegung")],
+            [T("Lage"), T("oben und unten je in einem Drittel der Tiefe, gleichmässig verteilt")],
+        ],
+    },
+    "senkrecht": {
+        "zeilen": [
+            [T("Stäbe"), T("sie halten den Köcher auf der Fundamentplatte. Gezählt sind die auf einer Seite: in "
+                           "der Querwand und ihren Ecken")],
+        ],
+    },
+    "kombinationen": {
+        "zeilen": [
+            [T("Was"), T("je Kombination die Bemessungswerte am oberen Rand des Köchers")],
+            ["V", T("die Querkraft der Stütze")],
+            ["N", T("Druck negativ. Je weniger Druck, desto tiefer muss sie stecken")],
+            ["M", T("das Moment der Stütze; auf welche Seite, ist gleich")],
+        ],
+    },
+}
+
+
 class Koecherfuss(Verbindung):
     """Eine Stütze in einem Köcher -- ``stoffe`` je Rolle: ``beton`` und ``betonstahl``."""
 
     WAS = T("Köcher")
+    HILFE = HILFE
     VORGABEN = VORGABEN
     FORM = Form
     WAHLEN = ("schalung",)
@@ -175,3 +217,11 @@ class Koecherfuss(Verbindung):
         p.annahme(T("Die Normalkraft geht ganz durch den Fuss der Stütze. Dass sie den Köcher niederdrückt, zählt "
                     "bei seinen Stäben nicht."))
         p.annahme(T("Der Beton der Stütze ist mindestens so fest wie der des Köchers."))
+
+    def legende(self, b: Verbindungsbefund) -> List[str]:
+        k = b.bausteine
+        masse = dict(h=zahlformel("t/3", k.h_o, MM, 0), z=zahlformel("z", k.z, MM, 0))
+        return [T("Oben drückt die Stütze auf {h} Höhe gegen die Wand, unten ebenso auf der anderen Seite: "
+                  "die zwei Kräfte liegen {z} auseinander.", **masse) if k.glatt else
+                T("Oben drückt die Stütze auf {h} Höhe gegen die Wand, unten geht die Kraft am Fuss in die "
+                  "Platte: die zwei liegen {z} auseinander.", **masse)]

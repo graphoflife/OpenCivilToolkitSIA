@@ -1,5 +1,5 @@
 ---
-erzeugt: ff69db56cfb8
+erzeugt: 0b61c0457f7c
 art: modul
 tags: [modul]
 ---
@@ -202,6 +202,7 @@ class Rahmenknoten(Verbindung)
 Ein geschweisster Rahmenknoten – `stoffe`: `traeger`, `tragend` und, für Rippen und Bleche, `blech`.
 
 - `WAS = T('Rahmenknoten')`
+- `HILFE = HILFE`
 - `VORGABEN = VORGABEN`
 - `FORM = Form`
 - `AM_KNOTEN = True`
@@ -286,6 +287,12 @@ def _druck_schreiben(self, f: Form, s: Stelle, mit: Callable[[str], str], e: Ein
 
 Wann der Steg der Stütze unter Druck ausweicht, oder wann die Rippen knicken.
 
+#### Rahmenknoten.legende
+
+```python
+def legende(self, b: Verbindungsbefund) -> List[str]
+```
+
 ### _aufgerundet
 
 ```python
@@ -308,6 +315,7 @@ Die Fläche eines I-Profils mit seinen Ausrundungen, mm².
 - `SCHLANK_BIS = 40.0` – Wie schlank ein Stegblech höchstens ist: so beult es unter Schub in keiner Sorte (SIA 263:2013, 5.1.4.2, (42): √(4E/f_y) ist für S460 noch 42.7).
 - `BEIDES_AB = 0.5` – Ab welcher Ausnützung von Schubfeld und Steg zugleich ein Hinweis steht (nach Vorgabe).
 - `VORGABEN = (Gruppe(T('Nähte am Träger'), _naehte, nach=('flanschnaht',)), Gruppe…` – Die Zahlen des Knotens, je Gruppe eine Kachel der Maske und ein Kasten der Herleitung.
+- `HILFE = {'bauteile': {'zeilen': [[T('Träger'), T('was angeschlossen wird, ein…` – Die Hilfe je Kapitel ihrer Maske.
 
 ## Braucht
 
@@ -327,6 +335,7 @@ Die Fläche eines I-Profils mit seinen Ausrundungen, mm².
 - [[opencivil.verbindungen.bausteine]]
 - [[opencivil.verbindungen.bauteil]]
 - [[opencivil.verbindungen.knoten]]
+- [[opencivil.verbindungen.legende]]
 - [[opencivil.verbindungen.mittel.kehlnaht]]
 - [[opencivil.verbindungen.mittel.krafteinleitung]]
 - [[opencivil.verbindungen.nachweise_knoten]]

@@ -1,5 +1,5 @@
 ---
-erzeugt: 0c0df2ef42fc
+erzeugt: d766a713d847
 art: modul
 tags: [modul]
 ---
@@ -8,8 +8,9 @@ tags: [modul]
 > Paket [[opencivil.verbindungen]] · [Quelltext](../../opencivil/verbindungen/arten/__init__.py)
 
 Eine Art sagt, welche Zahlen sie hat (`VORGABEN`), wie aus ihnen ihre Form
-wird, welche Bausteine die Nachweise bekommen und was in ihnen wirkt.
-[[opencivil.verbindungen.arten#Konstanten|ARTEN]] gibt je [[opencivil.verbindungen.arten#Verbindungsart|Verbindungsart]] ihre Klasse.
+wird, welche Bausteine die Nachweise bekommen und was in ihnen wirkt, dazu ihre
+Legende und ihre Hilfe. Eingetragen ist sie mit einer Zeile in
+[[opencivil.verbindungen.arten#Verbindungsart|Verbindungsart]], mit ihrer Klasse und ihrer Paarung.
 
 Gewählt wird in zwei Schritten: was verbunden wird ([[opencivil.verbindungen.arten#Paarung|Paarung]]), und
 wie. Gespeichert ist nur die Art; sie kennt ihre Paarung.
@@ -116,7 +117,7 @@ def arten(self) -> 'List[Verbindungsart]'
 class Verbindungsart(Wahl)
 ```
 
-Womit verbunden wird.
+Womit verbunden wird – dahinter ihre Klasse im Rechenwerk und ihre Paarung.
 
 - `FAHNENBLECH = ('fahnenblech', beschriftung(T('Fahnenblech')), T('Gelenkig: ein Blec…`
 - `STIRNPLATTE = ('stirnplatte', beschriftung(T('Kurze Stirnplatte')), T('Gelenkig: ei…`
@@ -152,17 +153,6 @@ Womit verbunden wird.
 - `BETONAUFLAGER = ('betonauflager', beschriftung(T('Ausgeklinktes Auflager')), T('Ein T…`
 - `KOECHER = ('koecher', beschriftung(T('Köcher')), T('Eine vorgefertigte Stütze s…`
 
-#### Verbindungsart.paarung
-
-```python
-@property
-def paarung(self) -> Paarung
-```
-
-
-## Konstanten
-
-- `ARTEN = {Verbindungsart.FAHNENBLECH: Fahnenblech, Verbindungsart.STIRNPLATTE:…` – Je Art ihre Klasse im Rechenwerk.
 
 ## Braucht
 
@@ -207,6 +197,5 @@ def paarung(self) -> Paarung
 
 - [[opencivil.projekt.aufbau.verbindung]]
 - [[opencivil.projekt.aufbau.vom_knoten]]
-- [[opencivil.projekt.aufbau.von_stabenden]]
 - [[opencivil.projekt.verbindung]]
 - [[opencivil.web.verbindungsdaten]]

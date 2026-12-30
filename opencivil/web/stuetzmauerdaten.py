@@ -22,6 +22,7 @@ from __future__ import annotations
 from typing import Any, Dict, List, Optional
 
 from opencivil.core.einheiten import KN_PRO_M, KN_PRO_M2, KNM_PRO_M, M
+from opencivil.core.latex import zahlformel
 from opencivil.core.rechenwerk import Loesung
 from opencivil.core.sprache import T
 from opencivil.core.wahl import stellungen
@@ -33,7 +34,7 @@ from opencivil.stuetzmauer.geometrie import Bauart
 from opencivil.stuetzmauer.hilfe import HILFE
 from opencivil.stuetzmauer.kraefte import Befund, Mauerdruck, Sohle, Sohlfall
 from opencivil.stuetzmauer.schnitte import Betonbefund, Laengslage, Lage
-from opencivil.web.anzeige import si, zahlformel, zeile
+from opencivil.web.anzeige import si, zeile
 
 
 #: So viele Längseisen zeichnet eine Lage höchstens.

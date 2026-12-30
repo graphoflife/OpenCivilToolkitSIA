@@ -29,7 +29,8 @@ from dataclasses import dataclass
 from typing import Any, Callable, Dict, List, Mapping, Sequence, Tuple
 
 from opencivil.core.berechnung import Eingabebezug, Eingaben
-from opencivil.core.latex import Mathe
+from opencivil.core.einheiten import KN
+from opencivil.core.latex import Mathe, zahlformel
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.sprache import T
 from opencivil.stahlbau import klasse, schub
@@ -186,10 +187,48 @@ class Form:
         return stahlknoten_bild.raum(self)
 
 
+#: Die Hilfe je Kapitel ihrer Maske.
+HILFE = {
+    "stuetze": {
+        "zeilen": [
+            [T("Profil"), T("dasselbe wie in den Verbindungen, die an ihr sitzen, und derselbe Stahl")],
+            [T("Stütze endet"), T("über dem Knoten ist dann nichts, und die Kombinationen sind die der "
+                                  "Anschlüsse")],
+        ],
+    },
+    "anschluesse": {
+        "zeilen": [
+            [T("Was"), T("Verbindungen aus diesem Projekt: Fahnenblech, kurze Stirnplatte, Winkelanschluss, Stab "
+                         "oder Rohr an Knotenblech oder Rahmenknoten. Jede weist sich bei sich nach")],
+            [T("Seite"), T("wie in der Ansicht auf den Steg der Stütze: links und rechts sind ihre Flansche, vorn "
+                           "und hinten ihr Steg")],
+            [T("Höhe z"), T("wo die Achse des Trägers sitzt, bei einer Strebe ihre Systemlinie an der Stütze. "
+                            "Null ist, wo man will")],
+            [T("Blech am Steg"), T("biegt ihn zwischen den Flanschen: eine Strebe gehört darum an den Flansch, wo "
+                                   "es geht")],
+            [T("Zweimal dieselbe"), T("geht: etwa derselbe Träger links und rechts")],
+        ],
+    },
+    "kombinationen": {
+        "zeilen": [
+            [T("Was"), T("je Kombination, was in der Stütze gleich über dem obersten Anschluss wirkt")],
+            [T("Name"), T("die Kräfte der Anschlüsse kommen aus ihrer Kombination mit demselben Namen. Aus einem "
+                          "Balkensystem zählt der Name, den sie dort hat")],
+            ["V", T("nach rechts positiv")],
+            ["N", T("Druck negativ")],
+            ["M", T("mit Zug am rechten Flansch positiv")],
+            [T("Aus dem Balkensystem"), T("den Anfang der Stütze über dem Knoten wählen, von unten nach oben "
+                                          "gezeichnet: dann stimmen die Vorzeichen")],
+        ],
+    },
+}
+
+
 class Stahlknoten(Verbindung):
     """Ein Knoten einer Stütze -- ``stoffe``: ``tragend``, ihr Stahl."""
 
     WAS = T("Stahlknoten")
+    HILFE = HILFE
     FORM = Form
     WAHLEN = ("tragend", "oben", "glieder")
     NACHWEISE = pruefungen.NACHWEISE + oertlich.NACHWEISE
@@ -302,3 +341,11 @@ class Stahlknoten(Verbindung):
         if f.felder():
             p.annahme(T("Ein biegesteifer Träger gibt sein Moment als Kräftepaar in seinen Flanschen ab. Zwischen "
                         "ihnen zählt nur der Schub im Steg; das Moment ist darüber und darunter geführt."))
+
+    def legende(self, b: Verbindungsbefund) -> List[str]:
+        wirkungen = [b.wirkungen[k.kennung] for k in self.kombinationen]
+        if not wirkungen:
+            return []
+        N, V = min(w.unten.N for w in wirkungen), max(abs(w.V) for w in wirkungen)
+        return [T("Unter dem Knoten wirkt in der Stütze {N}, zwischen den Anschlüssen höchstens {V}.",
+                  N=zahlformel("N", N, KN, 0), V=zahlformel("V", V, KN, 0))]

@@ -13,12 +13,12 @@ import { t } from './sprache.js';
 import { druck } from './vb_druck.js';
 import { datenblatt, schalter } from './vb_maske.js';
 
-export const vollgewindeKurztext = ({ vollgewinde: s }) => {
+const vollgewindeKurztext = ({ vollgewinde: s }) => {
   const n = s.spalten * s.reihen * (s.stellung === 'gekreuzt' ? 2 : 1);
   return `${n} ⌀${s.groesse}, ${s.b} × ${s.h}, ${s.b_2} × ${s.h_2}`;
 };
 
-export function vollgewindeKacheln(e, aendern) {
+function vollgewindeKacheln(e, aendern) {
   const { s, setzen, gruppen, hilfe, holz, feuchte } = druck('vollgewinde', e, aendern);
   const neben = holz('holz', t('Das Holz des Nebenträgers'));
   const haupt = holz('holz_2', t('Das Holz des Hauptträgers'));
@@ -57,3 +57,8 @@ export function vollgewindeKacheln(e, aendern) {
   gruppen.vollstaendig();
   return kacheln;
 }
+
+/** Je Art, was in der Liste links steht, und ihre Kacheln. */
+export const ARTEN = {
+  vollgewinde: { kurztext: vollgewindeKurztext, kacheln: vollgewindeKacheln },
+};

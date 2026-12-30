@@ -1,5 +1,5 @@
 ---
-erzeugt: 29aadb2f9a57
+erzeugt: 26a59826179a
 art: modul
 tags: [modul]
 ---
@@ -282,6 +282,7 @@ class Fahnenblech(Verbindung)
 Ein Träger an einem Fahnenblech – `stoffe` je Rolle: `traeger`, `blech`, `tragend`.
 
 - `WAS = T('Fahnenblech')`
+- `HILFE = HILFE`
 - `VORGABEN = (*VORGABEN_SCHRAUBEN, *VORGABEN_BLECH, *traegerende.VORGABEN)`
 - `FORM = Form`
 - `AM_KNOTEN = True`
@@ -331,6 +332,12 @@ def form_schreiben(self, b: Verbindungsbefund, e: Eingaben, p: Protokoll, w: Zwi
 
 Höhe, Hebelarm und wo das Gelenk liegt.
 
+#### Fahnenblech.legende
+
+```python
+def legende(self, b: Verbindungsbefund) -> List[str]
+```
+
 ### hinweise
 
 ```python
@@ -346,6 +353,7 @@ kann, und ob die Naht zu den Blechen passt.
 - `REFERENZ_HEBEL = 'SIA 263:2013, 6.6.3.1'`
 - `VORGABEN_SCHRAUBEN = (Gruppe(T('Schraubenbild'), _reihen), Gruppe(T('Abstände der Schraube…` – Die Zahlen der Schrauben, je Gruppe eine Kachel der Maske und ein Kasten der Herleitung.
 - `VORGABEN_BLECH = (Gruppe(T('Blech und Naht'), _blech, nach=('lage',)),)` – Die Zahlen des Blechs.
+- `HILFE = {'bauteile': {'zeilen': [[T('Träger'), T('was angeschlossen wird, ein…` – Die Hilfe je Kapitel ihrer Maske.
 
 ## Braucht
 
@@ -363,6 +371,8 @@ kann, und ob die Naht zu den Blechen passt.
 - [[opencivil.verbindungen.bausteine]]
 - [[opencivil.verbindungen.bauteil]]
 - [[opencivil.verbindungen.gruppe]]
+- [[opencivil.verbindungen.hilfe]]
+- [[opencivil.verbindungen.legende]]
 - [[opencivil.verbindungen.mittel.kehlnaht]]
 - [[opencivil.verbindungen.mittel.schraube]]
 - [[opencivil.verbindungen.nachweise]]

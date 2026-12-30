@@ -26,14 +26,14 @@ from types import SimpleNamespace
 from typing import Any, Callable, ClassVar, Dict, List, Mapping, Sequence, Tuple
 
 from opencivil.core.berechnung import Eingabebezug, Eingaben
-from opencivil.core.einheiten import EINHEITSLOS, MM
-from opencivil.core.latex import Mathe
+from opencivil.core.einheiten import EINHEITSLOS, KN, KNM, MM
+from opencivil.core.latex import Mathe, zahlformel
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.sprache import T, beschriftung, normstelle
 from opencivil.core.vorgaben import Feld, Gruppe
 from opencivil.core.wahl import Wahl
 from opencivil.stahlprofile.tabelle import Profil
-from opencivil.verbindungen import nachweise_stoss as pruefungen
+from opencivil.verbindungen import hilfe, nachweise_stoss as pruefungen
 from opencivil.verbindungen.arten import profilstoss_bild
 from opencivil.verbindungen.arten.auflage import HALBE_MUTTER, Auflage
 from opencivil.verbindungen.arten.fahnenblech import Abstandswahl
@@ -43,6 +43,7 @@ from opencivil.verbindungen.bausteine import (
 )
 from opencivil.verbindungen.bauteil import Kraftspalte, Verbindung, Verbindungsbefund
 from opencivil.verbindungen.gruppe import Schraubenbild
+from opencivil.verbindungen.legende import massgebende
 from opencivil.verbindungen.mittel.schraube import (
     TABELLE_17, Festigkeitsklasse, Scherfuge, Schraube, Schraubengroesse, klemmhinweis,
 )
@@ -413,10 +414,49 @@ class Form:
 # ===========================================================================
 
 
+#: Die Hilfe je Kapitel ihrer Maske.
+HILFE = {
+    "bauteile": {
+        "zeilen": [
+            [T("Träger"), T("ein I-Profil, auf beiden Seiten des Stosses dasselbe")],
+            [T("Wo stossen"), T("am besten dort, wo das Moment klein ist: im Durchlaufträger etwa bei einem "
+                                "Fünftel der Spannweite neben der Stütze")],
+        ],
+    },
+    "schrauben": {
+        "zeilen": [
+            [T("Am Flansch"), T("je Seite des Stosses zwei Reihen, eine auf jeder Seite des Stegs. Sie "
+                                "übertragen die Zug- und die Druckkraft aus dem Moment")],
+            [T("Am Steg"), T("sie scheren immer in zwei Fugen ab. Zwei hintereinander helfen gegen das Moment, "
+                             "das die Querkraft neben der Mitte des Stosses macht")],
+        ],
+    },
+    "abstaende": hilfe.STOSS_ABSTAENDE,
+    "am_flansch": {
+        "zeilen": [
+            [T("Aussen und innen"), T("so scheren die Schrauben in zwei Fugen ab, und der Stoss wird kürzer. "
+                                      "Aussen und innen soll etwa gleich viel Blech liegen")],
+            [T("Dicke"), T("die Laschen zusammen etwa so stark wie der Flansch, in gleichem Stahl also etwas "
+                           "mehr Fläche als er: die Löcher schwächen auch sie")],
+        ],
+    },
+    "am_steg": hilfe.STOSS_AM_STEG,
+    "kombinationen": {
+        "zeilen": [
+            [T("Was"), T("je Kombination die Bemessungswerte in der Mitte des Stosses")],
+            ["V", T("die Querkraft; ihr Vorzeichen spielt keine Rolle")],
+            ["N", T("die Normalkraft im Träger, Zug ist positiv")],
+            ["M", T("das Moment; ob oben oder unten Zug ist, spielt keine Rolle")],
+        ],
+    },
+}
+
+
 class Traegerstoss(Verbindung):
     """Ein Träger, mit Laschen gestossen -- ``stoffe`` je Rolle: ``traeger`` und ``blech``."""
 
     WAS = T("Trägerstoss")
+    HILFE = HILFE
     VORGABEN = VORGABEN
     FORM = Form
     WAHLEN = ("traeger", "groesse", "klasse", "fuge", "abstaende", "laschen", "momentweg")
@@ -503,6 +543,15 @@ class Traegerstoss(Verbindung):
     def zum_druck(f: Form) -> Sequence[str]:
         """Welchen Weg der Druck nimmt, je ein Satz."""
         return (T("Auch Druck geht ganz durch die Laschen: in der Fuge berühren sich die Stücke nicht."),)
+
+    def legende(self, b: Verbindungsbefund) -> List[str]:
+        groesste = massgebende(self, b, lambda w: max(w.zug, w.druck))
+        if groesste is None:
+            return []
+        name, s = groesste
+        return [T("Am meisten bekommen die Laschen an einem Flansch in «{name}»: {F}. Den Schrauben am Steg "
+                  "bleiben {V} und {M}.", name=name, F=zahlformel("F_{Ed}", max(s.zug, s.druck), KN, 0),
+                  V=zahlformel("V_{Ed}", abs(s.V), KN, 0), M=zahlformel("M_{Ed}", s.steg.M, KNM, 1))]
 
 
 def hinweise(f: Form, e: Eingaben) -> List[str]:

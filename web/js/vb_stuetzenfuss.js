@@ -18,8 +18,8 @@ import { datenblatt, hilfeVon, profilZeilen, schalter, stuetzenkachel, traegerka
 const kurztext = (s) => `${s.stuetze}, ${s.h_p} × ${s.b_p} × ${s.t}`;
 
 /** Die Stütze und ihre Platte in der Liste links: «HEB 200, 300 × 300 × 25». */
-export const stuetzenfussKurztext = (e) => kurztext(e.stuetzenfuss);
-export const einspannungKurztext = (e) => kurztext(e.einspannung);
+const stuetzenfussKurztext = (e) => kurztext(e.stuetzenfuss);
+const einspannungKurztext = (e) => kurztext(e.einspannung);
 
 /** Was beide teilen: ihre Gruppen, das Setzen eines Felds, die Materialien und die gleichen Kacheln. */
 function amFuss(art, e, aendern) {
@@ -56,7 +56,7 @@ function amFuss(art, e, aendern) {
 }
 
 /** Die Kacheln, in der Folge, in der man einen Stützenfuss entwirft. */
-export function stuetzenfussKacheln(e, aendern) {
+function stuetzenfussKacheln(e, aendern) {
   const { s, setzen, gruppen, stuetze, platte, beton, schub } = amFuss('stuetzenfuss', e, aendern);
   const kacheln = [
     stuetze(),
@@ -71,7 +71,7 @@ export function stuetzenfussKacheln(e, aendern) {
 }
 
 /** Dieselben am eingespannten Fuss, dazu die Anker. */
-export function einspannungKacheln(e, aendern) {
+function einspannungKacheln(e, aendern) {
   const { s, setzen, gruppen, hilfe, material, stuetze, platte, beton, schub } = amFuss('einspannung', e, aendern);
   const stab = s.verankerung === 'stoss'
     ? material('betonstahl', t('Betonstahl'), t('Der Betonstahl der Anker')) : null;
@@ -98,10 +98,10 @@ export function einspannungKacheln(e, aendern) {
 }
 
 /** Der Träger und seine Lagerplatte in der Liste links: «IPE 300, 150 × 200 × 20». */
-export const stahlauflagerKurztext = ({ traeger, stahlauflager: s }) => `${traeger}, ${s.l_p} × ${s.b_p} × ${s.t}`;
+const stahlauflagerKurztext = ({ traeger, stahlauflager: s }) => `${traeger}, ${s.l_p} × ${s.b_p} × ${s.t}`;
 
 /** Ein Träger auf Beton: das Profil, seine Lagerplatte, Mörtel und Beton. */
-export function stahlauflagerKacheln(e, aendern) {
+function stahlauflagerKacheln(e, aendern) {
   const art = 'stahlauflager';
   const gruppen = eingabegruppen(art, e[art], (veraenderer) => aendern((x) => veraenderer(x[art])));
   const material = (schluessel, text, titel) => materialwahl('verbindung', e, schluessel, {
@@ -124,10 +124,10 @@ export function stahlauflagerKacheln(e, aendern) {
 }
 
 /** Die Platte und ihre Bolzen in der Liste links: «260 × 200 × 20, 4 ⌀22». */
-export const ankerplatteKurztext = ({ ankerplatte: s }) => `${s.h_P} × ${s.b_P} × ${s.t_P}, ${2 * s.n} ⌀${s.d_B}`;
+const ankerplatteKurztext = ({ ankerplatte: s }) => `${s.h_P} × ${s.b_P} × ${s.t_P}, ${2 * s.n} ⌀${s.d_B}`;
 
 /** Ein Blech an einer Ankerplatte: Blech und Naht, die Platte, ihre Bolzen, der Beton. */
-export function ankerplatteKacheln(e, aendern) {
+function ankerplatteKacheln(e, aendern) {
   const art = 'ankerplatte';
   const s = e[art];
   const amTeil = (veraenderer) => aendern((x) => veraenderer(x[art]));
@@ -157,3 +157,11 @@ export function ankerplatteKacheln(e, aendern) {
   gruppen.vollstaendig();
   return kacheln;
 }
+
+/** Je Art, was in der Liste links steht, und ihre Kacheln. */
+export const ARTEN = {
+  stuetzenfuss: { kurztext: stuetzenfussKurztext, kacheln: stuetzenfussKacheln },
+  einspannung: { kurztext: einspannungKurztext, kacheln: einspannungKacheln },
+  ankerplatte: { kurztext: ankerplatteKurztext, kacheln: ankerplatteKacheln },
+  stahlauflager: { kurztext: stahlauflagerKurztext, kacheln: stahlauflagerKacheln },
+};

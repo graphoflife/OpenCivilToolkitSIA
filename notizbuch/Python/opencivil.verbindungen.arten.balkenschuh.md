@@ -1,5 +1,5 @@
 ---
-erzeugt: 16ce651a98e9
+erzeugt: d868df30bcb7
 art: modul
 tags: [modul]
 ---
@@ -115,6 +115,7 @@ class Balkenschuh(ImHolz)
 Ein Nebenträger (`holz`) im Schuh an einem Hauptträger (`holz_2`).
 
 - `WAS = T('Balkenschuh')`
+- `HILFE = HILFE`
 - `VORGABEN = VORGABEN`
 - `FORM = Form`
 - `WAHLEN = ('verstaerkung', 'wert', 'datenblatt', 'feuchteklasse')`
@@ -146,6 +147,12 @@ def fuellen(self, b: Verbindungsbefund, e: Eingaben) -> None
 def form_schreiben(self, b: Verbindungsbefund, e: Eingaben, p: Protokoll, w: Zwischenwerte) -> None
 ```
 
+#### Balkenschuh.legende
+
+```python
+def legende(self, b: Verbindungsbefund) -> List[str]
+```
+
 
 ## Konstanten
 
@@ -154,6 +161,7 @@ def form_schreiben(self, b: Verbindungsbefund, e: Eingaben, p: Protokoll, w: Zwi
 - `AUF = Richtung('R_auf', ('V_Ed', 'V_{Ed}'), T('Was der Schuh nach oben hält…`
 - `ZUG = Richtung('R_N', ('N_Ed', 'N_{Ed}'), T('Was der Schuh längs des Nebent…`
 - `VORGABEN = (Gruppe(T('Nebenträger'), nebentraegerfelder, nach=('verstaerkung',))…`
+- `HILFE = {'nebentraeger': {'zeilen': [[T('Lage'), T('er liegt auf dem Boden de…` – Die Hilfe je Kapitel ihrer Maske.
 
 ## Braucht
 
@@ -169,6 +177,7 @@ def form_schreiben(self, b: Verbindungsbefund, e: Eingaben, p: Protokoll, w: Zwi
 - [[opencivil.verbindungen.arten.holzende]]
 - [[opencivil.verbindungen.arten.nebentraeger]]
 - [[opencivil.verbindungen.bauteil]]
+- [[opencivil.verbindungen.hilfe]]
 - [[opencivil.verbindungen.mittel.formteil]]
 - [[opencivil.verbindungen.nachweise]]
 - [[opencivil.verbindungen.nachweise_formteil]]
@@ -180,4 +189,3 @@ def form_schreiben(self, b: Verbindungsbefund, e: Eingaben, p: Protokoll, w: Zwi
 - [[opencivil.projekt.verbindung_holz]]
 - [[opencivil.verbindungen.arten]]
 - [[opencivil.verbindungen.arten.formteil_bild]]
-- [[opencivil.web.verbindungsdaten]]

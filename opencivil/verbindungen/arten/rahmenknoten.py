@@ -27,11 +27,11 @@ from __future__ import annotations
 import math
 from dataclasses import dataclass
 from types import SimpleNamespace
-from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence
+from typing import Any, Callable, List, Mapping, Optional, Sequence
 
 from opencivil.core.berechnung import Eingabebezug, Eingaben
-from opencivil.core.einheiten import EINHEITSLOS, MM, N_PRO_MM2, kleinstes
-from opencivil.core.latex import Mathe
+from opencivil.core.einheiten import EINHEITSLOS, KN, MM, N_PRO_MM2, kleinstes
+from opencivil.core.latex import Mathe, zahlformel
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.sprache import T, beschriftung
 from opencivil.core.vorgaben import Feld, Gruppe
@@ -45,6 +45,7 @@ from opencivil.verbindungen.arten.traegerende import TOLERANZ
 from opencivil.verbindungen.bausteine import Nahtpaar
 from opencivil.verbindungen.bauteil import Kraftspalte, Verbindung, Verbindungsbefund
 from opencivil.verbindungen.knoten import Flanschnaht, Knoten, Rippe, Stegbleche, Stelle
+from opencivil.verbindungen.legende import massgebende
 from opencivil.verbindungen.mittel import kehlnaht, krafteinleitung
 from opencivil.verbindungen.raumbild import Raumbild
 from opencivil.verbindungen.stuetzenknoten import Knotenanschluss
@@ -271,10 +272,67 @@ class Form:
 # ===========================================================================
 
 
+#: Die Hilfe je Kapitel ihrer Maske.
+HILFE = {
+    "bauteile": {
+        "zeilen": [
+            [T("Träger"), T("was angeschlossen wird, ein I-Profil")],
+            [T("Stütze"), T("ein I-Profil mit eigenem Stahl. Der Träger ist an ihren Flansch geschweisst, "
+                            "nicht an ihren Steg")],
+        ],
+    },
+    "naehte": {
+        "zeilen": [
+            [T("Am Flansch"), T("die Kraft geht nur auf der Breite durch, auf der die Stütze gegenhält: vor "
+                                "ihrem Steg und vor den Rippen")],
+            [T("Durchgeschweisst"), T("so stark wie der Flansch selbst, aber teurer. In S235 sind es auch zwei "
+                                      "Kehlnähte ab etwa der halben Dicke des Flanschs, in festerem Stahl "
+                                      "müssen sie dicker sein")],
+            [T("Am Steg"), T("diese Naht trägt die Querkraft und den Teil des Moments, der durch den Steg "
+                             "geht")],
+        ],
+    },
+    "stuetze": {
+        "zeilen": [
+            [T("Stütze endet"), T("dort trägt ihr Steg am oberen Flansch weniger: ein Überstand hilft")],
+            ["η_S", T("wie stark der Flansch der Stütze am Knoten gedrückt ist, von 0 bis 1. Viel Druck lässt "
+                      "ihren Steg früher ausweichen. Mit Rippen spielt die Zahl keine Rolle")],
+        ],
+    },
+    "rippen": {
+        "zeilen": [
+            [T("Wozu"), T("sie bringen die Kraft der Flansche in den Steg der Stütze. Ohne sie ist oft er "
+                          "die Schwachstelle, vor allem bei einer HEA")],
+            [T("Masse"), T("üblich etwa so breit wie der Träger und so dick wie sein Flansch")],
+            [T("Was sie nicht tun"), T("das Schubfeld verstärken sie nicht")],
+        ],
+    },
+    "schubfeld": {
+        "zeilen": [
+            [T("Was"), T("der Steg der Stütze zwischen den Flanschen des Trägers. Das ganze Moment geht dort "
+                         "als Schub durch, auf nur einer Trägerhöhe")],
+            [T("Stegblech"), T("auf den Steg geschweisst, etwas höher als der Träger. Es macht das Schubfeld "
+                               "stärker; gegen das Ausweichen des Stegs zählt es hier nicht")],
+        ],
+    },
+    "kombinationen": {
+        "zeilen": [
+            [T("Was"), T("je Kombination die Bemessungswerte an der Fläche der Stütze, nicht in ihrer "
+                         "Achse")],
+            ["V", T("die Querkraft; ihr Vorzeichen spielt keine Rolle")],
+            ["N", T("die Normalkraft im Träger, Zug ist positiv")],
+            ["M", T("das Moment, positiv mit Zug unten. In einem Rahmen ist es unter Eigengewicht meist "
+                    "negativ")],
+        ],
+    },
+}
+
+
 class Rahmenknoten(Verbindung):
     """Ein geschweisster Rahmenknoten -- ``stoffe``: ``traeger``, ``tragend`` und, für Rippen und Bleche, ``blech``."""
 
     WAS = T("Rahmenknoten")
+    HILFE = HILFE
     VORGABEN = VORGABEN
     FORM = Form
     AM_KNOTEN = True
@@ -544,6 +602,15 @@ class Rahmenknoten(Verbindung):
         p.formel(w.kraft("V_Rd", "V_{Rd}", k.V_Rd), r"@V + @D", {"V": V_S, "D": dV},
                  titel=T("Schubfeld mit Verstärkung"), referenz=pruefungen.REFERENZ_SCHUBFELD,
                  name="Schubfeld mit Stegblechen")
+
+    def legende(self, b: Verbindungsbefund) -> List[str]:
+        groesste = massgebende(self, b, lambda w: w.H)
+        if groesste is None:
+            return []
+        name, s = groesste
+        return [T("Am meisten bekommt ein Flansch des Trägers in «{name}»: {H}. Im Schubfeld der Stütze "
+                  "wirkt dann {V}.", name=name, H=zahlformel("H_{Ed}", s.H, KN, 0),
+                  V=zahlformel("V_{Kn,Ed}", s.V_Kn, KN, 0))]
 
 
 def _aufgerundet(si: float) -> float:

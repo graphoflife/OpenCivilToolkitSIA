@@ -13,10 +13,10 @@ import { eingabegruppen } from './maske.js';
 import { t } from './sprache.js';
 import { bauteilkachel, hilfeVon, schalter, traegerKurztext } from './vb_maske.js';
 
-export const rahmenknotenKurztext = traegerKurztext;
+const rahmenknotenKurztext = traegerKurztext;
 
 /** Die Kacheln, in der Folge, in der man einen Rahmenknoten entwirft. */
-export function rahmenknotenKacheln(e, aendern) {
+function rahmenknotenKacheln(e, aendern) {
   const k = e.rahmenknoten;
   const amKnoten = (veraenderer) => aendern((x) => veraenderer(x.rahmenknoten));
   const setzen = (schluessel) => (w) => amKnoten((x) => { x[schluessel] = w; });
@@ -62,3 +62,8 @@ export function rahmenknotenKacheln(e, aendern) {
   gruppen.vollstaendig();
   return kacheln;
 }
+
+/** Je Art, was in der Liste links steht, und ihre Kacheln. */
+export const ARTEN = {
+  rahmenknoten: { kurztext: rahmenknotenKurztext, kacheln: rahmenknotenKacheln },
+};

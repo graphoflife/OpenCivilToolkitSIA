@@ -1,5 +1,5 @@
 ---
-erzeugt: dcef6d534125
+erzeugt: 0f69540ab8a3
 art: modul
 tags: [modul]
 ---
@@ -120,6 +120,7 @@ class Betonauflager(Verbindung)
 Ein ausgeklinktes Trägerende – `stoffe` je Rolle: `beton` und `betonstahl`.
 
 - `WAS = T('Ausgeklinktes Auflager')`
+- `HILFE = HILFE`
 - `VORGABEN = VORGABEN`
 - `FORM = Form`
 - `WAHLEN = ('ende', 'ende_unten')`
@@ -141,10 +142,17 @@ def fuellen(self, b: Verbindungsbefund, e: Eingaben) -> None
 def form_schreiben(self, b: Verbindungsbefund, e: Eingaben, p: Protokoll, w: Zwischenwerte) -> None
 ```
 
+#### Betonauflager.legende
+
+```python
+def legende(self, b: Verbindungsbefund) -> List[str]
+```
+
 
 ## Konstanten
 
 - `VORGABEN = (Gruppe(T('Träger und Nase'), _traeger), Gruppe(T('Lager und Lagerpla…`
+- `HILFE = {'traeger': {'zeilen': [[T('Nase'), T('was am Ende über der Ausklinku…` – Die Hilfe je Kapitel ihrer Maske.
 
 ## Braucht
 
@@ -170,7 +178,6 @@ def form_schreiben(self, b: Verbindungsbefund, e: Eingaben, p: Protokoll, w: Zwi
 - [[opencivil.projekt.verbindung_beton]]
 - [[opencivil.verbindungen.arten]]
 - [[opencivil.verbindungen.arten.betonauflager_bild]]
-- [[opencivil.web.verbindungsdaten]]
 
 ## Formeln aus diesem Modul
 

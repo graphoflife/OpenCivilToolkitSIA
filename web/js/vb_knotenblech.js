@@ -18,10 +18,10 @@ function stabname(k) {
   return k.stabzahl === 'zwei' ? `2 ${name}` : name;
 }
 
-export const knotenblechKurztext = (e) => stabname(e.knotenblech);
+const knotenblechKurztext = (e) => stabname(e.knotenblech);
 
 /** Die Kacheln, in der Folge, in der man den Anschluss entwirft. */
-export function knotenblechKacheln(e, aendern) {
+function knotenblechKacheln(e, aendern) {
   const k = e.knotenblech;
   const s = k.schrauben;
   const amBlech = (veraenderer) => aendern((x) => veraenderer(x.knotenblech));
@@ -69,3 +69,8 @@ export function knotenblechKacheln(e, aendern) {
   schrauben.vollstaendig();
   return kacheln;
 }
+
+/** Je Art, was in der Liste links steht, und ihre Kacheln. */
+export const ARTEN = {
+  knotenblech: { kurztext: knotenblechKurztext, kacheln: knotenblechKacheln },
+};

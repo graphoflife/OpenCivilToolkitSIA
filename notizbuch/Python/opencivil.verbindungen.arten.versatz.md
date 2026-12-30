@@ -1,5 +1,5 @@
 ---
-erzeugt: cf6c895d0c78
+erzeugt: 84fcf35f0191
 art: modul
 tags: [modul]
 ---
@@ -102,6 +102,7 @@ class Strebenversatz(Fugenverbindung)
 Eine Strebe (`holz`) in einem Versatz auf einem Gurt (`holz_2`).
 
 - `WAS = T('Versatz')`
+- `HILFE = HILFE`
 - `VORGABEN = VORGABEN`
 - `FORM = Form`
 - `WAHLEN = ('versatz',)`
@@ -123,10 +124,17 @@ def kraft(self, k: Verbindungskombination) -> float
 def lage_schreiben(self, f: Form, p: Protokoll) -> None
 ```
 
+#### Strebenversatz.legende
+
+```python
+def legende(self, b: Verbindungsbefund) -> List[str]
+```
+
 
 ## Konstanten
 
 - `VORGABEN = (Gruppe(T('Strebe'), _strebe), Gruppe(T('Gurt'), _gurt), Gruppe(T('Ei…`
+- `HILFE = {'strebe': {'zeilen': [[T('Winkel'), T('zwischen den Achsen der beide…` – Die Hilfe je Kapitel ihrer Maske.
 
 ## Braucht
 

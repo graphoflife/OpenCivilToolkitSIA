@@ -38,10 +38,10 @@ export function druck(art, e, aendern) {
   };
 }
 
-export const schwelleKurztext = ({ schwelle: s }) => `${s.b} × ${s.h}, ${s.b_2} × ${s.h_2}`;
+const schwelleKurztext = ({ schwelle: s }) => `${s.b} × ${s.h}, ${s.b_2} × ${s.h_2}`;
 
 /** Die Kacheln einer Stütze auf ihrer Schwelle. */
-export function schwelleKacheln(e, aendern) {
+function schwelleKacheln(e, aendern) {
   const { gruppen, hilfe, holz, feuchte, querdruck } = druck('schwelle', e, aendern);
   const stuetze = holz('holz', t('Das Holz der Stütze'));
   const schwelle = holz('holz_2', t('Das Holz der Schwelle'));
@@ -59,10 +59,10 @@ export function schwelleKacheln(e, aendern) {
   return kacheln;
 }
 
-export const holzauflagerKurztext = ({ holzauflager: s }) => `${s.b} × ${s.h}, l = ${s.l}`;
+const holzauflagerKurztext = ({ holzauflager: s }) => `${s.b} × ${s.h}, l = ${s.l}`;
 
 /** Die Kacheln eines Trägers auf seinem Auflager. */
-export function holzauflagerKacheln(e, aendern) {
+function holzauflagerKacheln(e, aendern) {
   const { s, setzen, gruppen, hilfe, holz, feuchte, querdruck } = druck('holzauflager', e, aendern);
   const traeger = holz('holz', t('Das Holz des Trägers'));
   const unterlage = holz('holz_2', t('Das Holz unter dem Träger'));
@@ -96,10 +96,10 @@ export function holzauflagerKacheln(e, aendern) {
   return kacheln;
 }
 
-export const versatzKurztext = ({ versatz: s }) => `${s.b} × ${s.d}, ${s.b_2} × ${s.h}, ${s.beta}°`;
+const versatzKurztext = ({ versatz: s }) => `${s.b} × ${s.d}, ${s.b_2} × ${s.h}, ${s.beta}°`;
 
 /** Die Kacheln einer Strebe in ihrem Versatz. */
-export function versatzKacheln(e, aendern) {
+function versatzKacheln(e, aendern) {
   const { s, setzen, gruppen, hilfe, holz, feuchte } = druck('versatz', e, aendern);
   const strebe = holz('holz', t('Das Holz der Strebe'));
   const gurt = holz('holz_2', t('Das Holz des Gurts'));
@@ -121,3 +121,10 @@ export function versatzKacheln(e, aendern) {
   gruppen.vollstaendig();
   return kacheln;
 }
+
+/** Je Art, was in der Liste links steht, und ihre Kacheln. */
+export const ARTEN = {
+  schwelle: { kurztext: schwelleKurztext, kacheln: schwelleKacheln },
+  holzauflager: { kurztext: holzauflagerKurztext, kacheln: holzauflagerKacheln },
+  versatz: { kurztext: versatzKurztext, kacheln: versatzKacheln },
+};

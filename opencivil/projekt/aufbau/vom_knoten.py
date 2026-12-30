@@ -28,7 +28,7 @@ from opencivil.core.nachweis import Sammlung
 from opencivil.core.sprache import T
 from opencivil.projekt.meldung import ProjektFehler
 from opencivil.projekt.verbindung import VerbindungEintrag
-from opencivil.verbindungen.arten import ARTEN, Verbindungsart
+from opencivil.verbindungen.arten import Verbindungsart
 from opencivil.verbindungen.fusskraefte import Fusskraefteherleitung, am_fuss
 
 from opencivil.projekt.aufbau.kern import Aufbau, Bauteil
@@ -59,7 +59,7 @@ def vom_knoten(eintrag: VerbindungEintrag, aufbau: Aufbau, wo: str) -> Optional[
     if eintrag.von_stabenden.system:
         raise ProjektFehler(T("die Kräfte kommen aus dem Stahlknoten und aus dem Balkensystem – eines davon "
                               "abwählen, sonst zählen sie doppelt"), wo=wo, falsch=True)
-    nimmt, teil = ARTEN[eintrag.art].NIMMT, aufbau.teile.get(wahl.knoten)
+    nimmt, teil = eintrag.art.klasse.NIMMT, aufbau.teile.get(wahl.knoten)
     if teil is None:
         unfertig = aufbau.unfertige.get(wahl.knoten)
         if unfertig is None:

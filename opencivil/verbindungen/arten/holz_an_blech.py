@@ -19,6 +19,7 @@ from typing import Any, Callable, ClassVar, Dict, List, Optional, Sequence
 
 from opencivil.core.berechnung import Eingaben
 from opencivil.core.einheiten import MM
+from opencivil.core.latex import zahlformel
 from opencivil.core.sprache import T
 from opencivil.core.vorgaben import Feld
 from opencivil.material.holz import Holzart
@@ -30,6 +31,7 @@ from opencivil.verbindungen.bausteine import (
 )
 from opencivil.verbindungen.bauteil import Verbindungsbefund, Verbindungskombination
 from opencivil.verbindungen.gruppe import Schnittkraefte
+from opencivil.verbindungen.legende import am_meisten
 from opencivil.verbindungen.mittel.stabduebel import blechanteil
 
 #: So viele Lochdurchmesser bis zum Rand des Blechs, mindestens (nach Vorgabe,
@@ -142,4 +144,13 @@ class HolzAnBlech(Holzverbindung):
         saetze = super()._hinweise(f)
         if min(f.rand_oben, f.rand_unten) < f.e_z - TOLERANZ:
             saetze.insert(0, T("Das Blech ist höher als das Holz und steht daraus vor."))
+        return saetze
+
+    def legende(self, b: Verbindungsbefund) -> List[str]:
+        saetze = [T("Der Hebelarm vom Gelenk zu den Stiften ist {z}.",
+                    z=zahlformel("z", b.form.z, MM, b.form.z_stellen))]
+        werte = am_meisten(self, b, lambda w: w.holz)
+        if werte:
+            saetze.append(T("Am meisten bekommt ein Stift in «{name}»: {F}, mit {M} in allen "
+                            "zusammen.", **werte))
         return saetze

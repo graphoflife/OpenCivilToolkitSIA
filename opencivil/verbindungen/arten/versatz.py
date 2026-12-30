@@ -16,8 +16,8 @@ import math
 from dataclasses import dataclass
 from typing import Dict, List, Optional, Sequence
 
-from opencivil.core.einheiten import GRAD
-from opencivil.core.latex import Mathe
+from opencivil.core.einheiten import GRAD, MM
+from opencivil.core.latex import Mathe, zahlformel
 from opencivil.core.protokoll import Protokoll
 from opencivil.core.sprache import T, beschriftung, normstelle
 from opencivil.core.vorgaben import Feld, Gruppe
@@ -131,10 +131,48 @@ class Form(Fugenform):
         return druck_bild.versatz_im_raum(self)
 
 
+#: Die Hilfe je Kapitel ihrer Maske.
+HILFE = {
+    "strebe": {
+        "zeilen": [
+            [T("Winkel"), T("zwischen den Achsen der beiden Hölzer. Je flacher die Strebe, desto "
+                            "mehr schiebt sie das Holz davor weg")],
+            [T("Breite"), T("ist eines der Hölzer schmaler, drückt es nur dort, wo beide liegen")],
+        ],
+    },
+    "gurt": {
+        "zeilen": [
+            [T("Vorholz"), T("das Holz zwischen dem Einschnitt und dem Ende des Gurts. Ist es zu "
+                             "kurz, schert es ab; die Norm verlangt mindestens 150 mm")],
+            [T("Restquerschnitt"), T("unter dem Einschnitt bleibt weniger Holz für den Zug, den "
+                                     "die Strebe in den Gurt bringt")],
+        ],
+    },
+    "einschnitt": {
+        "zeilen": [
+            [T("Einfach"), T("die Stirn halbiert den stumpfen Winkel zwischen Strebe und Gurt: so "
+                             "drückt sie auf beide Hölzer gleich schräg")],
+            [T("Doppelt"), T("die hintere Stirn steht rechtwinklig zur Strebe. Beide drücken "
+                             "zusammen, dafür müssen sie genau passen")],
+            [T("Grenzen"), T("ein einfacher Einschnitt geht höchstens auf ein Viertel der Höhe, bei "
+                             "steilen Streben auf ein Sechstel")],
+        ],
+    },
+    "kombinationen": {
+        "zeilen": [
+            [T("Was"), T("je Kombination der Bemessungswert in der Achse der Strebe")],
+            ["N", T("die Normalkraft, Druck ist negativ. Zug zieht die Strebe heraus: das prüft die "
+                    "App nicht und sagt es")],
+        ],
+    },
+}
+
+
 class Strebenversatz(Fugenverbindung):
     """Eine Strebe (``holz``) in einem Versatz auf einem Gurt (``holz_2``)."""
 
     WAS = T("Versatz")
+    HILFE = HILFE
     VORGABEN = VORGABEN
     FORM = Form
     WAHLEN = ("versatz",)
@@ -154,3 +192,7 @@ class Strebenversatz(Fugenverbindung):
                  b=f.b * 1e3, d=f.d * 1e3, holz=self.stoffe["holz"].name,
                  beta=math.degrees(f.beta), b_2=f.b_2 * 1e3, h=f.h * 1e3,
                  holz_2=self.stoffe["holz_2"].name))
+
+    def legende(self, b: Verbindungsbefund) -> List[str]:
+        return [T("Hervorgehoben ist die Stirn, die drückt. Das Vorholz schert auf {a} ab.",
+                  a=zahlformel("a", b.bausteine.a, MM, 0))]

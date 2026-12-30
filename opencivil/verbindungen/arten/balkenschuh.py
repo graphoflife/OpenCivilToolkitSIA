@@ -30,6 +30,7 @@ from opencivil.core.latex import Mathe
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.sprache import T, normstelle
 from opencivil.core.vorgaben import Feld, Gruppe
+from opencivil.verbindungen import hilfe
 from opencivil.verbindungen.arten import formteil_bild
 from opencivil.verbindungen.arten.druck import TOLERANZ, Wahlen, Zahl, feld_mm
 from opencivil.verbindungen.arten.feuchte import ImHolz
@@ -142,10 +143,44 @@ class Form:
         return formteil_bild.schuh_im_raum(self)
 
 
+#: Die Hilfe je Kapitel ihrer Maske.
+HILFE = {
+    "nebentraeger": {
+        "zeilen": [
+            [T("Lage"), T("er liegt auf dem Boden des Schuhs. Eine Last nach unten drückt ihn hinein, nur "
+                          "eine, die abhebt, zieht an den Nägeln")],
+            [T("Gegen Querzug"), T("eine Verstärkung gilt für beide Träger. Am Hauptträger braucht es sie, "
+                                   "wo die Nägel über weniger als 70 % seiner Höhe reichen")],
+        ],
+    },
+    "haupttraeger": {
+        "zeilen": [
+            hilfe.VERDREHEN,
+            hilfe.BUENDIG,
+            [T("Querzug"), T("die Nägel ziehen den Hauptträger nach unten. Je höher der oberste sitzt, "
+                             "desto weniger reisst das Holz auf")],
+        ],
+    },
+    "schuh": {
+        "zeilen": [
+            [T("Höhe"), T("mindestens zwei Drittel des Nebenträgers, sonst kann er sich im Schuh "
+                          "verdrehen")],
+            hilfe.WERT_IM_DATENBLATT,
+            [T("Nach oben und längs"), T("viele Schuhe tragen auch dort etwas. Ohne Angabe bleibt es "
+                                         "null, und eine solche Kraft bleibt offen")],
+            [T("Datenblatt"), T("Produkt, Grösse und Nagelung gehören dazu: voll oder nur zum Teil genagelt "
+                                "macht einen grossen Unterschied")],
+        ],
+    },
+    "kombinationen": hilfe.KOMBINATIONEN_IN_DER_FUGE,
+}
+
+
 class Balkenschuh(ImHolz):
     """Ein Nebenträger (``holz``) im Schuh an einem Hauptträger (``holz_2``)."""
 
     WAS = T("Balkenschuh")
+    HILFE = HILFE
     VORGABEN = VORGABEN
     FORM = Form
     WAHLEN = ("verstaerkung", "wert", "datenblatt", "feuchteklasse")
@@ -180,3 +215,6 @@ class Balkenschuh(ImHolz):
         p.annahme(T("Es gilt, was der Anbieter des Schuhs vorgibt ({stelle}): seine Widerstände schliessen "
                     "Blech, Nägel und den Druck auf dem Boden des Schuhs ein.",
                     stelle=normstelle(regeln.REFERENZ_ANBIETER)))
+
+    def legende(self, b: Verbindungsbefund) -> List[str]:
+        return [regeln.NUR_ANGEDEUTET]

@@ -19,6 +19,7 @@ from typing import List, Sequence
 from opencivil.core.latex import Mathe
 from opencivil.core.sprache import T
 from opencivil.core.vorgaben import Feld, Gruppe
+from opencivil.verbindungen import hilfe
 from opencivil.verbindungen.arten import fuge
 from opencivil.verbindungen.bauteil import Kraftspalte
 from opencivil.verbindungen.fuge import Stablage
@@ -42,10 +43,32 @@ class Form(fuge.Form):
                 *self.auch_nicht_geprueft())
 
 
+#: Die Hilfe je Kapitel ihrer Maske.
+HILFE = {
+    "fuge": {"zeilen": hilfe.FUGE},
+    "staebe": {
+        "zeilen": [
+            *hilfe.FUGENSTAEBE,
+            [T("Ohne"), T("dann halten nur Haftung und Druck. Das bricht ohne Vorwarnung: nur für kleine "
+                          "Kräfte")],
+        ],
+    },
+    "kombinationen": {
+        "zeilen": [
+            [T("Was"), T("je Kombination die Bemessungswerte für einen Streifen")],
+            ["V", T("die Kraft in der Fuge; ihr Vorzeichen spielt keine Rolle")],
+            ["N", T("die Kraft quer zur Fuge, Druck ist negativ. Druck hilft der Reibung: es braucht auch die "
+                    "Kombination mit dem kleinsten")],
+        ],
+    },
+}
+
+
 class Betonierfuge(fuge.Betonverbindung):
     """Eine Fuge unter V und N."""
 
     WAS = T("Betonierfuge")
+    HILFE = HILFE
     VORGABEN = VORGABEN
     FORM = Form
     MASSE = ("b", "d", "D", "s", "l_u", "l_o")

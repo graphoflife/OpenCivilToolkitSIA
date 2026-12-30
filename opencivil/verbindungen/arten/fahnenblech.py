@@ -35,13 +35,13 @@ from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence
 
 from opencivil.core.berechnung import Eingaben
 from opencivil.core.einheiten import EINHEITSLOS, MM, N_PRO_MM2
-from opencivil.core.latex import Mathe
+from opencivil.core.latex import Mathe, zahlformel
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.sprache import T, beschriftung, normstelle
 from opencivil.core.vorgaben import Feld, Gruppe
 from opencivil.core.wahl import Wahl
 from opencivil.stahlprofile.tabelle import Profil
-from opencivil.verbindungen import nachweise as pruefungen
+from opencivil.verbindungen import hilfe, nachweise as pruefungen
 from opencivil.verbindungen.arten import fahnenblech_bild, traegerende
 from opencivil.verbindungen.arten.traegerende import TOLERANZ, Ausklinkung, Traegerende
 from opencivil.verbindungen.bausteine import (
@@ -52,6 +52,7 @@ from opencivil.verbindungen.bauteil import (
     Kraftspalte, Verbindung, Verbindungsbefund, Verbindungskombination,
 )
 from opencivil.verbindungen.gruppe import Schnittkraefte, Schraubenbild
+from opencivil.verbindungen.legende import am_meisten
 from opencivil.verbindungen.mittel import kehlnaht
 from opencivil.verbindungen.mittel.schraube import (
     TABELLE_17, Festigkeitsklasse, Scherfuge, Schraube, Schraubengroesse, beta_lang,
@@ -347,10 +348,63 @@ class Form:
 # ===========================================================================
 
 
+#: Die Hilfe je Kapitel ihrer Maske.
+HILFE = {
+    "bauteile": {
+        "zeilen": [
+            [T("Träger"), T("was angeschlossen wird, ein I-Profil")],
+            [T("Tragendes Bauteil"), T("die Stütze oder der Hauptträger, ein I-Profil mit eigenem "
+                                       "Stahl")],
+        ],
+    },
+    "schrauben": {
+        "zeilen": [
+            [T("Üblich"), T("M16 bis M24 in 8.8, das Gewinde in der Scherfuge; die Schrauben gehen "
+                            "einschnittig durch Steg und Blech")],
+            [T("Gewinde"), T("die Schraube schert durch ihr Gewinde: der kleinere Querschnitt "
+                             "zählt")],
+            [T("Schaft"), T("die Fuge liegt im glatten Schaft; das muss auf der Baustelle "
+                            "stimmen")],
+        ],
+    },
+    "abstaende": {
+        "zeilen": [
+            [T("Eigene Abstände"), T("dürfen kleiner sein als die üblichen, aber nicht kleiner als "
+                                     "die Mindestabstände: ein zu kleiner steht im Bild rot")],
+            ["e_1, e_2", T("vom Rand des Blechs zur Schraube: oben und unten, und zu seinem "
+                           "Ende")],
+            ["e_T", T("vom Ende des Trägers zur ersten Schraube")],
+            ["p_1, p_2", T("zwischen den Schrauben: übereinander und nebeneinander")],
+        ],
+    },
+    "blech": {
+        "zeilen": [
+            [T("Höhe"), T("das Blech ist so hoch, wie die Schrauben mit ihren Randabständen es "
+                          "brauchen")],
+            [T("Gelenk"), T("V greift um den Hebelarm z neben der Naht an. Liegt das Gelenk an der "
+                            "Naht, tragen die Schrauben das Moment, liegt es in den Schrauben, "
+                            "tragen es Blech und Naht. «Beides» rechnet beide Fälle")],
+            ["a", T("die Dicke der Naht, nicht ihre Schenkellänge; sie liegt auf beiden Seiten des "
+                    "Blechs")],
+        ],
+    },
+    "ausklinkung": hilfe.AUSKLINKUNG,
+    "kombinationen": {
+        "zeilen": [
+            [T("Was"), T("je Kombination die Bemessungswerte am Ende des Trägers")],
+            ["V", T("die Querkraft; ihr Vorzeichen spielt keine Rolle")],
+            ["N", T("die Normalkraft, Zug ist positiv. Unter Druck prüft die App das Knicken des "
+                    "Blechs nicht und sagt es")],
+        ],
+    },
+}
+
+
 class Fahnenblech(Verbindung):
     """Ein Träger an einem Fahnenblech -- ``stoffe`` je Rolle: ``traeger``, ``blech``, ``tragend``."""
 
     WAS = T("Fahnenblech")
+    HILFE = HILFE
     VORGABEN = (*VORGABEN_SCHRAUBEN, *VORGABEN_BLECH, *traegerende.VORGABEN)
     FORM = Form
     AM_KNOTEN = True
@@ -429,6 +483,14 @@ class Fahnenblech(Verbindung):
             p.text(T("Das Blech sitzt {versatz:.0f} mm neben der Achse des Trägers: eine "
                      "Normalkraft bringt dazu das Moment N · {versatz:.0f} mm in Schrauben und "
                      "Naht.", versatz=abs(f.versatz) * 1e3))
+
+    def legende(self, b: Verbindungsbefund) -> List[str]:
+        saetze = [T("Der Hebelarm von der Naht zu den Schrauben ist {z}.", z=zahlformel("z", b.form.z, MM, 0))]
+        werte = am_meisten(self, b, lambda w: w.schrauben[0])
+        if werte:
+            saetze.append(T("Am meisten bekommt eine Schraube in «{name}»: {F}, mit {M} in den "
+                            "Schrauben.", **werte))
+        return saetze
 
 
 def hinweise(f: Form, e: Eingaben) -> List[str]:

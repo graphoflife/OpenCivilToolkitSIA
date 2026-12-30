@@ -14,8 +14,8 @@ import { t } from './sprache.js';
 import { datenblatt, hilfeVon, schalter } from './vb_maske.js';
 import { katalog } from './zustand.js';
 
-export const holzstuetzeKurztext = ({ holzstuetze: s }) => `${s.b} × ${s.h}, ${s.b_p} × ${s.h_p} × ${s.t}`;
-export const schwelleBetonKurztext = ({ schwellebeton: s }) => `${s.b} × ${s.h}`;
+const holzstuetzeKurztext = ({ holzstuetze: s }) => `${s.b} × ${s.h}, ${s.b_p} × ${s.h_p} × ${s.t}`;
+const schwelleBetonKurztext = ({ schwellebeton: s }) => `${s.b} × ${s.h}`;
 
 /** Beide Arten: `kapitel`, `zeichen` und `titel` des Holzes, `platte`, ob eine aus Stahl dazwischen liegt. */
 function kacheln(art, e, aendern, { kapitel, schluessel, zeichen, titel, platte }) {
@@ -56,10 +56,16 @@ function kacheln(art, e, aendern, { kapitel, schluessel, zeichen, titel, platte 
   return alle;
 }
 
-export const holzstuetzeKacheln = (e, aendern) => kacheln('holzstuetze', e, aendern, {
+const holzstuetzeKacheln = (e, aendern) => kacheln('holzstuetze', e, aendern, {
   kapitel: 'Stütze', schluessel: 'stuetze', zeichen: 'vb-holzstuetze', titel: t('Das Holz der Stütze'), platte: true,
 });
 
-export const schwelleBetonKacheln = (e, aendern) => kacheln('schwellebeton', e, aendern, {
+const schwelleBetonKacheln = (e, aendern) => kacheln('schwellebeton', e, aendern, {
   kapitel: 'Schwelle', schluessel: 'schwelle', zeichen: 'vb-schwelle', titel: t('Das Holz der Schwelle'), platte: false,
 });
+
+/** Je Art, was in der Liste links steht, und ihre Kacheln. */
+export const ARTEN = {
+  holzstuetze: { kurztext: holzstuetzeKurztext, kacheln: holzstuetzeKacheln },
+  schwellebeton: { kurztext: schwelleBetonKurztext, kacheln: schwelleBetonKacheln },
+};

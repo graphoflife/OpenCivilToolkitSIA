@@ -32,8 +32,8 @@ from types import SimpleNamespace
 from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence
 
 from opencivil.core.berechnung import Eingaben
-from opencivil.core.einheiten import EINHEITSLOS, MM, N_PRO_MM2
-from opencivil.core.latex import Mathe
+from opencivil.core.einheiten import EINHEITSLOS, KN, MM, N_PRO_MM2
+from opencivil.core.latex import Mathe, zahlformel
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.sprache import T, beschriftung, normstelle
 from opencivil.core.vorgaben import Feld, Gruppe
@@ -41,7 +41,7 @@ from opencivil.core.wahl import Wahl
 from opencivil.core.wert import Wert
 from opencivil.nachweis import oertliche_pressung
 from opencivil.stahlprofile.tabelle import Profil
-from opencivil.verbindungen import nachweise_fuss
+from opencivil.verbindungen import hilfe, nachweise_fuss
 from opencivil.verbindungen.arten import stuetzenfuss_bild
 from opencivil.verbindungen.bauteil import (
     Kraftspalte, Verbindung, Verbindungsbefund, Verbindungskombination,
@@ -267,10 +267,43 @@ class Form:
 # ===========================================================================
 
 
+#: Die Hilfe je Kapitel ihrer Maske.
+HILFE = {
+    "platte": {
+        "zeilen": [
+            [T("Dicke"), T("eine dünne Platte biegt sich neben Flansch und Steg weg und drückt "
+                           "dort nicht: je dicker, desto grösser die Fläche, die trägt")],
+            [T("Über die Naht"), T("die Kehlnaht trägt den ganzen Druck")],
+            [T("Über Kontakt"), T("das Ende der Stütze muss eben aufliegen; die Naht hält dann "
+                                  "V, mindestens aber 2.5 % des Drucks quer dazu")],
+        ],
+    },
+    "beton": hilfe.FUSS_BETON,
+    "vom_knoten": hilfe.FUSS_VOM_KNOTEN,
+    "schub": {
+        "zeilen": [
+            *hilfe.FUSS_SCHUB,
+            [T("Moment"), T("die Knagge gibt V tiefer ab, als es ankommt. Der Druck rückt darum "
+                            "ein wenig neben die Mitte; ist er zu klein dafür, braucht es "
+                            "Anker")],
+        ],
+    },
+    "kombinationen": {
+        "zeilen": [
+            [T("Was"), T("je Kombination die Bemessungswerte an der Unterkante der Fussplatte")],
+            ["V", T("die Querkraft; ihr Vorzeichen spielt keine Rolle")],
+            ["N", T("die Normalkraft, Druck ist negativ. Zug braucht Anker im Beton: dafür gibt "
+                    "es den eingespannten Stützenfuss")],
+        ],
+    },
+}
+
+
 class Stuetzenfuss(Verbindung):
     """Eine Stütze auf Beton -- ``stoffe`` je Rolle: ``stuetze``, ``blech`` und ``beton``."""
 
     WAS = T("Stützenfuss")
+    HILFE = HILFE
     VORGABEN = VORGABEN
     FORM = Form
     WAHLEN = ("stuetze", "schub", "richtung", "knagge")
@@ -437,3 +470,10 @@ class Stuetzenfuss(Verbindung):
         p.annahme(T("Die Aussparung um die Knagge ist mit dem Mörtel vergossen, und der Beton nimmt "
                     "ihre Kraft mit seiner Bewehrung auf ({stelle}).",
                     stelle=normstelle(REFERENZ_EINLEITUNG)))
+
+    def legende(self, b: Verbindungsbefund) -> List[str]:
+        fuss: Fuss = b.bausteine
+        return [T("Hervorgehoben ist die Fläche, die drückt: neben Flansch und Steg reicht sie "
+                  "höchstens {c} weit.", c=zahlformel("c", b.form.c, MM, 0)),
+                T("In der Mitte belastet trägt sie {N}.",
+                  N=zahlformel("N_{Rd}", fuss.traegt(fuss.aufstand.A), KN, 0))]

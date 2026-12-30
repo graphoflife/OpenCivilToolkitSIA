@@ -11,7 +11,7 @@ Groesse einer Linie traegt dazu Zeichen und Stellen
 
 Dazu die Zellen einer Zeile -- Text oder Formel, wie in den Tabellen der
 Herleitung (:func:`zelle_dict`). Aus ihnen bestehen die Legenden der
-Situationsbilder (:func:`zeile`, :func:`zahlformel`): die Zahlen, ihr
+Situationsbilder (:func:`zeile`, :func:`~opencivil.core.latex.zahlformel`): die Zahlen, ihr
 Vergleich und das Urteil kommen aus dem Kern, die Oberflaeche setzt sie nur.
 Ein Urteil fuer die Farbe eines Bilds gibt :func:`urteilsbild`.
 
@@ -26,7 +26,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Dict, Iterable, List, Mapping, Optional, Sequence
 
-from opencivil.core.einheiten import Einheit, Groesse
+from opencivil.core.einheiten import Einheit
 from opencivil.core.latex import Mathe, Zelle, vergleichszeichen
 from opencivil.core.nachweis import NachweisUrteil, Stand
 from opencivil.core.sprache import Gemischt, T
@@ -104,16 +104,6 @@ def zeile(*teile: Zelle) -> List[dict]:
             and any(isinstance(w, Mathe) for w in teile[0].werte.values()):
         return Gemischt(teile[0], lambda wert: isinstance(wert, Mathe), zelle_dict)
     return [zelle_dict(t) for t in teile]
-
-
-def masszahl(si_wert: float, einheit: Einheit, stellen: int) -> str:
-    """``Zahl Einheit`` in LaTeX, gerundet wie in der Herleitung."""
-    return Groesse.aus_si(si_wert, einheit).als_latex(stellen)
-
-
-def zahlformel(zeichen: str, si_wert: float, einheit: Einheit, stellen: int) -> Mathe:
-    """``Zeichen = Zahl Einheit`` als Formel -- eine Zahl in einer Zeile."""
-    return Mathe(f"{zeichen} = {masszahl(si_wert, einheit, stellen)}")
 
 
 def urteil(links: str, soll: str, rechts: str, erfuellt: bool, grad: str) -> List[Zelle]:

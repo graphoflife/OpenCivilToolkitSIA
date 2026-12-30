@@ -34,7 +34,7 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 from opencivil.core import sprache
 from opencivil.core.einheiten import EINHEITSLOS, KN, KNM, S, T
-from opencivil.core.latex import Mathe
+from opencivil.core.latex import Mathe, masszahl, zahlformel
 from opencivil.core.nachweis import OHNE_EINWIRKUNG
 from opencivil.core.rechenwerk import Loesung
 from opencivil.core.sprache import satzanfang, verbunden
@@ -53,7 +53,7 @@ from opencivil.projekt import Aufbau
 from opencivil.projekt.aufbau.erdbeben import Kernbefund, kerne
 from opencivil.projekt.aufbau.kern import Grund
 from opencivil.projekt.felder import als_groesse
-from opencivil.web.anzeige import Anzeigegroesse, masszahl, urteil, zahl, zahlformel, zeile
+from opencivil.web.anzeige import Anzeigegroesse, urteil, zahl, zeile
 from opencivil.web.diagrammdaten import zeichnung
 
 #: Was das Bild neben den Kernen je Richtung zeigt (:func:`_verlauf`), auf ganze kN und kNm.

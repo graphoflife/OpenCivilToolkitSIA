@@ -27,6 +27,7 @@ from opencivil.core.protokoll import Protokoll
 from opencivil.core.sprache import T, beschriftung
 from opencivil.core.vorgaben import Feld, Gruppe
 from opencivil.core.wahl import Wahl
+from opencivil.verbindungen import hilfe
 from opencivil.verbindungen.arten import druck_bild
 from opencivil.verbindungen.arten.druck import (
     TOLERANZ, Druckform, Druckverbindung, Wahlen, Zahl, feld_mm,
@@ -197,10 +198,51 @@ class Form(Druckform):
         return druck_bild.auflager_im_raum(self)
 
 
+#: Die Hilfe je Kapitel ihrer Maske.
+HILFE = {
+    "traeger": {
+        "zeilen": [
+            [T("Was"), T("der Träger, der hier endet oder durchläuft. Geprüft ist nur sein "
+                         "Auflager, nicht seine Biegung im Feld")],
+        ],
+    },
+    "auflager": {
+        "zeilen": [
+            [T("Unterlage"), T("einen Unterzug drückt der Träger quer zur Faser, eine Stütze an "
+                               "ihrer Stirn")],
+            [T("Überstand"), T("geht der Träger mindestens 100 mm über das Auflager hinaus, trägt "
+                               "Vollholz mehr")],
+            *hilfe.QUERDRUCK,
+        ],
+    },
+    "ausklinkung": {
+        "zeilen": [
+            [T("Unten"), T("an der Ecke zieht die Auflagerkraft das Holz quer zur Faser auf. Schon "
+                           "eine kleine Ausklinkung kostet darum viel")],
+            [T("Oben"), T("hier drückt das Auflager die Ecke zusammen: es zählt nur, dass der "
+                          "Träger weniger hoch ist")],
+            [T("Verstärkung"), T("etwa Vollgewindeschrauben dicht an der Ecke, senkrecht zur "
+                                 "Faser. Ihren Widerstand gibt der Hersteller an")],
+            [T("Grenzen"), T("die Norm rechnet nur Ausklinkungen bis zur halben Höhe, mit der "
+                             "Auflagerkraft höchstens 0.4 · h neben der Ecke")],
+        ],
+    },
+    "kombinationen": {
+        "zeilen": [
+            [T("Was"), T("je Kombination der Bemessungswert der ganzen Kraft, die der Träger hier "
+                         "abgibt")],
+            ["V", T("nach unten positiv. Eine, die den Träger abhebt, prüft die App nicht und sagt "
+                    "es")],
+        ],
+    },
+}
+
+
 class Holzauflager(Druckverbindung):
     """Ein Träger (``holz``) auf einem Unterzug oder einer Stütze (``holz_2``)."""
 
     WAS = T("Trägerauflager")
+    HILFE = HILFE
     VORGABEN = VORGABEN
     FORM = Form
     WAHLEN = (*Druckverbindung.WAHLEN, "unterlage", "ausklinkung", "verstaerkung")

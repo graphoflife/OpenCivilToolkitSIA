@@ -15,10 +15,10 @@ import {
   ausklinkungkachel, bauteilkachel, hilfeVon, schalter, schraubenwahl, traegerKurztext, winkelwahl,
 } from './vb_maske.js';
 
-export const winkelanschlussKurztext = traegerKurztext;
+const winkelanschlussKurztext = traegerKurztext;
 
 /** Die Kacheln, in der Folge, in der man den Anschluss entwirft. */
-export function winkelanschlussKacheln(e, aendern) {
+function winkelanschlussKacheln(e, aendern) {
   const w = e.winkelanschluss;
   const s = w.schrauben;
   const amWinkel = (veraenderer) => aendern((x) => veraenderer(x.winkelanschluss));
@@ -60,3 +60,8 @@ export function winkelanschlussKacheln(e, aendern) {
   schrauben.vollstaendig();
   return kacheln;
 }
+
+/** Je Art, was in der Liste links steht, und ihre Kacheln. */
+export const ARTEN = {
+  winkelanschluss: { kurztext: winkelanschlussKurztext, kacheln: winkelanschlussKacheln },
+};

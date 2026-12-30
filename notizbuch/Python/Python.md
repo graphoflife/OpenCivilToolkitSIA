@@ -1,5 +1,5 @@
 ---
-erzeugt: 6662309bb2e9
+erzeugt: 5016fa3baf1e
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -589,10 +589,11 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
     - [[opencivil.verbindungen.fuss]] – woraus der Fuss einer Stahlstütze auf Beton für seine Nachweise besteht.
     - [[opencivil.verbindungen.fusskraefte]] – was von einem Stahlknoten in den Stützenfuss darunter geht.
     - [[opencivil.verbindungen.gruppe]] – ein Schraubenbild: wo die Schrauben stehen und wie sie sich die Kraft teilen.
-    - [[opencivil.verbindungen.hilfe]] – die Hilfe je Kapitel der Maske einer Verbindung.
+    - [[opencivil.verbindungen.hilfe]] – was die Hilfe mehrerer Arten einer Verbindung teilt.
     - [[opencivil.verbindungen.holzfuss]] – woraus ein Holz auf Beton für seine Nachweise besteht.
     - [[opencivil.verbindungen.knoten]] – woraus ein geschweisster Rahmenknoten für seine Nachweise besteht.
     - [[opencivil.verbindungen.koecher]] – eine Stütze, die in einem Köcher aus Beton steckt.
+    - [[opencivil.verbindungen.legende]] – was die Sätze unter dem Bild einer Verbindung teilen.
   - [[opencivil.verbindungen.mittel]] – die Verbindungsmittel: je Mittel seine Tabelle und was es trägt.
       - [[opencivil.verbindungen.mittel.anker]] – Anker im Beton, die eine Fussplatte auf Zug halten.
       - [[opencivil.verbindungen.mittel.blechknicken]] – bei welcher Spannung ein gedrücktes Blech knickt.

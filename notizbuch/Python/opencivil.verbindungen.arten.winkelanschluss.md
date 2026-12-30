@@ -1,5 +1,5 @@
 ---
-erzeugt: 6422337e71e6
+erzeugt: 271ce83ed070
 art: modul
 tags: [modul]
 ---
@@ -287,6 +287,7 @@ class Winkelanschluss(Verbindung)
 Ein Träger an Winkeln – `stoffe` je Rolle: `traeger`, `blech` (die Winkel), `tragend`.
 
 - `WAS = T('Winkelanschluss')`
+- `HILFE = HILFE`
 - `VORGABEN = (*VORGABEN_SCHRAUBEN, *VORGABEN_WINKEL, *traegerende.VORGABEN)`
 - `FORM = Form`
 - `AM_KNOTEN = True`
@@ -337,11 +338,18 @@ def form_schreiben(self, b: Verbindungsbefund, e: Eingaben, p: Protokoll, w: Zwi
 
 Wie lang die Winkel sind, ihre Randabstände und die Hebelarme der Schrauben.
 
+#### Winkelanschluss.legende
+
+```python
+def legende(self, b: Verbindungsbefund) -> List[str]
+```
+
 
 ## Konstanten
 
 - `VORGABEN_SCHRAUBEN = (Gruppe(T('Schraubenreihe'), _reihen), Gruppe(T('Abstände der Schraub…` – Die Zahlen der Schrauben, je Gruppe eine Kachel der Maske und ein Kasten der Herleitung.
 - `VORGABEN_WINKEL = (Gruppe(T('Winkel', zusammenhang='stahlprofil'), _winkel, nach=('lage…` – Die Zahlen der Winkel.
+- `HILFE = {'bauteile': {'zeilen': [[T('Träger'), T('was angeschlossen wird, ein…` – Die Hilfe je Kapitel ihrer Maske.
 
 ## Braucht
 
@@ -362,6 +370,8 @@ Wie lang die Winkel sind, ihre Randabstände und die Hebelarme der Schrauben.
 - [[opencivil.verbindungen.bausteine]]
 - [[opencivil.verbindungen.bauteil]]
 - [[opencivil.verbindungen.gruppe]]
+- [[opencivil.verbindungen.hilfe]]
+- [[opencivil.verbindungen.legende]]
 - [[opencivil.verbindungen.mittel.schraube]]
 - [[opencivil.verbindungen.nachweise]]
 - [[opencivil.verbindungen.raumbild]]

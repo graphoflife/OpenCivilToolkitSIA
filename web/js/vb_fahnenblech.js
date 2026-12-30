@@ -15,10 +15,10 @@ import {
   ausklinkungkachel, bauteilkachel, hilfeVon, schalter, schraubenwahl, traegerKurztext,
 } from './vb_maske.js';
 
-export const fahnenblechKurztext = traegerKurztext;
+const fahnenblechKurztext = traegerKurztext;
 
 /** Die Kacheln, in der Folge, in der man ein Fahnenblech entwirft. */
-export function fahnenblechKacheln(e, aendern) {
+function fahnenblechKacheln(e, aendern) {
   const amBlech = (veraenderer) => aendern((x) => veraenderer(x.fahnenblech));
   const anSchrauben = (veraenderer) => amBlech((b) => veraenderer(b.schrauben));
   const b = e.fahnenblech;
@@ -61,3 +61,8 @@ export function fahnenblechKacheln(e, aendern) {
   schrauben.vollstaendig();
   return kacheln;
 }
+
+/** Je Art, was in der Liste links steht, und ihre Kacheln. */
+export const ARTEN = {
+  fahnenblech: { kurztext: fahnenblechKurztext, kacheln: fahnenblechKacheln },
+};

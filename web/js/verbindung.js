@@ -5,12 +5,10 @@
  *
  *     Verbindung Bezeichnung und Beschreibung
  *     Eingaben   je eine Kachel: was verbunden wird und wie, die Kacheln der
- *                gewählten Art (vb_fahnenblech.js, vb_stirnplatte.js,
- *                vb_knotenblech.js, vb_rohr.js, vb_rahmenknoten.js, vb_profilstoss.js, vb_stahlknoten.js,
- *                vb_freierknoten.js,
- *                vb_holzbleche.js, vb_druck.js,
- *                vb_stuetzenfuss.js, vb_holz_beton.js, vb_fuge.js), die Kombinationen von Hand und
- *                die aus einem Balkensystem (vb_aus_system.js) und, am Fuss, aus dem Stahlknoten (vb_vom_knoten.js)
+ *                gewählten Art aus ihrem Modul (vb_*.js, je mit `ARTEN`), die
+ *                Kombinationen von Hand und die aus einem Balkensystem
+ *                (vb_aus_system.js) und, am Fuss, aus dem Stahlknoten
+ *                (vb_vom_knoten.js)
  *
  * Die Stellungen der Schalter und die Hilfe kommen aus dem Kern
  * (`katalog.verbindung`). Die Masse einer Art stehen im Eintrag unter ihrem
@@ -28,82 +26,32 @@ import { kopfPanel } from './maske.js';
 import { dauerSchalter } from './qa_fallteile.js';
 import { t } from './sprache.js';
 import { ausSystem } from './vb_aus_system.js';
-import { vomKnoten } from './vb_vom_knoten.js';
-import {
-  holzauflagerKacheln, holzauflagerKurztext, schwelleKacheln, schwelleKurztext,
-  versatzKacheln, versatzKurztext,
-} from './vb_druck.js';
-import { fahnenblechKacheln, fahnenblechKurztext } from './vb_fahnenblech.js';
-import {
-  betonierfugeKacheln, betonierfugeKurztext, bewehrungsanschlussKacheln, bewehrungsanschlussKurztext,
-} from './vb_fuge.js';
-import {
-  aussenblecheKacheln, aussenblecheKurztext, gekreuztKacheln, gekreuztKurztext, laschenstossKacheln, laschenstossKurztext,
-  lochblechKacheln, lochblechKurztext, nagelstossKacheln, nagelstossKurztext,
-  schlitzblechKacheln, schlitzblechKurztext,
-} from './vb_holzbleche.js';
-import {
-  holzstuetzeKacheln, holzstuetzeKurztext, schwelleBetonKacheln, schwelleBetonKurztext,
-} from './vb_holz_beton.js';
-import {
-  betonauflagerKacheln, betonauflagerKurztext, koecherKacheln, koecherKurztext, konsoleKacheln, konsoleKurztext,
-} from './vb_konsole.js';
-import { freierknotenKacheln, freierknotenKurztext } from './vb_freierknoten.js';
-import { knotenblechKacheln, knotenblechKurztext } from './vb_knotenblech.js';
+import { ARTEN as druck } from './vb_druck.js';
+import { ARTEN as fahnenblech } from './vb_fahnenblech.js';
+import { ARTEN as formteil } from './vb_formteil.js';
+import { ARTEN as freierknoten } from './vb_freierknoten.js';
+import { ARTEN as fuge } from './vb_fuge.js';
+import { ARTEN as holzBeton } from './vb_holz_beton.js';
+import { ARTEN as holzbleche } from './vb_holzbleche.js';
+import { ARTEN as knotenblech } from './vb_knotenblech.js';
+import { ARTEN as konsole } from './vb_konsole.js';
 import { hilfeVon } from './vb_maske.js';
-import {
-  stuetzenstossKacheln, stuetzenstossKurztext, traegerstossKacheln, traegerstossKurztext,
-} from './vb_profilstoss.js';
-import { rahmenknotenKacheln, rahmenknotenKurztext } from './vb_rahmenknoten.js';
-import { rohranschlussKacheln, rohranschlussKurztext } from './vb_rohr.js';
-import { stahlknotenKacheln, stahlknotenKurztext } from './vb_stahlknoten.js';
-import { stirnplatteKacheln, stirnplatteKurztext } from './vb_stirnplatte.js';
-import {
-  ankerplatteKacheln, ankerplatteKurztext, einspannungKacheln, einspannungKurztext, stahlauflagerKacheln,
-  stahlauflagerKurztext, stuetzenfussKacheln, stuetzenfussKurztext,
-} from './vb_stuetzenfuss.js';
-import {
-  balkenschuhKacheln, balkenschuhKurztext, winkelverbinderKacheln, winkelverbinderKurztext,
-} from './vb_formteil.js';
-import { vollgewindeKacheln, vollgewindeKurztext } from './vb_vollgewinde.js';
-import { winkelanschlussKacheln, winkelanschlussKurztext } from './vb_winkelanschluss.js';
+import { ARTEN as profilstoss } from './vb_profilstoss.js';
+import { ARTEN as rahmenknoten } from './vb_rahmenknoten.js';
+import { ARTEN as rohr } from './vb_rohr.js';
+import { ARTEN as stahlknoten } from './vb_stahlknoten.js';
+import { ARTEN as stirnplatte } from './vb_stirnplatte.js';
+import { ARTEN as stuetzenfuss } from './vb_stuetzenfuss.js';
+import { ARTEN as vollgewinde } from './vb_vollgewinde.js';
+import { vomKnoten } from './vb_vom_knoten.js';
+import { ARTEN as winkelanschluss } from './vb_winkelanschluss.js';
 import { eintragAendern, feldangabe, katalog, kernTat } from './zustand.js';
 
-/** Je Art, was in der Liste links steht, und ihre Kacheln. */
+/** Je Art, was in der Liste links steht, und ihre Kacheln: ihr Modul sagt es. */
 const ARTEN = {
-  fahnenblech: { kurztext: fahnenblechKurztext, kacheln: fahnenblechKacheln },
-  stirnplatte: { kurztext: stirnplatteKurztext, kacheln: stirnplatteKacheln },
-  winkelanschluss: { kurztext: winkelanschlussKurztext, kacheln: winkelanschlussKacheln },
-  knotenblech: { kurztext: knotenblechKurztext, kacheln: knotenblechKacheln },
-  rohranschluss: { kurztext: rohranschlussKurztext, kacheln: rohranschlussKacheln },
-  rahmenknoten: { kurztext: rahmenknotenKurztext, kacheln: rahmenknotenKacheln },
-  traegerstoss: { kurztext: traegerstossKurztext, kacheln: traegerstossKacheln },
-  stuetzenstoss: { kurztext: stuetzenstossKurztext, kacheln: stuetzenstossKacheln },
-  stahlknoten: { kurztext: stahlknotenKurztext, kacheln: stahlknotenKacheln },
-  freierknoten: { kurztext: freierknotenKurztext, kacheln: freierknotenKacheln },
-  schlitzblech: { kurztext: schlitzblechKurztext, kacheln: schlitzblechKacheln },
-  aussenbleche: { kurztext: aussenblecheKurztext, kacheln: aussenblecheKacheln },
-  lochblech: { kurztext: lochblechKurztext, kacheln: lochblechKacheln },
-  laschenstoss: { kurztext: laschenstossKurztext, kacheln: laschenstossKacheln },
-  nagelstoss: { kurztext: nagelstossKurztext, kacheln: nagelstossKacheln },
-  gekreuzt: { kurztext: gekreuztKurztext, kacheln: gekreuztKacheln },
-  schwelle: { kurztext: schwelleKurztext, kacheln: schwelleKacheln },
-  holzauflager: { kurztext: holzauflagerKurztext, kacheln: holzauflagerKacheln },
-  versatz: { kurztext: versatzKurztext, kacheln: versatzKacheln },
-  vollgewinde: { kurztext: vollgewindeKurztext, kacheln: vollgewindeKacheln },
-  balkenschuh: { kurztext: balkenschuhKurztext, kacheln: balkenschuhKacheln },
-  winkelverbinder: { kurztext: winkelverbinderKurztext, kacheln: winkelverbinderKacheln },
-  stuetzenfuss: { kurztext: stuetzenfussKurztext, kacheln: stuetzenfussKacheln },
-  einspannung: { kurztext: einspannungKurztext, kacheln: einspannungKacheln },
-  ankerplatte: { kurztext: ankerplatteKurztext, kacheln: ankerplatteKacheln },
-  stahlauflager: { kurztext: stahlauflagerKurztext, kacheln: stahlauflagerKacheln },
-  holzstuetze: { kurztext: holzstuetzeKurztext, kacheln: holzstuetzeKacheln },
-  schwellebeton: { kurztext: schwelleBetonKurztext, kacheln: schwelleBetonKacheln },
-  betonierfuge: { kurztext: betonierfugeKurztext, kacheln: betonierfugeKacheln },
-  bewehrungsanschluss: { kurztext: bewehrungsanschlussKurztext, kacheln: bewehrungsanschlussKacheln },
-  konsole: { kurztext: konsoleKurztext, kacheln: konsoleKacheln },
-  koecher: { kurztext: koecherKurztext, kacheln: koecherKacheln },
-  betonauflager: { kurztext: betonauflagerKurztext, kacheln: betonauflagerKacheln },
+  ...druck, ...fahnenblech, ...formteil, ...freierknoten, ...fuge, ...holzBeton, ...holzbleche,
+  ...knotenblech, ...konsole, ...profilstoss, ...rahmenknoten, ...rohr, ...stahlknoten,
+  ...stirnplatte, ...stuetzenfuss, ...vollgewinde, ...winkelanschluss,
 };
 
 export const verbindungKurztext = (e) => ARTEN[e.art].kurztext(e);

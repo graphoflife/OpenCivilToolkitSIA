@@ -15,10 +15,10 @@ import {
   ausklinkungkachel, bauteilkachel, hilfeVon, schalter, schraubenwahl, traegerKurztext,
 } from './vb_maske.js';
 
-export const stirnplatteKurztext = traegerKurztext;
+const stirnplatteKurztext = traegerKurztext;
 
 /** Die Kacheln, in der Folge, in der man eine Stirnplatte entwirft. */
-export function stirnplatteKacheln(e, aendern) {
+function stirnplatteKacheln(e, aendern) {
   const p = e.stirnplatte;
   const s = p.schrauben;
   const anPlatte = (veraenderer) => aendern((x) => veraenderer(x.stirnplatte));
@@ -55,3 +55,8 @@ export function stirnplatteKacheln(e, aendern) {
   schrauben.vollstaendig();
   return kacheln;
 }
+
+/** Je Art, was in der Liste links steht, und ihre Kacheln. */
+export const ARTEN = {
+  stirnplatte: { kurztext: stirnplatteKurztext, kacheln: stirnplatteKacheln },
+};

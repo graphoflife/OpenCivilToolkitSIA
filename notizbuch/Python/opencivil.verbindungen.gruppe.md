@@ -1,5 +1,5 @@
 ---
-erzeugt: f63872bcf741
+erzeugt: 5952eafd2ee4
 art: modul
 tags: [modul]
 ---
@@ -167,10 +167,10 @@ Die Schraube mit der grössten Kraft.
 - [[opencivil.verbindungen.arten.winkelanschluss]]
 - [[opencivil.verbindungen.bausteine]]
 - [[opencivil.verbindungen.knoten]]
+- [[opencivil.verbindungen.legende]]
 - [[opencivil.verbindungen.nachweise]]
 - [[opencivil.verbindungen.nachweise_holz]]
 - [[opencivil.verbindungen.nachweise_nagel]]
 - [[opencivil.verbindungen.nachweise_stahlknoten]]
 - [[opencivil.verbindungen.stoss]]
 - [[opencivil.verbindungen.stuetzenknoten]]
-- [[opencivil.web.verbindungsdaten]]

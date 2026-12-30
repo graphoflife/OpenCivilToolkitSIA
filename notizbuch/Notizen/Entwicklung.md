@@ -7,6 +7,24 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-30 · Eine Verbindungsart steht an einem Ort
+
+Eine neue Art hiess bisher: ihr Modul, und dazu je eine Zeile in sieben Listen – Klasse,
+Paarung, Legende, Hilfe, der Name im Eintrag, die Kacheln der Seite und ihr Import. Fehlte
+eine, merkte es der Benutzer beim Anklicken. Jetzt sagt das Modul der Art selbst, was unter
+ihrem Bild steht (`legende`) und was hinter den Fragezeichen (`HILFE`); `Verbindungsart` trägt
+hinter Wort und Erklärung ihre Klasse und ihre Paarung, und alles Übrige liest dort. Auf der
+Seite nennt jedes `vb_*.js` seine Arten in `ARTEN`, `verbindung.js` fügt sie zusammen.
+
+- **Gemeinsames:** was mehrere Legenden brauchen, in `verbindungen/legende.py`; Hilfe, die
+  mehrere teilen, bleibt in `verbindungen/hilfe.py`. `zahlformel` und `masszahl` sind darum aus
+  `web/anzeige.py` in `core/latex.py` gewandert: der Kern liest nichts aus `web/`.
+- **Der Eintrag** nennt je Art weiter ein Feld: das ist die gespeicherte Form.
+- **Verglichen:** der Katalog und die 217 Sätze unter den Bildern der 157 Verbindungen im
+  Archiv, alle 33 Arten, in allen vier Sprachen: Zeichen für Zeichen gleich.
+
+---
+
 ## 2026-12-30 · Die Legende einer Verbindung liest den Widerstand, statt ihn zu rechnen
 
 Unter dem Bild eines Stützenfusses, eines Trägers oder eines Holzes auf Beton steht, was die

@@ -1,5 +1,5 @@
 ---
-erzeugt: 2a4face3aa76
+erzeugt: 81795bc87844
 art: modul
 tags: [modul]
 ---
@@ -103,6 +103,7 @@ ihrem Namen.
 
 - `WAS = T('Verbindung', zusammenhang='stahlbau')`
 - `VORGABEN: ClassVar[Tuple[Gruppe, ...]] = ()`
+- `HILFE: ClassVar[Mapping[str, Mapping[str, Any]]] = {}` – Je Kapitel ihrer Maske, was hinter dem Fragezeichen steht.
 - `FORM: ClassVar[Any] = None` – Die Klasse ihrer Form – siehe Dateikopf.
 - `WAHLEN: ClassVar[Tuple[str, ...]] = ()` – Die Wahlen, aus denen mit den Zahlen die Form wird.
 - `NACHWEISE: ClassVar[Tuple[type, ...]] = ()` – Ihre Nachweise, in der Folge ihrer Herleitung.
@@ -179,6 +180,14 @@ def form_schreiben(self, b: Verbindungsbefund, e: Eingaben, p: Protokoll, w: Zwi
 ```
 
 Was die Form rechnet, und wovon sie ausgeht.
+
+#### Verbindung.legende
+
+```python
+def legende(self, b: Verbindungsbefund) -> List[str]
+```
+
+Die Sätze unter ihrem Bild, wo sie rechnet – ihre Zahlen als Formeln.
 
 #### Verbindung.am_knoten
 
@@ -266,5 +275,6 @@ Die Nachweise dieser Verbindung, in der Folge ihrer Herleitung.
 - [[opencivil.verbindungen.arten.vollgewinde]]
 - [[opencivil.verbindungen.arten.winkelanschluss]]
 - [[opencivil.verbindungen.arten.winkelverbinder]]
+- [[opencivil.verbindungen.legende]]
 - [[opencivil.verbindungen.uebersicht]]
 - [[opencivil.web.verbindungsdaten]]

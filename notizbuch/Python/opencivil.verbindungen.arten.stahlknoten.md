@@ -1,5 +1,5 @@
 ---
-erzeugt: 2a7a2502752f
+erzeugt: 4f52a84c8522
 art: modul
 tags: [modul]
 ---
@@ -206,6 +206,7 @@ class Stahlknoten(Verbindung)
 Ein Knoten einer Stütze – `stoffe`: `tragend`, ihr Stahl.
 
 - `WAS = T('Stahlknoten')`
+- `HILFE = HILFE`
 - `FORM = Form`
 - `WAHLEN = ('tragend', 'oben', 'glieder')`
 - `NACHWEISE = pruefungen.NACHWEISE + oertlich.NACHWEISE`
@@ -262,10 +263,21 @@ def form_schreiben(self, b: Verbindungsbefund, e: Eingaben, p: Protokoll, w: Zwi
 
 Was wo an der Stütze sitzt, und was ihr Steg und ihre Flansche auf Schub tragen.
 
+#### Stahlknoten.legende
+
+```python
+def legende(self, b: Verbindungsbefund) -> List[str]
+```
+
+
+## Konstanten
+
+- `HILFE = {'stuetze': {'zeilen': [[T('Profil'), T('dasselbe wie in den Verbindu…` – Die Hilfe je Kapitel ihrer Maske.
 
 ## Braucht
 
 - [[opencivil.core.berechnung]]
+- [[opencivil.core.einheiten]]
 - [[opencivil.core.latex]]
 - [[opencivil.core.protokoll]]
 - [[opencivil.core.sprache]]
@@ -290,7 +302,6 @@ Was wo an der Stütze sitzt, und was ihr Steg und ihre Flansche auf Schub tragen
 - [[opencivil.projekt.aufbau.stahlknoten]]
 - [[opencivil.verbindungen.arten]]
 - [[opencivil.verbindungen.arten.stahlknoten_bild]]
-- [[opencivil.web.verbindungsdaten]]
 
 ## Formeln aus diesem Modul
 

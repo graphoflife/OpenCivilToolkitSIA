@@ -31,6 +31,10 @@ GAMMA = 1.7
 REFERENZ = "SIA 265:2012, 2.2.1, (1); Tabelle 1"
 REFERENZ_ANBIETER = "SIA 265:2012, 8.6"
 
+#: Was unter dem Bild jedes Formteils steht.
+NUR_ANGEDEUTET = T("Das Blechteil ist nur angedeutet: wie dick es ist und wo genau seine Nägel sitzen, steht "
+                   "im Datenblatt.")
+
 
 class Datenblattwert(Wahl):
     """Was das Datenblatt nennt."""

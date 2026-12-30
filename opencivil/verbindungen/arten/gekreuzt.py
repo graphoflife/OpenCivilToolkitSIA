@@ -42,13 +42,14 @@ from opencivil.core.vorgaben import Feld, Gruppe
 from opencivil.core.wahl import Wahl
 from opencivil.core.wert import Wert
 from opencivil.material.holz import Holzart
-from opencivil.verbindungen import nachweise_holz as am_holz
+from opencivil.verbindungen import hilfe, nachweise_holz as am_holz
 from opencivil.verbindungen.arten import kreuz_bild
 from opencivil.verbindungen.arten.holzende import (
     TOLERANZ, Holzende, Stiftlage, Verstaerkung, anzahlfelder, querschnitt_und,
 )
 from opencivil.verbindungen.arten.mit_bolzen import REFERENZ_LOCHSPIEL, MitBolzen, bolzen
 from opencivil.verbindungen.bausteine import Bausteine, Holzanschluss, Stiftanschluss
+from opencivil.verbindungen.legende import am_meisten
 from opencivil.verbindungen.mittel.holz_an_holz import Einzellagen, Laschenlagen
 from opencivil.verbindungen.mittel.stabduebel import TABELLE_20, TABELLE_21, Stiftgroesse
 from opencivil.verbindungen.raumbild import Raumbild
@@ -227,10 +228,51 @@ class Form(Holzende):
         return kreuz_bild.raum(self)
 
 
+#: Die Hilfe je Kapitel ihrer Maske.
+HILFE = {
+    "holz": {
+        "zeilen": [
+            [T("Der Stab"), T("das Holz, das hier endet: V, N und M sind seine Kräfte, im "
+                              "Schnittpunkt der beiden Achsen. Dort liegt auch die Mitte der "
+                              "Bolzen")],
+            *hilfe.HOLZENDE["zeilen"][1:],
+        ],
+    },
+    "zweites": {
+        "zeilen": [
+            [T("Was"), T("das Holz, an dem der Stab hängt. Es läuft auf beiden Seiten weiter")],
+            [T("Winkel"), T("vom Stab aus nach oben gedreht. Bei 90° drückt der Bolzen hier quer "
+                            "zur Faser, wenn er im Stab längs drückt: das trägt weniger")],
+            [T("Querzug"), T("zieht der Stab quer zur Faser, reisst er dieses Holz auf. Sitzen "
+                             "die Bolzen weit genug vom gezogenen Rand weg, braucht es "
+                             "keine Verstärkung")],
+        ],
+    },
+    "bolzen": hilfe.BOLZEN,
+    "abstaende": {
+        "zeilen": [
+            [T("Zwei Hölzer"), T("die Abstände müssen in beiden stimmen. Darum sind die üblichen "
+                                 "in beide Richtungen gleich")],
+            *hilfe.STIFTABSTAENDE["zeilen"],
+        ],
+    },
+    "kombinationen": {
+        "zeilen": [
+            [T("Was"), T("je Kombination die Bemessungswerte am Ende des Stabs")],
+            ["V", T("die Querkraft des Stabs, quer zu seiner Faser")],
+            ["N", T("die Normalkraft des Stabs, Zug ist positiv")],
+            ["M", T("ein Moment, das die Bolzen drehen; in einem Gelenk null")],
+            hilfe.KOMBINATIONEN_AM_HOLZ["zeilen"][-1],
+        ],
+    },
+}
+
+
 class Gekreuzt(MitBolzen):
     """Ein Stab an einem zweiten Holz -- ``stoffe`` je Rolle: ``holz`` und ``holz_2``."""
 
     WAS = T("Gekreuzte Hölzer")
+    HILFE = HILFE
     VORGABEN = (*VORGABEN_BOLZEN, *VORGABEN_ANSCHLUSS)
     FORM = Form
     MASSE = (*MitBolzen.MASSE, "b_2", "h_2")
@@ -276,3 +318,8 @@ class Gekreuzt(MitBolzen):
                  {"K": K_1, "g": zahl}, titel=T("Im zweiten Holz liegt die Kraft schräg oder quer"),
                  referenz=TABELLE_21, name="Verschiebungsmodul eines Stifts schräg zur Faser")
         return K
+
+    def legende(self, b: Verbindungsbefund) -> List[str]:
+        werte = am_meisten(self, b, lambda w: w.holz)
+        return [T("Am meisten bekommt ein Bolzen in «{name}»: {F}, mit {M} in allen zusammen.",
+                  **werte)] if werte else []

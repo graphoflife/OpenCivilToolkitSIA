@@ -1,5 +1,5 @@
 ---
-erzeugt: 2ad3dcb37085
+erzeugt: c364b0f30773
 art: modul
 tags: [modul]
 ---
@@ -106,6 +106,7 @@ class Nagelstoss(MitNaegeln, Holzverbindung)
 Ein Stab zwischen zwei genagelten Laschen – `stoffe` wie beim Laschenstoss.
 
 - `WAS = T('Genagelte Laschen')`
+- `HILFE = HILFE`
 - `WAHLEN = (*Holzverbindung.WAHLEN, 'bohrung', 'nagelart')`
 - `VORGABEN = (*VORGABEN_NAEGEL, *VORGABEN_ANSCHLUSS)`
 - `FORM = Form`
@@ -128,16 +129,25 @@ def lagen_schreiben(self, f: Form, e: Eingaben, p: Protokoll, w: Zwischenwerte) 
 def annahme(self) -> str
 ```
 
+#### Nagelstoss.legende
+
+```python
+def legende(self, b: Verbindungsbefund) -> List[str]
+```
+
 
 ## Konstanten
 
 - `STUFE = 5.0` – Worauf die üblichen Abstände der Nägel untereinander aufgerundet sind, mm (nach Vorgabe).
 - `VORGABEN_NAEGEL = (Gruppe(T('Nägel'), nagelfelder), Gruppe(T('Abstände der Nägel'), _ab…` – Die Zahlen der Nägel.
 - `VORGABEN_ANSCHLUSS = laschenstoss.VORGABEN_ANSCHLUSS` – Die Zahlen des Stabs und der Laschen.
+- `HILFE = {'holz': {'zeilen': [[T('Mitte des Stosses'), T('dort gelten V, N und…` – Die Hilfe je Kapitel ihrer Maske.
 
 ## Braucht
 
 - [[opencivil.core.berechnung]]
+- [[opencivil.core.einheiten]]
+- [[opencivil.core.latex]]
 - [[opencivil.core.protokoll]]
 - [[opencivil.core.sprache]]
 - [[opencivil.core.sprache.normstelle]]
@@ -149,6 +159,8 @@ def annahme(self) -> str
 - [[opencivil.verbindungen.arten.holzende]]
 - [[opencivil.verbindungen.arten.laschenstoss]]
 - [[opencivil.verbindungen.bausteine]]
+- [[opencivil.verbindungen.hilfe]]
+- [[opencivil.verbindungen.legende]]
 - [[opencivil.verbindungen.mittel.nagel]]
 - [[opencivil.verbindungen.nachweise_nagel]]
 - [[opencivil.verbindungen.raumbild]]

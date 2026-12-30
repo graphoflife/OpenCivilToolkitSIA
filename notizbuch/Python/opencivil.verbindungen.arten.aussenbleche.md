@@ -1,5 +1,5 @@
 ---
-erzeugt: 99ecaa998071
+erzeugt: 368850b4a721
 art: modul
 tags: [modul]
 ---
@@ -67,6 +67,7 @@ class Aussenbleche(MitBolzen, HolzAnBlech)
 Ein Holz zwischen zwei Blechen.
 
 - `WAS = T('Bleche aussen')`
+- `HILFE = HILFE`
 - `VORGABEN = (*VORGABEN_BOLZEN, *VORGABEN_ANSCHLUSS)`
 - `FORM = Form`
 - `NACHWEISE = (*am_holz.MIT_BOLZEN, am_blech.Lochleibung, am_blech.Lochriss, am_ble…`
@@ -87,6 +88,7 @@ def annahme(self) -> str
 ## Konstanten
 
 - `VORGABEN_ANSCHLUSS = (Gruppe(T('Holz'), holzfelder, nach=('lage', 'verstaerkung')), Gruppe…` – Die Zahlen des Holzes und der Bleche.
+- `HILFE = {'holz': hilfe.HOLZENDE, 'bolzen': hilfe.BOLZEN, 'abstaende': hilfe.S…` – Die Hilfe je Kapitel ihrer Maske.
 
 ## Braucht
 
@@ -100,6 +102,7 @@ def annahme(self) -> str
 - [[opencivil.verbindungen.arten.holz_bild]]
 - [[opencivil.verbindungen.arten.holzende]]
 - [[opencivil.verbindungen.arten.mit_bolzen]]
+- [[opencivil.verbindungen.hilfe]]
 - [[opencivil.verbindungen.mittel.stabduebel]]
 - [[opencivil.verbindungen.nachweise]]
 - [[opencivil.verbindungen.nachweise_holz]]
@@ -111,4 +114,3 @@ def annahme(self) -> str
 - [[opencivil.projekt.verbindung_holz]]
 - [[opencivil.verbindungen.arten]]
 - [[opencivil.verbindungen.arten.holz_bild]]
-- [[opencivil.web.verbindungsdaten]]

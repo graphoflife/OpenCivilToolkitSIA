@@ -6159,4 +6159,179 @@ SAETZE: Dict[str, str] = {
             "Depuis l’endroit qui la tient, aussi loin que va la compression, avec les [Blech:pl] "
             "comprimées attenantes dans son plan"),
     "Am Halt": "À l’appui",
+    "stossartig": "de type choc",
+    "Am meisten bekommt eine Schraube in «{name}»: {F}, mit {M} in den Schrauben.":
+        (
+            "[Schraube:Le] le plus sollicité l’est dans « {name} » : {F}, avec {M} dans "
+            "[Schraube:les]."),
+    "Der Hebelarm von der Naht zu den Schrauben ist {z}.":
+        "[Hebelarm:Le] entre [Naht:le] et [Schraube:les] est de {z}.",
+    (
+        "Hervorgehoben ist die Fläche, die drückt: neben Flansch und Steg reicht sie höchstens {c}"
+        " weit."):
+        (
+            "L’aire qui appuie est mise en évidence : à côté [Flansch:du] et [Steg:du], elle "
+            "s’étend sur {c} au plus."),
+    "In der Mitte belastet trägt sie {N}.": "Chargée au milieu, elle porte {N}.",
+    (
+        "Die strichpunktierte Linie ist die Systemlinie. An der hintersten Schraube trägt das "
+        "Knotenblech auf der Breite {b}."):
+        (
+            "La ligne en trait mixte est [Systemlinie:le]. Au droit [Schraube:du] le plus en "
+            "arrière, [Knotenblech:le] porte sur la largeur {b}."),
+    "Am meisten bekommt eine Schraube in «{name}»: {F}.":
+        "[Schraube:Un] reçoit le plus dans « {name} » : {F}.",
+    "Die Platte ist {b} breit und kragt neben dem Steg {a} bis zu den Schrauben aus.":
+        (
+            "[Stirnplatte:Le] a une largeur de {b} et dépasse de {a} à côté [Steg:du] jusqu’aux "
+            "[Schraube:pl]."),
+    "Am Trägersteg bekommt eine Schraube am meisten in «{name}»: {F}, mit {M} in allen zusammen.":
+        (
+            "Sur [Steg:le] [Träger:du], [Schraube:un] reçoit le plus dans « {name} » : {F}, avec "
+            "{M} dans tous ensemble."),
+    (
+        "Am tragenden Bauteil bekommt eine am meisten in «{name}»: {F}, mit {M} in den Schrauben "
+        "eines Winkels."):
+        (
+            "Sur [Bauteil:le] porteur, il reçoit le plus dans « {name} » : {F}, avec {M} dans "
+            "[Schraube:les] d’[Winkelprofil:un]."),
+    "Am meisten bekommt ein Stift in «{name}»: {F}, mit {M} in allen zusammen.":
+        "Une tige reçoit le plus dans « {name} » : {F}, avec {M} dans toutes ensemble.",
+    "Der Hebelarm vom Gelenk zu den Stiften ist {z}.":
+        "[Hebelarm:Le] entre [Gelenk:le] et les tiges est de {z}.",
+    "Am meisten bekommt ein Bolzen in «{name}»: {F}, mit {M} in allen auf einer Seite.":
+        (
+            "[Schraube:Un] est le plus sollicité dans « {name} » : {F}, avec {M} dans tous ceux "
+            "d’un côté."),
+    (
+        "Gezeigt ist die rechte Hälfte des Stosses. Der Hebelarm von seiner Mitte zu den Bolzen "
+        "ist {z}."):
+        (
+            "La moitié droite de l’aboutage est représentée. [Hebelarm:Le] de son milieu "
+            "[Schraube:aux] est de {z}."),
+    "Am meisten bekommt ein Bolzen in «{name}»: {F}, mit {M} in allen zusammen.":
+        "[Schraube:Un] est le plus sollicité dans « {name} » : {F}, avec {M} dans tous ensemble.",
+    "Hervorgehoben ist die Fläche, die drückt: {b} breit und {l} lang.":
+        "La surface qui appuie est mise en évidence : {b} de largeur et {l} de longueur.",
+    "Hervorgehoben ist die Stirn, die drückt. Das Vorholz schert auf {a} ab.":
+        "Le bout qui appuie est mis en évidence. Le débord cède par [Schub:sg] sur {a}.",
+    "Am meisten Zug bekommen die Anker in «{name}»: {T_Ed} auf einer Seite, {F} je Anker.":
+        (
+            "[Ankerschraube:Les] reçoivent le plus de traction dans « {name} » : {T_Ed} d’un côté,"
+            " {F} par [Ankerschraube:sg]."),
+    "Hervorgehoben sind die Streifen, die unter den Flanschen drücken: jeder trägt {C}.":
+        "En évidence, les bandes qui appuient sous [Flansch:les] : chacune porte {C}.",
+    "Durch die Fuge gehen im Streifen {A}, auf alle Lagen zusammen.":
+        "Dans la bande, {A} traversent le joint, toutes nappes confondues.",
+    "Der Stützenschuh ist nicht gezeichnet: seine Form steht im Datenblatt.":
+        "Le pied de poteau n’est pas dessiné : sa forme figure dans la fiche technique.",
+    (
+        "Hervorgehoben ist die Fläche, die drückt: neben der Stütze reicht sie höchstens {c} weit."
+        " Sie trägt {N}."):
+        (
+            "En évidence, la surface qui appuie : à côté [Stütze:du], elle s’étend sur {c} au "
+            "plus. Elle porte {N}."),
+    "Unter der Schwelle tragen Mörtel und Beton {N} im Streifen.":
+        "Sous [Schwelle:le], [Mörtel:sg] et [Beton:sg] portent {N} dans la bande.",
+    "Die Anker sind nur angedeutet: ihre Form steht im Datenblatt.":
+        "[Verankerung:Les] ne sont qu’indiqués : leur forme figure dans la fiche technique.",
+    (
+        "Am meisten bekommt ein Flansch des Trägers in «{name}»: {H}. Im Schubfeld der Stütze "
+        "wirkt dann {V}."):
+        (
+            "C’est dans « {name} » qu’[Flansch:un] [Träger:du] reçoit le plus : {H}. Dans "
+            "[Schubfeld:le] [Stütze:du] agit alors {V}."),
+    (
+        "Am meisten bekommen die Laschen an einem Flansch in «{name}»: {F}. Den Schrauben am Steg "
+        "bleiben {V} und {M}."):
+        (
+            "[Lasche:Les] sur une [Flansch:sg] reçoivent le plus dans « {name} » : {F}. Il reste "
+            "{V} et {M} pour [Schraube:les] sur [Steg:le]."),
+    (
+        "In «{name}» gehen {N} durch die Fuge von Stück zu Stück. Die Laschen halten quer {V} und "
+        "tragen das Moment {M}."):
+        (
+            "Dans « {name} », {N} passe d’une pièce à l’autre par contact. [Lasche:Les] tiennent "
+            "{V} transversalement et portent [Moment:le] {M}."),
+    "Am meisten bekommen die Schrauben in «{name}»: {druck} Druck je Schraube.":
+        "Les vis reçoivent le plus dans « {name} » : {druck} de compression par vis.",
+    "Am meisten bekommen die Schrauben in «{name}»: {zug} Zug je Schraube.":
+        "Les vis reçoivent le plus dans « {name} » : {zug} de traction par vis.",
+    "Am meisten bekommen die Schrauben in «{name}»: {zug} Zug und {druck} Druck je Schraube.":
+        (
+            "Les vis reçoivent le plus dans « {name} » : {zug} de traction et {druck} de "
+            "compression par vis."),
+    (
+        "Am meisten bekommen die zwei Nägel einer Stelle in «{name}»: {F}, mit {M} in allen "
+        "zusammen."):
+        (
+            "Les deux clous d’un endroit reçoivent le plus dans « {name} » : {F}, avec {M} dans "
+            "tous ensemble."),
+    "Der Hebelarm vom Gelenk zu den Nägeln ist {z}. Ein Nagel steckt {s} tief im Holz.":
+        (
+            "[Hebelarm:Le] entre [Gelenk:le] et les clous est de {z}. Un clou pénètre de {s} dans "
+            "[Holz:le]."),
+    (
+        "Am meisten bekommen die zwei Nägel einer Stelle in «{name}»: {F}, mit {M} in allen auf "
+        "einer Seite."):
+        (
+            "Les deux clous d’un endroit reçoivent le plus dans « {name} » : {F}, avec {M} dans "
+            "tous ceux d’un côté."),
+    (
+        "Gezeigt ist die rechte Hälfte des Stosses. Der Hebelarm von seiner Mitte zu den Nägeln "
+        "ist {z}. Ein Nagel steckt {s} tief im Stab."):
+        (
+            "La moitié droite de l’aboutage est représentée. [Hebelarm:Le] de son milieu aux clous"
+            " est de {z}. Un clou pénètre de {s} dans [Stab:le]."),
+    (
+        "Das Blechteil ist nur angedeutet: wie dick es ist und wo genau seine Nägel sitzen, steht "
+        "im Datenblatt."):
+        (
+            "La pièce en [Blech:sg] n’est qu’esquissée : son épaisseur et la position exacte de "
+            "ses clous figurent dans la fiche technique."),
+    "Hervorgehoben ist die Fläche, die drückt: sie trägt {N}. Der Steg darüber leitet {F} ein.":
+        (
+            "L’aire qui appuie est mise en évidence : elle porte {N}. [Steg:Le] au-dessus "
+            "introduit {F}."),
+    (
+        "In der Ansicht zeigt die Linie, wie die Last in die Stütze geht; oben hält sie das "
+        "Zugband mit {A}. Die Bügel sind nicht gezeichnet."):
+        (
+            "Sur l’élévation, la ligne montre comment [Last:le] passe dans [Stütze:le] ; en haut, "
+            "[Zugband:le] avec {A} la retient. Les [Bügel:pl] ne sont pas dessinés."),
+    (
+        "In der Ansicht zeigt die Linie, wie die Auflagerkraft nach oben zu den Bügeln geht. Diese"
+        " haben zusammen {A}, das Zugband der Nase {B}. Die übrigen Bügel sind nicht gezeichnet."):
+        (
+            "Sur l’élévation, la ligne montre comment [Auflagerkraft:le] monte vers les "
+            "[Bügel:pl]. Ceux-ci ont au total {A}, [Zugband:le] du nez {B}. Les autres [Bügel:pl] "
+            "ne sont pas dessinés."),
+    (
+        "Im Schnitt zeigt die Linie, wo die Querkraft angreift. Die Bolzen halten {h} tief, und "
+        "der Beton bricht mit ihnen bis {c} daneben aus."):
+        (
+            "Dans [Schnitt:le], la ligne montre où agit [Querkraft:le]. Les goujons tiennent à {h}"
+            " de profondeur, et [Beton:le] s’arrache avec eux jusqu’à {c} à côté."),
+    (
+        "Oben drückt die Stütze auf {h} Höhe gegen die Wand, unten ebenso auf der anderen Seite: "
+        "die zwei Kräfte liegen {z} auseinander."):
+        (
+            "En haut, [Stütze:le] appuie contre [Wand:le] sur une hauteur de {h}, et de même en "
+            "bas de l’autre côté : les deux forces sont distantes de {z}."),
+    (
+        "Oben drückt die Stütze auf {h} Höhe gegen die Wand, unten geht die Kraft am Fuss in die "
+        "Platte: die zwei liegen {z} auseinander."):
+        (
+            "En haut, [Stütze:le] appuie contre [Wand:le] sur une hauteur de {h} ; en bas, la "
+            "force passe dans la [Platte:sg] au pied : les deux sont distantes de {z}."),
+    "Unter dem Knoten wirkt in der Stütze {N}, zwischen den Anschlüssen höchstens {V}.":
+        "Sous [Knoten:le], {N} agit dans [Stütze:le] ; entre les raccords, au plus {V}.",
+    (
+        "Die strichpunktierte Linie ist die Systemlinie. Am Anfang des Rohrs trägt das Knotenblech"
+        " auf der Breite {b}."):
+        (
+            "La ligne en trait mixte est [Systemlinie:le]. Au début [Rohr:du], [Knotenblech:le] "
+            "porte sur la largeur {b}."),
+    "Am meisten geht in «{name}» durch eine Fuge: {F}.":
+        "Dans « {name} », la plus grande force dans une liaison est {F}.",
 }

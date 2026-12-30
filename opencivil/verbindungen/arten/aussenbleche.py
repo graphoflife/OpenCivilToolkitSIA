@@ -24,7 +24,7 @@ from opencivil.core.einheiten import MM
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.sprache import T, normstelle
 from opencivil.core.vorgaben import Feld, Gruppe
-from opencivil.verbindungen import nachweise as am_blech, nachweise_holz as am_holz
+from opencivil.verbindungen import hilfe, nachweise as am_blech, nachweise_holz as am_holz
 from opencivil.verbindungen.arten import holz_bild
 from opencivil.verbindungen.arten.holz_an_blech import Blechende, HolzAnBlech, randfelder
 from opencivil.verbindungen.arten.holzende import holzfelder
@@ -71,10 +71,27 @@ class Form(Blechende):
         return holz_bild.raum_aussen(self)
 
 
+#: Die Hilfe je Kapitel ihrer Maske.
+HILFE = {
+    "holz": hilfe.HOLZENDE,
+    "bolzen": hilfe.BOLZEN,
+    "abstaende": hilfe.STIFTABSTAENDE,
+    "bleche": {
+        "zeilen": [
+            [T("Was"), T("zwei gleiche Bleche, je eines auf jeder Seite des Holzes. Jedes bekommt "
+                         "die Hälfte")],
+            [T("Üblich"), T("5 bis 10 mm dick; zusammen tragen sie meist viel mehr als das Holz")],
+        ],
+    },
+    "kombinationen": hilfe.KOMBINATIONEN_AM_HOLZ,
+}
+
+
 class Aussenbleche(MitBolzen, HolzAnBlech):
     """Ein Holz zwischen zwei Blechen."""
 
     WAS = T("Bleche aussen")
+    HILFE = HILFE
     VORGABEN = (*VORGABEN_BOLZEN, *VORGABEN_ANSCHLUSS)
     FORM = Form
     NACHWEISE = (*am_holz.MIT_BOLZEN, am_blech.Lochleibung, am_blech.Lochriss,

@@ -12,7 +12,7 @@ import { eingabegruppen } from './maske.js';
 import { t } from './sprache.js';
 import { hilfeVon, schalter, schraubenwahl, stuetzenkachel, traegerkachel } from './vb_maske.js';
 
-export const traegerstossKurztext = (e) => e.traeger;
+const traegerstossKurztext = (e) => e.traeger;
 
 /** Die Kacheln, in der Folge, in der man einen Stoss entwirft; `vorne` ist, was nur diese Art hat. */
 function stosskacheln(art, e, aendern, vorne) {
@@ -51,12 +51,12 @@ function stosskacheln(art, e, aendern, vorne) {
   return kacheln;
 }
 
-export const traegerstossKacheln = (e, aendern) => stosskacheln('traegerstoss', e, aendern,
+const traegerstossKacheln = (e, aendern) => stosskacheln('traegerstoss', e, aendern,
   [traegerkachel('traegerstoss', e, aendern)]);
 
-export const stuetzenstossKurztext = (e) => e.stuetzenstoss.stuetze;
+const stuetzenstossKurztext = (e) => e.stuetzenstoss.stuetze;
 
-export function stuetzenstossKacheln(e, aendern) {
+function stuetzenstossKacheln(e, aendern) {
   const s = e.stuetzenstoss;
   const setzen = (w) => aendern((x) => { x.stuetzenstoss.druckweg = w; });
   return stosskacheln('stuetzenstoss', e, aendern, [
@@ -69,3 +69,9 @@ export function stuetzenstossKacheln(e, aendern) {
     },
   ]);
 }
+
+/** Je Art, was in der Liste links steht, und ihre Kacheln. */
+export const ARTEN = {
+  traegerstoss: { kurztext: traegerstossKurztext, kacheln: traegerstossKacheln },
+  stuetzenstoss: { kurztext: stuetzenstossKurztext, kacheln: stuetzenstossKacheln },
+};

@@ -24,7 +24,7 @@ import {
 } from './zustand.js';
 
 /** Wie viel er hat: «3 Teile, 2 Fugen». */
-export const freierknotenKurztext = (e) => t('{n} {n:Teil|Teile}, {m} {m:Fuge|Fugen}', {
+const freierknotenKurztext = (e) => t('{n} {n:Teil|Teile}, {m} {m:Fuge|Fugen}', {
   n: e.freierknoten.teile.length, m: e.freierknoten.fugen.length,
 });
 
@@ -261,7 +261,12 @@ function enden(e, amKnoten) {
   };
 }
 
-export function freierknotenKacheln(e, aendern) {
+function freierknotenKacheln(e, aendern) {
   const amKnoten = (veraenderer) => aendern((x) => veraenderer(x.freierknoten));
   return [teile(e, aendern, amKnoten), fugen(e, amKnoten), enden(e, amKnoten)];
 }
+
+/** Je Art, was in der Liste links steht, und ihre Kacheln. */
+export const ARTEN = {
+  freierknoten: { kurztext: freierknotenKurztext, kacheln: freierknotenKacheln },
+};

@@ -1,5 +1,5 @@
 ---
-erzeugt: 61651d7b8c0a
+erzeugt: e2103115f303
 art: modul
 tags: [modul]
 ---
@@ -140,6 +140,7 @@ class Stahlauflager(Verbindung)
 Ein Träger auf Beton – `stoffe` je Rolle: `traeger`, `blech` und `beton`.
 
 - `WAS = T('Träger auf Beton')`
+- `HILFE = HILFE`
 - `VORGABEN = VORGABEN`
 - `FORM = Form`
 - `WAHLEN = ('traeger',)`
@@ -184,10 +185,17 @@ def fuellen(self, b: Verbindungsbefund, e: Eingaben) -> None
 def form_schreiben(self, b: Verbindungsbefund, e: Eingaben, p: Protokoll, w: Zwischenwerte) -> None
 ```
 
+#### Stahlauflager.legende
+
+```python
+def legende(self, b: Verbindungsbefund) -> List[str]
+```
+
 
 ## Konstanten
 
 - `VORGABEN = (Gruppe(T('Lagerplatte', zusammenhang='stahl'), _platte), Gruppe(T('M…`
+- `HILFE = {'bauteile': {'zeilen': [[T('Träger'), T('ein I-Profil, ohne Rippen ü…` – Die Hilfe je Kapitel ihrer Maske.
 
 ## Braucht
 
@@ -215,7 +223,6 @@ def form_schreiben(self, b: Verbindungsbefund, e: Eingaben, p: Protokoll, w: Zwi
 - [[opencivil.projekt.verbindung_fuss]]
 - [[opencivil.verbindungen.arten]]
 - [[opencivil.verbindungen.arten.stahlauflager_bild]]
-- [[opencivil.web.verbindungsdaten]]
 
 ## Formeln aus diesem Modul
 

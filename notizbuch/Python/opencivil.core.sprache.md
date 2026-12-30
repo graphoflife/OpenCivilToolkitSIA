@@ -1,5 +1,5 @@
 ---
-erzeugt: 17d7e50c5ac9
+erzeugt: 306c6264fce4
 art: modul
 tags: [modul]
 ---
@@ -612,7 +612,6 @@ Setzt die Sprache einer Ausgabe, die keine nennt ([[opencivil.core.sprache#vorga
 - [[opencivil.web.setzungsdaten]]
 - [[opencivil.web.stuetzmauerdaten]]
 - [[opencivil.web.systemkatalog]]
-- [[opencivil.web.verbindungsdaten]]
 - [[opencivil.web.werkstoffkurven]]
 - [[opencivil.web.zeichendaten]]
 - [[opencivil.web.zeichengeometrie]]

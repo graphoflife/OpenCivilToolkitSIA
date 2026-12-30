@@ -19,16 +19,16 @@ import { katalog } from './zustand.js';
 /** Das Holz und seine Stifte in der Liste links: «160 × 240, 12 × ⌀12». */
 const kurztext = (s, stifte, groesse) => `${s.b} × ${s.h}, ${stifte.reihen * stifte.spalten} × ${groesse}`;
 
-export const schlitzblechKurztext = ({ schlitzblech: s }) => kurztext(s, s.stabduebel, `⌀${s.stabduebel.groesse}`);
-export const aussenblecheKurztext = ({ aussenbleche: s }) => kurztext(s, s.bolzen, s.bolzen.groesse);
+const schlitzblechKurztext = ({ schlitzblech: s }) => kurztext(s, s.stabduebel, `⌀${s.stabduebel.groesse}`);
+const aussenblecheKurztext = ({ aussenbleche: s }) => kurztext(s, s.bolzen, s.bolzen.groesse);
 
 /** Beide Seiten zusammen: «120 × 200, 2 × 20 × ⌀4». */
 const genagelt = (s) => `${s.b} × ${s.h}, 2 × ${s.naegel.reihen * s.naegel.spalten} × ⌀${s.naegel.groesse}`;
 
-export const lochblechKurztext = ({ lochblech: s }) => genagelt(s);
-export const nagelstossKurztext = ({ nagelstoss: s }) => genagelt(s);
+const lochblechKurztext = ({ lochblech: s }) => genagelt(s);
+const nagelstossKurztext = ({ nagelstoss: s }) => genagelt(s);
 
-export const laschenstossKurztext = ({ laschenstoss: s }) => kurztext(s, s.bolzen, s.bolzen.groesse);
+const laschenstossKurztext = ({ laschenstoss: s }) => kurztext(s, s.bolzen, s.bolzen.groesse);
 
 /** Was die Arten teilen: ihre Gruppen, das Setzen eines Felds und die Kachel des Holzes. */
 function holzende(art, e, aendern) {
@@ -62,7 +62,7 @@ function holzende(art, e, aendern) {
 }
 
 /** Die Kacheln, in der Folge, in der man ein Schlitzblech entwirft. */
-export function schlitzblechKacheln(e, aendern) {
+function schlitzblechKacheln(e, aendern) {
   const { s, amAnschluss, setzen, anschluss, hilfe, stahl, holzkachel } = holzende('schlitzblech', e, aendern);
   const d = s.stabduebel;
   const anDuebeln = (veraenderer) => amAnschluss((x) => veraenderer(x.stabduebel));
@@ -122,7 +122,7 @@ export function bolzenkacheln(b, anBolzen, hilfe, beschreibung = 'bolzenbild', w
 }
 
 /** Die Kacheln eines Holzes zwischen zwei Blechen. */
-export function aussenblecheKacheln(e, aendern) {
+function aussenblecheKacheln(e, aendern) {
   const { s, amAnschluss, anschluss, hilfe, stahl, holzkachel } = holzende('aussenbleche', e, aendern);
   const kacheln = [
     holzkachel(),
@@ -165,7 +165,7 @@ function nagelkacheln(n, anNaegeln, hilfe, { beschreibung, groessen, wahl }) {
 }
 
 /** Die Kacheln eines Holzes zwischen zwei genagelten Lochblechen. */
-export function lochblechKacheln(e, aendern) {
+function lochblechKacheln(e, aendern) {
   const { s, amAnschluss, anschluss, hilfe, stahl, holzkachel } = holzende('lochblech', e, aendern);
   const kacheln = [
     holzkachel(),
@@ -198,17 +198,17 @@ function stosskacheln(art, e, aendern, stifte) {
   return kacheln;
 }
 
-export const laschenstossKacheln = (e, aendern) => stosskacheln('laschenstoss', e, aendern,
+const laschenstossKacheln = (e, aendern) => stosskacheln('laschenstoss', e, aendern,
   (s, amAnschluss, hilfe) => bolzenkacheln(s.bolzen, (veraenderer) => amAnschluss((x) => veraenderer(x.bolzen)), hilfe));
 
-export const nagelstossKacheln = (e, aendern) => stosskacheln('nagelstoss', e, aendern,
+const nagelstossKacheln = (e, aendern) => stosskacheln('nagelstoss', e, aendern,
   (s, amAnschluss, hilfe) => nagelkacheln(s.naegel, (veraenderer) => amAnschluss((x) => veraenderer(x.naegel)), hilfe,
     { beschreibung: 'stossnagel', groessen: 'stossnaegel', wahl: 'stossnagelabstaende' }));
 
-export const gekreuztKurztext = ({ gekreuzt: s }) => kurztext(s, s.bolzen, s.bolzen.groesse);
+const gekreuztKurztext = ({ gekreuzt: s }) => kurztext(s, s.bolzen, s.bolzen.groesse);
 
 /** Die Kacheln zweier Hölzer, die sich kreuzen. */
-export function gekreuztKacheln(e, aendern) {
+function gekreuztKacheln(e, aendern) {
   const { s, amAnschluss, setzen, anschluss, hilfe, holzkachel } = holzende('gekreuzt', e, aendern);
   const zweites = materialwahl('verbindung', e, 'holz_2', {
     text: t('Holz'), titel: t('Das Holz, an dem der Stab endet'), setzen: (w) => aendern((x) => { x.holz_2 = w; }),
@@ -229,3 +229,13 @@ export function gekreuztKacheln(e, aendern) {
   anschluss.vollstaendig();
   return kacheln;
 }
+
+/** Je Art, was in der Liste links steht, und ihre Kacheln. */
+export const ARTEN = {
+  schlitzblech: { kurztext: schlitzblechKurztext, kacheln: schlitzblechKacheln },
+  aussenbleche: { kurztext: aussenblecheKurztext, kacheln: aussenblecheKacheln },
+  lochblech: { kurztext: lochblechKurztext, kacheln: lochblechKacheln },
+  laschenstoss: { kurztext: laschenstossKurztext, kacheln: laschenstossKacheln },
+  nagelstoss: { kurztext: nagelstossKurztext, kacheln: nagelstossKacheln },
+  gekreuzt: { kurztext: gekreuztKurztext, kacheln: gekreuztKacheln },
+};

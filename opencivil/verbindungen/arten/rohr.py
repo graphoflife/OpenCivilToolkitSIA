@@ -28,13 +28,13 @@ from typing import Any, Callable, List, Mapping, Optional, Sequence
 
 from opencivil.core.berechnung import Eingabebezug, Eingaben
 from opencivil.core.einheiten import MM
-from opencivil.core.latex import Mathe
+from opencivil.core.latex import Mathe, zahlformel
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.sprache import T, beschriftung
 from opencivil.core.vorgaben import Feld, Gruppe
 from opencivil.core.wahl import Wahl
 from opencivil.stahlprofile.tabelle import Profil
-from opencivil.verbindungen import nachweise as pruefungen, nachweise_rohr as am_rohr
+from opencivil.verbindungen import hilfe, nachweise as pruefungen, nachweise_rohr as am_rohr
 from opencivil.verbindungen.arten import rohr_bild
 from opencivil.verbindungen.arten.blechform import AUSBREITUNG, Blechform, blechfelder
 from opencivil.verbindungen.arten.fahnenblech import TOLERANZ
@@ -185,10 +185,34 @@ class Form(Blechform):
         return Wirkung((am_ende,), naht, (am_ende, naht))
 
 
+#: Die Hilfe je Kapitel ihrer Maske.
+HILFE = {
+    "rohr": {
+        "zeilen": [
+            [T("Reihe"), T("Rechteckrohre warm- oder kaltgefertigt, oder Rundrohre")],
+            [T("Seite am Blech"), T("nur bei ungleichen Seiten: welche in der Ebene des Blechs liegt. So weit "
+                                    "liegen die Nähte auseinander")],
+        ],
+    },
+    "schlitz": {
+        "zeilen": [
+            ["l_S", T("so lang ist jede der vier Nähte. Kurze Nähte schwächen auch das Rohr: seine Wände neben dem "
+                      "Blech müssen dann allein tragen")],
+            ["s_R", T("der Schlitz, 1 bis 2 mm breiter als das Blech. Um ihn ist das Rohr am Ende der Nähte "
+                      "schwächer")],
+            ["a_R", T("die Nähte zwischen Rohr und Blech, zwei auf jeder Seite")],
+        ],
+    },
+    "blech": hilfe.KNOTENBLECH,
+    "kombinationen": hilfe.KNOTENBLECH_KRAFT,
+}
+
+
 class Rohranschluss(Verbindung):
     """Ein geschlitztes Rohr an einem Knotenblech -- ``stoffe`` je Rolle: ``stab``, ``blech``, ``tragend``."""
 
     WAS = T("Rohr an Knotenblech")
+    HILFE = HILFE
     VORGABEN = VORGABEN
     FORM = Form
     AM_KNOTEN = True
@@ -235,3 +259,7 @@ class Rohranschluss(Verbindung):
                     "höchstens bis zum näheren Rand; c ist der Abstand bis dorthin."))
         p.annahme(T("An der Naht teilt sich N nach dem Winkel α: N · sin α quer zu ihr, N · cos α längs. Liegt ihre "
                     "Mitte neben der Systemlinie, kommt das Moment N · sin α · e_N dazu."))
+
+    def legende(self, b: Verbindungsbefund) -> List[str]:
+        return [T("Die strichpunktierte Linie ist die Systemlinie. Am Anfang des Rohrs trägt das Knotenblech auf der "
+                  "Breite {b}.", b=zahlformel("b_{eff}", b.form.b_eff, MM, 0))]

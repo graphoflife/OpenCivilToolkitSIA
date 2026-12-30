@@ -50,7 +50,7 @@ from opencivil.core.vorgaben import Feld, Gruppe
 from opencivil.core.wahl import Wahl
 from opencivil.stahlprofile.tabelle import Profil
 from opencivil.stahlprofile.winkel import Winkelprofil
-from opencivil.verbindungen import nachweise as pruefungen
+from opencivil.verbindungen import hilfe, nachweise as pruefungen
 from opencivil.verbindungen.arten import traegerende, winkelanschluss_bild
 from opencivil.verbindungen.arten.auflage import HALBE_MUTTER, Auflage, gebraucht
 from opencivil.verbindungen.arten.fahnenblech import Abstandswahl, Blechlage
@@ -62,6 +62,7 @@ from opencivil.verbindungen.bauteil import (
     Kraftspalte, Verbindung, Verbindungsbefund, Verbindungskombination,
 )
 from opencivil.verbindungen.gruppe import Schnittkraefte, Schraubenbild
+from opencivil.verbindungen.legende import am_meisten
 from opencivil.verbindungen.mittel.schraube import (
     TABELLE_17, Festigkeitsklasse, Scherfuge, Schraube, Schraubengroesse, klemmhinweis,
 )
@@ -349,10 +350,63 @@ class Form:
 # ===========================================================================
 
 
+#: Die Hilfe je Kapitel ihrer Maske.
+HILFE = {
+    "bauteile": {
+        "zeilen": [
+            [T("Träger"), T("was angeschlossen wird, ein I-Profil")],
+            [T("Tragendes Bauteil"), T("die Stütze oder der Hauptträger, ein I-Profil mit eigenem "
+                                       "Stahl")],
+        ],
+    },
+    "winkel": {
+        "zeilen": [
+            [T("Zwei Winkel"), T("üblich: die Schrauben im Trägersteg scheren zweimal ab, und "
+                                 "nichts zieht den Träger zur Seite")],
+            ["w_1", T("von der Fläche des tragenden Bauteils zu den Schrauben im Trägersteg. V "
+                      "mal w_1 ist ihr Moment")],
+            ["w_2", T("vom Trägersteg zu den Schrauben am tragenden Bauteil, in jedem Winkel "
+                      "gleich")],
+            ["g", T("zwischen dem Ende des Trägers und dem tragenden Bauteil; er nimmt "
+                    "Toleranzen auf und lässt den Träger sich verdrehen")],
+        ],
+    },
+    "schrauben": {
+        "zeilen": [
+            [T("Üblich"), T("M16 bis M24 in 8.8, das Gewinde in der Scherfuge, in beiden "
+                            "Schenkeln gleich viele")],
+            [T("Gewinde"), T("die Schraube schert durch ihr Gewinde: der kleinere Querschnitt "
+                             "zählt")],
+            [T("Schaft"), T("die Fuge liegt im glatten Schaft; das muss auf der Baustelle "
+                            "stimmen")],
+        ],
+    },
+    "abstaende": {
+        "zeilen": [
+            [T("Eigene Abstände"), T("dürfen kleiner sein als die üblichen, aber nicht kleiner als "
+                                     "die Mindestabstände: ein zu kleiner steht im Bild rot")],
+            ["p_1", T("von Schraube zu Schraube, übereinander")],
+            ["e_1", T("von der Schraube zum oberen und unteren Rand des Winkels")],
+        ],
+    },
+    "ausklinkung": hilfe.AUSKLINKUNG,
+    "kombinationen": {
+        "zeilen": [
+            [T("Was"), T("je Kombination die Bemessungswerte am Ende des Trägers")],
+            ["V", T("die Querkraft; ihr Vorzeichen spielt keine Rolle")],
+            ["N", T("die Normalkraft, Zug ist positiv. Zug biegt die Winkel auf, Druck kann sie "
+                    "ausknicken; für beides gibt die Norm keine Formel, und der Nachweis bleibt "
+                    "offen")],
+        ],
+    },
+}
+
+
 class Winkelanschluss(Verbindung):
     """Ein Träger an Winkeln -- ``stoffe`` je Rolle: ``traeger``, ``blech`` (die Winkel), ``tragend``."""
 
     WAS = T("Winkelanschluss")
+    HILFE = HILFE
     VORGABEN = (*VORGABEN_SCHRAUBEN, *VORGABEN_WINKEL, *traegerende.VORGABEN)
     FORM = Form
     AM_KNOTEN = True
@@ -451,3 +505,13 @@ class Winkelanschluss(Verbindung):
             p.text(T("Die Winkel sitzen {versatz:.0f} mm neben der Achse des Trägers: eine "
                      "Normalkraft bringt dazu das Moment N · {versatz:.0f} mm in die Schrauben am "
                      "Trägersteg.", versatz=abs(f.versatz) * 1e3))
+
+    def legende(self, b: Verbindungsbefund) -> List[str]:
+        werte = am_meisten(self, b, lambda w: w.schrauben[0])
+        am_tragenden = am_meisten(self, b, lambda w: w.schrauben[1])
+        if not werte:
+            return []
+        return [T("Am Trägersteg bekommt eine Schraube am meisten in «{name}»: {F}, mit {M} in "
+                  "allen zusammen.", **werte),
+                T("Am tragenden Bauteil bekommt eine am meisten in «{name}»: {F}, mit {M} in "
+                  "den Schrauben eines Winkels.", **am_tragenden)]

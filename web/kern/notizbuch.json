@@ -14424,6 +14424,8 @@
         "TextInFormel",
         "Formeltext",
         "formeltext",
+        "masszahl",
+        "zahlformel",
         "ohne_namen_im_index",
         "platzhalter_namen",
         "_ersetzen",
@@ -21733,6 +21735,7 @@
         "KnotenblechEintrag.ist_winkel",
         "KnotenblechEintrag.wahlen",
         "KnotenblechEintrag.regeln_der_art",
+        "masse",
         "VerbindungEintrag",
         "VerbindungEintrag.bezuege",
         "VerbindungEintrag.artteil",
@@ -24056,8 +24059,7 @@
       "stichworte": [
         "Paarung",
         "Paarung.arten",
-        "Verbindungsart",
-        "Verbindungsart.paarung"
+        "Verbindungsart"
       ]
     },
     {
@@ -24080,7 +24082,8 @@
         "Ankerplatte",
         "Ankerplatte.bezuege",
         "Ankerplatte.fuellen",
-        "Ankerplatte.form_schreiben"
+        "Ankerplatte.form_schreiben",
+        "Ankerplatte.legende"
       ]
     },
     {
@@ -24143,7 +24146,8 @@
         "Balkenschuh",
         "Balkenschuh.kraefte",
         "Balkenschuh.fuellen",
-        "Balkenschuh.form_schreiben"
+        "Balkenschuh.form_schreiben",
+        "Balkenschuh.legende"
       ]
     },
     {
@@ -24163,7 +24167,8 @@
         "Form.raumbild",
         "Betonauflager",
         "Betonauflager.fuellen",
-        "Betonauflager.form_schreiben"
+        "Betonauflager.form_schreiben",
+        "Betonauflager.legende"
       ]
     },
     {
@@ -24265,7 +24270,8 @@
         "Fugenverbindung.lage_schreiben",
         "Druckverbindung",
         "Druckverbindung.hinweise",
-        "Druckverbindung.form_schreiben"
+        "Druckverbindung.form_schreiben",
+        "Druckverbindung.legende"
       ]
     },
     {
@@ -24307,7 +24313,8 @@
         "Eingespannt",
         "Eingespannt.bausteine",
         "Eingespannt.lage",
-        "Eingespannt._flaeche_schreiben"
+        "Eingespannt._flaeche_schreiben",
+        "Eingespannt.legende"
       ]
     },
     {
@@ -24357,6 +24364,7 @@
         "Fahnenblech.am_knoten",
         "Fahnenblech.nachweise",
         "Fahnenblech.form_schreiben",
+        "Fahnenblech.legende",
         "hinweise"
       ]
     },
@@ -24423,7 +24431,8 @@
         "FreierKnoten.bezuege",
         "FreierKnoten.fuellen",
         "FreierKnoten.nachweise",
-        "FreierKnoten.form_schreiben"
+        "FreierKnoten.form_schreiben",
+        "FreierKnoten.legende"
       ]
     },
     {
@@ -24460,7 +24469,8 @@
         "Betonverbindung",
         "Betonverbindung.bezuege",
         "Betonverbindung.fuellen",
-        "Betonverbindung.form_schreiben"
+        "Betonverbindung.form_schreiben",
+        "Betonverbindung.legende"
       ]
     },
     {
@@ -24500,7 +24510,8 @@
         "Gekreuzt.lagen_schreiben",
         "Gekreuzt.hebelarm_schreiben",
         "Gekreuzt.annahme",
-        "Gekreuzt.schraeg_schreiben"
+        "Gekreuzt.schraeg_schreiben",
+        "Gekreuzt.legende"
       ]
     },
     {
@@ -24551,7 +24562,8 @@
         "Blechende.bausteine",
         "Blechende.wirkung",
         "HolzAnBlech",
-        "HolzAnBlech.fuellen"
+        "HolzAnBlech.fuellen",
+        "HolzAnBlech.legende"
       ]
     },
     {
@@ -24689,7 +24701,8 @@
         "Holzstuetze.pressung",
         "Holzstuetze.fuellen",
         "Holzstuetze.fuss",
-        "Holzstuetze.form_schreiben"
+        "Holzstuetze.form_schreiben",
+        "Holzstuetze.legende"
       ]
     },
     {
@@ -24728,7 +24741,8 @@
         "Knotenblech.bezuege",
         "Knotenblech.fuellen",
         "Knotenblech.am_knoten",
-        "Knotenblech.form_schreiben"
+        "Knotenblech.form_schreiben",
+        "Knotenblech.legende"
       ]
     },
     {
@@ -24756,7 +24770,8 @@
         "Form.raumbild",
         "Koecherfuss",
         "Koecherfuss.fuellen",
-        "Koecherfuss.form_schreiben"
+        "Koecherfuss.form_schreiben",
+        "Koecherfuss.legende"
       ]
     },
     {
@@ -24789,7 +24804,8 @@
         "Form.raumbild",
         "Konsole",
         "Konsole.fuellen",
-        "Konsole.form_schreiben"
+        "Konsole.form_schreiben",
+        "Konsole.legende"
       ]
     },
     {
@@ -24832,7 +24848,8 @@
         "Form.raumbild",
         "Laschenstoss",
         "Laschenstoss.lagen_schreiben",
-        "Laschenstoss.annahme"
+        "Laschenstoss.annahme",
+        "Laschenstoss.legende"
       ]
     },
     {
@@ -24852,7 +24869,8 @@
         "Form.raumbild",
         "Genagelt",
         "Genagelt.lagen_schreiben",
-        "Genagelt.annahme"
+        "Genagelt.annahme",
+        "Genagelt.legende"
       ]
     },
     {
@@ -24884,7 +24902,8 @@
         "Form.raumbild",
         "Nagelstoss",
         "Nagelstoss.lagen_schreiben",
-        "Nagelstoss.annahme"
+        "Nagelstoss.annahme",
+        "Nagelstoss.legende"
       ]
     },
     {
@@ -24939,6 +24958,7 @@
         "Traegerstoss.fuellen",
         "Traegerstoss.form_schreiben",
         "Traegerstoss.zum_druck",
+        "Traegerstoss.legende",
         "hinweise"
       ]
     },
@@ -24988,6 +25008,7 @@
         "Rahmenknoten.form_schreiben",
         "Rahmenknoten._stelle_schreiben",
         "Rahmenknoten._druck_schreiben",
+        "Rahmenknoten.legende",
         "_aufgerundet",
         "_flaeche"
       ]
@@ -25030,7 +25051,8 @@
         "Rohranschluss.bezuege",
         "Rohranschluss.fuellen",
         "Rohranschluss.am_knoten",
-        "Rohranschluss.form_schreiben"
+        "Rohranschluss.form_schreiben",
+        "Rohranschluss.legende"
       ]
     },
     {
@@ -25096,7 +25118,8 @@
         "Form.raumbild",
         "SchwelleAufBeton",
         "SchwelleAufBeton.fuss",
-        "SchwelleAufBeton.form_schreiben"
+        "SchwelleAufBeton.form_schreiben",
+        "SchwelleAufBeton.legende"
       ]
     },
     {
@@ -25120,7 +25143,8 @@
         "Stahlauflager.pressung",
         "Stahlauflager._ueberstaende",
         "Stahlauflager.fuellen",
-        "Stahlauflager.form_schreiben"
+        "Stahlauflager.form_schreiben",
+        "Stahlauflager.legende"
       ]
     },
     {
@@ -25167,7 +25191,8 @@
         "Stahlknoten.fuellen",
         "Stahlknoten._am_steg",
         "Stahlknoten.nachweise",
-        "Stahlknoten.form_schreiben"
+        "Stahlknoten.form_schreiben",
+        "Stahlknoten.legende"
       ]
     },
     {
@@ -25214,6 +25239,7 @@
         "Stirnplatte.am_knoten",
         "Stirnplatte.nachweise",
         "Stirnplatte.form_schreiben",
+        "Stirnplatte.legende",
         "hinweise"
       ]
     },
@@ -25258,7 +25284,8 @@
         "Stuetzenfuss._hinweise",
         "Stuetzenfuss.form_schreiben",
         "Stuetzenfuss.lage",
-        "Stuetzenfuss._flansch_schreiben"
+        "Stuetzenfuss._flansch_schreiben",
+        "Stuetzenfuss.legende"
       ]
     },
     {
@@ -25292,7 +25319,8 @@
         "Form.nicht_geprueft",
         "Stuetzenstoss",
         "Stuetzenstoss.nachweise",
-        "Stuetzenstoss.zum_druck"
+        "Stuetzenstoss.zum_druck",
+        "Stuetzenstoss.legende"
       ]
     },
     {
@@ -25337,7 +25365,8 @@
         "Form.raumbild",
         "Strebenversatz",
         "Strebenversatz.kraft",
-        "Strebenversatz.lage_schreiben"
+        "Strebenversatz.lage_schreiben",
+        "Strebenversatz.legende"
       ]
     },
     {
@@ -25369,7 +25398,8 @@
         "Vollgewindeanschluss.beiwerte_anmelden",
         "Vollgewindeanschluss.nachweise",
         "Vollgewindeanschluss.fuellen",
-        "Vollgewindeanschluss.form_schreiben"
+        "Vollgewindeanschluss.form_schreiben",
+        "Vollgewindeanschluss.legende"
       ]
     },
     {
@@ -25407,7 +25437,8 @@
         "Winkelanschluss.fuellen",
         "Winkelanschluss.am_knoten",
         "Winkelanschluss.nachweise",
-        "Winkelanschluss.form_schreiben"
+        "Winkelanschluss.form_schreiben",
+        "Winkelanschluss.legende"
       ]
     },
     {
@@ -25440,7 +25471,8 @@
         "Winkelverbinder",
         "Winkelverbinder.kraefte",
         "Winkelverbinder.fuellen",
-        "Winkelverbinder.form_schreiben"
+        "Winkelverbinder.form_schreiben",
+        "Winkelverbinder.legende"
       ]
     },
     {
@@ -25516,6 +25548,7 @@
         "Verbindung.fuellen",
         "Verbindung._schreiben",
         "Verbindung.form_schreiben",
+        "Verbindung.legende",
         "Verbindung.am_knoten",
         "Verbindung.nachweise"
       ]
@@ -25780,7 +25813,7 @@
       "name": "opencivil.verbindungen.hilfe",
       "pfad": "Python/opencivil.verbindungen.hilfe.md",
       "art": "modul",
-      "kurz": "die Hilfe je Kapitel der Maske einer Verbindung.",
+      "kurz": "was die Hilfe mehrerer Arten einer Verbindung teilt.",
       "stichworte": []
     },
     {
@@ -25843,6 +25876,16 @@
         "gleichgewicht",
         "ausmitte",
         "tiefenbeiwert"
+      ]
+    },
+    {
+      "name": "opencivil.verbindungen.legende",
+      "pfad": "Python/opencivil.verbindungen.legende.md",
+      "art": "modul",
+      "kurz": "was die Sätze unter dem Bild einer Verbindung teilen.",
+      "stichworte": [
+        "massgebende",
+        "am_meisten"
       ]
     },
     {
@@ -27138,8 +27181,6 @@
         "groessen_als_dict",
         "zelle_dict",
         "zeile",
-        "masszahl",
-        "zahlformel",
         "urteil",
         "urteilsbild"
       ]
@@ -27698,7 +27739,6 @@
         "situation",
         "_von_aussen",
         "_legende",
-        "_am_meisten",
         "katalog"
       ]
     },

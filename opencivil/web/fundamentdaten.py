@@ -25,7 +25,7 @@ from __future__ import annotations
 from typing import Any, Dict, List, Optional, Tuple
 
 from opencivil.core.einheiten import KN, KN_PRO_M, KN_PRO_M2, MM
-from opencivil.core.latex import Mathe
+from opencivil.core.latex import Mathe, masszahl, zahlformel
 from opencivil.core.rechenwerk import Loesung
 from opencivil.core.sprache import T, verbunden
 from opencivil.core.wahl import stellungen
@@ -40,7 +40,7 @@ from opencivil.projekt import Aufbau
 from opencivil.projekt.aufbau.fundament import baugrund_lesen
 from opencivil.projekt.meldung import ort_von
 from opencivil.querschnitt.platte import Richtung
-from opencivil.web.anzeige import masszahl, zahlformel, zeile
+from opencivil.web.anzeige import zeile
 
 
 def situation(aufbau: Aufbau, kennung: str, loesung: Loesung) -> Dict[str, Any]:

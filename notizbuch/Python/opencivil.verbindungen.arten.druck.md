@@ -1,5 +1,5 @@
 ---
-erzeugt: f1186bac0cce
+erzeugt: 1282b4609f00
 art: modul
 tags: [modul]
 ---
@@ -195,6 +195,12 @@ def hinweise(self, f: Druckform, e: Eingaben) -> List[str]
 def form_schreiben(self, b: Verbindungsbefund, e: Eingaben, p: Protokoll, w: Zwischenwerte) -> None
 ```
 
+#### Druckverbindung.legende
+
+```python
+def legende(self, b: Verbindungsbefund) -> List[str]
+```
+
 
 ## Konstanten
 
@@ -204,6 +210,7 @@ def form_schreiben(self, b: Verbindungsbefund, e: Eingaben, p: Protokoll, w: Zwi
 
 - [[opencivil.core.berechnung]]
 - [[opencivil.core.einheiten]]
+- [[opencivil.core.latex]]
 - [[opencivil.core.protokoll]]
 - [[opencivil.core.sprache]]
 - [[opencivil.core.vorgaben]]

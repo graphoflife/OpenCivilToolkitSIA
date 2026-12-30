@@ -1,5 +1,5 @@
 ---
-erzeugt: 2053434ead49
+erzeugt: aa4a3cce5beb
 art: modul
 tags: [modul]
 ---
@@ -18,7 +18,7 @@ Groesse einer Linie traegt dazu Zeichen und Stellen
 
 Dazu die Zellen einer Zeile – Text oder Formel, wie in den Tabellen der
 Herleitung ([[opencivil.web.anzeige#zelle_dict|zelle_dict]]). Aus ihnen bestehen die Legenden der
-Situationsbilder ([[opencivil.web.anzeige#zeile|zeile]], [[opencivil.web.anzeige#zahlformel|zahlformel]]): die Zahlen, ihr
+Situationsbilder ([[opencivil.web.anzeige#zeile|zeile]], [[opencivil.core.latex#zahlformel|zahlformel]]): die Zahlen, ihr
 Vergleich und das Urteil kommen aus dem Kern, die Oberflaeche setzt sie nur.
 Ein Urteil fuer die Farbe eines Bilds gibt [[opencivil.web.anzeige#urteilsbild|urteilsbild]].
 
@@ -115,22 +115,6 @@ mit Formeln unter seinen Werten, ``zeile(T("… im Abstand {a}.",
 a=Mathe(…)))``, bleibt eine Vorlage und zerfällt erst am Ausgang
 ([[opencivil.core.sprache.text#Gemischt|Gemischt]]): übersetzt steht jede Formel,
 wo die Übersetzung sie hat.
-
-### masszahl
-
-```python
-def masszahl(si_wert: float, einheit: Einheit, stellen: int) -> str
-```
-
-`Zahl Einheit` in LaTeX, gerundet wie in der Herleitung.
-
-### zahlformel
-
-```python
-def zahlformel(zeichen: str, si_wert: float, einheit: Einheit, stellen: int) -> Mathe
-```
-
-`Zeichen = Zahl Einheit` als Formel – eine Zahl in einer Zeile.
 
 ### urteil
 

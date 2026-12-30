@@ -25,12 +25,14 @@ class Wahl(StrEnum):
     """
     Eine Wahl: das Mitglied ist sein Text. Dahinter dürfen das Wort auf dem
     Knopf und die Erklärung stehen, ``MIT = "mit", T("mit"), T("Dazu …")``;
-    ``None`` als Wort heisst: der Text selbst. Bis 2026-12-20 stand beides
+    ``None`` als Wort heisst: der Text selbst. Was dahinter noch steht, nimmt
+    das ``__init__`` der Wahl, etwa die Klasse und die Paarung einer Art
+    (:class:`~opencivil.verbindungen.arten.Verbindungsart`). Bis 2026-12-20 stand beides
     je Wahl in einer eigenen Tabelle, ``{Wahl.MIT: …}[self]``.
     """
 
     def __new__(cls, wert: str, beschriftung: Optional[str] = None,
-                erklaerung: str = "") -> "Wahl":
+                erklaerung: str = "", *mehr: Any) -> "Wahl":
         wert = str(wert)
         mitglied = str.__new__(cls, wert)
         mitglied._value_ = wert

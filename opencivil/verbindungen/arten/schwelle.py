@@ -20,6 +20,7 @@ from opencivil.core.latex import Mathe
 from opencivil.core.protokoll import Protokoll
 from opencivil.core.sprache import T
 from opencivil.core.vorgaben import Feld, Gruppe
+from opencivil.verbindungen import hilfe
 from opencivil.verbindungen.arten import druck_bild
 from opencivil.verbindungen.arten.druck import (
     Druckform, Druckverbindung, Wahlen, Zahl, feld_mm,
@@ -94,10 +95,37 @@ class Form(Druckform):
         return druck_bild.schwelle_im_raum(self)
 
 
+#: Die Hilfe je Kapitel ihrer Maske.
+HILFE = {
+    "stuetze": {
+        "zeilen": [
+            [T("Stirn"), T("die Stütze drückt mit ihrer Stirn längs der Faser: dort trägt sie viel "
+                           "mehr als die Schwelle quer dazu")],
+            [T("Breite"), T("ist eines der Hölzer schmaler, drückt es nur dort, wo beide liegen")],
+        ],
+    },
+    "schwelle": {
+        "zeilen": [
+            [T("Vorholz"), T("geht das Holz auf beiden Seiten mindestens 100 mm weiter, helfen die Fasern "
+                             "daneben mit, und es trägt mehr")],
+            *hilfe.QUERDRUCK,
+        ],
+    },
+    "kombinationen": {
+        "zeilen": [
+            [T("Was"), T("je Kombination der Bemessungswert in der Achse der Stütze")],
+            ["N", T("die Normalkraft, Druck ist negativ. Zug hebt die Stütze ab: das prüft die App "
+                    "nicht und sagt es")],
+        ],
+    },
+}
+
+
 class Schwelle(Druckverbindung):
     """Eine Stütze (``holz``) auf einer Schwelle (``holz_2``)."""
 
     WAS = T("Stütze auf Schwelle")
+    HILFE = HILFE
     VORGABEN = VORGABEN
     FORM = Form
     NACHWEISE = (Querdruck,)
