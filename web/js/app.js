@@ -358,7 +358,7 @@ function tafelwahlEinrichten() {
 
 /** Was beim Neuzeichnen rollt: die drei Tafeln und das Fenster über den Eingaben. */
 function tafeln() {
-  return [knoten.baum, knoten.editor, knoten.fenster, knoten.bericht];
+  return [knoten.tafelBaum, knoten.editor, knoten.fenster, knoten.bericht];
 }
 
 /**
@@ -620,6 +620,7 @@ async function starten() {
   Object.assign(knoten, {
     apps: document.getElementById('apps'),
     baum: document.getElementById('baum'),
+    tafelBaum: document.getElementById('tafel-baum'),
     editor: document.getElementById('editor'),
     editorTitel: document.getElementById('editor-titel'),
     editorHinweis: document.getElementById('editor-hinweis'),

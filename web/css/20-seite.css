@@ -164,7 +164,7 @@
 /* Der Abstand zwischen zwei Tafeln entsteht nicht am Griff, sondern in den
    Tafeln selbst: jede gibt auf der Seite nach, an der eine andere steht. So
    bleibt der Griff schmal und greifbar, und der Inhalt hat trotzdem Luft. */
-.tafel-links  .tafel-inhalt { padding-right: 20px; }
+.tafel-links  .tafel-inhalt { padding-right: 8px; }
 .tafel-mitte  .tafel-inhalt { padding-left: 20px; padding-right: 20px; }
 .tafel-rechts .tafel-inhalt { padding-left: 20px; transition: background-color .15s; }
 /* Die Antwort passt nicht mehr zur Eingabe: es wird gerechnet, oder es
@@ -173,6 +173,19 @@
 .tafel-rechts.ist-ueberholt .tafel-inhalt {
   background-color: var(--schlecht-hell); transition: background-color .2s .3s;
 }
+
+/* Die linke Tafel rollt als Ganzes, samt den Kacheln der Apps (Benutzer, auf
+   dem Telefon 2026-11-27, überall 2026-12-30). Rollte nur die Liste darunter,
+   blieb ihr neben den vielen Kacheln fast kein Platz. Nur der Kopf mit dem
+   Namen des Projekts bleibt stehen, auf einer Linie mit den anderen Köpfen.
+   Der Platz des Rollbalkens ist immer frei: sonst sprängen die Kacheln von
+   vier auf drei je Reihe, sobald er kommt. Er hält zugleich Abstand zum
+   Griff, darum sind die Ränder rechts hier nur 8 px. */
+.tafel-links {
+  overflow: hidden auto; overscroll-behavior: contain; scrollbar-gutter: stable;
+}
+.tafel-links > .tafel-inhalt { flex: none; overflow: visible; }
+.tafel-links > .tafel-kopf { position: sticky; top: 0; z-index: 1; }
 
 .griff { background: var(--rand); cursor: col-resize; }
 .griff:hover, .griff.ist-aktiv { background: var(--blau); }
@@ -223,12 +236,8 @@
   .tafel-mitte  .tafel-inhalt,
   .tafel-rechts .tafel-inhalt { padding-left: 12px; padding-right: 12px; }
 
-  /* Die ganze linke Tafel rollt, samt den Kacheln der Apps (Benutzer,
-     2026-11-27). Rollte nur die Liste darunter, blieb ihr neben Kopf und
-     Kacheln wenig Platz, auf einem kleinen Telefon keiner -- die Einträge
-     waren nicht zu erreichen. */
-  .tafel-links { overflow: hidden auto; overscroll-behavior: contain; }
-  .tafel-links > .tafel-inhalt { flex: none; overflow: visible; }
+  /* Auf dem Telefon rollt auch der Kopf mit: dort zählt jede Zeile. */
+  .tafel-links > .tafel-kopf { position: static; }
 
   /* Unten die Wahl der Tafeln; ihre Höhe geht der des Rasters ab. */
   :root { --wahlhoehe: 46px; }
@@ -247,7 +256,7 @@
 
 /* Die Projekte: ein Reiter je Projekt, das gezeigte blau wie der Reiter der
    Berechnung, daneben «+». Wer viele hat, bekommt eine zweite Zeile. */
-.projekt-wahl { flex: none; padding: 7px 20px 7px 12px; border-bottom: 1px solid var(--rand); }
+.projekt-wahl { flex: none; padding: 7px 8px 7px 12px; border-bottom: 1px solid var(--rand); }
 .projektreihe { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
 .projekt-reiter {
   display: inline-flex; align-items: center; min-width: 0; max-width: 100%;
@@ -279,13 +288,13 @@
    gerade Platz. Ein langer Name
    bricht an seinen weichen Trennstrichen um (arten.js, apps.js), die Zahl der
    Einträge steht klein in der Ecke statt in einer eigenen Zeile. Sie rollen
-   nicht mit -- nur die Liste darunter, ausser auf dem Telefon (unter «Raster»).
+   mit der Liste darunter (unter «Raster»).
    Die gewählte trägt den Rand der Auswahl. Die Kapitel in einer App
    behalten ihre Grösse: sie zeigen einen Wert. Die Regeln stehen unter
    `.app-wahl`, damit sie die der Kapitel (30-eingaben.css, später geladen)
    überstimmen. */
 .app-wahl {
-  flex: none; padding: 10px 20px 2px 12px;
+  flex: none; padding: 10px 8px 2px 12px;
   border-bottom: 1px solid var(--rand);
   container-type: inline-size;
 }

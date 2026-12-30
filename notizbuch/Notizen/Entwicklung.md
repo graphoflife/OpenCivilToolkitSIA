@@ -7,6 +7,17 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-30 · Die linke Tafel rollt als Ganzes
+
+Vorher rollte nur die Liste unter den Kacheln der Apps. Mit den vielen Apps blieben ihr bei
+einem 800 px hohen Fenster 98 px, und das Rad über den Kacheln bewegte nichts: die Einträge
+waren kaum zu erreichen (Benutzer, 2026-12-30). Jetzt rollen Projekte, Kacheln und Liste
+zusammen, wie auf dem Telefon seit dem 2026-11-27; nur der Kopf mit dem Namen des Projekts
+bleibt stehen. Der Platz des Rollbalkens ist immer frei, sonst sprängen die Kacheln von vier
+auf drei je Reihe, sobald er kommt.
+
+---
+
 ## 2026-12-26 · Fassung 1.6
 
 Vom Benutzer freigegeben am 2026-12-26 («mache neue fassung», nach dem Lesen von «Was ist

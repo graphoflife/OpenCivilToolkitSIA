@@ -46,7 +46,7 @@ const VORRAT = {
   "dateien": [
     "web/css/10-grundlage.css?v=a62d44198c9b",
     "web/css/15-bausteine.css?v=69526fb1001b",
-    "web/css/20-seite.css?v=8a8140bc6cac",
+    "web/css/20-seite.css?v=d63153a7e82a",
     "web/css/30-eingaben.css?v=21ffa631f5f8",
     "web/css/40-bericht.css?v=d3056883ca47",
     "web/css/60-zeichenfenster.css?v=057c8e93dd32",
@@ -59,7 +59,7 @@ const VORRAT = {
     "web/js/an_diagramme.js?v=f429e0e8246e",
     "web/js/analytisch.js?v=6baaba5c5d46",
     "web/js/api.js?v=f083d972c3b9",
-    "web/js/app.js?v=bfdf03223490",
+    "web/js/app.js?v=120749d960bb",
     "web/js/apps.js?v=0574e49f4091",
     "web/js/arten.js?v=67e5485d2de2",
     "web/js/balkensystem.js?v=ada31db1e8ac",
