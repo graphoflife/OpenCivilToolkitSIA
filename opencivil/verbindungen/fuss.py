@@ -152,6 +152,10 @@ class Fuss:
     naht: Naht
     knagge: Optional[Knagge] = None
 
+    def traegt(self, A: float) -> float:
+        """Was die Fläche ``A`` der Platte auf den Mörtel bringt."""
+        return A * self.f
+
     @property
     def l_V(self) -> float:
         """Die Länge der Naht an der Stütze, die in der Richtung von V liegt."""

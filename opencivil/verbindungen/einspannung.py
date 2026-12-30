@@ -69,6 +69,10 @@ class Einspannung(Fuss):
         """Was der Streifen unter einem Flansch trägt."""
         return self.aufstand.b_f * self.aufstand.d_f * self.f
 
+    def je_anker(self, T: float) -> float:
+        """Was ein Anker vom Zug seiner Reihe bekommt."""
+        return T / self.anker.n
+
 
 class Einspannwirkung(NamedTuple):
     """

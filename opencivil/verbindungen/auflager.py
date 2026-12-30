@@ -53,6 +53,16 @@ class Auflager:
     druck: Ausweichen
     """Und bis er ausweicht."""
 
+    @property
+    def R_P(self) -> float:
+        """Was die Fläche trägt, die unter der Platte drückt."""
+        return self.l_eff * self.b_eff * self.f
+
+    @property
+    def F_steg(self) -> float:
+        """Was der Steg ohne Rippen einleitet: er fliesst oder weicht aus."""
+        return min(self.F_w, self.druck.F)
+
 
 class Auflagerkraefte(NamedTuple):
     """Was eine Kombination bewirkt, N."""

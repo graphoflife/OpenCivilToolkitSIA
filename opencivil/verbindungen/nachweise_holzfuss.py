@@ -83,7 +83,7 @@ class Betonpressung(Holzfussnachweis):
         if k.P <= NICHTS:
             return OHNE
         kraft = w.kraft("P_Ed", "P_{Ed}", k.P)
-        R = w.kraft("R_B", "R_{B,d}", fuss.f_B * fuss.A_B)
+        R = w.kraft("R_B", "R_{B,d}", fuss.R_B)
         p.formel(R, r"@f \cdot @A", {"f": w.spannung("f_Rd", "f_{Rd}", fuss.f_B, stellen=2),
                                      "A": w.flaeche("A_eff", "A_{eff}", fuss.A_B)},
                  titel=T("Was Mörtel und Beton unter dieser Fläche tragen"), referenz="nach Vorgabe",

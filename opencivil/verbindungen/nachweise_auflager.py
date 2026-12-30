@@ -40,7 +40,7 @@ class Auflagerdruck(Verbindungsnachweis):
             return OHNE
         a: Auflager = b.bausteine
         A = w.kraft("A_Ed", "A_{Ed}", wirkung.A)
-        R = w.kraft("R_P", "R_{P,Rd}", a.l_eff * a.b_eff * a.f)
+        R = w.kraft("R_P", "R_{P,Rd}", a.R_P)
         p.formel(R, r"@l \cdot @b \cdot @f",
                  {"l": w.laenge("l_eff", "l_{eff}", a.l_eff), "b": w.laenge("b_eff", "b_{eff}", a.b_eff),
                   "f": w.spannung("f_Rd", "f_{Rd}", a.f, stellen=2)},

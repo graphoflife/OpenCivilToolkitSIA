@@ -1,5 +1,5 @@
 ---
-erzeugt: 7ed670536a60
+erzeugt: 511fde5e5684
 art: modul
 tags: [modul]
 ---
@@ -162,6 +162,14 @@ Die Bausteine eines Stützenfusses – ohne Knagge hält die Reibung V.
 - `kontakt: bool` – Ob der Druck über Kontakt in die Platte geht, nicht über die Naht.
 - `naht: Naht`
 - `knagge: Optional[Knagge] = None`
+
+#### Fuss.traegt
+
+```python
+def traegt(self, A: float) -> float
+```
+
+Was die Fläche `A` der Platte auf den Mörtel bringt.
 
 #### Fuss.l_V
 

@@ -89,6 +89,11 @@ class Bolzen:
         return self.h - self.k
 
     @property
+    def c_cr(self) -> float:
+        """So weit neben ihm bricht der Beton aus: ein Rand, der weiter weg ist, schadet nicht."""
+        return 1.5 * self.h_ef
+
+    @property
     def A_s(self) -> float:
         return math.pi * self.d ** 2 / 4.0
 
@@ -156,7 +161,7 @@ def kegel(b: Bolzenbild, r: Betonrand, zustand: Betonzustand, f_ck: float, *, re
           e_N: float = 0.0) -> Kegel:
     """Der Kegel einer Reihe oder beider; ``nach_unten`` sagt, dass die obere zieht."""
     h_ef = b.bolzen.h_ef
-    c_cr, s_cr = 1.5 * h_ef, 3.0 * h_ef
+    c_cr, s_cr = b.bolzen.c_cr, 3.0 * h_ef
     c_z, c_d = (r.oben, r.unten) if nach_unten else (r.unten, r.oben)
     if reihen == 2:
         hoehe = min(c_z, c_cr) + min(b.p, s_cr) + min(c_d, c_cr)

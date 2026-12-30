@@ -84,7 +84,7 @@ class Fussdruck(Verbindungsnachweis):
                     "nicht geprüft. Dafür gibt es den eingespannten Stützenfuss."))
             A = self._neben_der_mitte(p, w, A, N, wirkung, streifen)
         f = w.spannung("f_Rd", "f_{Rd}", fuss.f, stellen=2)
-        N_Rd = w.kraft("N_Rd", "N_{Rd}", A.groesse.si * fuss.f)
+        N_Rd = w.kraft("N_Rd", "N_{Rd}", fuss.traegt(A.groesse.si))
         p.formel(N_Rd, r"@A \cdot @f", {"A": A, "f": f},
                  titel=T("Was die wirksame Fläche trägt"), referenz="nach Vorgabe",
                  name="Druckwiderstand einer Fussplatte")

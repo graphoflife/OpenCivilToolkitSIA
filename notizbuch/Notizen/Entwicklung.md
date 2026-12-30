@@ -7,6 +7,17 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-30 · Die Legende einer Verbindung liest den Widerstand, statt ihn zu rechnen
+
+Unter dem Bild eines Stützenfusses, eines Trägers oder eines Holzes auf Beton steht, was die
+Fläche trägt. Diese Zahl rechnete `web/verbindungsdaten.py` selbst, Fläche mal Festigkeit,
+neben dem Nachweis, der dasselbe tut; ebenso die Kraft je Anker und den Ausbruch neben einem
+Kopfbolzen. Hätte sich der Nachweis geändert, hätte das Bild still die alte Zahl gezeigt.
+Jetzt sagt es der Baustein (`R_P`, `F_steg`, `R_B`, `traegt`, `je_anker`, `c_cr`), und beide
+lesen ihn. Keine Zahl ist anders.
+
+---
+
 ## 2026-12-30 · Das Massgebende wählt der Kern an einer Stelle
 
 Eine Durchsicht des ganzen Codes fand, dass die Regel aus Fassung 1.6 – zwei gleich knappe

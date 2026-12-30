@@ -1,5 +1,5 @@
 ---
-erzeugt: 62bc895391df
+erzeugt: 513a276d90f5
 art: modul
 tags: [modul]
 ---
@@ -83,6 +83,15 @@ def h_ef(self) -> float
 ```
 
 Bis unter den Kopf.
+
+#### Bolzen.c_cr
+
+```python
+@property
+def c_cr(self) -> float
+```
+
+So weit neben ihm bricht der Beton aus: ein Rand, der weiter weg ist, schadet nicht.
 
 #### Bolzen.A_s
 

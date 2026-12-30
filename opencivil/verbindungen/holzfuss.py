@@ -59,6 +59,11 @@ class Holzfuss:
 
     Z_R: float = 0.0
 
+    @property
+    def R_B(self) -> float:
+        """Was Mörtel und Beton unter der ganzen Fläche tragen."""
+        return self.f_B * self.A_B
+
 
 class Fusskraefte(NamedTuple):
     """Was eine Kombination bewirkt, N."""

@@ -1,5 +1,5 @@
 ---
-erzeugt: 916be0bd87fc
+erzeugt: 38a83cdc2931
 art: modul
 tags: [modul]
 ---
@@ -56,6 +56,15 @@ Was ein Holz auf Beton trägt.
 - `halt: Halt`
 - `V_R: float = 0.0` – Der Widerstand aller Verbindungsmittel zusammen, nach Datenblatt.
 - `Z_R: float = 0.0`
+
+#### Holzfuss.R_B
+
+```python
+@property
+def R_B(self) -> float
+```
+
+Was Mörtel und Beton unter der ganzen Fläche tragen.
 
 ### Fusskraefte
 

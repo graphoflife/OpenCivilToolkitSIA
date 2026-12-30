@@ -319,7 +319,7 @@ def _am_fuss(verbindung: Any, befund: Verbindungsbefund) -> List[list]:
     return [zeile(T("Hervorgehoben ist die Fläche, die drückt: neben Flansch und Steg reicht sie "
                     "höchstens {c} weit.", c=c)),
             zeile(T("In der Mitte belastet trägt sie {N}.",
-                    N=zahlformel("N_{Rd}", fuss.aufstand.A * fuss.f, KN, 0)))]
+                    N=zahlformel("N_{Rd}", fuss.traegt(fuss.aufstand.A), KN, 0)))]
 
 
 def _an_den_ankern(verbindung: Any, befund: Verbindungsbefund) -> List[list]:
@@ -331,22 +331,22 @@ def _an_den_ankern(verbindung: Any, befund: Verbindungsbefund) -> List[list]:
         T_Ed = befund.wirkungen[k.kennung].T
         zeilen.append(zeile(T("Am meisten Zug bekommen die Anker in «{name}»: {T_Ed} auf einer Seite, "
                               "{F} je Anker.", name=k.name, T_Ed=zahlformel("T_{Ed}", T_Ed, KN, 0),
-                              F=zahlformel("F_{t,Ed}", T_Ed / fuss.anker.n, KN, 0))))
+                              F=zahlformel("F_{t,Ed}", fuss.je_anker(T_Ed), KN, 0))))
     return zeilen
 
 
 def _unter_dem_traeger(verbindung: Any, befund: Verbindungsbefund) -> List[list]:
     a = befund.bausteine
     return [zeile(T("Hervorgehoben ist die Fläche, die drückt: sie trägt {N}. Der Steg darüber leitet {F} ein.",
-                    N=zahlformel("R_{P,Rd}", a.l_eff * a.b_eff * a.f, KN, 0),
-                    F=zahlformel("F_{Rd}", min(a.F_w, a.druck.F), KN, 0)))]
+                    N=zahlformel("R_{P,Rd}", a.R_P, KN, 0),
+                    F=zahlformel("F_{Rd}", a.F_steg, KN, 0)))]
 
 
 def _unter_der_holzstuetze(verbindung: Any, befund: Verbindungsbefund) -> List[list]:
     fuss = befund.bausteine
     zeilen = [zeile(T("Hervorgehoben ist die Fläche, die drückt: neben der Stütze reicht sie höchstens {c} "
                       "weit. Sie trägt {N}.", c=zahlformel("c", si(befund.form.c * 1e3, MM), MM, 0),
-                      N=zahlformel("R_{B,d}", fuss.f_B * fuss.A_B, KN, 0)))]
+                      N=zahlformel("R_{B,d}", fuss.R_B, KN, 0)))]
     if fuss.halt is Halt.PRODUKT:
         zeilen.append(zeile(T("Der Stützenschuh ist nicht gezeichnet: seine Form steht im Datenblatt.")))
     return zeilen
@@ -355,7 +355,7 @@ def _unter_der_holzstuetze(verbindung: Any, befund: Verbindungsbefund) -> List[l
 def _unter_der_schwelle(verbindung: Any, befund: Verbindungsbefund) -> List[list]:
     fuss = befund.bausteine
     zeilen = [zeile(T("Unter der Schwelle tragen Mörtel und Beton {N} im Streifen.",
-                      N=zahlformel("R_{B,d}", fuss.f_B * fuss.A_B, KN, 0)))]
+                      N=zahlformel("R_{B,d}", fuss.R_B, KN, 0)))]
     if fuss.halt is Halt.PRODUKT:
         zeilen.append(zeile(T("Die Anker sind nur angedeutet: ihre Form steht im Datenblatt.")))
     return zeilen
@@ -374,7 +374,7 @@ def _an_der_ankerplatte(verbindung: Any, befund: Verbindungsbefund) -> List[list
     return [zeile(T("Im Schnitt zeigt die Linie, wo die Querkraft angreift. Die Bolzen halten {h} tief, und der "
                     "Beton bricht mit ihnen bis {c} daneben aus.",
                     h=zahlformel("h_{ef}", si(b.bolzen.bolzen.h_ef * 1e3, MM), MM, 0),
-                    c=zahlformel(r"1.5 \cdot h_{ef}", si(b.bolzen.bolzen.h_ef * 1.5e3, MM), MM, 0)))]
+                    c=zahlformel(r"1.5 \cdot h_{ef}", si(b.bolzen.bolzen.c_cr * 1e3, MM), MM, 0)))]
 
 
 def _am_koecher(verbindung: Any, befund: Verbindungsbefund) -> List[list]:

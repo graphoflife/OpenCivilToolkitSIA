@@ -1,5 +1,5 @@
 ---
-erzeugt: c71309bd30fc
+erzeugt: bba1bf5effb2
 art: modul
 tags: [modul]
 ---
@@ -55,6 +55,24 @@ Was unter dem Träger drückt, und was sein Steg darüber trägt.
 - `f: float` – Was Mörtel und Beton dort tragen.
 - `F_w: float` – Was der Steg einleitet, bis er fliesst.
 - `druck: Ausweichen` – Und bis er ausweicht.
+
+#### Auflager.R_P
+
+```python
+@property
+def R_P(self) -> float
+```
+
+Was die Fläche trägt, die unter der Platte drückt.
+
+#### Auflager.F_steg
+
+```python
+@property
+def F_steg(self) -> float
+```
+
+Was der Steg ohne Rippen einleitet: er fliesst oder weicht aus.
 
 ### Auflagerkraefte
 

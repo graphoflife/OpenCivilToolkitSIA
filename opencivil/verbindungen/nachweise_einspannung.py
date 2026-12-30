@@ -148,7 +148,7 @@ class Ankerzug(Verbindungsnachweis):
             return _ohne_zug(wirkung)
         fuss: Einspannung = b.bausteine
         reihe = fuss.anker
-        F = w.kraft("F_t_Ed", "F_{t,Ed}", wirkung.T / reihe.n)
+        F = w.kraft("F_t_Ed", "F_{t,Ed}", fuss.je_anker(wirkung.T))
         p.formel(F, r"\frac{@T}{@n}", {"T": zug_schreiben(p, w, fuss, wirkung), "n": e["n_A"]},
                  titel=T("Zug je Anker"), name="Zug je Anker einer Reihe")
         if reihe.verankerung is Verankerung.PRODUKT:

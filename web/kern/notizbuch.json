@@ -25451,6 +25451,8 @@
       "stichworte": [
         "mit_flansch",
         "Auflager",
+        "Auflager.R_P",
+        "Auflager.F_steg",
         "Auflagerkraefte"
       ]
     },
@@ -25537,6 +25539,7 @@
         "druck_und_zug",
         "Einspannung",
         "Einspannung.C_Rd",
+        "Einspannung.je_anker",
         "Einspannwirkung",
         "Einspannwirkung.M_ges"
       ]
@@ -25734,6 +25737,7 @@
         "Naht.am_flansch",
         "Knagge",
         "Fuss",
+        "Fuss.traegt",
         "Fuss.l_V",
         "Fusswirkung"
       ]
@@ -25787,6 +25791,7 @@
       "stichworte": [
         "Halt",
         "Holzfuss",
+        "Holzfuss.R_B",
         "Fusskraefte",
         "Fusskraefte.Z"
       ]
@@ -25965,6 +25970,7 @@
         "Betonzustand.beiwerte",
         "Bolzen",
         "Bolzen.h_ef",
+        "Bolzen.c_cr",
         "Bolzen.A_s",
         "Bolzen.A_h",
         "Bolzen.gamma_Ms",

@@ -1,5 +1,5 @@
 ---
-erzeugt: fad4c43bf031
+erzeugt: 989aa612d61b
 art: modul
 tags: [modul]
 ---
@@ -65,6 +65,14 @@ def C_Rd(self) -> float
 ```
 
 Was der Streifen unter einem Flansch trägt.
+
+#### Einspannung.je_anker
+
+```python
+def je_anker(self, T: float) -> float
+```
+
+Was ein Anker vom Zug seiner Reihe bekommt.
 
 ### Einspannwirkung
 
