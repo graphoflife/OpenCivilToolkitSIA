@@ -32,7 +32,7 @@ from dataclasses import dataclass
 from typing import Dict, List, Mapping, Sequence, Tuple
 
 from opencivil.core.berechnung import Ausfuehrung, Eingaben, Prozedur
-from opencivil.core.einheiten import fest
+from opencivil.core.einheiten import fest, groesstes
 from opencivil.core.latex import Mathe
 from opencivil.core.protokoll import Protokoll
 from opencivil.core.sprache import T, aufgezaehlt, verbunden
@@ -128,7 +128,7 @@ def aeusserste(kraefte: Sequence[Tuple[str, Endkraefte]]) -> List[Tuple[str, End
     gleichen Werten zählt die erste.
     """
     raenge = (lambda k: k.N, lambda k: -k.N, lambda k: abs(k.V), lambda k: abs(k.M))
-    wahl = {max(kraefte, key=lambda paar: rang(paar[1]))[0] for rang in raenge
+    wahl = {groesstes(kraefte, lambda paar: rang(paar[1]))[0] for rang in raenge
             if any(rang(k) for _, k in kraefte)}
     return [(name, k) for name, k in kraefte if name in wahl] or list(kraefte[:1])
 

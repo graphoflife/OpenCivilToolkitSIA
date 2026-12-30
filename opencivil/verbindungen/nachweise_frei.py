@@ -45,7 +45,7 @@ from dataclasses import replace
 from typing import Any, Callable, List, NamedTuple, Optional, Sequence, Tuple
 
 from opencivil.core.berechnung import Eingaben
-from opencivil.core.einheiten import CM3, N_PRO_MM, Groesse, fest
+from opencivil.core.einheiten import CM3, N_PRO_MM, Groesse, fest, glatt, groesstes
 from opencivil.core.latex import Mathe
 from opencivil.core.nachweis import NICHT_FUEHRBAR, Fallausgang, Vergleich
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
@@ -91,14 +91,14 @@ class Freinachweis(Verbindungsnachweis):
             return OHNE
         stellen, offen = self.stellen(e, b.bausteine, wirkung)
         stellen = [s for s in stellen if s.eta > 1e-6]
-        a = max(stellen, key=lambda s: s.eta, default=None)
+        a = groesstes(stellen, lambda s: s.eta, default=None)
         if offen and (a is None or a.eta <= 1.0):
             return Fallausgang(ausgang=NICHT_FUEHRBAR, begruendung=offen[0])
         if a is None:
             return OHNE
         if len(stellen) > 1:
             p.tabelle(kopf=[T("Ort"), Mathe(r"\eta")],
-                      zeilen=[[s.name, Mathe(fest(s.eta, 2))] for s in sorted(stellen, key=lambda s: -s.eta)],
+                      zeilen=[[s.name, Mathe(fest(s.eta, 2))] for s in sorted(stellen, key=lambda s: -glatt(s.eta))],
                       titel=T("Wie sehr jede Stelle ausgenützt ist"), ausrichtung="lr")
         p.titel(a.name, ebene=4)
         return Fallausgang(ausgang=a.schreiben(p, w), begruendung=T("Massgebend: {ort}.", ort=a.name))
@@ -175,7 +175,7 @@ class Freienaht(Freinachweis):
                 offen.append(T("«{name}»: die Naht liegt auf einer einzigen Linie und trägt um sie kein Moment. Eine "
                                "zweite Kante schweissen.", name=name))
             else:
-                ort, q = max(verteilt, key=lambda x: betrag(x[1]))
+                ort, q = groesstes(verteilt, lambda x: betrag(x[1]))
                 f_y = kehlnaht.schwaechster(e, staehle)
                 g = e.g(f"gamma_M2_{staehle[0]}").si
                 R = min(kehlnaht.wurzel(f.a, e.g("f_uE").si, g), kehlnaht.schenkel(f.a, f_y.groesse.si, g))
@@ -227,7 +227,7 @@ class Freieschraube(Freinachweis):
             gamma = e.g(f"gamma_M2_{k.teile[f.teile[0]].stoff}").si
             R_v, R_t = self._widerstaende(f, gamma)
             quer = [betrag(minus(q, mal(punkt(q, f.achse), f.achse))) for _, q in verteilt]
-            i = max(range(len(quer)), key=lambda i: math.hypot(quer[i] / R_v, zug[i] / R_t))
+            i = groesstes(range(len(quer)), lambda i: math.hypot(quer[i] / R_v, zug[i] / R_t))
             heraus.append(Stelle(name, math.hypot(quer[i] / R_v, zug[i] / R_t),
                                  self._schreiben(e, f, kraft, M, verteilt[i], quer[i], zug[i],
                                                  k.teile[f.teile[0]].stoff)))
@@ -631,7 +631,7 @@ class Freiesknicken(Freinachweis):
                          and ((a.von >= a.halt - GLEICH) if hinten else (a.bis <= a.halt + GLEICH))]
                 wirkt = [g for a in seite for g in a.wirkt or ()]
                 A, W = blech.b * blech.t, blech.t * blech.b ** 2 / 6.0
-                g = max(wirkt, key=lambda g: abs(g.M_y) / W - g.N / A)
+                g = groesstes(wirkt, lambda g: abs(g.M_y) / W - g.N / A)
                 M_z = max(abs(g.M_z) for g in wirkt)
                 von, bis = sorted((aussen.halt, aussen.halt + (weit if hinten else -weit)))
                 name = T("{teil}, zwischen {von:.0f} und {bis:.0f} mm über dem unteren Rand", teil=teil.name,

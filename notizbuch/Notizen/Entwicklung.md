@@ -7,6 +7,21 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-30 · Das Massgebende wählt der Kern an einer Stelle
+
+Eine Durchsicht des ganzen Codes fand, dass die Regel aus Fassung 1.6 – zwei gleich knappe
+Nachweise unterscheidet nicht die letzte Stelle des Rechners – nur an fünf Stellen galt. An
+rund siebzig anderen wählten `min` und `max` mit der rohen Zahl: der knappste Nachweis im
+Mauerwerk, in der Stützmauer und am freien Knoten, die Schraube mit der grössten Kraft, die
+Schicht, in der ein Pfahl versagt. Jetzt wählen `kleinstes` und `groesstes` in
+`opencivil/core/einheiten.py`, bei gleichem das erste. `tests/test_massgebend.py` weist jede
+Wahl ab, die nach einem Grad, einer Kraft oder einem Widerstand daran vorbei geht.
+
+Rein numerische Suchen – der Gleitkreis, die Resistenzlinie – und die exakten Extremwerte des
+analytischen Balkensystems vergleichen weiter genau: dort soll nichts gerundet sein.
+
+---
+
 ## 2026-12-30 · Die linke Tafel rollt als Ganzes
 
 Vorher rollte nur die Liste unter den Kacheln der Apps. Mit den vielen Apps blieben ihr bei

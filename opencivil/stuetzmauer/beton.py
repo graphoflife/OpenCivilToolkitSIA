@@ -24,7 +24,7 @@ from dataclasses import dataclass
 from typing import List, Optional, Tuple, Union
 
 from opencivil.core.berechnung import Eingaben
-from opencivil.core.einheiten import KN_PRO_M, Groesse, fest
+from opencivil.core.einheiten import KN_PRO_M, Groesse, fest, kleinstes
 from opencivil.core.latex import Mathe
 from opencivil.core.nachweis import (
     NICHT_FUEHRBAR, OHNE_EINWIRKUNG, UNBESCHRAENKT, VERFEHLT, Fallausgang, Vergleich,
@@ -186,8 +186,7 @@ class Biegung(Mauernachweis):
 
     def im_beton(self, e, p, w, b, teil, vorweg) -> Fallausgang:
         arm = teil.was
-        stelle = min(schnitte.biegung(b, arm, f_yd=e.g("f_yd").si, f_cd=e.g("f_cd").si),
-                     key=lambda q: q.grad)
+        stelle = kleinstes(schnitte.biegung(b, arm, f_yd=e.g("f_yd").si, f_cd=e.g("f_cd").si), lambda q: q.grad)
         p.text(T("Geschnitten am Anschnitt und an {n} Stellen bis zum freien Ende; hier die "
                  "massgebende.", n=schnitte.WEITERE))
         schnitt = stelle.schnitt
@@ -227,7 +226,7 @@ class Querkraft(Mauernachweis):
         if not stellen:
             return Fallausgang(ausgang=UNBESCHRAENKT, begruendung=T(
                 "Der Schnitt d_v/2 vom Anschnitt liegt jenseits des Rands: keine Querkraft."))
-        stelle = min(stellen, key=lambda q: q.grad)
+        stelle = kleinstes(stellen, lambda q: q.grad)
         if arm is Kragarm.HINTEN:
             p.annahme(T("Die Fussplatte hinten hängt an der Wand, statt auf ihr zu lagern: "
                         "geschnitten wird darum schon am Anschnitt und nicht erst d_v/2 davor "

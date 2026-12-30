@@ -32,7 +32,7 @@ import math
 from typing import Any, Callable, List, Optional, Sequence, Tuple
 
 from opencivil.core.berechnung import Eingaben
-from opencivil.core.einheiten import CM3, GRAD, Groesse
+from opencivil.core.einheiten import CM3, GRAD, Groesse, glatt, groesstes
 from opencivil.core.nachweis import NICHT_FUEHRBAR, UNBESCHRAENKT, VERFEHLT, Fallausgang, Vergleich
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.sprache import T, normstelle, satzanfang
@@ -125,7 +125,7 @@ def schlechtester(je_holz: Sequence[Tuple[str, Fallausgang]]) -> Fallausgang:
 def _rang(fall: Fallausgang) -> Tuple[int, float]:
     """Zuerst, was nicht aufgeht, dann was offen bleibt, dann der kleinste Erfüllungsgrad."""
     if isinstance(fall.ausgang, Vergleich):
-        return (0 if fall.ausgang.grad < 1.0 else 2), fall.ausgang.grad
+        return (0 if fall.ausgang.grad < 1.0 else 2), glatt(fall.ausgang.grad)
     return {VERFEHLT: (0, 0.0), NICHT_FUEHRBAR: (1, 0.0)}.get(fall.ausgang, (3, 0.0))
 
 
@@ -144,7 +144,7 @@ class Stabduebeltrag(Holznachweis):
         belastet = [(k, stifttrag(stifte, rohdichte(e), k)) for k in stifte.bild.kraefte(s)
                     if k.F > NICHTS]
         # Unter gleich ausgenützten der weiter aussen: dort zählen sich N, V und M zusammen.
-        k, trag = max(belastet, key=lambda x: (round(x[0].F / x[1].R, 9), round(x[0].F, 3)))
+        k, trag = max(belastet, key=lambda x: (glatt(x[0].F / x[1].R, 9), glatt(x[0].F, 9)))
         if any(t.ohne_formel for _, t in belastet):
             lagen = stifte.lagen
             return Fallausgang(ausgang=NICHT_FUEHRBAR, begruendung=T(
@@ -279,7 +279,7 @@ class HolzImAnschluss(Holznachweis):
                     + abs(k.M + k.N * z_s) / (W_si * f_m.groesse.si)
                     + abs(k.N) * holz.ausmitte / (holz.W_quer * f_m.groesse.si))
 
-        k = max(holz.schnitte(s), key=spannung)
+        k = groesstes(holz.schnitte(s), spannung)
         N = w.kraft("N_h", "N_{Ed}", abs(k.N))
         M_si = abs(k.M + k.N * z_s)
         M = w.moment("M_h", "M_{Ed}", M_si, stellen=momentstellen(M_si))
@@ -384,7 +384,7 @@ class HolzImAnschluss(Holznachweis):
             return None
         N = w.kraft("N_b", "N_{Ed}", s.N)
         return Ausnuetzung(T("der Block mit den Stiften, der ausreisst"),
-                           Vergleich(N, max(widerstaende, key=lambda r: r.groesse.si)))
+                           Vergleich(N, groesstes(widerstaende, lambda r: r.groesse.si)))
 
 
 class Querzug(Holznachweis):
@@ -422,7 +422,7 @@ def queranschluss(p: Protokoll, w: Zwischenwerte, h: Wert, richtungen: Sequence[
         v = a / h_si
         return F * (1.0 - 3.0 * v ** 2 + 2.0 * v ** 3) if v < OHNE_VERSTAERKUNG_AB else 0.0
 
-    F_si, a_si = max(wirksam, key=lambda x: (zug(*x), -x[1]))
+    F_si, a_si = max(wirksam, key=lambda x: (glatt(zug(*x)), -x[1]))
     a = w.laenge("a", "a", a_si, stellen=0)
     v = w.zahl("a_h", "a/h", a_si / h_si, stellen=3)
     p.wert(a, titel=T("Vom beanspruchten Rand bis zum entferntesten Verbindungsmittel"),

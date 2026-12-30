@@ -5,14 +5,12 @@ import unittest
 from types import SimpleNamespace
 
 from opencivil.core.einheiten import (
-    CM2, DIMENSIONSLOS, EINHEITSLOS, GRAD, KG_PRO_M3, KN, KNM, KNM_PRO_M, KN_PRO_M,
-    M, MM, MM2, MPA, N, N_PRO_MM2, PROZENT, SPANNUNG,
-    DimensionsFehler, Dimension, Groesse,
-    einheit, empirisch, fest, summe,
+    CM2, DIMENSIONSLOS, EINHEITSLOS, GRAD, KG_PRO_M3, KN, KNM, KNM_PRO_M, KN_PRO_M, M, MM, MM2, MPA,
+    N, N_PRO_MM2, PROZENT, SPANNUNG, Dimension, DimensionsFehler, Groesse, einheit, empirisch, fest,
+    kleinstes, summe,
 )
 from opencivil.core.sprache import T
 from opencivil.fachwerkmodell.suche import _gefasst
-from opencivil.fundament import schnitte
 from opencivil.verbindungen import nachweise
 
 
@@ -174,7 +172,7 @@ class TestGroesseFormatierung(unittest.TestCase):
         knapp, kaum = 6 / 7, math.nextafter(6 / 7, 0.0)
         erste, zweite = (SimpleNamespace(grad=g, vergleich=SimpleNamespace(grad=g), ort=ort)
                          for g, ort in ((knapp, "unten"), (kaum, "oben")))
-        self.assertIs(schnitte.massgebend([erste, zweite]), erste)
+        self.assertIs(kleinstes([erste, zweite], lambda s: s.grad), erste)
         self.assertEqual(nachweise.massgebend([erste, zweite]).begruendung, "Massgebend: unten.")
 
     def test_gleich_grosse_staebe_bleiben_in_ihrer_folge(self):

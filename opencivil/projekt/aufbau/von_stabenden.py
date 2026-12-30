@@ -28,7 +28,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field, replace
 from typing import Any, ClassVar, FrozenSet, List, Optional, Sequence, Tuple
 
-from opencivil.core.einheiten import fest
+from opencivil.core.einheiten import fest, groesstes
 from opencivil.core.nachweis import Sammlung
 from opencivil.core.sprache import T, verbunden
 from opencivil.einwirkungen.kombinationen import Grenzzustand
@@ -158,7 +158,7 @@ def _alles_getragen(kraefte: List[Endkraefte], nimmt: Sequence[str], wo: str) ->
     uebrig = [(k, g) for k in kraefte for g in k.uebrig(nimmt)]
     if not uebrig:
         return
-    k, groesse = max(uebrig, key=lambda kg: abs(kg[0].werte[kg[1]]))
+    k, groesse = groesstes(uebrig, lambda kg: abs(kg[0].werte[kg[1]]))
     raise ProjektFehler(
         T("in «{kombination}» wirkt {groesse} = {wert} {einheit} ({ende}) – diese Verbindung nimmt "
           "das nicht auf. Im Balkensystem dort ein Gelenk setzen oder eine andere Verbindung "

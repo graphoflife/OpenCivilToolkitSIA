@@ -29,7 +29,7 @@ from __future__ import annotations
 from typing import Any, List, Sequence, Tuple
 
 from opencivil.core.berechnung import Eingaben
-from opencivil.core.einheiten import CM3, Groesse, fest
+from opencivil.core.einheiten import CM3, Groesse, fest, groesstes, kleinstes
 from opencivil.core.latex import Mathe, Zelle
 from opencivil.core.nachweis import NICHT_FUEHRBAR, Fallausgang, Vergleich
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
@@ -113,7 +113,7 @@ class Knotenstuetze(Stuetzennachweis):
         verlauf_schreiben(p, s)
         stellen = [k.stuetze.ausgenuetzt(c) for c in s.ausserhalb]
         schlank = next((a for a in stellen if a.klasse == 4), None)
-        a = schlank or max(stellen, key=lambda a: a.eta)
+        a = schlank or groesstes(stellen, lambda a: a.eta)
         wo = ort(a.schnitt)
         p.text(T("Massgebend ist der Schnitt {ort}.", ort=wo))
         _, wer = klassen(p, a.fall.zustaende, a.fall.freie, T("Bleche der Stütze"))
@@ -223,8 +223,8 @@ class Stuetzenschub(Stuetzennachweis):
 
     def am_knoten(self, e, p, w, k, s) -> Fallausgang:
         st = k.stuetze
-        laengs = max(s.schnitte, key=lambda c: abs(c.V) / st.schub(c))
-        quer = max(s.schnitte, key=lambda c: abs(c.V_y))
+        laengs = groesstes(s.schnitte, lambda c: abs(c.V) / st.schub(c))
+        quer = groesstes(s.schnitte, lambda c: abs(c.V_y))
         im_steg = abs(laengs.V) / st.schub(laengs) >= abs(quer.V_y) / st.V_y_Rd
         c = laengs if im_steg else quer
         if abs(c.V if im_steg else c.V_y) <= NICHTS:
@@ -289,9 +289,9 @@ class Stegbeidseits(Stuetzennachweis):
         p.formel(V, r"@a + @b", {z: w.kraft(f"V_{i}{z}", f"V_{{{i},{z}}}", abs(c.V)) for z, c in zip("ab", kraefte)},
                  titel=T("{name}: was der Steg von beiden Seiten bekommt", name=name), referenz="nach Vorgabe",
                  name="Querkraft im Steg von beiden Seiten")
-        riss = Vergleich(V, min((Lochriss.riss(e, p, w, r.schraube, r.steg, x) for x in r.steg.risse if x.quer),
-                                key=lambda x: x.groesse.si))
-        return min(druck, riss, key=lambda v: v.grad)
+        riss = Vergleich(V, kleinstes((Lochriss.riss(e, p, w, r.schraube, r.steg, x) for x in r.steg.risse if x.quer),
+                                      lambda x: x.groesse.si))
+        return kleinstes((druck, riss), lambda v: v.grad)
 
     @staticmethod
     def _geschweisst(e: Eingaben, p: Protokoll, w: Zwischenwerte, paar: Stegpaar,

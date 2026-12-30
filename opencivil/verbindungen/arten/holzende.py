@@ -30,7 +30,7 @@ from typing import Any, Callable, Dict, List, Optional, Sequence
 
 from opencivil.core.berechnung import Eingaben
 from opencivil.core.einheiten import (
-    EINHEITSLOS, KG_PRO_M3, KN, MM, MN_PRO_M, N_PRO_MM, Groesse,
+    EINHEITSLOS, KG_PRO_M3, KN, MM, MN_PRO_M, N_PRO_MM, Groesse, kleinstes,
 )
 from opencivil.core.latex import Mathe
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
@@ -396,8 +396,7 @@ class Holzverbindung(Verbindung):
 
     def je_fuge_schreiben(self, f: Any, e: Eingaben, p: Protokoll, w: Zwischenwerte) -> Wert:
         """Das Verschiebungsmodul je Stift und Fuge, längs der Faser."""
-        rolle = min((h.rolle for h in f.bausteine(self.holzart).stifte.hoelzer),
-                    key=lambda r: e.g(f"rho_k_{r}").si)
+        rolle = kleinstes((h.rolle for h in f.bausteine(self.holzart).stifte.hoelzer), lambda r: e.g(f"rho_k_{r}").si)
         beiwert = 3 if f.lagen.bleche == 0 else 6
         je = verschiebungsmodul(self.groesse.d, e.g(f"rho_k_{rolle}").si, beiwert)
         K_1 = w.wert("K_1", "K_{ser,1}", Groesse(je, N_PRO_MM), 0)

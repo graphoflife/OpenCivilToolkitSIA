@@ -1,5 +1,5 @@
 ---
-erzeugt: a608a5ad2d7f
+erzeugt: f63872bcf741
 art: modul
 tags: [modul]
 ---
@@ -144,6 +144,10 @@ def groesste(self, s: Schnittkraefte) -> Schraubenkraft
 
 Die Schraube mit der grössten Kraft.
 
+
+## Braucht
+
+- [[opencivil.core.einheiten]]
 
 ## Gebraucht von
 

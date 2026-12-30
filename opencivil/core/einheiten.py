@@ -35,7 +35,7 @@ from __future__ import annotations
 import math
 from dataclasses import dataclass
 from fractions import Fraction
-from typing import Any, Callable, Dict, Iterable, Optional, Tuple, Union
+from typing import Any, Callable, Dict, Iterable, Optional, Tuple, TypeVar, Union
 
 Zahl = Union[int, float]
 
@@ -438,6 +438,9 @@ class UnbekannteEinheitFehler(EinheitenFehler):
 # ===========================================================================
 
 
+_Ding = TypeVar("_Ding")
+
+
 def glatt(zahl: float, ziffern: int = 12) -> float:
     """
     Eine Zahl auf ``ziffern`` geltende Ziffern -- ohne den Rest, den jedes
@@ -449,6 +452,22 @@ def glatt(zahl: float, ziffern: int = 12) -> float:
     der Rechner, was dasteht. Mit ihr runden und waehlen alle gleich.
     """
     return float(f"{zahl:.{ziffern}g}")
+
+
+def kleinstes(dinge: Iterable[_Ding], mass: Callable[[_Ding], float], **ohne: Any) -> _Ding:
+    """
+    Von mehreren das mit dem kleinsten ``mass``, bei gleichem das erste --
+    gleich heisst gleich bis auf den Rest des Rechnens (:func:`glatt`). Wer
+    das Massgebende waehlt, waehlt hier oder bei :func:`groesstes`, nie mit
+    ``min`` und ``max``: darueber wacht ``tests/test_massgebend.py``.
+    ``default`` wie dort: was gilt, wo es keines gibt.
+    """
+    return min(dinge, key=lambda ding: glatt(mass(ding)), **ohne)
+
+
+def groesstes(dinge: Iterable[_Ding], mass: Callable[[_Ding], float], **ohne: Any) -> _Ding:
+    """Das mit dem groessten ``mass``, sonst wie :func:`kleinstes`."""
+    return max(dinge, key=lambda ding: glatt(mass(ding)), **ohne)
 
 
 #: Mehr geltende Ziffern zeigt :func:`fest` genau, wie sie sind.

@@ -29,6 +29,7 @@ from bisect import bisect_right
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any, Dict, List, Mapping, Optional, Sequence, Tuple
 
+from opencivil.core.einheiten import glatt
 from opencivil.core.sprache import T
 from opencivil.core.wahl import Wahl
 from opencivil.einwirkungen.kombinationen import Grenzzustand
@@ -232,7 +233,7 @@ def strengste_felder(befund: "Systembefund", faelle: Sequence[str], groessen: Se
         for f in feldwerte(befund.verlaeufe(fall), groessen):
             je_feld.setdefault((f.groesse, f.feld), []).append(((f, fall), abs(f.wert)))
     werte = [vorderste_extreme(paare)[1][0] for paare in je_feld.values()]
-    return sorted(werte, key=lambda w: float(f"{w[0].verhaeltnis or math.inf:.6g}"))
+    return sorted(werte, key=lambda w: glatt(w[0].verhaeltnis or math.inf, 6))
 
 
 # ===========================================================================

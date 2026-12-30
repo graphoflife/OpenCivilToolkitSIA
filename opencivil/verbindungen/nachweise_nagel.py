@@ -28,7 +28,7 @@ import math
 from typing import Any, Optional, Sequence
 
 from opencivil.core.berechnung import Eingaben
-from opencivil.core.einheiten import KG_PRO_M3, MM, N_PRO_MM2, NMM, Groesse
+from opencivil.core.einheiten import KG_PRO_M3, MM, NMM, N_PRO_MM2, Groesse, groesstes
 from opencivil.core.nachweis import VERFEHLT, Fallausgang, Vergleich
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.sprache import T, normstelle
@@ -133,7 +133,7 @@ class GenageltesHolz(HolzImAnschluss):
         N = w.kraft("N_b", "N_{Ed}", s.N)
         return Ausnuetzung(T("die Blöcke mit den Nägeln, die ausreissen") if zwei else
                            T("der Block mit den Nägeln, der ausreisst"),
-                           Vergleich(N, max(widerstaende, key=lambda r: r.groesse.si)))
+                           Vergleich(N, groesstes(widerstaende, lambda r: r.groesse.si)))
 
     @staticmethod
     def _tiefe(e: Eingaben, p: Protokoll, w: Zwischenwerte, holz: Holzanschluss) -> Wert:

@@ -24,6 +24,7 @@ import math
 from dataclasses import dataclass
 from typing import Callable, Optional, Sequence, Tuple
 
+from opencivil.core.einheiten import glatt
 from opencivil.core.sprache import T
 
 #: Vorgabe fuer die Neigung der Druckdiagonalen, in Grad: 30° ist im
@@ -120,7 +121,7 @@ def beste_neigung(punkte: Sequence[Buegelpunkt]) -> Buegelpunkt:
     Aeste treffen. Gesucht wird ganzgradig; bei Gleichstand gilt die
     steilere Neigung, weil sie die Druckdiagonale weniger beansprucht.
     """
-    return max(punkte, key=lambda q: (q.V_Rd, q.alpha))
+    return max(punkte, key=lambda q: (glatt(q.V_Rd), q.alpha))
 
 
 def zu_flach(alpha: int) -> Optional[str]:

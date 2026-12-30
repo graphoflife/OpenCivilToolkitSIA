@@ -18,7 +18,7 @@ from typing import List, Optional
 
 from opencivil.core.berechnung import Eingaben
 from opencivil.core.ebene import in_konvex
-from opencivil.core.einheiten import M2, MM, Groesse
+from opencivil.core.einheiten import M2, MM, Groesse, kleinstes
 from opencivil.core.nachweis import (
     NICHT_FUEHRBAR, OHNE_EINWIRKUNG, UNBESCHRAENKT, Fallausgang, Vergleich,
 )
@@ -89,7 +89,7 @@ class Durchstanzen(Fundamentnachweis):
         d_v = d_mittel_schreiben(p, w, e, b)
         psi = _psi_schreiben(p, w, e, b, d_v)
         punkte = self._punkte(e, b, fall, k_g.groesse.si, psi.groesse.si)
-        punkt = schnitte.massgebend(punkte)
+        punkt = kleinstes(punkte, lambda s: s.grad)
         if len(punkte) > 1:
             p.text(T("Geschnitten d_v/2 um die Stütze und an {n} {n:Stelle|Stellen} weiter aussen "
                      "auf der Schräge, je mit der kleinsten Höhe auf dem Schnitt; hier der "

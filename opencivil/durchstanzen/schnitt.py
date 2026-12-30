@@ -65,6 +65,7 @@ from opencivil.core import ebene
 from opencivil.core.ebene import (
     Punkt, abstand_zur_strecke, flaeche, gegen_uhrzeiger, konvexe_huelle, naechster_auf_strecke,
 )
+from opencivil.core.einheiten import groesstes
 from opencivil.querschnitt.geometrie import TOLERANZ
 
 #: Wie lang ein Teilstück des Schnitts höchstens ist, in m.
@@ -520,7 +521,7 @@ def schatten(aussparung: Sequence[Punkt], achse: Punkt) -> Schatten:
                     for p in aussparung)
     # Die grösste Lücke zwischen zwei Richtungen liegt ausserhalb.
     luecken = [(winkel[(i + 1) % len(winkel)] - w) % (2.0 * math.pi) for i, w in enumerate(winkel)]
-    i = max(range(len(luecken)), key=lambda j: luecken[j])
+    i = groesstes(range(len(luecken)), lambda j: luecken[j])
     von = winkel[(i + 1) % len(winkel)]
     bis = von + (2.0 * math.pi - luecken[i])
     return Schatten(von, bis)

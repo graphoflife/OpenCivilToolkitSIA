@@ -30,6 +30,7 @@ import math
 from dataclasses import dataclass
 from typing import Dict, List, Optional, Tuple
 
+from opencivil.core.einheiten import groesstes
 from opencivil.core.sprache import T, normstelle
 from opencivil.core.wahl import Wahl
 from opencivil.einwirkungen.schnee import SIA, Dach, Dachform
@@ -234,7 +235,7 @@ class Windbefund:
 
     def groesste(self, i: int) -> Windbild:
         """Bei welchem Wind die Kraft Q_i, ``i`` ab null, am grössten ist."""
-        return max(self.bilder, key=lambda bild: abs(bild.Q[i]))
+        return groesstes(self.bilder, lambda bild: abs(bild.Q[i]))
 
 
 def profil(gelaende: Gelaende, z: float) -> Tuple[Gelaende, float]:

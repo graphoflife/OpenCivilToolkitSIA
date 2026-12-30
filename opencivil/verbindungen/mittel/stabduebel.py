@@ -39,7 +39,7 @@ import math
 from dataclasses import dataclass
 from typing import Any, ClassVar, NamedTuple, Optional, Sequence, Tuple
 
-from opencivil.core.einheiten import KG_PRO_M3, MM, N_PRO_MM2, NMM, Groesse
+from opencivil.core.einheiten import KG_PRO_M3, MM, NMM, N_PRO_MM2, Groesse, kleinstes
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.sprache import T, satzanfang
 from opencivil.core.wahl import Wahl
@@ -493,7 +493,7 @@ def stifttrag_schreiben(p: Protokoll, w: Zwischenwerte, s: Stifttrag, *, d: Wert
              empirisch={"f": N_PRO_MM2, "d": MM}, titel=T("Fliessmoment des Stifts"),
              referenz=REFERENZ_FLIESSMOMENT, name="Fliessmoment eines Stabdübels")
     summe = s.hilfswerte_schreiben(p, w, d, f_uk, f_h)
-    wand, x = min(zip(s.waende, werte), key=lambda paar: paar[0].k_red)
+    wand, x = kleinstes(zip(s.waende, werte), lambda paar: paar[0].k_red)
     k_red = reihe_schreiben(p, w, s.k_red, wand.n, x, d)
     R = w.kraft("R_d", "R_d", s.R * eta.groesse.si, stellen=2)
     p.formel(R, r"0.73 \cdot @e \cdot @r \cdot @k \cdot \sqrt{@M \cdot @f \cdot @d}",

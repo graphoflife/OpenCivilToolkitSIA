@@ -51,7 +51,7 @@ from opencivil.core.nachweis import (
     OHNE_EINWIRKUNG, UNBESCHRAENKT, VERFEHLT, Fallausgang, Nachweis, NachweisUrteil, Vergleich,
     grade_je_fall,
 )
-from opencivil.core.einheiten import KN, KNM, Groesse
+from opencivil.core.einheiten import KN, KNM, Groesse, kleinstes
 from opencivil.core.latex import als_text, angabe
 from opencivil.core.protokoll import Protokoll, StillesProtokoll, Zwischenwerte
 from opencivil.core.sprache import T, verbunden
@@ -546,7 +546,7 @@ class BiegungNormalkraft(Nachweis):
                 kombination, innerhalb, None, ausgang=VERFEHLT,
                 begruendung=T("Kein Schnitt mit der Resistenzlinie → Einwirkung ausserhalb."),
                 massstab=self._massstab(art))
-        return min(gueltig, key=lambda g: g.erfuellungsgrad)
+        return kleinstes(gueltig, lambda g: g.erfuellungsgrad)
 
     @staticmethod
     def _massstab(art: Erfuellungsart) -> Erfuellungsart:

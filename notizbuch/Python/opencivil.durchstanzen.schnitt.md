@@ -1,5 +1,5 @@
 ---
-erzeugt: 412c02d93dc2
+erzeugt: e300922c13c6
 art: modul
 tags: [modul]
 ---
@@ -584,6 +584,7 @@ er nach dem, der zum Rand läuft. `stelle` wie in [[opencivil.durchstanzen.schni
 ## Braucht
 
 - [[opencivil.core.ebene]]
+- [[opencivil.core.einheiten]]
 - [[opencivil.querschnitt.geometrie]]
 
 ## Gebraucht von

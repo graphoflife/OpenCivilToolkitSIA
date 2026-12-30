@@ -64,6 +64,7 @@ import math
 from dataclasses import dataclass
 from typing import Iterable, List, Optional, Sequence, Tuple
 
+from opencivil.core.einheiten import kleinstes
 from opencivil.core.sprache import T
 from opencivil.geotechnik.profil import Profil
 
@@ -216,7 +217,7 @@ def brueche(linien: Sequence[Linie], kopf: float, M_R: float, *, eingespannt: bo
     I = _Integrale(linien, kopf, schritt)
 
     def kleinster(was: str, werte: Iterable[Tuple[int, float]]) -> Bruch:
-        j, H = min(werte, key=lambda x: x[1])
+        j, H = kleinstes(werte, lambda x: x[1])
         return Bruch(was, I.s[j], H)
 
     knoten = range(1, len(I.s))

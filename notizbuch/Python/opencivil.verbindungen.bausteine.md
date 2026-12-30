@@ -1,5 +1,5 @@
 ---
-erzeugt: c98b3612f403
+erzeugt: fe52b74a1bdb
 art: modul
 tags: [modul]
 ---
@@ -414,6 +414,7 @@ Wie die Stifte im Holz stehen, sonst die Schrauben der ersten Gruppe.
 
 ## Braucht
 
+- [[opencivil.core.einheiten]]
 - [[opencivil.core.sprache]]
 - [[opencivil.verbindungen.gruppe]]
 - [[opencivil.verbindungen.mittel.schraube]]

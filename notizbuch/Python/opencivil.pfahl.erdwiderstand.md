@@ -1,5 +1,5 @@
 ---
-erzeugt: f5959967b465
+erzeugt: 363cf2de3c21
 art: modul
 tags: [modul]
 ---
@@ -228,6 +228,7 @@ beim frei drehbaren Kopf der Hebel des Moments, M_Ed / H_Ed.
 
 ## Braucht
 
+- [[opencivil.core.einheiten]]
 - [[opencivil.core.sprache]]
 - [[opencivil.geotechnik.profil]]
 

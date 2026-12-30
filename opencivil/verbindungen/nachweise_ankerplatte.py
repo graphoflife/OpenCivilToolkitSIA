@@ -27,6 +27,7 @@ import math
 from typing import List, Tuple
 
 from opencivil.core.berechnung import Eingaben
+from opencivil.core.einheiten import kleinstes
 from opencivil.core.nachweis import NICHT_FUEHRBAR, UNBESCHRAENKT, Fallausgang, Vergleich
 from opencivil.core.protokoll import Protokoll, StillesProtokoll, Zwischenwerte
 from opencivil.core.sprache import T, normstelle, satzanfang
@@ -310,7 +311,7 @@ class BetonBeides(_ImBeton):
         betas = []
         for name, zeichen, orte in (("beta_N", r"\beta_N", self.zug(e, still, w, befund, b, k)),
                                     ("beta_V", r"\beta_V", self.schub(e, still, w, befund, b, k))):
-            v = min((o.vergleich for o in orte), key=lambda x: x.grad)
+            v = kleinstes((o.vergleich for o in orte), lambda x: x.grad)
             beta = w.zahl(name, zeichen, v.einwirkung.groesse.si / v.widerstand.groesse.si)
             p.formel(beta, r"\frac{@E}{@R}", {"E": v.einwirkung, "R": v.widerstand},
                      titel=T("Zug im Beton, ausgenützt") if name == "beta_N" else T("Schub im Beton, ausgenützt"),

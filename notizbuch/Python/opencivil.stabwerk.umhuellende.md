@@ -1,5 +1,5 @@
 ---
-erzeugt: e2221c01c810
+erzeugt: 481ef2e889c3
 art: modul
 tags: [modul]
 ---
@@ -189,6 +189,7 @@ Schnittgrösse, im Gebrauch je Art das strengste L/w.
 
 ## Braucht
 
+- [[opencivil.core.einheiten]]
 - [[opencivil.core.sprache]]
 - [[opencivil.core.wahl]]
 - [[opencivil.einwirkungen.kombinationen]]

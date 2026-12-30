@@ -1,5 +1,5 @@
 ---
-erzeugt: 944486232484
+erzeugt: f4ed26fdcd5a
 art: modul
 tags: [modul]
 ---
@@ -289,6 +289,7 @@ zuerst – ohne die Felder, die sich kaum durchbiegen ([[opencivil.stabwerk.feld
 
 ## Braucht
 
+- [[opencivil.core.einheiten]]
 - [[opencivil.stabwerk.raum]]
 - [[opencivil.stabwerk.verlauf]]
 

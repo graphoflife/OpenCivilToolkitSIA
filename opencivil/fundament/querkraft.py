@@ -13,7 +13,7 @@ from __future__ import annotations
 
 from typing import Optional
 
-from opencivil.core.einheiten import KN_PRO_M, Groesse
+from opencivil.core.einheiten import KN_PRO_M, Groesse, kleinstes
 from opencivil.core.nachweis import (
     OHNE_EINWIRKUNG, UNBESCHRAENKT, VERFEHLT, Fallausgang, Vergleich,
 )
@@ -58,7 +58,7 @@ class Querkraft(Fundamentnachweis):
         if not stellen:
             return Fallausgang(ausgang=UNBESCHRAENKT, begruendung=T(
                 "Der Schnitt d_v/2 vom Anschnitt liegt jenseits des Rands: keine Querkraft."))
-        stelle = schnitte.massgebend(stellen)
+        stelle = kleinstes(stellen, lambda s: s.grad)
         if len(stellen) > 2:
             p.text(T("Geschnitten d_v/2 vom Anschnitt und an {n} {n:Stelle|Stellen} weiter aussen "
                      "auf der Schräge, je auf beiden Seiten; hier die massgebende.",

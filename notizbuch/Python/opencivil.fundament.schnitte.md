@@ -1,5 +1,5 @@
 ---
-erzeugt: f45738c01904
+erzeugt: bb12bed06fc4
 art: modul
 tags: [modul]
 ---
@@ -111,14 +111,6 @@ def biegung(g: Geometrie, druck: Pressung, r: Richtung, *, a_s: float, d_von_h, 
 
 Je Stelle und Seite das Moment und der Widerstand; `d_von_h` gibt die
 statische Höhe zur Höhe am Schnitt.
-
-### massgebend
-
-```python
-def massgebend(stellen: Sequence) -> object
-```
-
-Die Stelle mit dem kleinsten Grad – bei gleichem die erste.
 
 ### abgehoben
 
@@ -324,7 +316,6 @@ einspringt – `None`, wo neben der Stütze kein 0.5·d_v Platz bleibt.
 ## Braucht
 
 - [[opencivil.core.ebene]]
-- [[opencivil.core.einheiten]]
 - [[opencivil.durchstanzen.schnitt]]
 - [[opencivil.fundament.geometrie]]
 - [[opencivil.fundament.pressung]]

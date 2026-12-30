@@ -36,7 +36,7 @@ from __future__ import annotations
 from typing import Dict, Optional, Sequence
 
 from opencivil.core.berechnung import Eingabebezug, Eingaben, Kennzahlprozedur
-from opencivil.core.einheiten import KN, KNM, Groesse, fest
+from opencivil.core.einheiten import KN, KNM, Groesse, fest, kleinstes
 from opencivil.material.basis import Baustoffart
 from opencivil.core.latex import Mathe
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
@@ -170,7 +170,7 @@ class KennzahlenVerbundQA(Kennzahlprozedur):
         betone = self.verbund.gruppen_der(Baustoffart.BETON)
         werte = {g: (e[self.verbund.gruppen[g].stoff.eingabename("f_ck")],
                      e[self.verbund.gruppen[g].stoff.eingabename("E_cm")]) for g in betone}
-        g = min(betone, key=lambda g: werte[g][0].groesse.si * werte[g][1].groesse.si)
+        g = kleinstes(betone, lambda g: werte[g][0].groesse.si * werte[g][1].groesse.si)
         f_ck, E_cm = werte[g]
         if len(betone) > 1:
             p.text(T("Mehrere Betone: (30) mit {self_verbund_gruppen_g}, der am wenigsten trägt "

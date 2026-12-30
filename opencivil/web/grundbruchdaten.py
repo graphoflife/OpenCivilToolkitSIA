@@ -24,7 +24,7 @@ from __future__ import annotations
 import math
 from typing import Any, Dict, List, Optional
 
-from opencivil.core.einheiten import GRAD, M
+from opencivil.core.einheiten import GRAD, M, kleinstes
 from opencivil.core.latex import Mathe
 from opencivil.core.rechenwerk import Loesung
 from opencivil.core.sprache import T
@@ -80,9 +80,9 @@ def situation(aufbau: Aufbau, kennung: str, loesung: Loesung) -> Dict[str, Any]:
             delta_R=zahlformel(r"\delta_R", r.delta_R, GRAD, 1))),
     } for r in (befund.ergebnisse if befund is not None else [])]
     # Die Kombination mit dem kleinsten Erfuellungsgrad: Grundbruch, Gleiten oder Kippen.
-    massgebend = min(faelle, default=None, key=lambda f: min(
+    massgebend = kleinstes(faelle, lambda f: min(
         f["grad_grundbruch"], *(math.inf if f[n] is None else f[n]
-                                for n in ("grad_gleiten", "grad_kippen"))))
+                                for n in ("grad_gleiten", "grad_kippen"))), default=None)
     # Der Umriss mit denselben b und phi wie L_Gl und H_Gl im Befund.
     umriss = (grundbruch.gleitkoerper(loesung.werte[fundament.id_von("b")].groesse.si,
                                       befund.phi_gl)

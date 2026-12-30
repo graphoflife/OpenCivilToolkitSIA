@@ -1,5 +1,5 @@
 ---
-erzeugt: 66df8e60fb30
+erzeugt: 9ef2138a528e
 art: modul
 tags: [modul]
 ---
@@ -238,6 +238,10 @@ Je Ende jeder Strecke ihr Ort und was dort wirkt, je Länge oder je Schraube –
 
 - `NULL = (0.0, 0.0, 0.0)`
 - `GLEICH = 1e-06` – Ein Tausendstel Millimeter: darunter liegen zwei Punkte am selben Ort.
+
+## Braucht
+
+- [[opencivil.core.einheiten]]
 
 ## Gebraucht von
 

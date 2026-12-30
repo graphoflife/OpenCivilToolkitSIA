@@ -37,6 +37,7 @@ import math
 from dataclasses import dataclass, replace
 from typing import List, Optional, Sequence, Tuple
 
+from opencivil.core.einheiten import kleinstes
 from opencivil.core.sprache import T
 from opencivil.core.wahl import Wahl
 from opencivil.erddruck import wand as erddruck
@@ -139,8 +140,8 @@ def _grad(widerstand: float, einwirkung: float) -> float:
     return widerstand / abs(einwirkung) if abs(einwirkung) > 1e-12 else math.inf
 
 
-def _massgebend(stellen: Sequence[Stelle]) -> Stelle:
-    return min(stellen, key=lambda s: s.grad)
+def _knappste(stellen: Sequence[Stelle]) -> Stelle:
+    return kleinstes(stellen, lambda s: s.grad)
 
 
 def druck(alle: Sequence[Fuge], f_cd: float) -> Stelle:
@@ -152,7 +153,7 @@ def druck(alle: Sequence[Fuge], f_cd: float) -> Stelle:
             return Stelle(fuge, s, fall, 0.0, 0.0)
         return Stelle(fuge, s, fall, e_Rd, _grad(e_Rd, s.e))
 
-    return _massgebend([stelle(fuge, fall) for fuge in alle for fall in fuge.faelle])
+    return _knappste([stelle(fuge, fall) for fuge in alle for fall in fuge.faelle])
 
 
 def klaffen(alle: Sequence[Fuge]) -> Stelle:
@@ -162,7 +163,7 @@ def klaffen(alle: Sequence[Fuge]) -> Stelle:
         e = fuge.kern.e
         return Stelle(fuge, fuge.kern, None, grenze, 0.0 if e is None else _grad(grenze, e))
 
-    return _massgebend([stelle(fuge) for fuge in alle])
+    return _knappste([stelle(fuge) for fuge in alle])
 
 
 def schubfestigkeit(flaeche: Fugenflaeche, sigma: float, *, tau_cd: float, f_cd: float) -> float:
@@ -182,4 +183,4 @@ def abscheren(alle: Sequence[Fuge], flaeche: Fugenflaeche, *, tau_cd: float,
         V_Rd = breite * schubfestigkeit(flaeche, 1e3 * s.N / breite, tau_cd=tau_cd, f_cd=f_cd)
         return Stelle(fuge, s, fall, V_Rd, _grad(V_Rd, 1e3 * s.H))
 
-    return _massgebend([stelle(fuge, fall) for fuge in alle for fall in fuge.faelle])
+    return _knappste([stelle(fuge, fall) for fuge in alle for fall in fuge.faelle])

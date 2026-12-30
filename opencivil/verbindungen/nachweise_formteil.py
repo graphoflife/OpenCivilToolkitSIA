@@ -16,6 +16,7 @@ from __future__ import annotations
 from typing import List, Tuple
 
 from opencivil.core.berechnung import Eingaben
+from opencivil.core.einheiten import kleinstes
 from opencivil.core.nachweis import NICHT_FUEHRBAR, Fallausgang, Vergleich
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.sprache import T, satzanfang
@@ -98,7 +99,7 @@ class Kontaktdruck(Formteilnachweis):
             return OHNE
         N = w.kraft("N_K", "N_{K,Ed}", k.druck)
         p.wert(N, titel=T("Was die Hölzer aneinander drückt"))
-        schwaecher = min(f.gedrueckt, key=lambda rolle: e.g(f"f_c_90_d_{rolle}").si)
+        schwaecher = kleinstes(f.gedrueckt, lambda rolle: e.g(f"f_c_90_d_{rolle}").si)
         return kontaktfuge(e, p, w, N, f.kontakt, schwaecher, stossartig)
 
 

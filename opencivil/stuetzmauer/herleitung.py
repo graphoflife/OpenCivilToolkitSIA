@@ -20,7 +20,7 @@ from __future__ import annotations
 import math
 from typing import TYPE_CHECKING, Dict, List, Sequence, Tuple
 
-from opencivil.core.einheiten import KN_PRO_M3, Groesse, fest
+from opencivil.core.einheiten import KN_PRO_M3, Groesse, fest, groesstes
 from opencivil.core.latex import Mathe, Zelle
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.sprache import T, normstelle
@@ -358,8 +358,7 @@ def _fugen(p: Protokoll, b: Befund) -> None:
     zeilen: List[Sequence[Zelle]] = []
     for fuge in b.fugen:
         # Der Fall mit der grössten Ausmitte -- ohne Druck hat keine Fuge eine.
-        fall = max((f.sohle for f in fuge.faelle),
-                   key=lambda s: math.inf if s.e is None else abs(s.e))
+        fall = groesstes((f.sohle for f in fuge.faelle), lambda s: math.inf if s.e is None else abs(s.e))
         zeilen.append([_zahl(fuge.z, 2), _zahl(fuge.d, 2), _zahl(fall.N), _zahl(fall.H),
                        "–" if fall.e is None else _zahl(fall.e, 3),
                        "–" if fuge.kern.e is None else _zahl(fuge.kern.e, 3)])

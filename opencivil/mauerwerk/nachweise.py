@@ -45,7 +45,7 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING, Optional, Sequence, Tuple
 
 from opencivil.core.berechnung import Ausfuehrung, Befundbezug, Eingaben
-from opencivil.core.einheiten import M, Groesse
+from opencivil.core.einheiten import M, Groesse, kleinstes
 from opencivil.core.nachweis import (
     OHNE_EINWIRKUNG, UNBESCHRAENKT, VERFEHLT, Fallausgang, Fallbefund, Teilnachweis, Vergleich,
     grade_je_fall,
@@ -226,7 +226,7 @@ class Wandnachweis(Teilnachweis):
         """
         for b in bedingungen:
             b.vergleich.bedingung(p, b.titel)
-        b = min(bedingungen, key=lambda x: x.vergleich.grad)
+        b = kleinstes(bedingungen, lambda x: x.vergleich.grad)
         if len(bedingungen) > 1:
             p.text(T("Massgebend ist «{b.titel}».", b=b))
         b.vergleich.zeile(p, self.d_ausnutzung[s.name])
@@ -437,7 +437,7 @@ def kuerzere_laenge(p: Protokoll, zw: Zwischenwerte, a: Abtrag, pf: Pfeiler, N: 
         p.text(T("Am Kopf ist der Pfeiler nicht gedrückt: dort trägt er nichts."))
         return zw_o.laenge("l_2", kopf.zeichen("l_2"), 0.0, T("Gedrückte Länge am Kopf"))
     oben = gedrueckte_laenge(p, zw_o, pf, kopf, N_o, l_w)
-    l, ende = min((unten, fuss), (oben, kopf), key=lambda x: x[0].groesse.si)
+    l, ende = kleinstes(((unten, fuss), (oben, kopf)), lambda x: x[0].groesse.si)
     p.text(T("Es zählt die kürzere gedrückte Länge, die {ende.wo}.", ende=ende))
     return l
 

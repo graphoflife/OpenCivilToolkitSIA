@@ -50,7 +50,7 @@ from dataclasses import dataclass, field, replace
 from typing import Dict, List, Mapping, Optional, Sequence, Tuple
 
 from opencivil.core.berechnung import Ausfuehrung, Eingabebezug, Eingaben, Prozedur
-from opencivil.core.einheiten import MM, fest
+from opencivil.core.einheiten import MM, fest, kleinstes
 from opencivil.core.latex import Mathe
 from opencivil.core.protokoll import Protokoll
 from opencivil.core.sprache import T, aufgezaehlt, verbunden
@@ -155,7 +155,7 @@ def aeusserste_stellen(stellen: Sequence[Tuple[str, Stelle]]) -> List[Tuple[str,
         if not dabei:
             continue
         rang = {"max": lambda w: -w, "min": lambda w: w, "betrag": lambda w: -abs(w)}[art]
-        _, erste = min(dabei, key=lambda ns: rang(ns[1].werte[groesse]))
+        _, erste = kleinstes(dabei, lambda ns: rang(ns[1].werte[groesse]))
         for name, s in dabei:
             if (s.kombination, s.stab, s.x) == (erste.kombination, erste.stab, erste.x):
                 gruende.setdefault(name, []).append(g)

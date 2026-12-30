@@ -76,6 +76,7 @@ from enum import Enum
 from functools import cached_property
 from typing import Dict, List, Mapping, Optional, Sequence, Tuple
 
+from opencivil.core.einheiten import kleinstes
 from opencivil.core.sprache import T, normstelle
 from opencivil.material.basis import Baustoffart
 from opencivil.querschnitt import geometrie as geo
@@ -549,7 +550,7 @@ class Ergebnis:
 
     @property
     def massgebend(self) -> Tuple[str, float]:
-        return min(self.grade, key=lambda x: x[1])
+        return kleinstes(self.grade, lambda x: x[1])
 
 
 def rechnen(stuetze: Stuetze, fall: st.Stabfall, kriechzahl: float,

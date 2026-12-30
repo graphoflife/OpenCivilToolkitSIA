@@ -56,7 +56,7 @@ from typing import Dict, List, Optional, Sequence, Tuple
 
 from opencivil.core.berechnung import Ausfuehrung, Eingabebezug, Eingaben, Kennzahlprozedur
 from opencivil.core.einheiten import (
-    M, MM, MN, MNM, MNM2, MNM_PRO_RAD, MN_PRO_M, Groesse, fest, knapp,
+    M, MM, MN, MNM, MNM2, MNM_PRO_RAD, MN_PRO_M, Groesse, fest, groesstes, knapp,
 )
 from opencivil.core.latex import Mathe, Zelle
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
@@ -188,7 +188,7 @@ class Steifigkeitsbefund:
 
 def _extrem(z: Sequence[float], werte: Sequence[float]) -> Tuple[float, float]:
     """Der Wert mit dem grössten Betrag und seine Tiefe."""
-    i = max(range(len(werte)), key=lambda k: abs(werte[k]))
+    i = groesstes(range(len(werte)), lambda k: abs(werte[k]))
     return werte[i], z[i]
 
 

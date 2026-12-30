@@ -17,7 +17,7 @@ import math
 from typing import List, Optional, Sequence
 
 from opencivil.core.berechnung import Eingaben
-from opencivil.core.einheiten import N_PRO_MM, Groesse
+from opencivil.core.einheiten import N_PRO_MM, Groesse, kleinstes
 from opencivil.core.nachweis import NICHT_FUEHRBAR, Fallausgang
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.sprache import T, normstelle
@@ -84,7 +84,7 @@ def zu_weich(e: Eingaben, staehle: Sequence[str]) -> Optional[Fallausgang]:
 
 def schwaechster(e: Eingaben, staehle: Sequence[str]) -> Wert:
     """Die Streckgrenze des schwächeren Stahls, für den Schenkelschnitt."""
-    return min((e[f"f_y_{stahl}"] for stahl in staehle), key=lambda f: f.groesse.si)
+    return kleinstes((e[f"f_y_{stahl}"] for stahl in staehle), lambda f: f.groesse.si)
 
 
 def widerstand_schreiben(p: Protokoll, w: Zwischenwerte, *, a: Wert, f_uE: Wert, f_y: Wert,
@@ -103,4 +103,4 @@ def widerstand_schreiben(p: Protokoll, w: Zwischenwerte, *, a: Wert, f_uE: Wert,
              {"a": a, "f": f_y, "g": gamma_M2},
              titel=T("Widerstand einer Kehlnaht je Länge, Schenkelschnitt"),
              referenz=REFERENZ_SCHENKEL, name="Kehlnaht im Schenkelschnitt")
-    return min(F_w, F_s, key=lambda f: f.groesse.si)
+    return kleinstes((F_w, F_s), lambda f: f.groesse.si)

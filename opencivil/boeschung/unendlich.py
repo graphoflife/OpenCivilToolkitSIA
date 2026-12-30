@@ -59,7 +59,7 @@ from opencivil.boeschung.erdbeben import REFERENZ_GL_23, WIDERSTAND, Ersatzkraft
 from opencivil.boeschung.modell import Boden
 from opencivil.boeschung.rechner import lastfaelle, lastfallname
 from opencivil.boeschung.verfahren import Teilfaktoren, festigkeit
-from opencivil.core.einheiten import fest
+from opencivil.core.einheiten import fest, kleinstes
 from opencivil.core.latex import Mathe, Zelle
 from opencivil.core.protokoll import Protokoll
 from opencivil.core.sprache import T, verbunden
@@ -262,7 +262,7 @@ def rechnen(h: Hang, meldungen: List[Meldung], faktoren: Teilfaktoren, ersatzkra
     befund = Hangbefund(h, meldungen, faktoren, ersatzkraft, gamma_R, gamma_w)
     if befund.bereit:
         faelle = tuple(sicherheit(h, f, gamma_w) for f in lastfaelle(faktoren, ersatzkraft, False))
-        bemessung = min(faelle, key=lambda s: s.F)
+        bemessung = kleinstes(faelle, lambda s: s.F)
         befund.ergebnis = Hangergebnis(h, faelle, bemessung,
                                        sicherheit(h, bemessung.faktoren.charakteristisch(), gamma_w))
     return befund

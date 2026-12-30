@@ -32,7 +32,7 @@ from itertools import combinations
 from typing import Any, List, Tuple
 
 from opencivil.core.berechnung import Eingaben
-from opencivil.core.einheiten import CM3, Groesse
+from opencivil.core.einheiten import CM3, Groesse, glatt, groesstes
 from opencivil.core.nachweis import Fallausgang, Vergleich
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.sprache import T
@@ -56,7 +56,7 @@ def _laengs_schreiben(p: Protokoll, w: Zwischenwerte, k: Knotenbausteine, schnit
                       e: Eingaben, seite: Any = None) -> Wert:
     """Die Längsspannung der Stütze neben einem Anschluss, als Teil von f_yd."""
     st = k.stuetze
-    s = max(schnitte, key=lambda s: st.laengs(s, seite))
+    s = groesstes(schnitte, lambda s: st.laengs(s, seite))
     n = w.zahl(f"n_{kurz}", rf"\eta_{{x,{kurz}}}", st.laengs(s, seite))
     werte = {"N": w.kraft(f"N_{kurz}", "N_{Ed}", s.N if seite else abs(s.N)),
              "M": w.moment(f"M_{kurz}", "M_{Ed}", s.M if seite else abs(s.M)),
@@ -240,7 +240,8 @@ class Druckbeidseits(Einleitungsnachweis):
         for i, (a, b) in enumerate(paare, start=1):
             name = T("{einer} und {anderer}", einer=a.name, anderer=b.name)
             p.titel(T("{name}, z = {z:.0f} mm", name=name, z=(a.z + b.z) * 5e2), ebene=4)
-            orte.append(Ausnuetzung(name, self._paar(e, p, w, k, *sorted((a, b), key=lambda d: -d.F), s, str(i))))
+            staerker, schwaecher = sorted((a, b), key=lambda d: -glatt(d.F))
+            orte.append(Ausnuetzung(name, self._paar(e, p, w, k, staerker, schwaecher, s, str(i))))
         return massgebend(orte) if orte else OHNE
 
     def _paar(self, e: Eingaben, p: Protokoll, w: Zwischenwerte, k: Knotenbausteine, a: Druckstelle, b: Druckstelle,
@@ -250,7 +251,7 @@ class Druckbeidseits(Einleitungsnachweis):
         p.wert(s_s, titel=T("Die kürzere der beiden Längen, auf denen gedrückt wird"),
                referenz=krafteinleitung.REFERENZ_BEIWERTE)
         schnitte = wirkung.neben(min(a.z, b.z), max(a.z, b.z))
-        seite: Seite = max((a.seite, b.seite), key=lambda x: max(k.stuetze.laengs(s, x) for s in schnitte))
+        seite: Seite = groesstes((a.seite, b.seite), lambda x: max(k.stuetze.laengs(s, x) for s in schnitte))
         eta = _laengs_schreiben(p, w, k, schnitte, i, e, seite)
         einzeln, frei, (werte, zahlen) = self._ausweichen(e, p, w, k, s_s, eta, k.ende - max(a.z, b.z), i)
         beide = w.kraft(f"F_B{i}", rf"F_{{B{i},Rd}}", krafteinleitung.beidseitig(frei, **zahlen))

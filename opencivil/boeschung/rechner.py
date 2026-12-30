@@ -36,6 +36,7 @@ from opencivil.boeschung.halt import Halt
 from opencivil.boeschung.lamellen import Gleitflaeche, Gleitkoerper, gleitkoerper
 from opencivil.boeschung.modell import Boeschung
 from opencivil.boeschung.verfahren import Lamellenverfahren, Sicherheit, Teilfaktoren, sicherheit, zahl
+from opencivil.core.einheiten import kleinstes
 from opencivil.core.sprache import T, verbunden
 
 
@@ -104,7 +105,7 @@ class Rechner:
     def sicherheit(self, k: Gleitkoerper, verfahren: Lamellenverfahren,
                    halt: Optional[float] = None) -> Sicherheit:
         """Wie sicher ``k`` ist, im ungünstigeren Lastfall -- siehe :meth:`lastfaelle`."""
-        return min(self.lastfaelle(k, verfahren, halt), key=lambda s: s.F)
+        return kleinstes(self.lastfaelle(k, verfahren, halt), lambda s: s.F)
 
     def lastfall(self, f: Teilfaktoren) -> str:
         """Der Lastfall ``f`` in Worten, wie es ihn hier gibt -- siehe :func:`lastfallname`."""

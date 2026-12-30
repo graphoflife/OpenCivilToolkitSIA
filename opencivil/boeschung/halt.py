@@ -67,6 +67,7 @@ from typing import Dict, List, Optional, Tuple, Union
 
 from opencivil.boeschung.lamellen import Gleitkoerper
 from opencivil.boeschung.modell import TOLERANZ, Anker, Boeschung, Punkt, Wand, Wandwiderstand
+from opencivil.core.einheiten import kleinstes
 from opencivil.core.sprache import T
 from opencivil.geotechnik.verhalten import Verhalten
 from opencivil.geotechnik.profil import Profil
@@ -259,7 +260,7 @@ def duebel(b: Boeschung, w: Wand, kreuzung: Punkt, richtung: int, gamma_w: float
     if not linien:
         return Duebel(oben, tiefe, (), Bruch(OHNE_BODEN, None, 0.0), OHNE_BODEN)
     alle = brueche(linien, tiefe, w.M_Rd, eingespannt=False, schritt=SCHRITT)
-    i = min(range(len(alle)), key=lambda j: alle[j].H)
+    i = kleinstes(range(len(alle)), lambda j: alle[j].H)
     lage = alle[i].lage
     return Duebel(oben, tiefe, linien, alle[i], bruchart(i, f"{lage:.2f}" if lage is not None else ""))
 

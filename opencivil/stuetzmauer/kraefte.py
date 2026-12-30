@@ -74,6 +74,7 @@ from dataclasses import dataclass, field, replace
 from itertools import combinations
 from typing import TYPE_CHECKING, Dict, Iterator, List, Optional, Sequence, Tuple
 
+from opencivil.core.einheiten import groesstes
 from opencivil.core.sprache import T, verbunden
 from opencivil.core.wahl import Wahl
 from opencivil.erddruck import wand as erddruck
@@ -471,7 +472,7 @@ def sohle(m: Mauer, fall: Sohlfall, alle: Sequence[Einwirkung]) -> Sohle:
             N = _summe("N", mit)
             return abs(_summe("M", mit)) / N if N > 0.0 else math.inf
 
-        posten = nur(posten, max(auswahlen(posten), key=ausmitte))
+        posten = nur(posten, groesstes(auswahlen(posten), ausmitte))
     schub = _summe("H", [(e, gamma) for e, gamma in posten if e.gruppe is not Gruppe.WIDERSTAND])
     posten = [(e, gamma * min(1.0, max(0.0, schub) / -e.H) if e.gruppe is Gruppe.WIDERSTAND
                else gamma) for e, gamma in posten]

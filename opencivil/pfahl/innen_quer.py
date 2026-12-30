@@ -56,7 +56,7 @@ from dataclasses import dataclass, field
 from typing import Dict, List, Optional, Sequence, Tuple
 
 from opencivil.core.berechnung import Ausfuehrung, Befundbezug, Eingabebezug, Eingaben
-from opencivil.core.einheiten import GRAD, M, Groesse, fest
+from opencivil.core.einheiten import GRAD, M, Groesse, fest, groesstes
 from opencivil.core.latex import Mathe
 from opencivil.core.nachweis import Nachweis, NachweisUrteil, Vergleich, grade_je_fall
 from opencivil.core.protokoll import Kurz, Protokoll, Zwischenwerte
@@ -353,7 +353,7 @@ class InnererQuerwiderstand(Nachweis):
                           for N, M_R in zip(stellen, M_stellen)],
                   titel=T("Biegewiderstand an Stützstellen der Normalkraft, dazwischen linear: er"
                           " ist in N konkav, die Gerade liegt darunter"), ausrichtung="rr")
-        j = max(range(len(v.z)), key=lambda i: anteil(v.M[i], grenze[i]))
+        j = groesstes(range(len(v.z)), lambda i: anteil(v.M[i], grenze[i]))
         z = werte.wert("z_M", "z", Groesse.aus_si(v.z[j], M), 2,
                        T("Tiefe unter Terrain, wo das Moment dem Biegewiderstand am nächsten kommt"))
         p.wert(z, referenz="")
@@ -391,7 +391,7 @@ class InnererQuerwiderstand(Nachweis):
                    schub: Dict[bool, Schub]) -> Tuple[NachweisUrteil, List[float]]:
         """In jeder Tiefe |V| gegen V_Rd -- massgebend die knappste."""
         grenze = [schub[gezogen(N)].V_Rd.groesse.si for N in v.N]
-        j = max(range(len(v.z)), key=lambda i: anteil(v.V[i], grenze[i]))
+        j = groesstes(range(len(v.z)), lambda i: anteil(v.V[i], grenze[i]))
         z = werte.wert("z_V", "z", Groesse.aus_si(v.z[j], M), 2,
                        T("Tiefe unter Terrain, wo die Querkraft dem Widerstand am nächsten kommt"))
         p.wert(z, referenz="")

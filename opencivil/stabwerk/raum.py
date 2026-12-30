@@ -18,6 +18,8 @@ from __future__ import annotations
 import math
 from typing import List, Optional, Sequence, Tuple
 
+from opencivil.core.einheiten import groesstes
+
 #: Wie nahe ein Knoten an einem Stab liegen muss, um mit ihm verbunden zu
 #: sein -- in m. Das Zeichenfenster rundet auf ein Millionstel.
 TOLERANZ = 1e-6
@@ -112,7 +114,7 @@ def in_achsen(raum: Sequence[Vektor], achsen: Sequence[Vektor] = ACHSEN) -> List
             for h in heraus:
                 w = minus(w, mal(skalar(w, h), h))
             kandidaten.append(w)
-        w = max(kandidaten, key=betrag)
+        w = groesstes(kandidaten, betrag)
         # Rundungsreste weg: so bleibt eine Achse genau eine Achse.
         w = tuple(0.0 if abs(c) < 1e-12 else c for c in w)
         heraus.append(mal(1.0 / betrag(w), w))

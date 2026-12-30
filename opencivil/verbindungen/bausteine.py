@@ -23,6 +23,7 @@ import math
 from dataclasses import dataclass
 from typing import Any, List, NamedTuple, Optional, Tuple, Union
 
+from opencivil.core.einheiten import groesstes
 from opencivil.core.sprache import T
 from opencivil.verbindungen.gruppe import Schnittkraefte, Schraubenbild, Schraubenkraft
 from opencivil.verbindungen.mittel.schraube import Schraube
@@ -401,7 +402,7 @@ class Wirkung(NamedTuple):
 
 def am_gelenk(schrauben: Schnittkraefte, naht: Schnittkraefte) -> Tuple[Schnittkraefte, ...]:
     """Was im einen Schnitt eines Blechs zählt: das grössere Moment, je nachdem, wo das Gelenk liegt."""
-    return (max(schrauben, naht, key=lambda k: abs(k.M)),)
+    return (groesstes((schrauben, naht), lambda k: abs(k.M)),)
 
 
 @dataclass(frozen=True)

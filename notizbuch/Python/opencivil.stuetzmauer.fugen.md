@@ -1,5 +1,5 @@
 ---
-erzeugt: 2497a77cf57e
+erzeugt: 71d3afbb9e17
 art: modul
 tags: [modul]
 ---
@@ -165,6 +165,7 @@ Wo der Schub seinem Widerstand am nächsten kommt, auf der gedrückten Breite d 
 
 ## Braucht
 
+- [[opencivil.core.einheiten]]
 - [[opencivil.core.sprache]]
 - [[opencivil.core.wahl]]
 - [[opencivil.erddruck.wand]]

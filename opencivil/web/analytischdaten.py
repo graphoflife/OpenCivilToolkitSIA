@@ -42,6 +42,7 @@ from opencivil.analytisch.modell import Lastbezug, Steifigkeitsbezug, Vereinfach
 from opencivil.analytisch.rechnung import Ergebnis, Fall, zahlwert
 from opencivil.analytisch.verlauf import Intervall, faser
 from opencivil.analytisch.werk import AnalytischerBefund
+from opencivil.core.einheiten import groesstes
 from opencivil.core.sprache import T, verbunden
 from opencivil.core.wahl import stellungen
 from opencivil.projekt.balkensystem import Knotenlastart
@@ -343,7 +344,7 @@ def _verschiebungsmarke(extreme: Dict[str, Extreme], schrift: _Schrift) -> Optio
                   if w.art != UEBERALL for st in w.stellen]
     if not kandidaten:
         return None
-    feld, st, w = max(kandidaten, key=lambda k: abs(schrift.extremzahl(k[2], _ART[k[0]])))
+    feld, st, w = groesstes(kandidaten, lambda k: abs(schrift.extremzahl(k[2], _ART[k[0]])))
     return {"x": st.naeherung, "v": schrift.extremzahl(w, _ART[feld]),
             "text": _kurz(ds.gleichung(_ZEICHEN[feld], w, _ART[feld], schrift.v, ds.KLARTEXT)),
             "stelle": ds.stelle(st, ds.KLARTEXT)}

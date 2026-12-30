@@ -52,7 +52,7 @@ from __future__ import annotations
 import math
 from typing import TYPE_CHECKING, List, Optional
 
-from opencivil.core.einheiten import M, Groesse
+from opencivil.core.einheiten import M, Groesse, groesstes
 from opencivil.core.nachweis import NICHT_FUEHRBAR, UNBESCHRAENKT, Vergleich
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.sprache import T, verbunden
@@ -215,7 +215,7 @@ class Rissbreite(_Gebrauchsnachweis):
                      for p_q in lasten or [0.0]]
         if any(z is None for z in zustaende):
             return None
-        return max(zustaende, key=lambda z: abs(z.e_max))
+        return groesstes(zustaende, lambda z: abs(z.e_max))
 
 
 class Stockwerksverschiebung(_Gebrauchsnachweis):

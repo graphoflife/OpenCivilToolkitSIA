@@ -70,7 +70,7 @@ from dataclasses import dataclass, replace
 from typing import Any, Callable, Dict, List, Optional, Tuple
 
 from opencivil.core.berechnung import Eingabebezug, Eingaben
-from opencivil.core.einheiten import M, MIO_MM3, MIO_MM4, MM, Groesse
+from opencivil.core.einheiten import M, MIO_MM3, MIO_MM4, MM, Groesse, kleinstes
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.sprache import T
 from opencivil.core.wert import Wert, kennung_aus
@@ -504,8 +504,8 @@ def rissmoment(q: Bruttoquerschnitt, M_y: float, M_z: float) -> Rissmoment:
     wand = q.wanddicke((M_y, M_z))
     k_t = beiwert_dicke(rissaktive_dicke(h=hoehe, wand=wand, zug=False))
     gezogen = [(ecke, q.einheitsspannung(ecke, M_y, M_z)) for ecke in q.ecken]
-    ecke, sigma = min((es for es in gezogen if es[1] > 0.0),
-                      key=lambda es: (k_t * es[0].f_ctm - q.vorspannung_an(es[0])) / es[1])
+    ecke, sigma = kleinstes((es for es in gezogen if es[1] > 0.0),
+                            lambda es: (k_t * es[0].f_ctm - q.vorspannung_an(es[0])) / es[1])
     W = 1.0 / sigma
     f_ct_eff = k_t * ecke.f_ctm
     sigma_p = q.vorspannung_an(ecke)

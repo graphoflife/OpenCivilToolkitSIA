@@ -40,6 +40,7 @@ from collections import defaultdict
 from dataclasses import dataclass
 from typing import Any, Dict, List, Mapping, Optional, Sequence, Set, Tuple
 
+from opencivil.core.einheiten import glatt
 from opencivil.stabwerk.raum import Vektor, im_system, mal, minus, plus, projektion, skalar
 from opencivil.stabwerk.verlauf import QUER, Bezug, Polynom, massgebender
 
@@ -427,4 +428,4 @@ def feldwerte(verlaeufe: Mapping[str, Any], groessen: Sequence[str]) -> List[Fel
         (stab, x), wert = massgebender(liste)
         if abs(wert) >= ZEIGT:
             heraus.append(Feldwert(feld_, groesse, stab, x, wert))
-    return sorted(heraus, key=lambda f: float(f"{f.verhaeltnis or math.inf:.6g}"))
+    return sorted(heraus, key=lambda f: glatt(f.verhaeltnis or math.inf, 6))

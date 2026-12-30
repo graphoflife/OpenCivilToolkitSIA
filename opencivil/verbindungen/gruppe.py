@@ -31,6 +31,8 @@ import math
 from dataclasses import dataclass
 from typing import List, NamedTuple, Tuple
 
+from opencivil.core.einheiten import groesstes
+
 
 class Schnittkraefte(NamedTuple):
     """Was in einem Schnitt wirkt: N als Zug positiv, V und M, N und Nm."""
@@ -95,4 +97,4 @@ class Schraubenbild:
 
     def groesste(self, s: Schnittkraefte) -> Schraubenkraft:
         """Die Schraube mit der grössten Kraft."""
-        return max(self.kraefte(s), key=lambda k: round(k.F, 6))
+        return groesstes(self.kraefte(s), lambda k: k.F)

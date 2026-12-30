@@ -36,6 +36,7 @@ import math
 from dataclasses import dataclass
 from typing import Callable, List, NamedTuple, Optional, Sequence, Tuple
 
+from opencivil.core.einheiten import groesstes
 from opencivil.core.sprache import T, beschriftung
 from opencivil.core.wahl import Wahl
 from opencivil.querschnitt.analyse import Flaechenteil
@@ -222,7 +223,7 @@ def _feld(felder: Sequence[Schubfeld], unten: float, oben: float) -> Optional[Sc
     zählen einmal, auch wenn nur der eine Anschluss sie nennt.
     """
     drin = [f for f in felder if f.unten <= unten + GLEICH and oben <= f.oben + GLEICH]
-    return max(drin, key=lambda f: f.V_bleche, default=None)
+    return groesstes(drin, lambda f: f.V_bleche, default=None)
 
 
 # ===========================================================================

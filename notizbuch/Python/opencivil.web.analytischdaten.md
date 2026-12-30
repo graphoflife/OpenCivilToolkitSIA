@@ -1,5 +1,5 @@
 ---
-erzeugt: 5c1183161af2
+erzeugt: f190e792c182
 art: modul
 tags: [modul]
 ---
@@ -256,6 +256,7 @@ Wie die Ergebnisse heissen – ohne Einheiten: die stehen in den Formeln.
 - [[opencivil.analytisch.rechnung]]
 - [[opencivil.analytisch.verlauf]]
 - [[opencivil.analytisch.werk]]
+- [[opencivil.core.einheiten]]
 - [[opencivil.core.sprache]]
 - [[opencivil.core.wahl]]
 - [[opencivil.projekt.balkensystem]]

@@ -30,7 +30,7 @@ from types import SimpleNamespace
 from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence
 
 from opencivil.core.berechnung import Eingabebezug, Eingaben
-from opencivil.core.einheiten import EINHEITSLOS, MM, N_PRO_MM2
+from opencivil.core.einheiten import EINHEITSLOS, MM, N_PRO_MM2, kleinstes
 from opencivil.core.latex import Mathe
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.sprache import T, beschriftung
@@ -500,7 +500,7 @@ class Rahmenknoten(Verbindung):
             L_K = w.laenge("L_K", "L_K", rippe.L_K)
             p.formel(L_K, r"0.75 \cdot \left(@h - @t\right)", {"h": h, "t": t_f}, titel=T("Knicklänge der Rippen"),
                      referenz=krafteinleitung.REFERENZ_RIPPE, name="Knicklänge einer Rippe")
-            f_y = min(e["f_y_tragend"], e["f_y_blech"], key=lambda x: x.groesse.si)
+            f_y = kleinstes((e["f_y_tragend"], e["f_y_blech"]), lambda x: x.groesse.si)
             lam = w.zahl(f"lam_R{s.kurz}", rf"\bar\lambda_{{{mit('K')}}}", rippe.lam)
             p.formel(lam, r"\frac{@L}{\pi \cdot @i} \cdot \sqrt{\frac{@f}{@E}}",
                      {"L": L_K, "i": i, "f": f_y, "E": E_a}, titel=T("Bezogene Schlankheit"),

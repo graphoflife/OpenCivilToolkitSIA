@@ -35,7 +35,7 @@ import math
 from dataclasses import dataclass
 from typing import ClassVar, NamedTuple, Sequence, Tuple
 
-from opencivil.core.einheiten import KG_PRO_M3, MM, N as NEWTON, Groesse
+from opencivil.core.einheiten import KG_PRO_M3, MM, Groesse, N as NEWTON, kleinstes
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.sprache import T
 from opencivil.core.wahl import Wahl
@@ -318,7 +318,7 @@ class Nageltrag:
     @property
     def leichter(self) -> int:
         """Welches der Hölzer die kleinere Rohdichte hat: sie zählt."""
-        return min(range(len(self.waende)), key=lambda i: self.waende[i].rho_k)
+        return kleinstes(range(len(self.waende)), lambda i: self.waende[i].rho_k)
 
     @property
     def R_0(self) -> float:

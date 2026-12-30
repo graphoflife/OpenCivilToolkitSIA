@@ -22,6 +22,7 @@ import math
 from dataclasses import dataclass
 from typing import List, NamedTuple, Optional, Sequence, Tuple, Union
 
+from opencivil.core.einheiten import groesstes
 from opencivil.core.sprache import T, beschriftung
 from opencivil.core.wahl import Wahl
 from opencivil.verbindungen.frei.raum import GLEICH, Strecke, Vektor, Verteilung, betrag, mal, minus, plus, punkt
@@ -185,7 +186,7 @@ def naht(teile: Sequence[Teil], paar: Tuple[int, int], kanten: Sequence[Kante], 
         gefunden = 0
         for linie, t in eines.linien(kante):
             moegliche = [x for x in (_ausschnitt(anderes, w, linie) for w in anderes.waende) if x is not None]
-            beste = max(moegliche, key=lambda x: x.strecke.laenge, default=None)
+            beste = groesstes(moegliche, lambda x: x.strecke.laenge, default=None)
             if beste is not None and beste.strecke.laenge >= LAENGE_AB - GLEICH:
                 anlagen.append(beste)
                 dicken.append(t)

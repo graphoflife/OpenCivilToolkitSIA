@@ -17,7 +17,8 @@ from itertools import product
 
 from opencivil.core import formelbaum as fb
 from opencivil.core.einheiten import (
-    EINHEITSLOS, GRAD, KN, KN_PRO_M, KN_PRO_M3, KNM, KNM_PRO_M, M, MM, MN_PRO_M2, Groesse,
+    EINHEITSLOS, GRAD, KN, KNM, KNM_PRO_M, KN_PRO_M, KN_PRO_M3, M, MM, MN_PRO_M2, Groesse,
+    kleinstes,
 )
 from opencivil.core.nachweis import Stand
 from opencivil.core.rechenwerk import Rechenwerk
@@ -138,7 +139,7 @@ class TestPlanbeispiel(unittest.TestCase):
         druck = sohlpressung(1000e3, 300e3, 0.0, 3.0, 1.0)
         stellen = schnitte.biegung(g, druck, Richtung.X, a_s=1e-3, d_von_h=lambda h: h - 0.06,
                                    f_yd=F_YD * 1e6, f_cd=F_CD * 1e6)
-        self.assertAlmostEqual(schnitte.massgebend(stellen).M / 1e3, 401.8, delta=0.05)
+        self.assertAlmostEqual(kleinstes(stellen, lambda s: s.grad).M / 1e3, 401.8, delta=0.05)
 
 
 class TestQuerkraftVonHand(unittest.TestCase):

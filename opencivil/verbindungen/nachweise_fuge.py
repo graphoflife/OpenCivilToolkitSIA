@@ -25,6 +25,7 @@ from __future__ import annotations
 from typing import List
 
 from opencivil.core.berechnung import Eingaben
+from opencivil.core.einheiten import kleinstes
 from opencivil.core.nachweis import UNBESCHRAENKT, VERFEHLT, Fallausgang, Vergleich
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.sprache import T, satzanfang
@@ -48,7 +49,7 @@ X_BIS = 0.5
 
 def schwaecher(e: Eingaben, kurz: str) -> Wert:
     """Der kleinere der beiden Betone."""
-    return min((e[f"{kurz}_beton"], e[f"{kurz}_beton_2"]), key=lambda wert: wert.groesse.si)
+    return kleinstes((e[f"{kurz}_beton"], e[f"{kurz}_beton_2"]), lambda wert: wert.groesse.si)
 
 
 def festigkeiten_schreiben(p: Protokoll, w: Zwischenwerte, e: Eingaben, f: Fuge) -> List[Wert]:

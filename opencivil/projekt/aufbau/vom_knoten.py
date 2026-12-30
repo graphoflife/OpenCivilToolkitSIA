@@ -23,7 +23,7 @@ from __future__ import annotations
 
 from typing import Any, List, Optional
 
-from opencivil.core.einheiten import fest
+from opencivil.core.einheiten import fest, groesstes
 from opencivil.core.nachweis import Sammlung
 from opencivil.core.sprache import T
 from opencivil.projekt.meldung import ProjektFehler
@@ -118,7 +118,7 @@ def _alles_getragen(kraefte: List[Any], nimmt: tuple, wo: str) -> None:
     uebrig = [(k, g) for k in kraefte for g in k.uebrig(nimmt)]
     if not uebrig:
         return
-    k, groesse = max(uebrig, key=lambda kg: abs(kg[0].werte[kg[1]]))
+    k, groesse = groesstes(uebrig, lambda kg: abs(kg[0].werte[kg[1]]))
     if groesse == "M_y":
         raise ProjektFehler(T("in «{kombination}» bleibt am Fuss ein Moment von {wert} kNm – das nimmt nur der "
                               "eingespannte Stützenfuss auf", kombination=k.kombination,

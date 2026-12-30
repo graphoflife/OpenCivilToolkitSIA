@@ -1,5 +1,5 @@
 ---
-erzeugt: 7b3b18101ce9
+erzeugt: 0a515279a8c7
 art: modul
 tags: [modul]
 ---
@@ -332,6 +332,7 @@ Wo die Tabelle nicht gut passt, und wo c_d nicht 1.0 sein darf.
 
 ## Braucht
 
+- [[opencivil.core.einheiten]]
 - [[opencivil.core.sprache]]
 - [[opencivil.core.sprache.normstelle]]
 - [[opencivil.core.wahl]]

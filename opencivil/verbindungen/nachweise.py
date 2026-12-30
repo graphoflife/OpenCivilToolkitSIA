@@ -36,7 +36,7 @@ import re
 from typing import Any, Iterator, List, NamedTuple, Optional, Sequence, Tuple
 
 from opencivil.core.berechnung import Eingaben
-from opencivil.core.einheiten import CM3, CM4, N_PRO_MM, Groesse, glatt
+from opencivil.core.einheiten import CM3, CM4, N_PRO_MM, Groesse, kleinstes
 from opencivil.core.nachweis import (
     NICHT_FUEHRBAR, OHNE_EINWIRKUNG, UNBESCHRAENKT, Fallausgang, Vergleich,
 )
@@ -91,7 +91,7 @@ def massgebend(orte: Sequence[Ausnuetzung], allein: str = "") -> Fallausgang:
     Der Ort mit dem kleinsten Erfüllungsgrad, bei gleichem der erste --
     ``allein`` sagt, wo, wenn es nur einen gibt.
     """
-    ort = min(orte, key=lambda o: glatt(o.vergleich.grad))
+    ort = kleinstes(orte, lambda o: o.vergleich.grad)
     return Fallausgang(ausgang=ort.vergleich, begruendung=(
         T("Massgebend: {ort}.", ort=ort.ort) if ort.ort else allein))
 
@@ -329,8 +329,8 @@ class Lochriss(Verbindungsnachweis):
     def _schwaechster(self, e: Eingaben, p: Protokoll, w: Zwischenwerte, s: Schraube,
                       blech: Lochblech, quer: bool) -> Wert:
         """Der kleinste Widerstand der Risse in einer Richtung."""
-        return min((self.riss(e, p, w, s, blech, r) for r in blech.risse if r.quer is quer),
-                   key=lambda r: r.groesse.si)
+        return kleinstes((self.riss(e, p, w, s, blech, r) for r in blech.risse if r.quer is quer),
+                         lambda r: r.groesse.si)
 
     @staticmethod
     def riss(e: Eingaben, p: Protokoll, w: Zwischenwerte, s: Schraube, blech: Lochblech,

@@ -27,7 +27,7 @@ from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Callable, List, Optional, Sequence, Tuple
 
 from opencivil.core.berechnung import Eingabebezug, Eingaben
-from opencivil.core.einheiten import N_PRO_MM2, Groesse
+from opencivil.core.einheiten import N_PRO_MM2, Groesse, kleinstes
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.sprache import T
 from opencivil.core.wert import Wert, kennung_aus
@@ -117,7 +117,7 @@ class Grenzen:
     @property
     def strengste(self) -> int:
         """Die Stelle mit der kleinsten Grenze -- sie steht da, wo keine gezogen ist."""
-        return min(range(len(self.je_stelle)), key=self.sigma)
+        return kleinstes(range(len(self.je_stelle)), self.sigma)
 
 
 def nach_stahl(zustand: Stahlzustand, sigma: Callable[[Baustoff], float]) -> Grenzen:

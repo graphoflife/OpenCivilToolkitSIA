@@ -1,5 +1,5 @@
 ---
-erzeugt: 54b07b1caaac
+erzeugt: 797875986cbe
 art: modul
 tags: [modul]
 ---
@@ -275,6 +275,7 @@ Wie das erste Teil auf dem zweiten steht – `None`, wo es flach aufliegt oder k
 
 ## Braucht
 
+- [[opencivil.core.einheiten]]
 - [[opencivil.core.sprache]]
 - [[opencivil.verbindungen.frei.fugen]]
 - [[opencivil.verbindungen.frei.kraftweg]]

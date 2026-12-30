@@ -82,6 +82,8 @@ from dataclasses import dataclass
 from functools import lru_cache
 from typing import List, Optional, Sequence, Tuple
 
+from opencivil.core.einheiten import groesstes
+
 #: In so viele gleiche Stücke ist die Höhe geteilt.
 TEILE = 40
 
@@ -141,7 +143,7 @@ class Zustand:
     @property
     def stelle(self) -> int:
         """Der Knoten mit der grössten Ausmitte."""
-        return max(range(len(self.e)), key=lambda i: abs(self.e[i]))
+        return groesstes(range(len(self.e)), lambda i: abs(self.e[i]))
 
     @property
     def e_max(self) -> float:

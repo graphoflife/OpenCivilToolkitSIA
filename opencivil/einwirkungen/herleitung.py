@@ -16,7 +16,7 @@ from __future__ import annotations
 
 from typing import List, Mapping
 
-from opencivil.core.einheiten import GRAD, KN_PRO_M3, M, Groesse, fest
+from opencivil.core.einheiten import GRAD, KN_PRO_M3, M, Groesse, fest, groesstes
 from opencivil.core.latex import Mathe, Zelle
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.sprache import T, normstelle
@@ -162,7 +162,7 @@ def _sprung(p: Protokoll, befund: Schneebefund, lasten: Mapping[str, Wert],
 def _ueberhang(p: Protokoll, befund: Schneebefund, w: Zwischenwerte,
                lasten: Mapping[str, Wert]) -> None:
     """Der Schnee, der über den Rand auskragender Dachteile hängt."""
-    seite = max(befund.seiten, key=lambda s: s.q)
+    seite = groesstes(befund.seiten, lambda s: s.q)
     raumlast = w.wert("gamma_S", r"\gamma_S", Groesse(schnee.RAUMLAST, KN_PRO_M3), 1,
                       T("Raumlast des Schnees"))
     h_S = w.wert("h_S", "h_S", Groesse(befund.ueberhang.h_S, M), 2, T("Schneehöhe auf dem Dach"))

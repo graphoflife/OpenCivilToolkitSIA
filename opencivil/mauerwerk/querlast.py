@@ -54,7 +54,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, List, Optional, Tuple
 
-from opencivil.core.einheiten import KN_PRO_M2, M, Groesse
+from opencivil.core.einheiten import KN_PRO_M2, M, Groesse, kleinstes
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.sprache import T, normstelle, satzanfang, verbunden
 from opencivil.core.wert import Wert
@@ -285,7 +285,7 @@ class Querlastnachweis(Wandnachweis):
         grund_h = waagrechtes_gewoelbe(befund)
         richtungen = [self._richtung(befund, pf, n, e_o, e_u, p_d, b_q.groesse.si, grund_h)
                       for p_d in lasten]
-        r = min(richtungen, key=lambda x: x.grad)
+        r = kleinstes(richtungen, lambda x: x.grad)
         if a.p_E > NULL:
             self._beide(p, zw, a, richtungen, r)
         p_d = zw.wert("p_d", "p_d", Groesse.aus_si(abs(r.p_d), KN_PRO_M2), 2,

@@ -1,5 +1,5 @@
 ---
-erzeugt: 9221edd9095f
+erzeugt: 4d0eb2f23fbd
 art: modul
 tags: [modul]
 ---
@@ -305,6 +305,10 @@ Die Rechnung hinter [[opencivil.mauerwerk.knicken#gebrauch|gebrauch]], je Fall e
 - `DRUCK = 'druck'` – Was k_N begrenzt.
 - `AUSMITTE = 'ausmitte'`
 - `STABILITAET = 'stabilitaet'`
+
+## Braucht
+
+- [[opencivil.core.einheiten]]
 
 ## Gebraucht von
 

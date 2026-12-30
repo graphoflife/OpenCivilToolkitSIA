@@ -1,5 +1,5 @@
 ---
-erzeugt: 8226c4e20785
+erzeugt: 80307b461154
 art: modul
 tags: [modul]
 ---
@@ -171,6 +171,26 @@ Sinus und Potenz geben unter Windows, Linux und auf dem Mac dort nicht
 immer dieselbe Ziffer. Wo eine Zahl genau auf einer Grenze liegt –
 24.75 auf eine Stelle, zwei gleich knappe Nachweise –, entschiede sonst
 der Rechner, was dasteht. Mit ihr runden und waehlen alle gleich.
+
+### kleinstes
+
+```python
+def kleinstes(dinge: Iterable[_Ding], mass: Callable[[_Ding], float], **ohne: Any) -> _Ding
+```
+
+Von mehreren das mit dem kleinsten `mass`, bei gleichem das erste –
+gleich heisst gleich bis auf den Rest des Rechnens ([[opencivil.core.einheiten#glatt|glatt]]). Wer
+das Massgebende waehlt, waehlt hier oder bei [[opencivil.core.einheiten#groesstes|groesstes]], nie mit
+`min` und `max`: darueber wacht `tests/test_massgebend.py`.
+`default` wie dort: was gilt, wo es keines gibt.
+
+### groesstes
+
+```python
+def groesstes(dinge: Iterable[_Ding], mass: Callable[[_Ding], float], **ohne: Any) -> _Ding
+```
+
+Das mit dem groessten `mass`, sonst wie [[opencivil.core.einheiten#kleinstes|kleinstes]].
 
 ### fest
 
@@ -487,8 +507,10 @@ print(erg.einheiten)       # {'f_ck': N/mm^2, 'gamma_c': -}
 - [[opencivil.bewehrungssuche.bewertung]]
 - [[opencivil.bewehrungssuche.buegel]]
 - [[opencivil.boeschung.erdbeben]]
+- [[opencivil.boeschung.halt]]
 - [[opencivil.boeschung.herleitung]]
 - [[opencivil.boeschung.nachweis]]
+- [[opencivil.boeschung.rechner]]
 - [[opencivil.boeschung.unendlich]]
 - [[opencivil.boeschung.verfahren]]
 - [[opencivil.boeschung.werk]]
@@ -510,11 +532,13 @@ print(erg.einheiten)       # {'f_ck': N/mm^2, 'gamma_c': -}
 - [[opencivil.durchstanzen.mit_bewehrung]]
 - [[opencivil.durchstanzen.nachweis]]
 - [[opencivil.durchstanzen.rotation]]
+- [[opencivil.durchstanzen.schnitt]]
 - [[opencivil.durchstanzen.stelle]]
 - [[opencivil.einwirkungen.herleitung]]
 - [[opencivil.einwirkungen.kombinationen]]
 - [[opencivil.einwirkungen.lastwahl]]
 - [[opencivil.einwirkungen.werk]]
+- [[opencivil.einwirkungen.wind]]
 - [[opencivil.einwirkungen.windherleitung]]
 - [[opencivil.erdbeben.ersatzkraft]]
 - [[opencivil.erdbeben.kern]]
@@ -532,7 +556,6 @@ print(erg.einheiten)       # {'f_ck': N/mm^2, 'gamma_c': -}
 - [[opencivil.fundament.herleitung]]
 - [[opencivil.fundament.konstruktiv]]
 - [[opencivil.fundament.querkraft]]
-- [[opencivil.fundament.schnitte]]
 - [[opencivil.fundament.uebersicht]]
 - [[opencivil.geotechnik.ausmitte]]
 - [[opencivil.geotechnik.boden]]
@@ -554,6 +577,7 @@ print(erg.einheiten)       # {'f_ck': N/mm^2, 'gamma_c': -}
 - [[opencivil.material.spannstahl]]
 - [[opencivil.mauerwerk.gebrauch]]
 - [[opencivil.mauerwerk.herleitung]]
+- [[opencivil.mauerwerk.knicken]]
 - [[opencivil.mauerwerk.konstruktion]]
 - [[opencivil.mauerwerk.nachweise]]
 - [[opencivil.mauerwerk.querlast]]
@@ -591,6 +615,7 @@ print(erg.einheiten)       # {'f_ck': N/mm^2, 'gamma_c': -}
 - [[opencivil.nachweis.querkraft_buegel]]
 - [[opencivil.nachweis.querkraft_ohne_buegel]]
 - [[opencivil.nachweis.resistenzlinie]]
+- [[opencivil.nachweis.richtungsnachweise]]
 - [[opencivil.nachweis.rissgroessen]]
 - [[opencivil.nachweis.schiefe_biegung]]
 - [[opencivil.nachweis.schubwandnachweis]]
@@ -601,6 +626,7 @@ print(erg.einheiten)       # {'f_ck': N/mm^2, 'gamma_c': -}
 - [[opencivil.nachweis.verformung]]
 - [[opencivil.pfahl.aussen]]
 - [[opencivil.pfahl.boden]]
+- [[opencivil.pfahl.erdwiderstand]]
 - [[opencivil.pfahl.hilfe]]
 - [[opencivil.pfahl.innen]]
 - [[opencivil.pfahl.innen_quer]]
@@ -652,6 +678,7 @@ print(erg.einheiten)       # {'f_ck': N/mm^2, 'gamma_c': -}
 - [[opencivil.projekt.verbindung_holz_beton]]
 - [[opencivil.projekt.verbindung_stahl]]
 - [[opencivil.querschnitt.analyse]]
+- [[opencivil.querschnitt.fachwerk]]
 - [[opencivil.querschnitt.lagenaufbau]]
 - [[opencivil.querschnitt.platte]]
 - [[opencivil.querschnitt.spannglieder]]
@@ -660,16 +687,21 @@ print(erg.einheiten)       # {'f_ck': N/mm^2, 'gamma_c': -}
 - [[opencivil.spannungsanalyse.modul]]
 - [[opencivil.spannungsanalyse.platte]]
 - [[opencivil.spannungsanalyse.riss]]
+- [[opencivil.stabwerk.felder]]
 - [[opencivil.stabwerk.herleitung]]
 - [[opencivil.stabwerk.querschnitte]]
+- [[opencivil.stabwerk.raum]]
 - [[opencivil.stabwerk.rechnung]]
 - [[opencivil.stabwerk.stabende]]
 - [[opencivil.stabwerk.stabquerschnitt]]
 - [[opencivil.stabwerk.stellen]]
+- [[opencivil.stabwerk.umhuellende]]
 - [[opencivil.stahlprofile.formen]]
 - [[opencivil.stuetzmauer.bauteil]]
 - [[opencivil.stuetzmauer.beton]]
+- [[opencivil.stuetzmauer.fugen]]
 - [[opencivil.stuetzmauer.herleitung]]
+- [[opencivil.stuetzmauer.kraefte]]
 - [[opencivil.stuetzmauer.uebersicht]]
 - [[opencivil.stuetzmauer.unbewehrt]]
 - [[opencivil.verbindungen.arten.ankerplatte]]
@@ -707,7 +739,12 @@ print(erg.einheiten)       # {'f_ck': N/mm^2, 'gamma_c': -}
 - [[opencivil.verbindungen.arten.vollgewinde]]
 - [[opencivil.verbindungen.arten.winkelanschluss]]
 - [[opencivil.verbindungen.arten.winkelverbinder]]
+- [[opencivil.verbindungen.bausteine]]
 - [[opencivil.verbindungen.bauteil]]
+- [[opencivil.verbindungen.frei.bausteine]]
+- [[opencivil.verbindungen.frei.fugen]]
+- [[opencivil.verbindungen.frei.raum]]
+- [[opencivil.verbindungen.gruppe]]
 - [[opencivil.verbindungen.mittel.formteil]]
 - [[opencivil.verbindungen.mittel.holz_an_holz]]
 - [[opencivil.verbindungen.mittel.kehlnaht]]
@@ -716,8 +753,11 @@ print(erg.einheiten)       # {'f_ck': N/mm^2, 'gamma_c': -}
 - [[opencivil.verbindungen.mittel.stabduebel]]
 - [[opencivil.verbindungen.mittel.unterlage]]
 - [[opencivil.verbindungen.nachweise]]
+- [[opencivil.verbindungen.nachweise_ankerplatte]]
 - [[opencivil.verbindungen.nachweise_einleitung]]
+- [[opencivil.verbindungen.nachweise_formteil]]
 - [[opencivil.verbindungen.nachweise_frei]]
+- [[opencivil.verbindungen.nachweise_fuge]]
 - [[opencivil.verbindungen.nachweise_fuss]]
 - [[opencivil.verbindungen.nachweise_holz]]
 - [[opencivil.verbindungen.nachweise_knoten]]
@@ -728,7 +768,10 @@ print(erg.einheiten)       # {'f_ck': N/mm^2, 'gamma_c': -}
 - [[opencivil.verbindungen.nachweise_stahlknoten]]
 - [[opencivil.verbindungen.nachweise_versatz]]
 - [[opencivil.verbindungen.nachweise_vollgewinde]]
+- [[opencivil.verbindungen.stuetzenknoten]]
 - [[opencivil.verbindungen.uebersicht]]
+- [[opencivil.verbund.stuetze]]
+- [[opencivil.web.analytischdaten]]
 - [[opencivil.web.anzeige]]
 - [[opencivil.web.balkendaten]]
 - [[opencivil.web.boeschungsdaten]]

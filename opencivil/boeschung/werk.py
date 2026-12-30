@@ -73,7 +73,7 @@ from opencivil.boeschung.verfahren import (
     CHARAKTERISTISCH, VORGABEN as NACHWEIS, Lamellenverfahren, Sicherheit, Teilfaktoren,
 )
 from opencivil.core.berechnung import Ausfuehrung, Eingabebezug, Eingaben, Prozedur
-from opencivil.core.einheiten import Groesse
+from opencivil.core.einheiten import Groesse, kleinstes
 from opencivil.core.protokoll import Abschnitt, Protokoll
 from opencivil.core.rechenobjekt import Bauteilprozedur, Rechenobjekt
 from opencivil.core.sprache import T, aufgezaehlt, verbunden
@@ -476,7 +476,7 @@ def _rechnen(befund: Boeschungsbefund, erg: Gleitergebnis, verfahren: Lamellenve
     k, r = erg.koerper, befund.rechner
     erg.halt = r.halt.kraefte(k)
     erg.lastfaelle = r.lastfaelle(k, verfahren, sum(h.delta_R for h in erg.halt))
-    erg.bemessung = min(erg.lastfaelle, key=lambda s: s.F)
+    erg.bemessung = kleinstes(erg.lastfaelle, lambda s: s.F)
     erg.charakteristisch = Rechner.charakteristisch(k, erg.bemessung)
 
 

@@ -1,5 +1,5 @@
 ---
-erzeugt: b2353242108f
+erzeugt: 76a4bf212b77
 art: modul
 tags: [modul]
 ---
@@ -491,6 +491,7 @@ auch was sonst `falsch` ist, etwa an ihrer Bewehrung.
 
 ## Braucht
 
+- [[opencivil.core.einheiten]]
 - [[opencivil.core.sprache]]
 - [[opencivil.core.wahl]]
 - [[opencivil.erddruck.wand]]

@@ -44,7 +44,7 @@ from dataclasses import dataclass, field
 from typing import Dict, List, Optional, Sequence
 
 from opencivil.core.berechnung import Ausfuehrung, Befundbezug, Eingabebezug, Eingaben
-from opencivil.core.einheiten import KN_PRO_M, M, Groesse, fest, knapp
+from opencivil.core.einheiten import KN_PRO_M, M, Groesse, fest, kleinstes, knapp
 from opencivil.core.latex import Mathe
 from opencivil.core.nachweis import Nachweis, NachweisUrteil, Vergleich, grade_je_fall
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
@@ -275,7 +275,7 @@ class AeussererQuerwiderstand(Nachweis):
                   zeilen=[[b.was, Mathe(fest(b.lage, 2)) if b.lage is not None else "–",
                            Mathe(fest(b.H / 1e3, 1))] for b in alle],
                   titel=T("Die Brüche an ihrer ungünstigsten Lage, s ab Kopf"), ausrichtung="lrr")
-        bruch = min(alle, key=lambda b: b.H)
+        bruch = kleinstes(alle, lambda b: b.H)
         R_trk = werte.kraft("R_trk", "R_{tr,k}", bruch.H,
                             T("Äusserer Widerstand quer, charakteristisch"))
         p.wert(R_trk, titel=T("Der kleinste Bruch: {bruch.was}", bruch=bruch), referenz="SIA 267:2013, 9.4.4.2.2")
@@ -313,7 +313,7 @@ class AeussererQuerwiderstand(Nachweis):
         fall.grenze = [faktor * x / D for x in p_Ek]
         kraft = [abs(x) * D for x in v.p]
         stellen = [i for i, x in enumerate(kraft) if x > 0.0]
-        j = min(stellen, key=lambda i: p_Ek[i] / kraft[i]) if stellen else 0
+        j = kleinstes(stellen, lambda i: p_Ek[i] / kraft[i]) if stellen else 0
         z = werte.wert("z_E", "z", Groesse.aus_si(v.z[j], M), 2,
                        T("Tiefe unter Terrain, wo die Bettungskraft dem Erdwiderstand am nächsten"
                          " kommt"))

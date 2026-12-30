@@ -1,5 +1,5 @@
 ---
-erzeugt: bf9529c57b85
+erzeugt: 7135fefed55f
 art: modul
 tags: [modul]
 ---
@@ -149,6 +149,7 @@ hergibt.
 
 ## Braucht
 
+- [[opencivil.core.einheiten]]
 - [[opencivil.core.sprache]]
 
 ## Gebraucht von

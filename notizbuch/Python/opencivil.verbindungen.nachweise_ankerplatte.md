@@ -1,5 +1,5 @@
 ---
-erzeugt: bc9019db31f5
+erzeugt: 308668e25762
 art: modul
 tags: [modul]
 ---
@@ -248,6 +248,7 @@ def an_der_platte(self, e, p, w, befund, b, k) -> Fallausgang
 ## Braucht
 
 - [[opencivil.core.berechnung]]
+- [[opencivil.core.einheiten]]
 - [[opencivil.core.nachweis]]
 - [[opencivil.core.protokoll]]
 - [[opencivil.core.sprache]]

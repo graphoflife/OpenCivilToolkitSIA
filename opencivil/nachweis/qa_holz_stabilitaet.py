@@ -43,7 +43,7 @@ import math
 from typing import AbstractSet, Dict, List, Optional, Sequence, Tuple
 
 from opencivil.core.berechnung import Eingabebezug, Eingaben
-from opencivil.core.einheiten import fest, knapp
+from opencivil.core.einheiten import fest, kleinstes, knapp
 from opencivil.core.nachweis import NICHT_FUEHRBAR, UNBESCHRAENKT, Fallausgang, Vergleich
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.sprache import T
@@ -157,7 +157,7 @@ class HolzStabilitaetQA(Lastfallnachweis):
                                                          fall.name in self.stossartig),
                         fall, M, eta_t(fall.name in self.stossartig))
         ergebnisse = [r.achse(a, knickt[a], kippt and a == kipp) for a in achsen]
-        return self._urteil(p, werte, r, fall, min(ergebnisse, key=lambda x: x[1].alpha))
+        return self._urteil(p, werte, r, fall, kleinstes(ergebnisse, lambda x: x[1].alpha))
 
     def _urteil(self, p: Protokoll, werte: Zwischenwerte, r: "_Herleitung", fall: Stabfall,
                 massgebend: Tuple[str, gl.Stabachse]) -> Fallausgang:

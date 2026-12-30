@@ -22,6 +22,8 @@ import math
 from dataclasses import dataclass
 from typing import NamedTuple, Optional, Sequence, Tuple
 
+from opencivil.core.einheiten import groesstes
+
 Vektor = Tuple[float, float, float]
 NULL: Vektor = (0.0, 0.0, 0.0)
 
@@ -169,7 +171,7 @@ class Verteilung:
     def achse(self) -> Optional[Vektor]:
         """Die Gerade, auf der alles liegt: um sie trägt nichts ein Moment -- ``None``, wo keine ist."""
         m = self.mitte
-        weg = max((minus(p, m) for s in self.strecken for p in s), key=betrag)
+        weg = groesstes((minus(p, m) for s in self.strecken for p in s), betrag)
         if betrag(weg) < GLEICH:
             return None
         u = mal(1.0 / betrag(weg), weg)

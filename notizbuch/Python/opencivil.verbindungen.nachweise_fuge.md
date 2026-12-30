@@ -1,5 +1,5 @@
 ---
-erzeugt: ee48de04bcff
+erzeugt: 44a8d7f12ecd
 art: modul
 tags: [modul]
 ---
@@ -145,6 +145,7 @@ def fall(self, e, p, w, b, wirkung: Fugenwirkung) -> Fallausgang
 ## Braucht
 
 - [[opencivil.core.berechnung]]
+- [[opencivil.core.einheiten]]
 - [[opencivil.core.nachweis]]
 - [[opencivil.core.protokoll]]
 - [[opencivil.core.sprache]]

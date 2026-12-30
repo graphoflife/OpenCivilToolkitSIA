@@ -1,5 +1,5 @@
 ---
-erzeugt: 732791915e95
+erzeugt: 76cdc9b77387
 art: modul
 tags: [modul]
 ---
@@ -213,6 +213,7 @@ Wohin die Fläche zeigt, an der eine Naht anliegt: aus dem zweiten Teil hinaus.
 
 ## Braucht
 
+- [[opencivil.core.einheiten]]
 - [[opencivil.core.sprache]]
 - [[opencivil.core.wahl]]
 - [[opencivil.verbindungen.frei.raum]]

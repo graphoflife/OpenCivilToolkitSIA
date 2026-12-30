@@ -1,5 +1,5 @@
 ---
-erzeugt: 9e57a4fcdf96
+erzeugt: 25b2693bf913
 art: modul
 tags: [modul]
 ---
@@ -132,6 +132,10 @@ Ob sich die Strecken p1-p2 und q1-q2 im Innern beider treffen.
 - `TOLERANZ = 1e-06` – Wie nahe ein Knoten an einem Stab liegen muss, um mit ihm verbunden zu sein – in m. Das Zeichenfenster rundet auf ein Millionstel.
 - `ACHSEN = ((1.0, 0.0, 0.0), (0.0, 1.0, 0.0), (0.0, 0.0, 1.0))` – Die Achsen des Systems.
 - `NULL = (0.0, 0.0, 0.0)`
+
+## Braucht
+
+- [[opencivil.core.einheiten]]
 
 ## Gebraucht von
 

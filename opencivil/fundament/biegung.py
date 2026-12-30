@@ -17,7 +17,7 @@ from __future__ import annotations
 from typing import Optional
 
 from opencivil.core.berechnung import Eingaben
-from opencivil.core.einheiten import M2, Groesse
+from opencivil.core.einheiten import M2, Groesse, groesstes, kleinstes
 from opencivil.core.nachweis import (
     NICHT_FUEHRBAR, OHNE_EINWIRKUNG, UNBESCHRAENKT, VERFEHLT, Fallausgang, Vergleich,
 )
@@ -57,7 +57,7 @@ class Biegung(Fundamentnachweis):
         stellen = schnitte.biegung(g, fall.beton, r, a_s=bew.a_s(r),
                                    d_von_h=lambda h_s: bew.d(r, h_s),
                                    f_yd=e.g("f_yd").si, f_cd=e.g("f_cd").si)
-        stelle = schnitte.massgebend(stellen)
+        stelle = kleinstes(stellen, lambda s: s.grad)
         if len(stellen) > 2:
             p.text(T("Geschnitten am Anschnitt und an {n} {n:Stelle|Stellen} auf der Schräge, je "
                      "auf beiden Seiten; hier die massgebende.", n=len(stellen) // 2 - 1))
@@ -151,8 +151,8 @@ class ObereBewehrung(Fundamentnachweis):
             return None
         flaeche = schnitte.abgehoben(druck)
         s = g.anschnitt(r)
-        seite, A, M_A = max(((seite, *schnitte.jenseits_flaeche(flaeche, r, s, seite))
-                             for seite in (1, -1)), key=lambda t: t[2])
+        seite, A, M_A = groesstes(((seite, *schnitte.jenseits_flaeche(flaeche, r, s, seite))
+                                   for seite in (1, -1)), lambda t: t[2])
         if A <= 0.0:
             p.text(T("Die Fuge klafft nur innerhalb des Anschnitts: Oben zieht nichts."))
             return None

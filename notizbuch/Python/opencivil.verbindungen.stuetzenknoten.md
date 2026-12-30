@@ -1,5 +1,5 @@
 ---
-erzeugt: e25c89169fca
+erzeugt: 60428f03c7af
 art: modul
 tags: [modul]
 ---
@@ -556,6 +556,7 @@ Das grösste Moment um die starke Achse, ausserhalb der Schubfelder.
 
 ## Braucht
 
+- [[opencivil.core.einheiten]]
 - [[opencivil.core.sprache]]
 - [[opencivil.core.wahl]]
 - [[opencivil.querschnitt.analyse]]

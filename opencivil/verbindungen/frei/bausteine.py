@@ -18,6 +18,7 @@ import math
 from dataclasses import dataclass
 from typing import Dict, List, NamedTuple, Optional, Sequence, Set, Tuple
 
+from opencivil.core.einheiten import groesstes
 from opencivil.core.sprache import T
 from opencivil.verbindungen.frei.fugen import Fuge, Naht, Schraubengruppe, bis_rand, normal
 from opencivil.verbindungen.frei.kraftweg import Kraefte, Netz, Schnitte, Stelle
@@ -246,7 +247,7 @@ class Freibausteine:
                          if a.teil == i and a.quer is quer and a.wirkt is not None and druck(a) > 1.0
                          and ((a.von >= a.halt - GLEICH) if hinten else (a.bis <= a.halt + GLEICH))]
                 if gross:
-                    heraus.append(max(gross, key=lambda x: x[1]))
+                    heraus.append(groesstes(gross, lambda x: x[1]))
         return heraus
 
     def kette(self, i: int, abschnitte: Sequence[Abschnitt], s: Kraefte) -> float:
@@ -364,7 +365,7 @@ class Aufgesetzt(NamedTuple):
 def aufgesetzt(teile: Sequence[Teil], f: Naht) -> Optional[Aufgesetzt]:
     """Wie das erste Teil auf dem zweiten steht -- ``None``, wo es flach aufliegt oder kein Blech ist."""
     eines, anderes = teile[f.teile[0]], teile[f.teile[1]]
-    laengste = max(f.anlagen, key=lambda x: x.strecke.laenge)
+    laengste = groesstes(f.anlagen, lambda x: x.strecke.laenge)
     w, n = laengste.wand, normal(teile, f)
     s = mal(1.0 / laengste.strecke.laenge, minus(laengste.strecke.bis, laengste.strecke.von))
     if (eines.profil is not None or abs(punkt(eines.achsen.e[1], n)) > GERADE or laengste.seite != w.quer

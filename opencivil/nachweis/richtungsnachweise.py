@@ -29,6 +29,7 @@ from __future__ import annotations
 from typing import Callable, Dict, Optional
 
 from opencivil.core.berechnung import Ausfuehrung, Eingaben
+from opencivil.core.einheiten import groesstes
 from opencivil.core.nachweis import NICHT_FUEHRBAR, Fallausgang, Teilnachweis, Vergleich, fallgrad
 from opencivil.core.latex import angabe, vergleich
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
@@ -138,7 +139,7 @@ class DuktilitaetQA(Richtungsnachweis):
             if grund:
                 p.text(grund)
                 return Fallausgang(ausgang=NICHT_FUEHRBAR, begruendung=grund)
-            stahl = max(staehle, key=lambda s: self.analyse.kennwert(e, s, "f_yd"))
+            stahl = groesstes(staehle, lambda s: self.analyse.kennwert(e, s, "f_yd"))
             grenze = duktilitaet.grenze(self.beiwert, self.analyse.kennwert(e, stahl, "f_yd"))
             g = werte.zahl("grenze", r"\left(x/d\right)_{max}", grenze)
             duktilitaet.protokoll_grenze(p, werte, g, beiwert=self.beiwert,

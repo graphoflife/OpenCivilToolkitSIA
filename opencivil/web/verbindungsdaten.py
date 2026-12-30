@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import Any, Callable, Dict, List, Optional
 
-from opencivil.core.einheiten import KN, KNM, MM, MM2
+from opencivil.core.einheiten import KN, KNM, MM, MM2, groesstes
 from opencivil.core.rechenwerk import Loesung
 from opencivil.core.sprache import T
 from opencivil.core.wahl import stellungen
@@ -139,9 +139,9 @@ def _am_meisten(verbindung: Any, befund: Verbindungsbefund,
     if not verbindung.kombinationen:
         return None
     bild = befund.bausteine.bild
-    kraft, M, name = max(((bild.groesste(s), s.M, k.name) for k in verbindung.kombinationen
-                          for s in (wirkt(befund.wirkungen[k.kennung]),)),
-                         key=lambda stelle: stelle[0].F)
+    kraft, M, name = groesstes(((bild.groesste(s), s.M, k.name) for k in verbindung.kombinationen
+                                for s in (wirkt(befund.wirkungen[k.kennung]),)),
+                               lambda stelle: stelle[0].F)
     return {"name": name, "F": zahlformel("F_{Ed}", kraft.F, KN, 1),
             "M": zahlformel("M_{Ed}", abs(M), KNM, 2)}
 
@@ -195,8 +195,8 @@ def _am_rohr(verbindung: Any, befund: Verbindungsbefund) -> List[list]:
 
 
 def _am_laschenstoss(verbindung: Any, befund: Verbindungsbefund) -> List[list]:
-    k = max(verbindung.kombinationen, default=None,
-            key=lambda k: max(befund.wirkungen[k.kennung].zug, befund.wirkungen[k.kennung].druck))
+    k = groesstes(verbindung.kombinationen, lambda k: max(befund.wirkungen[k.kennung].zug,
+                                                          befund.wirkungen[k.kennung].druck), default=None)
     if k is None:
         return []
     s = befund.wirkungen[k.kennung]
@@ -206,7 +206,7 @@ def _am_laschenstoss(verbindung: Any, befund: Verbindungsbefund) -> List[list]:
 
 
 def _am_stuetzenstoss(verbindung: Any, befund: Verbindungsbefund) -> List[list]:
-    k = max(verbindung.kombinationen, default=None, key=lambda k: befund.wirkungen[k.kennung].kontakt)
+    k = groesstes(verbindung.kombinationen, lambda k: befund.wirkungen[k.kennung].kontakt, default=None)
     if k is None or not befund.wirkungen[k.kennung].kontakt:
         return _am_laschenstoss(verbindung, befund)
     s = befund.wirkungen[k.kennung]
@@ -216,7 +216,7 @@ def _am_stuetzenstoss(verbindung: Any, befund: Verbindungsbefund) -> List[list]:
 
 
 def _am_rahmen(verbindung: Any, befund: Verbindungsbefund) -> List[list]:
-    k = max(verbindung.kombinationen, key=lambda k: befund.wirkungen[k.kennung].H, default=None)
+    k = groesstes(verbindung.kombinationen, lambda k: befund.wirkungen[k.kennung].H, default=None)
     if k is None:
         return []
     s = befund.wirkungen[k.kennung]
@@ -294,8 +294,8 @@ def _am_versatz(verbindung: Any, befund: Verbindungsbefund) -> List[list]:
 
 
 def _an_schraegen_schrauben(verbindung: Any, befund: Verbindungsbefund) -> List[list]:
-    k = max(verbindung.kombinationen, default=None,
-            key=lambda k: max(befund.wirkungen[k.kennung].zug, befund.wirkungen[k.kennung].druck))
+    k = groesstes(verbindung.kombinationen, lambda k: max(befund.wirkungen[k.kennung].zug,
+                                                          befund.wirkungen[k.kennung].druck), default=None)
     if k is None:
         return []
     s = befund.wirkungen[k.kennung]
@@ -326,7 +326,7 @@ def _an_den_ankern(verbindung: Any, befund: Verbindungsbefund) -> List[list]:
     fuss = befund.bausteine
     zeilen = [zeile(T("Hervorgehoben sind die Streifen, die unter den Flanschen drücken: jeder trägt {C}.",
                       C=zahlformel("C_{Rd}", fuss.C_Rd, KN, 0)))]
-    k = max(verbindung.kombinationen, key=lambda k: befund.wirkungen[k.kennung].T, default=None)
+    k = groesstes(verbindung.kombinationen, lambda k: befund.wirkungen[k.kennung].T, default=None)
     if k is not None and befund.wirkungen[k.kennung].T > 0.0:
         T_Ed = befund.wirkungen[k.kennung].T
         zeilen.append(zeile(T("Am meisten Zug bekommen die Anker in «{name}»: {T_Ed} auf einer Seite, "
@@ -409,8 +409,8 @@ def _am_ausgeklinkten_ende(verbindung: Any, befund: Verbindungsbefund) -> List[l
 
 
 def _am_freien_knoten(verbindung: Any, befund: Verbindungsbefund) -> List[list]:
-    k = max(verbindung.kombinationen, default=None,
-            key=lambda k: befund.wirkungen[k.kennung].groesste) if befund.wirkungen else None
+    k = groesstes(verbindung.kombinationen, lambda k: befund.wirkungen[k.kennung].groesste,
+                  default=None) if befund.wirkungen else None
     if k is None or not befund.wirkungen[k.kennung].groesste:
         return []
     return [zeile(T("Am meisten geht in «{name}» durch eine Fuge: {F}.", name=k.name,

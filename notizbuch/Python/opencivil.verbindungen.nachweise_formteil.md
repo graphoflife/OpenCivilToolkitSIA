@@ -1,5 +1,5 @@
 ---
-erzeugt: 22d6c9b12a8f
+erzeugt: 916e746fc48d
 art: modul
 tags: [modul]
 ---
@@ -103,6 +103,7 @@ def am_formteil(self, e, p, w, f, k, stossartig) -> Fallausgang
 ## Braucht
 
 - [[opencivil.core.berechnung]]
+- [[opencivil.core.einheiten]]
 - [[opencivil.core.nachweis]]
 - [[opencivil.core.protokoll]]
 - [[opencivil.core.sprache]]
