@@ -7,6 +7,19 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2027-01-02 · Fassung 1.6.1
+
+Freigegeben vom Benutzer am 2026-12-30, veröffentlicht am 2027-01-02. Neu ist nur, dass die
+linke Tafel als Ganzes rollt; die Datenfassung bleibt 50. Die vier Einträge darunter vom
+2026-12-30 sind nach der Marke gekommen und stehen erst auf `main`.
+
+- **Drei Tage dazwischen lagen an GitHub, nicht am Code:** für den Mac mit Apple-Chip fand sich
+  fünfmal kein freier Rechner («The job was not acquired by Runner»), auch nicht, als die
+  Störung dort schon behoben war. Der sechste Versuch, drei Tage später, war grün. Die Marke
+  blieb stehen, und die grünen Teile galten weiter.
+
+---
+
 ## 2026-12-30 · Wie eine alte Datei aufgeht, steht als Änderung da
 
 `tests/datenfassungen/hochgebracht/` hielt je Datei des Archivs das ganze Ergebnis des
